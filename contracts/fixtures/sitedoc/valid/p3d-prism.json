@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "type": "personal",
+  "templateId": "p3d-prism",
+  "brand": {
+    "name": "Noor Saleh",
+    "tagline": "Campaigns with one clear idea."
+  },
+  "seo": {
+    "title": "Noor Saleh — Campaigns with one clear idea.",
+    "description": "Campaigns with one clear idea.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "bg": "#f5f3f8",
+      "surface": "#e9e3f3",
+      "text": "#18151f",
+      "muted": "#5e5869",
+      "primary": "#3d2a7a",
+      "accent": "#e98a6a"
+    },
+    "fontHeading": "instrument-serif",
+    "fontBody": "inter",
+    "radius": "md",
+    "density": "airy",
+    "headingScale": "xl",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "",
+    "country": "",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-1zijwpn",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Creative director · Dubai",
+            "heading": "Campaigns with one clear idea.",
+            "subheading": "Noor Saleh, Creative director",
+            "primaryCta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
+            "image": {
+              "stock": "pro-speaker-woman",
+              "alt": "Noor Saleh",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "about-1zj3mjz",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About me",
+            "body": "I lead creative teams on campaigns for fashion and hospitality brands across the Gulf.",
+            "image": {
+              "stock": "pro-speaker-woman",
+              "alt": "Noor Saleh",
+              "caption": ""
+            },
+            "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Keynote: leading change",
+                "description": "A 40-minute talk for leadership teams.",
+                "role": "Speaker",
+                "period": "2025",
+                "tags": [
+                  "Keynote"
+                ],
+                "images": [
+                  {
+                    "stock": "pro-speaker-man",
+                    "alt": "On stage",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Strategy workshops",
+                "description": "Half-day sessions for boards.",
+                "role": "Facilitator",
+                "period": "2025",
+                "tags": [
+                  "Workshop"
+                ],
+                "images": [
+                  {
+                    "stock": "biz-boardroom",
+                    "alt": "A boardroom",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Podcast series",
+                "description": "Conversations with founders.",
+                "role": "Host",
+                "period": "Weekly",
+                "tags": [
+                  "Podcast"
+                ],
+                "images": [
+                  {
+                    "stock": "obj-journal",
+                    "alt": "Notes",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-1zlj0gc",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Let's work together",
+            "body": "I'd love to hear about your project.",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "slug": "experience",
+      "title": "Experience",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "experience-1zmb8q3",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "experience",
+          "data": {
+            "heading": "Experience",
+            "items": [
+              {
+                "role": "Strategist and speaker",
+                "org": "Independent",
+                "period": "2018 — now",
+                "location": "",
+                "description": ""
+              },
+              {
+                "role": "Head of strategy",
+                "org": "Agency (fictional)",
+                "period": "2011 — 2018",
+                "location": "",
+                "description": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "skills-1znct42",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "skills",
+          "data": {
+            "heading": "Skills",
+            "groups": [
+              {
+                "name": "",
+                "items": [
+                  "Strategy",
+                  "Keynotes",
+                  "Workshops",
+                  "Brand",
+                  "Podcasting"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-1zoepii",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Get in touch",
+            "intro": "Based in Dubai.",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

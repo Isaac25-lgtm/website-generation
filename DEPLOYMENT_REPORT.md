@@ -4,7 +4,7 @@
 |---|---|
 | Public URL | **https://imprintsites.omodingisaac123.workers.dev** |
 | Worker name | `imprintsites` |
-| Deployed | 2026-11-20 (UTC); latest version `712e0968-5fd8-4fb2-a3c0-63b8b61bd824` |
+| Deployed | 2026-11-20 (UTC); latest version `e88ffde5-cf81-4ba1-9b99-7ca2c264816b` |
 | Environment | `APP_ENV=production`, `PAYMENTS_MODE=test` |
 | D1 database | `imprintsites-db` (`60f0763d-31e0-4c2c-871f-a24ac493af5d`, region WEUR); migration `0001_initial.sql` applied |
 | Bindings | `DB` (D1), `AI` (Workers AI), `BROWSER` (Browser Run), `ASSETS` (static assets) |
@@ -219,3 +219,19 @@ Screenshots are in `tests/e2e/screenshots/prod/`. The test support ticket was de
 - Live: every fix from the Codex review of 5a23f67, plus Codex's own follow-up fixes from its 6174c29 verification. Highlights: signed-out member templates show only a hero thumbnail; owner photos never reach customer sites; templates make no unrequested offers; phone layouts fit at 320, 390 and 768 px.
 - "Ask ImprintSites AI" is on, with the owner's DeepSeek key stored as the Worker secret `DEEPSEEK_API_KEY`. The model is `deepseek-flash`. Each page has its own detailed starter questions and a page guide. Answers are detailed and formatted. A service-wide daily allowance of 1,500,000 tokens applies, changeable in Admin settings (0 pauses the assistant).
 - Checks: unit 2,389, integration 64, Playwright 15 (local); smoke 39/39; all 299 thumbnails 200; full member pages gated when signed out; old photo URLs serve images; live answers checked on the store manager and How it works pages, and logged in the usage table. Smoke records were cleaned up.
+
+## 28 November 2026: 3D personal templates (version e88ffde5)
+
+- Eight new personal templates have a live 3D hero: Orbit (free to everyone), Loop, Gyro, Tide, Carousel, Blocks, Contour and Prism. Library: 307 templates (personal 101).
+- The scenes are our own code drawn with three.js 0.187.0 (MIT). `scripts/build-scenes.mjs` bundles them into `public/vendor/scenes3d.js` as part of `npm run build`. The file is 558 KB, or 141 KB gzipped. Only pages with a 3D hero load it. The scenes:
+  - start when the browser is idle
+  - pause when scrolled off screen
+  - draw a single still frame for visitors who prefer reduced motion
+  - lower their quality on small devices
+- Every 3D hero has a still poster in `public/scenes/<id>.webp`, which gallery thumbnails, static pages and browsers without WebGL show instead. On phones, the scene sits above the name instead of behind it.
+- Exported sites load the script from the platform. `public/_headers` allows that cross-site load (CORS) for `/vendor/*` only.
+- The text shading on full-screen scenes uses a CSS mask instead of `color-mix()`, so it also works in older browsers.
+- Checks:
+  - unit 2,467, integration 64, Playwright 17 (local), including two new 3D checks: the scene starts with no errors, and the reduced-motion version fits a phone
+  - smoke 39/39, with smoke records cleaned up
+  - live: the script, the posters and the CORS header return correctly

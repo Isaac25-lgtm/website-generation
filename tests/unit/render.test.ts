@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { existsSync } from "node:fs";
 import { TEMPLATES, TEMPLATE_MAP } from "../../src/shared/templates";
 import { PERSONAS, demoProductViews } from "../../src/shared/demo";
 import { generateSiteDoc } from "../../src/shared/generate";
@@ -123,5 +124,59 @@ describe("logo", () => {
   it("personal sites can have a logo too", () => {
     const doc = generateSiteDoc("personal", "p-folio", { ...PERSONAS["p-folio"].answers, logo });
     expect(doc.brand.logo?.assetId).toBe("ast_logo1");
+  });
+});
+
+describe("3D hero templates", () => {
+  const SCENE_IDS = TEMPLATES.filter((t) => t.styles.includes("3d")).map((t) => t.id);
+  const page = (id: string, extra: Record<string, unknown> = {}) => {
+    const tpl = TEMPLATE_MAP[id];
+    const doc = generateSiteDoc(tpl.type, tpl.id, PERSONAS[id].answers);
+    return renderSite(doc, tpl, { ...ctxFor("p1"), ...extra } as any, "").html;
+  };
+
+  it("ships eight 3D personal templates, at least one of them public", () => {
+    expect(SCENE_IDS.length).toBe(8);
+    expect(SCENE_IDS.every((id) => TEMPLATE_MAP[id].type === "personal")).toBe(true);
+    expect(SCENE_IDS.some((id) => TEMPLATE_MAP[id].tier === "public")).toBe(true);
+  });
+
+  for (const id of SCENE_IDS) {
+    it(`${id}: hero has a poster that exists, a canvas and the scene script`, () => {
+      const html = page(id);
+      expect(html).toMatch(/<section [^>]*class="hero s3d-[a-z]+ h3d h3d-(split|full)" data-scene="[a-z]+"/);
+      expect(html).toContain(`src="/scenes/${id}.webp"`);
+      expect(existsSync(`public/scenes/${id}.webp`)).toBe(true);
+      expect(html).toContain('<canvas class="h3d-canvas"></canvas>');
+      expect(html.match(/\/vendor\/scenes3d\.js/g)?.length).toBe(1);
+    });
+  }
+
+  it("static thumbnails keep the poster but never load the 3D script", () => {
+    const html = page("p3d-orbit", { staticMode: true });
+    expect(html).toContain('src="/scenes/p3d-orbit.webp"');
+    expect(html).not.toContain("scenes3d.js");
+  });
+
+  it("exports use absolute platform URLs for the poster and the script", () => {
+    const html = page("p3d-loop", { mode: "export" });
+    expect(html).toContain('src="https://example.test/scenes/p3d-loop.webp"');
+    expect(html).toContain('src="https://example.test/vendor/scenes3d.js"');
+  });
+
+  it("the carousel scene is given the site's own photos", () => {
+    const m = page("p3d-carousel").match(/data-images="([^"]*)"/);
+    expect(m).toBeTruthy();
+    const urls = JSON.parse(m![1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+    expect(urls.length).toBeGreaterThan(2);
+  });
+
+  it("templates without a 3D hero never load the 3D script or its CSS", () => {
+    for (const id of ["b-meridian", "p-folio", ...TEMPLATES.filter((t) => !t.styles.includes("3d")).slice(0, 20).map((t) => t.id)]) {
+      if (!TEMPLATE_MAP[id]) continue;
+      const html = page(id);
+      expect(html, id).not.toContain("scenes3d.js");
+      expect(html, id).not.toContain(".h3d-stage");
+    }
   });
 });

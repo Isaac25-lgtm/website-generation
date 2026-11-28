@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "type": "personal",
+  "templateId": "p3d-carousel",
+  "brand": {
+    "name": "Inés Calvete",
+    "tagline": "Portraits and documentary work from the south of Spain."
+  },
+  "seo": {
+    "title": "Inés Calvete — Portraits and documentary work from the south of Spain.",
+    "description": "Portraits and documentary work from the south of Spain.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "dark",
+    "colors": {
+      "bg": "#111111",
+      "surface": "#1b1b1b",
+      "text": "#f2f2f0",
+      "muted": "#a9a9a5",
+      "primary": "#f2f2f0",
+      "accent": "#d9b26f"
+    },
+    "fontHeading": "cormorant",
+    "fontBody": "inter",
+    "radius": "md",
+    "density": "airy",
+    "headingScale": "xl",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "",
+    "country": "",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-1ywd3l8",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Photographer · Seville",
+            "heading": "Portraits and documentary work from the south of Spain.",
+            "subheading": "Inés Calvete, Photographer",
+            "primaryCta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
+            "image": {
+              "stock": "pro-portrait-woman",
+              "alt": "Inés Calvete",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "about-1yx8omy",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About me",
+            "body": "I photograph people where they live and work, for magazines, brands and my own long projects.",
+            "image": {
+              "stock": "pro-portrait-woman",
+              "alt": "Inés Calvete",
+              "caption": ""
+            },
+            "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Lake communities",
+                "description": "A year with fishing families.",
+                "role": "Photographer",
+                "period": "2025",
+                "tags": [
+                  "Documentary"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-fisherman-gold",
+                    "alt": "Fisherman at golden hour",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Portraits of makers",
+                "description": "Artists photographed where they work.",
+                "role": "Photographer",
+                "period": "2024",
+                "tags": [
+                  "Portraits"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-street-artist",
+                    "alt": "A street artist",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Coastline",
+                "description": "Sea and light along the coast.",
+                "role": "Photographer",
+                "period": "2023",
+                "tags": [
+                  "Landscape"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-sea",
+                    "alt": "The sea",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-1yzjbtz",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Let's work together",
+            "body": "I'd love to hear about your project.",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "slug": "experience",
+      "title": "Experience",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "experience-1z048ik",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "experience",
+          "data": {
+            "heading": "Experience",
+            "items": [
+              {
+                "role": "Photographer",
+                "org": "Independent",
+                "period": "2016 — now",
+                "location": "",
+                "description": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "skills-1z15cld",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "skills",
+          "data": {
+            "heading": "Skills",
+            "groups": [
+              {
+                "name": "",
+                "items": [
+                  "Portraits",
+                  "Documentary",
+                  "Editorial",
+                  "Film",
+                  "Retouching"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-1z22jmc",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "photo-portrait-smile",
+                "alt": "Portrait",
+                "caption": ""
+              },
+              {
+                "stock": "photo-teal-lake",
+                "alt": "Lake",
+                "caption": ""
+              },
+              {
+                "stock": "photo-misty-mountains",
+                "alt": "Mountains",
+                "caption": ""
+              },
+              {
+                "stock": "photo-elder",
+                "alt": "Elder",
+                "caption": ""
+              },
+              {
+                "stock": "photo-boat",
+                "alt": "Boat",
+                "caption": ""
+              },
+              {
+                "stock": "photo-kayak",
+                "alt": "Kayak",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-1z3f5rg",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Get in touch",
+            "intro": "Based in Seville.",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

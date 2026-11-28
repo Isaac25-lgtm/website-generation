@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "type": "personal",
+  "templateId": "p3d-tide",
+  "brand": {
+    "name": "Kenji Arakawa",
+    "tagline": "Turning messy data into decisions."
+  },
+  "seo": {
+    "title": "Kenji Arakawa — Turning messy data into decisions.",
+    "description": "Turning messy data into decisions.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "dark",
+    "colors": {
+      "bg": "#0b1020",
+      "surface": "#131a30",
+      "text": "#eef1f8",
+      "muted": "#a2aac2",
+      "primary": "#eef1f8",
+      "accent": "#7fd4c1"
+    },
+    "fontHeading": "manrope",
+    "fontBody": "inter",
+    "radius": "md",
+    "density": "airy",
+    "headingScale": "xl",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "",
+    "country": "",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-1ypc8ny",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Data scientist · Osaka",
+            "heading": "Turning messy data into decisions.",
+            "subheading": "Kenji Arakawa, Data scientist",
+            "primaryCta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
+            "image": {
+              "stock": "pro-laptop-man",
+              "alt": "Kenji Arakawa",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "about-1yqg2au",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About me",
+            "body": "I build forecasting models and clear dashboards for teams who need to act on their data.",
+            "image": {
+              "stock": "pro-laptop-man",
+              "alt": "Kenji Arakawa",
+              "caption": ""
+            },
+            "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Payments dashboard",
+                "description": "Orders, refunds and payouts in one place.",
+                "role": "Engineer",
+                "period": "2025",
+                "tags": [
+                  "TypeScript",
+                  "PostgreSQL"
+                ],
+                "images": [
+                  {
+                    "stock": "biz-analytics",
+                    "alt": "Charts on a laptop",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Delivery tracking",
+                "description": "Live tracking for 3,000 daily deliveries.",
+                "role": "Tech lead",
+                "period": "2024",
+                "tags": [
+                  "Go",
+                  "Maps"
+                ],
+                "images": [
+                  {
+                    "stock": "biz-glass",
+                    "alt": "An office building",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Open-source form library",
+                "description": "Accessible forms for React apps.",
+                "role": "Maintainer",
+                "period": "2023",
+                "tags": [
+                  "Open source"
+                ],
+                "images": [
+                  {
+                    "stock": "work-wireframes",
+                    "alt": "Form sketches",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-1ys455o",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Let's work together",
+            "body": "I'd love to hear about your project.",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "slug": "experience",
+      "title": "Experience",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "experience-1ytemx9",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "experience",
+          "data": {
+            "heading": "Experience",
+            "items": [
+              {
+                "role": "Senior engineer",
+                "org": "Logistics company (fictional)",
+                "period": "2021 — now",
+                "location": "",
+                "description": ""
+              },
+              {
+                "role": "Engineer",
+                "org": "Fintech startup (fictional)",
+                "period": "2017 — 2021",
+                "location": "",
+                "description": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "skills-1yu276z",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "skills",
+          "data": {
+            "heading": "Skills",
+            "groups": [
+              {
+                "name": "",
+                "items": [
+                  "TypeScript",
+                  "Go",
+                  "PostgreSQL",
+                  "React",
+                  "System design"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-1yv1u85",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Get in touch",
+            "intro": "Based in Osaka.",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, chromium, type Browser, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const SHOTS = process.env.SHOTS_DIR || "tests/e2e/screenshots";
@@ -417,5 +417,44 @@ test.describe("builder flows (signed in)", () => {
       await page.goto(`/api/templates/${id}/preview/`);
       await page.screenshot({ path: `${SHOTS}/41-template-${id}-mobile.png` });
     }
+  });
+});
+
+test.describe("3D hero", () => {
+  // Software WebGL in its own browser, so the scene can draw on machines without a GPU (CI, headless)
+  // without slowing the rest of the suite.
+  let gl: Browser;
+  test.beforeAll(async () => { gl = await chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] }); });
+  test.afterAll(async () => { await gl?.close(); });
+  const BASE = process.env.TEST_BASE_URL || "http://localhost:8788";
+
+  test("a public 3D template starts its scene, hides the poster, and logs no errors", async ({ request }) => {
+    const poster = await request.get("/scenes/p3d-orbit.webp");
+    expect(poster.status()).toBe(200);
+    expect(poster.headers()["content-type"]).toContain("image/webp");
+    const script = await request.get("/vendor/scenes3d.js");
+    expect(script.status()).toBe(200);
+    expect(script.headers()["access-control-allow-origin"]).toBe("*");
+    const ctx = await gl.newContext({ baseURL: BASE, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+    await page.goto("/api/templates/p3d-orbit/preview/");
+    await expect(page.locator("section.h3d")).toHaveClass(/is-live/, { timeout: 30_000 });
+    await expect(page.locator("section.h3d .h3d-poster")).toHaveCSS("opacity", "0");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/50-template-p3d-orbit.png` });
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+
+  test("visitors who prefer reduced motion still get the scene, drawn once, and it fits a phone", async () => {
+    const ctx = await gl.newContext({ baseURL: BASE, reducedMotion: "reduce", viewport: MOBILE });
+    const page = await ctx.newPage();
+    await page.goto("/api/templates/p3d-orbit/preview/");
+    await expect(page.locator("section.h3d")).toHaveClass(/is-live/, { timeout: 30_000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width + 1);
+    await ctx.close();
   });
 });

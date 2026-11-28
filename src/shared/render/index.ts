@@ -10,6 +10,7 @@ import { SITE_RUNTIME } from "./runtime";
 import { LAYOUT_CSS, STORE_HERO_CSS } from "./layouts";
 import { SITE_HERO_CSS, SITE_LAYOUT_CSS } from "./site-layouts";
 import { FAME_CSS, PERSONAL_HERO_CSS } from "./personal-hero-css";
+import { isSceneHero, SCENE_HERO_CSS } from "./hero-3d";
 import { BUSINESS_HERO_CSS } from "./business-hero-css";
 import { PREMIUM_HERO_CSS } from "./premium-hero-css";
 
@@ -143,7 +144,8 @@ export function renderSite(doc: SiteDoc, tpl: TemplateDef, ctx: RenderCtx, path:
   const t = doc.theme;
   // Only ship the CSS for personal heroes this site actually uses.
   const used = new Set(doc.pages.flatMap((p) => p.sections.map((x) => x.variant || tpl.variants[x.kind as keyof typeof tpl.variants] || "")));
-  const extraCss = [...used].map((v) => PERSONAL_HERO_CSS[v] ?? BUSINESS_HERO_CSS[v] ?? PREMIUM_HERO_CSS[v] ?? "").join("") + (used.has("fame") ? FAME_CSS : "");
+  const has3d = [...used].some(isSceneHero);
+  const extraCss = [...used].map((v) => PERSONAL_HERO_CSS[v] ?? BUSINESS_HERO_CSS[v] ?? PREMIUM_HERO_CSS[v] ?? "").join("") + (used.has("fame") ? FAME_CSS : "") + (has3d ? SCENE_HERO_CSS : "");
   const fonts = googleFontsHref([t.fontHeading, t.fontBody]);
   const noindex = ctx.mode !== "published";
   const bodyCls = [
@@ -187,7 +189,8 @@ ${notices}
 <div class="layout">${header(s, current)}<div><main id="main">${main}</main>${footer(s)}</div></div>
 ${waFloat}${ribbon}
 ${ctx.staticMode ? "" : `<script type="application/json" id="is-cfg">${cfg}</script>
-<script${nonceAttr}>${SITE_RUNTIME}</script>`}
+<script${nonceAttr}>${SITE_RUNTIME}</script>${has3d ? `
+<script type="module"${nonceAttr} src="${ctx.mode === "export" ? esc(ctx.platformUrl.replace(/\/$/, "")) : ""}/vendor/scenes3d.js"></script>` : ""}`}
 </body>
 </html>`;
   return { status, html };

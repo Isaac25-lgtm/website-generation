@@ -7,9 +7,9 @@ import type { Persona } from "./demo";
 const st = (name: string, alt: string): ImageRef => ({ stock: name, alt, caption: "" });
 const job = (title: string, role: string, period: string, description: string, image: ImageRef, tags = "") => ({ title, role, period, description, images: [image], tags });
 
-type Kit = { projects: ReturnType<typeof job>[]; experience: { role: string; org: string; period: string; description?: string }[]; skills: string; gallery?: ImageRef[] };
+export type Kit = { projects: ReturnType<typeof job>[]; experience: { role: string; org: string; period: string; description?: string }[]; skills: string; gallery?: ImageRef[] };
 
-const KITS: Record<string, Kit> = {
+export const PERSONAL_KITS: Record<string, Kit> = {
   design: {
     projects: [
       job("Booking app redesign", "Lead designer", "2025", "Cut the booking flow from nine steps to four.", st("work-wireframes", "Wireframes on paper"), "Product, Mobile"),
@@ -58,7 +58,7 @@ const KITS: Record<string, Kit> = {
   },
 };
 
-type Row = [id: string, name: string, title: string, location: string, tagline: string, bio: string, headshot: string, kit: keyof typeof KITS];
+type Row = [id: string, name: string, title: string, location: string, tagline: string, bio: string, headshot: string, kit: keyof typeof PERSONAL_KITS];
 
 const ROWS: Row[] = [
   ["p-desktop", "Femi Adewale", "Art director", "Ibadan", "Art direction for record labels, fashion and film.", "I art-direct campaigns and album artwork, and I keep my CV one click away.", "pro-young-man", "design"],
@@ -113,7 +113,7 @@ const ROWS: Row[] = [
 ];
 
 export const PREMIUM_PERSONAS: Record<string, Persona> = Object.fromEntries(ROWS.map(([id, name, title, location, tagline, bio, headshot, kit]) => {
-  const k = KITS[kit];
+  const k = PERSONAL_KITS[kit];
   return [id, { answers: {
     name, title, location, tagline, bio, email: "hello@example.com",
     headshot: headshot ? st(headshot.replace("-x", ""), name) : undefined,

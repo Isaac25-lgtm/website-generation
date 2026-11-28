@@ -8,6 +8,7 @@ import { renderProductsSection, renderCollectionsSection } from "./store";
 import { personalHero } from "./personal-heroes";
 import { businessHero } from "./business-heroes";
 import { premiumHero } from "./premium-heroes";
+import { sceneHero } from "./hero-3d";
 
 export interface SCtx {
   doc: SiteDoc;
@@ -219,7 +220,7 @@ function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
   const sub = d.subheading ? `<p class="sub">${esc(d.subheading)}</p>` : "";
   const text = `${eyebrow}${h1}${sub}${actions}`;
   const id = esc(sec.id);
-  const personal = personalHero(s, sec, variant, actions) ?? businessHero(s, sec, variant, actions) ?? premiumHero(s, sec, variant, actions);
+  const personal = sceneHero(s, sec, variant, actions) ?? personalHero(s, sec, variant, actions) ?? businessHero(s, sec, variant, actions) ?? premiumHero(s, sec, variant, actions);
   if (personal) return personal;
   switch (variant) {
     case "centered":

@@ -1,0 +1,5 @@
+# Exported sites run on their owner's own host and load the 3D hero script from here as a module,
+# which browsers only allow with CORS. The file is public and holds no user data.
+/vendor/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400

@@ -50,6 +50,8 @@ type Tpl = { id: string; name: string; type: string; tier: string; styles: strin
 type Cat = { key: string; label: string };
 
 const RANK_ORDER = { signature: 0, premium: 1, standard: 2 } as const;
+/** 3D templates lead their site type within the same rank, so they are seen without "See more". */
+const is3d = (t: { styles: string[] }) => (t.styles.includes("3d") ? 1 : 0);
 /** Cards shown before "See more": the best few first (owner rule, 24 Nov 2026). */
 const FIRST = 12;
 /** Business templates lead everywhere (owner, 25 Nov 2026), then personal, then online stores. */
@@ -69,11 +71,12 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
   const ofType = useMemo(() => list.filter((t) => type === "all" || t.type === type), [list, type]);
   const store = type === "ecommerce";
   const usedCats = useMemo(() => cats.filter((c) => ofType.some((t) => t.category === c.key)), [cats, ofType]);
-  const styles = useMemo(() => ["all", ...new Set(ofType.flatMap((t) => t.styles))].slice(0, 12), [ofType]);
+  // "3d" always gets a filter button, first after "Any style" (owner, 28 Nov 2026).
+  const styles = useMemo(() => { const all = [...new Set(ofType.flatMap((t) => t.styles))]; return ["all", ...all.filter((x) => x === "3d"), ...all.filter((x) => x !== "3d")].slice(0, 12); }, [ofType]);
   const sorted = ofType
     .filter((t) => (!store || cat === "all" || t.category === cat) && (store || style === "all" || t.styles.includes(style)))
     .map((t, i) => ({ t, i }))
-    .sort((a, b) => RANK_ORDER[a.t.rank] - RANK_ORDER[b.t.rank] || (TYPE_ORDER[a.t.type] ?? 9) - (TYPE_ORDER[b.t.type] ?? 9) || a.i - b.i)
+    .sort((a, b) => RANK_ORDER[a.t.rank] - RANK_ORDER[b.t.rank] || (TYPE_ORDER[a.t.type] ?? 9) - (TYPE_ORDER[b.t.type] ?? 9) || is3d(b.t) - is3d(a.t) || a.i - b.i)
     .map((x) => x.t);
   // A hand-picked set for this kind of site (landing page), in the owner's chosen order.
   const picks = featured?.[type]?.map((id) => sorted.find((t) => t.id === id)).filter((t): t is Tpl => !!t);
@@ -98,7 +101,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
       )}
       {!store && !showcase && (
         <div className="filters" role="group" aria-label="Filter by style" style={{ marginTop: fixedType ? 0 : "-1rem" }}>
-          {styles.map((s) => <button key={s} aria-pressed={style === s} onClick={() => setStyle(s)} style={{ fontSize: ".85rem", padding: ".3rem .8rem" }}>{s === "all" ? "Any style" : s}</button>)}
+          {styles.map((s) => <button key={s} aria-pressed={style === s} onClick={() => setStyle(s)} style={{ fontSize: ".85rem", padding: ".3rem .8rem" }}>{s === "all" ? "Any style" : s === "3d" ? "3D" : s}</button>)}
         </div>
       )}
       {!signedIn && list.some((t) => t.locked) && <p className="muted small" style={{ marginTop: "-.5rem", marginBottom: "1.5rem" }}>Templates marked “Member” unlock when you <Link to="/signup">sign up free</Link> or sign in with Google.</p>}
@@ -110,6 +113,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
               <div className="row between"><strong style={{ fontFamily: "var(--font-h)", fontSize: "1.1rem" }}>{t.name}</strong><div className="swatches" aria-hidden="true">{["bg", "primary", "accent", "text"].map((k) => <i key={k} style={{ background: t.colors[k] }} />)}</div></div>
               <p className="muted small" style={{ margin: 0 }}>{t.description}</p>
               <div className="row">
+                {t.styles.includes("3d") && <span className="badge rank-sig">3D</span>}
                 {t.rank === "signature" ? <span className="badge rank-sig">Signature</span> : t.rank === "premium" ? <span className="badge">Premium</span> : null}
                 {t.tier === "member" ? <span className="badge amber">Member</span> : <span className="badge green">Free to all</span>}
                 <span className="badge">{t.category ? catLabel(t.category) : t.type === "ecommerce" ? "Online store" : t.type[0].toUpperCase() + t.type.slice(1)}</span>

@@ -235,3 +235,9 @@ Screenshots are in `tests/e2e/screenshots/prod/`. The test support ticket was de
   - unit 2,467, integration 64, Playwright 17 (local), including two new 3D checks: the scene starts with no errors, and the reduced-motion version fits a phone
   - smoke 39/39, with smoke records cleaned up
   - live: the script, the posters and the CORS header return correctly
+
+## 29 November 2026: 3D templates easy to find (version 08eb5090)
+
+- In the template gallery and the new-site picker, "3D" is the first style filter after "Any style". 3D templates come first among personal templates and carry a "3D" badge.
+- The home page's personal picks now mix 3D and classic templates: Orbit, Essay, Loop, Tiles, Tide and Poem.
+- Checks: unit 2,467, integration 64, Playwright 18 (local), smoke 39/39 with records cleaned up. The live gallery was checked in a browser.

@@ -22,7 +22,7 @@ const KINDS = [
 // six per kind of site, with a link to the full gallery. Replaces "Made with ImprintSites".
 // Personal picks chosen by the owner (25 Nov 2026); other tabs show the best Signature templates first.
 const HOME_PICKS: Record<string, string[]> = {
-  personal: ["p-essay", "p-tiles", "p-poem", "p-fullbleed", "p-kernel", "p-lens"],
+  personal: ["p3d-orbit", "p-essay", "p3d-loop", "p-tiles", "p3d-tide", "p-poem"],
 };
 
 const CheckCircle = <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.3l3 3 6-6.3" /></svg>;

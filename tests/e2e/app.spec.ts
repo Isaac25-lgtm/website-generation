@@ -95,8 +95,8 @@ test.describe("public marketing site", () => {
     await expect(home.locator(".tpl-card")).toHaveCount(6);
     await expect(home.locator(".tpl-card").first()).toContainText("Business");
     await home.getByRole("button", { name: "Personal" }).click();
-    await expect(home.locator(".tpl-card").first()).toContainText("Essay");
-    await expect(home.locator(".tpl-card").nth(5)).toContainText("Lens");
+    await expect(home.locator(".tpl-card").first()).toContainText("Orbit");
+    await expect(home.locator(".tpl-card").nth(5)).toContainText("Poem");
     await home.getByRole("button", { name: "Online store" }).click();
     await expect(home.locator(".tpl-card")).toHaveCount(6);
     await expect(home.getByRole("link", { name: /See all \d+ templates/ })).toHaveAttribute("href", "/templates");
@@ -447,6 +447,18 @@ test.describe("3D hero", () => {
     await page.screenshot({ path: `${SHOTS}/50-template-p3d-orbit.png` });
     expect(errors).toEqual([]);
     await ctx.close();
+  });
+
+  test("the gallery shows 3D templates first among personal sites and has a 3D filter", async ({ page }) => {
+    await page.goto("/templates");
+    await page.getByRole("group", { name: "Filter by site type" }).getByRole("button", { name: "Personal" }).click();
+    const first = page.locator(".tpl-card").first();
+    await expect(first.locator(".badge", { hasText: /^3D$/ })).toBeVisible();
+    await page.getByRole("button", { name: "3D", exact: true }).click();
+    await expect(page.locator(".tpl-card")).toHaveCount(8);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Personal", exact: true }).click();
+    await expect(page.locator(".tpl-card", { hasText: "Orbit" })).toBeVisible();
   });
 
   test("visitors who prefer reduced motion still get the scene, drawn once, and it fits a phone", async () => {

@@ -1,5 +1,6 @@
 import type { TemplateDef } from "./templates";
 import type { Theme } from "./schema";
+import { storeRows, type StoreRow } from "./templates-store";
 
 // 3D personal templates (owner, 28 Nov 2026): striking personal sites with a live 3D hero drawn by
 // public/vendor/scenes3d.js (our code + three.js, MIT). Each has a poster image of its scene in
@@ -65,3 +66,15 @@ export const SCENE_BUSINESS_TEMPLATES: TemplateDef[] = BIZ_ROWS.map(([id, name, 
   art: "arcs",
   css: "",
 }));
+
+// 3D online-store templates (29 Nov 2026): the shop's own product photos inside a live scene.
+const STORE_ROWS: StoreRow[] = [
+  ["e3d-sphere", "Sphere", "tech", "object", "signature", ["#0c0d10", "#16181d", "#eef0f3", "#a0a5ae", "#eef0f3", "#d6b27c"], "inter-tight", "inter", "Your products on a slowly turning sphere in the dark. For audio, gadgets and tech.", "tech, audio, gadgets", { dark: true, tier: "public", hero: "s3d-sphere" }],
+  ["e3d-plinth", "Plinth", "makers", "object", "signature", ["#f3efe9", "#e7e0d6", "#1f1b16", "#615a50", "#1f1b16", "#9a7b5a"], "cormorant", "inter", "Your pieces standing on stone plinths; the nearest one lifts as the cursor passes. For ceramics and objects.", "ceramics, homeware, design objects", { hero: "s3d-plinth" }],
+  ["e3d-twist", "Twist", "fashion", "editorial", "signature", ["#111010", "#1c1a19", "#f2eee9", "#aaa39b", "#f2eee9", "#c9a27a"], "bodoni-moda", "inter", "Your collection on a turning helix that winds further as shoppers scroll. A lookbook in 3D.", "fashion, womenswear, boutique", { dark: true, hero: "s3d-spiral" }],
+  ["e3d-weave", "Weave", "home", "lifestyle", "signature", ["#f6f3ee", "#ebe5dc", "#24211c", "#645e55", "#24211c", "#a3643f"], "fraunces", "inter", "One product photograph rippling like fabric beside a warm serif headline. For textiles and homeware.", "textiles, bedding, homeware", { hero: "s3d-cloth" }],
+  ["e3d-turntable", "Turntable", "jewellery", "jewel", "signature", ["#0e0d0c", "#191715", "#f1ebe1", "#aca394", "#f1ebe1", "#d4b06a"], "cormorant", "inter", "Your pieces on a slowly turning ring of photographs, on black. For jewellery and watches.", "jewellery, watches, fine jewellery", { dark: true, hero: "s3d-gallery" }],
+  ["e3d-playroom", "Playroom", "kids", "pop", "signature", ["#fffaf3", "#ffe3c9", "#24170f", "#66544a", "#24170f", "#ff7a45"], "bricolage", "inter", "Soft shapes float beside your headline and bounce away from the cursor. For toys and children's shops.", "toys, kids, nursery", { radius: "xl", hero: "s3d-push" }],
+];
+
+export const SCENE_STORE_TEMPLATES: TemplateDef[] = storeRows(STORE_ROWS).map((t) => ({ ...t, styles: ["3d", ...t.styles] }));

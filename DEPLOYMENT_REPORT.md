@@ -265,3 +265,26 @@ Screenshots are in `tests/e2e/screenshots/prod/`. The test support ticket was de
   - unit 2,577, integration 64, Playwright 18 (local, including all 319 templates at phone width)
   - smoke 39/39, with smoke records cleaned up
   - the live Spire template was checked in Chrome on a real GPU
+
+## 29 November 2026: 3D for online stores, live gallery cards, stronger 3D (version 675ef9eb)
+
+- Six 3D store templates use the shop's own product photos:
+  - Sphere (free to everyone): products on a turning sphere, for tech and audio
+  - Plinth: products on stone plinths that lift under the cursor, for ceramics
+  - Twist: a fashion helix
+  - Weave: a product photo rippling like cloth, for textiles
+  - Turntable: a ring of jewellery photos
+  - Playroom: floating shapes, for toys
+- Business and store 3D heroes lead with the headline.
+- Library: 325 templates (personal 109, business 67, online store 149), 26 of them 3D. 3D templates lead their site type and category in the gallery.
+- **Gallery cards play the real 3D scene** while they are on screen. A second, sandboxed frame (scripts only, no access to the page) loads `?static=1&live=1`, which runs only the 3D script, at low resolution. It is removed when the card scrolls away. Visitors who prefer reduced motion keep the still image. `/stock/*` and `/scenes/*` now send CORS headers so that frame can draw the photos.
+- **Stronger 3D on every template:**
+  - the camera moves with the pointer (real parallax) and pulls back on scroll
+  - a two-second fly-in when the scene starts
+  - an automatic slow drift when the pointer is still, on phones and in cards
+  - soft shadows pooled under objects (desktop)
+  - pixel ratio up to 2 and the high-performance GPU on desktop
+- Checks:
+  - unit 2,633, integration 64, Playwright 19 (local, including the new live-card test)
+  - smoke 39/39, with smoke records cleaned up
+  - the live gallery was checked in Chrome: cards animate on a real GPU

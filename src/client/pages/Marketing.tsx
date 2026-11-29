@@ -108,7 +108,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
       <div className="grid-3">
         {shown.map((t) => (
           <article key={t.id} className={`card hover tpl-card ${selected === t.id ? "plan featured" : ""}`}>
-            <SiteThumb src={`/api/templates/${t.id}/preview/`} title={`${t.name} template preview`} locked={t.locked ? <span>Member</span> : undefined} />
+            <SiteThumb src={`/api/templates/${t.id}/preview/`} title={`${t.name} template preview`} locked={t.locked ? <span>Member</span> : undefined} live={t.styles.includes("3d")} />
             <div className="meta stack-sm">
               <div className="row between"><strong style={{ fontFamily: "var(--font-h)", fontSize: "1.1rem" }}>{t.name}</strong><div className="swatches" aria-hidden="true">{["bg", "primary", "accent", "text"].map((k) => <i key={k} style={{ background: t.colors[k] }} />)}</div></div>
               <p className="muted small" style={{ margin: 0 }}>{t.description}</p>

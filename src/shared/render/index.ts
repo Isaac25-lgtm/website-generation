@@ -189,8 +189,8 @@ ${notices}
 <div class="layout">${header(s, current)}<div><main id="main">${main}</main>${footer(s)}</div></div>
 ${waFloat}${ribbon}
 ${ctx.staticMode ? "" : `<script type="application/json" id="is-cfg">${cfg}</script>
-<script${nonceAttr}>${SITE_RUNTIME}</script>${has3d ? `
-<script type="module"${nonceAttr} src="${ctx.mode === "export" ? esc(ctx.platformUrl.replace(/\/$/, "")) : ""}/vendor/scenes3d.js"></script>` : ""}`}
+<script${nonceAttr}>${SITE_RUNTIME}</script>`}${has3d && (!ctx.staticMode || ctx.sceneLive) ? `
+<script type="module"${nonceAttr} src="${ctx.mode === "export" ? esc(ctx.platformUrl.replace(/\/$/, "")) : ""}/vendor/scenes3d.js"></script>` : ""}
 </body>
 </html>`;
   return { status, html };

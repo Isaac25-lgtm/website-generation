@@ -79,7 +79,7 @@ test.describe("public marketing site", () => {
     await expect(page.getByText(/Showing 12 of \d+ templates/)).toBeVisible();
     await expect(page.locator(".tpl-card").first().getByText("Signature")).toBeVisible();
     await page.getByRole("button", { name: /^Jewellery/ }).click();
-    await expect(page.locator(".tpl-card").first()).toContainText("Lustre");
+    await expect(page.locator(".tpl-card").first()).toContainText("Turntable"); // 3D templates lead each category
     await page.getByRole("button", { name: "All shops" }).click();
     await page.getByRole("button", { name: /See more templates/ }).click();
     await expect(page.locator(".tpl-card")).toHaveCount(24);
@@ -459,6 +459,19 @@ test.describe("3D hero", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Personal", exact: true }).click();
     await expect(page.locator(".tpl-card", { hasText: "Orbit" })).toBeVisible();
+  });
+
+  test("3D gallery cards play the real scene while on screen", async () => {
+    const ctx = await gl.newContext({ baseURL: BASE, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/templates");
+    await page.getByRole("group", { name: "Filter by site type" }).getByRole("button", { name: "Personal" }).click();
+    const live = page.locator(".tpl-card").first().locator("iframe.thumb-live");
+    await expect(live).toHaveAttribute("sandbox", "allow-scripts");
+    const frame = page.frameLocator(".tpl-card:first-child iframe.thumb-live");
+    await expect(frame.locator("section.h3d")).toHaveClass(/is-live/, { timeout: 30_000 });
+    await page.screenshot({ path: `${SHOTS}/51-gallery-live-3d.png` });
+    await ctx.close();
   });
 
   test("visitors who prefer reduced motion still get the scene, drawn once, and it fits a phone", async () => {

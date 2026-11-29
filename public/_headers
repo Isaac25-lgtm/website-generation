@@ -3,3 +3,11 @@
 /vendor/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
+
+# Live 3D gallery cards run in a sandboxed frame, so the photos and posters they draw as textures need CORS too.
+# All of these are public CC0 images.
+/stock/*
+  Access-Control-Allow-Origin: *
+
+/scenes/*
+  Access-Control-Allow-Origin: *

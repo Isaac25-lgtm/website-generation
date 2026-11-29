@@ -50,7 +50,7 @@ async function servePublished(c: Ctx) {
   const parsed = parseSiteDoc(JSON.parse(row.doc_json));
   if (!parsed.ok) throw new HttpError(500, "Site data error");
   const doc = parsed.doc;
-  const ctx = { ...renderCtxBase(c, row.id, `/s/${slug}`, "published" as const), nonce, isDemo: !!row.is_demo, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", assets: await loadAssetMeta(c.env, row.id) };
+  const ctx = { ...renderCtxBase(c, row.id, `/s/${slug}`, "published" as const), nonce, isDemo: !!row.is_demo, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1", assets: await loadAssetMeta(c.env, row.id) };
   if (doc.type === "ecommerce") {
     const store = await loadStore(c.env, row.id);
     // Only list products priced in the live store's currency; checkout refuses the rest.
@@ -80,7 +80,7 @@ async function servePreview(c: Ctx) {
   if (!doc) return c.html(`<!doctype html><meta charset="utf-8"><title>Not generated yet</title><body style="font-family:system-ui;padding:3rem;color:#444"><h1>Your site hasn't been generated yet</h1><p>Finish the setup steps and press “Generate my website”.</p></body>`, 200);
   const nonce = randomToken(16);
   const token = url.searchParams.get("t");
-  const ctx = { ...renderCtxBase(c, p.id, `/preview/${p.id}`, "preview" as const), nonce, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", assets: await loadAssetMeta(c.env, p.id) };
+  const ctx = { ...renderCtxBase(c, p.id, `/preview/${p.id}`, "preview" as const), nonce, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1", assets: await loadAssetMeta(c.env, p.id) };
   if (doc.type === "ecommerce") Object.assign(ctx, { store: await loadStore(c.env, p.id, { includeDrafts: false }) });
   let html = renderSite(doc, getTemplate(doc.templateId, doc.type), ctx, rest).html;
   // keep the share token on internal navigation inside a shared preview
@@ -128,7 +128,7 @@ async function serveTemplatePreview(c: Ctx) {
   const base = `/api/templates/${tpl.id}/preview`;
   const rest = url.pathname.slice(base.length);
   const nonce = randomToken(16);
-  const ctx = { ...renderCtxBase(c, "prj_template_preview", base, "template" as const), nonce, query: url.searchParams, staticMode: url.searchParams.get("static") === "1" };
+  const ctx = { ...renderCtxBase(c, "prj_template_preview", base, "template" as const), nonce, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1" };
   if (tpl.type === "ecommerce") Object.assign(ctx, { store: demoProductViews(persona, doc.store!.currency) });
   const r = renderSite(doc, tpl, ctx, rest);
   return new Response(r.html, { status: r.status, headers: siteHeaders(nonce, { "cache-control": tpl.tier === "public" ? "public, max-age=600" : "private, no-store", "x-robots-tag": "noindex" }) });

@@ -255,6 +255,7 @@ button { font: inherit; }
 .browser .chrome .url { margin-left: .5rem; flex: 1; font-size: .72rem; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .18rem .55rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thumb { position: relative; aspect-ratio: 16 / 11; overflow: hidden; background: var(--soft); }
 .thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 880px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.thumb .thumb-live { z-index: 1; }
 .thumb .lock { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(250,250,250,.86); backdrop-filter: blur(3px); color: var(--ink); text-align: center; padding: 1rem; }
 .tpl-card { overflow: hidden; padding: 0; }
 .tpl-card .meta { padding: .95rem 1.05rem 1.1rem; }

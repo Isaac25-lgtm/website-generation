@@ -85,6 +85,8 @@ export interface RenderCtx {
   platformUrl: string;
   /** Render without any scripts (used for decorative thumbnails). */
   staticMode?: boolean;
+  /** A live gallery card (`?static=1&live=1`): still no site scripts, but a 3D hero is allowed to run. */
+  sceneLive?: boolean;
   /** cache-busting stamp for the HTML (form anti-bot timing) */
   renderedAt?: number;
 }

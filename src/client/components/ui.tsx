@@ -122,9 +122,15 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
 }
 
 /** Scaled live iframe thumbnail of a rendered site. */
-export function SiteThumb({ src, title, locked, eager }: { src: string; title: string; locked?: ReactNode; eager?: boolean }) {
+/**
+ * A scaled-down, script-free picture of a site. With `live` (3D templates), the card plays the real 3D scene
+ * while it is on screen: a second frame that may run only the platform's 3D script, sandboxed without access
+ * to this page. It is removed again when the card scrolls away, so only a few scenes ever run at once.
+ */
+export function SiteThumb({ src, title, locked, eager, live }: { src: string; title: string; locked?: ReactNode; eager?: boolean; live?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.25);
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -132,9 +138,18 @@ export function SiteThumb({ src, title, locked, eager }: { src: string; title: s
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  useEffect(() => {
+    const el = box.current;
+    if (!live || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => setPlaying(e.intersectionRatio >= 0.5), { threshold: [0, 0.5] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [live]);
+  const q = src.includes("?") ? "&" : "?";
   return (
     <div className="thumb" ref={box}>
-      <iframe src={`${src}${src.includes("?") ? "&" : "?"}static=1`} title={title} loading={eager ? "eager" : "lazy"} tabIndex={-1} aria-hidden="true" scrolling="no" style={{ transform: `scale(${scale})` }} sandbox="allow-same-origin" />
+      <iframe src={`${src}${q}static=1`} title={title} loading={eager ? "eager" : "lazy"} tabIndex={-1} aria-hidden="true" scrolling="no" style={{ transform: `scale(${scale})` }} sandbox="allow-same-origin" />
+      {playing && <iframe className="thumb-live" src={`${src}${q}static=1&live=1`} title={`${title} (live 3D)`} tabIndex={-1} aria-hidden="true" scrolling="no" style={{ transform: `scale(${scale})` }} sandbox="allow-scripts" />}
       {locked && <div className="lock-tag">{locked}</div>}
     </div>
   );

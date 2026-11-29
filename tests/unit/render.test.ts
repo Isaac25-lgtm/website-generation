@@ -132,14 +132,33 @@ describe("3D hero templates", () => {
   const page = (id: string, extra: Record<string, unknown> = {}) => {
     const tpl = TEMPLATE_MAP[id];
     const doc = generateSiteDoc(tpl.type, tpl.id, PERSONAS[id].answers);
-    return renderSite(doc, tpl, { ...ctxFor("p1"), ...extra } as any, "").html;
+    const store = tpl.type === "ecommerce" ? demoProductViews(PERSONAS[id], doc.store!.currency) : undefined;
+    return renderSite(doc, tpl, { ...ctxFor("p1", store), ...extra } as any, "").html;
   };
 
-  it("ships 16 personal and 4 business 3D templates, with a free one of each type", () => {
+  it("ships 16 personal, 4 business and 6 store 3D templates, with a free one of each type", () => {
     const of = (type: string) => SCENE_IDS.filter((id) => TEMPLATE_MAP[id].type === type);
     expect(of("personal").length).toBe(16);
     expect(of("business").length).toBe(4);
-    for (const type of ["personal", "business"]) expect(of(type).some((id) => TEMPLATE_MAP[id].tier === "public")).toBe(true);
+    expect(of("ecommerce").length).toBe(6);
+    for (const type of ["personal", "business", "ecommerce"]) expect(of(type).some((id) => TEMPLATE_MAP[id].tier === "public")).toBe(true);
+  });
+
+  it("store 3D heroes show the shop's own product photos and lead with the headline", () => {
+    const html = page("e3d-sphere");
+    expect(html).toContain('class="hero s3d-sphere h3d h3d-full h3d-lead"');
+    expect(html).toMatch(/<span class="eyebrow">Lowtide Audio<\/span><h1>Speakers and headphones, made to last\.<\/h1>/);
+    const urls = JSON.parse(html.match(/data-images="([^"]*)"/)![1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+    expect(urls.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("a live gallery card runs only the 3D script; a plain thumbnail runs nothing", () => {
+    const card = page("p3d-loop", { staticMode: true, sceneLive: true });
+    expect(card.match(/<script/g)?.length).toBe(1);
+    expect(card).toContain("/vendor/scenes3d.js");
+    expect(card).not.toContain('id="is-cfg"');
+    expect(page("p3d-loop", { staticMode: true })).not.toContain("<script");
+    expect(page("b-meridian", { staticMode: true, sceneLive: true })).not.toContain("<script");
   });
 
   it("business 3D heroes lead with the headline and keep the company name above it", () => {

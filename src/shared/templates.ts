@@ -9,7 +9,7 @@ import { PREMIUM_PERSONAL_TEMPLATES } from "./templates-premium";
 import { PREMIUM_BUSINESS_TEMPLATES } from "./templates-business4";
 import { STORE2_TEMPLATES } from "./templates-store2";
 import { STORE3_TEMPLATES } from "./templates-store3";
-import { SCENE_BUSINESS_TEMPLATES, SCENE_PERSONAL_TEMPLATES } from "./templates-3d";
+import { SCENE_BUSINESS_TEMPLATES, SCENE_PERSONAL_TEMPLATES, SCENE_STORE_TEMPLATES } from "./templates-3d";
 import { STORE_TEMPLATES } from "./templates-store";
 
 /** Gallery ranking: Signature first, then Premium, then Standard (owner rule, 24 Nov 2026). */
@@ -380,6 +380,7 @@ h1,h2{text-transform:uppercase;font-weight:800;letter-spacing:-.03em}
   ...STORE3_TEMPLATES,
   ...SCENE_PERSONAL_TEMPLATES,
   ...SCENE_BUSINESS_TEMPLATES,
+  ...SCENE_STORE_TEMPLATES,
 ];
 
 export const TEMPLATE_MAP: Record<string, TemplateDef> = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));

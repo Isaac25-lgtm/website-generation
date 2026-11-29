@@ -6,7 +6,7 @@
 // prefers-reduced-motion with a single still frame, and keep the poster image if WebGL is unavailable.
 
 import {
-  ACESFilmicToneMapping, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Clock, Color, CylinderGeometry, DirectionalLight, DoubleSide, Fog, Group,
+  ACESFilmicToneMapping, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Clock, Color, CylinderGeometry, DirectionalLight, DoubleSide, Fog, FrontSide, Group, ShadowMaterial, VSMShadowMap,
   IcosahedronGeometry, Line, LineBasicMaterial, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, OctahedronGeometry,
   PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, PointsMaterial, QuadraticBezierCurve3, RepeatWrapping, Scene, ShaderMaterial, SRGBColorSpace,
   TextureLoader, TorusGeometry, TorusKnotGeometry, Vector2, Vector3, WebGLRenderer,
@@ -16,6 +16,9 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = matchMedia("(max-width: 700px)").matches || (navigator.hardwareConcurrency || 8) <= 4;
+/** A live gallery-card thumbnail (`?live=1`): drawn small, so keep the resolution low and skip shadows. */
+const thumb = new URLSearchParams(location.search).get("live") === "1";
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
 
 /** Read a theme colour (CSS custom property) from the hero element. */
 function themeColor(el, name, fallback) {
@@ -38,6 +41,7 @@ function lights(scene, c) {
   scene.add(new AmbientLight(0xffffff, 0.35));
   const key = new DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
   const rim = new DirectionalLight(c.accent.clone().lerp(new Color(0xffffff), 0.4), 1.6); rim.position.set(-4, -2, -3); scene.add(rim);
+  return key;
 }
 
 /** A repeatable 0..1 pseudo-random number, so scenes look the same on every visit. */
@@ -63,6 +67,9 @@ function photoMaterials(ctx, count, lit = false) {
   return out;
 }
 
+/** Map the pointer to a world x across a side-by-side stage (the right ~58% of the window on desktop). */
+const stageX = (p, half) => ((p.x + 0.16) / 1.16 * 2 - 1) * half;
+
 const latLon = (lat, lon, r) => {
   const phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
   return new Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
@@ -80,7 +87,7 @@ const SCENES = {
     const mesh = new Mesh(geo, mat);
     const pos = geo.attributes.position;
     return {
-      root: mesh,
+      root: mesh, ground: -1.85,
       update(t, p) {
         for (let i = 0; i < pos.count; i++) {
           const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
@@ -96,7 +103,7 @@ const SCENES = {
   /** A glossy knot that turns towards the cursor. */
   knot(ctx) {
     const mesh = new Mesh(new TorusKnotGeometry(1, 0.32, small ? 140 : 260, small ? 20 : 36), new MeshPhysicalMaterial({ color: ctx.c.primary, roughness: 0.18, metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.12 }));
-    return { root: mesh, update(t, p) { mesh.rotation.x = t * 0.18 + p.y * 0.5; mesh.rotation.y = t * 0.25 + p.x * 0.7; } };
+    return { root: mesh, ground: -1.95, update(t, p) { mesh.rotation.x = t * 0.18 + p.y * 0.5; mesh.rotation.y = t * 0.25 + p.x * 0.7; } };
   },
 
   /** Three gyroscope rings around a small core. */
@@ -106,7 +113,7 @@ const SCENES = {
     const rings = [1.6, 1.25, 0.9].map((r, i) => { const ring = new Mesh(new TorusGeometry(r, 0.045 + i * 0.01, 24, small ? 90 : 180), mat(i === 1 ? ctx.c.accent : ctx.c.text, 0.85)); g.add(ring); return ring; });
     g.add(new Mesh(new IcosahedronGeometry(0.42, 4), mat(ctx.c.accent, 0.3)));
     return {
-      root: g,
+      root: g, ground: -2.0,
       update(t, p) {
         rings[0].rotation.x = t * 0.35; rings[0].rotation.y = t * 0.2;
         rings[1].rotation.y = t * 0.45; rings[1].rotation.z = t * 0.15;
@@ -171,7 +178,7 @@ const SCENES = {
       g.add(m); items.push(m);
     }
     return {
-      root: g,
+      root: g, ground: -1.75,
       update(t, p) {
         for (const m of items) { const s = m.userData.seed; m.position.z = Math.sin(t * 0.8 + s) * 0.35; m.rotation.x = Math.sin(t * 0.5 + s) * 0.5 + p.y * 0.6; m.rotation.y = Math.cos(t * 0.4 + s) * 0.5 + p.x * 0.8; }
         g.rotation.z = Math.sin(t * 0.2) * 0.08;
@@ -238,7 +245,7 @@ const SCENES = {
     });
     const mesh = new Mesh(new IcosahedronGeometry(1.35, 1), mat);
     const warm = new DirectionalLight(new Color(0xffc2a6), 1.4); warm.position.set(-3, 2, 2); mesh.add(warm);
-    return { root: mesh, update(t, p) { mesh.rotation.x = t * 0.14 + p.y * 0.4; mesh.rotation.y = t * 0.2 + p.x * 0.6; mesh.position.y = Math.sin(t * 0.6) * 0.08; } };
+    return { root: mesh, ground: -1.8, update(t, p) { mesh.rotation.x = t * 0.14 + p.y * 0.4; mesh.rotation.y = t * 0.2 + p.x * 0.6; mesh.position.y = Math.sin(t * 0.6) * 0.08; } };
   },
 
   /** A liquid-metal blob that ripples and reflects the room around it. */
@@ -248,7 +255,7 @@ const SCENES = {
     const pos = geo.attributes.position;
     const mesh = new Mesh(geo, new MeshPhysicalMaterial({ color: ctx.c.text.clone().lerp(new Color(0xffffff), 0.8), metalness: 1, roughness: 0.07, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.4 }));
     return {
-      root: mesh,
+      root: mesh, ground: -1.85,
       update(t, p) {
         for (let i = 0; i < pos.count; i++) {
           const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
@@ -305,7 +312,7 @@ const SCENES = {
     plank.position.y = -0.64; g.add(plank);
     const root = new Group(); root.add(g); g.position.x = 0.35;
     return {
-      root, cam: { z: 7, y: 0.5 }, lookY: 0,
+      root, cam: { z: 7, y: 0.5 }, lookY: 0, ground: -0.68,
       update(t, p) {
         // The stage covers roughly the right 58% of the window on desktop.
         const cx = ((p.x + 0.16) / 1.16 * 2 - 1) * (n * gap / 2);
@@ -449,6 +456,61 @@ const SCENES = {
     };
   },
 
+  // ── Batch 3 (29 Nov 2026): online stores ──
+
+  /** The shop's product photos arranged on a slowly turning sphere. */
+  sphere(ctx) {
+    const g = new Group(), R = 1.8;
+    const n = small ? 22 : 36;
+    const mats = photoMaterials(ctx, n);
+    const geo = new PlaneGeometry(0.52, 0.52);
+    const out = new Vector3();
+    for (let i = 0; i < n; i++) {
+      const y = 1 - ((i + 0.5) / n) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+      mats[i].side = FrontSide;
+      const m = new Mesh(geo, mats[i]);
+      m.position.set(Math.cos(th) * r * R, y * R, Math.sin(th) * r * R);
+      m.lookAt(out.copy(m.position).multiplyScalar(2));
+      g.add(m);
+    }
+    return {
+      root: g, cam: { z: 7, y: 0 }, shiftX: 2.1,
+      update(t, p, sc) { g.rotation.y = t * 0.1 + p.x * 0.5 + sc * 1.5; g.rotation.x = 0.1 + p.y * 0.25; },
+    };
+  },
+
+  /** Products standing on stone plinths of different heights; the one nearest the cursor lifts and turns. */
+  plinth(ctx) {
+    const g = new Group();
+    const n = 4, gap = 1.05, base = -1.6;
+    const mats = photoMaterials(ctx, n);
+    const stone = new MeshStandardMaterial({ color: ctx.c.surface.clone().lerp(ctx.c.text, 0.07), roughness: 0.85 });
+    const edge = new MeshStandardMaterial({ color: ctx.c.surface, roughness: 0.6 });
+    const heights = [0.9, 1.45, 0.6, 1.15];
+    const cards = [];
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * gap, z = (i % 2) * -0.5;
+      const ped = new Mesh(new CylinderGeometry(0.42, 0.42, heights[i], 48), stone);
+      ped.position.set(x, base + heights[i] / 2, z); g.add(ped);
+      const card = new Mesh(new BoxGeometry(0.78, 0.78, 0.04), [edge, edge, edge, edge, mats[i], edge]);
+      card.position.set(x, base + heights[i] + 0.45, z);
+      card.userData = { x, y: card.position.y, s: i * 1.7 };
+      g.add(card); cards.push(card);
+    }
+    return {
+      root: g, cam: { z: 6.6, y: 0.4 }, lookY: -0.2, ground: -1.6,
+      update(t, p) {
+        const cx = stageX(p, (n * gap) / 2);
+        for (const c of cards) {
+          const lift = Math.max(0, 1 - Math.abs(c.userData.x - cx) / 0.7);
+          c.position.y = MathUtils.lerp(c.position.y, c.userData.y + lift * 0.18 + Math.sin(t * 0.9 + c.userData.s) * 0.03, 0.1);
+          c.rotation.y = MathUtils.lerp(c.rotation.y, Math.sin(t * 0.4 + c.userData.s) * 0.35 * (1 - lift), 0.08);
+        }
+        g.rotation.y = -0.12 + p.x * 0.12;
+      },
+    };
+  },
+
   // ── Batch 2: business ──
 
   /** Dark towers with lit floors, standing in still water that mirrors them. */
@@ -565,8 +627,8 @@ function start(section) {
   const kind = section.getAttribute("data-scene");
   if (!stage || !canvas || !SCENES[kind]) return;
   let renderer;
-  try { renderer = new WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: "low-power" }); } catch { return; } // keep the poster
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+  try { renderer = new WebGLRenderer({ canvas, antialias: !small || thumb, alpha: true, powerPreference: small || thumb ? "low-power" : "high-performance" }); } catch { return; } // keep the poster
+  renderer.setPixelRatio(thumb ? 0.6 : Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
@@ -579,12 +641,25 @@ function start(section) {
   const label = (section.getAttribute("data-label") || "").slice(0, 80);
   let dirty = true;
   const camera = new PerspectiveCamera(38, 1, 0.1, 100);
-  environment(renderer, scene); lights(scene, c);
+  environment(renderer, scene);
+  lights(scene, c);
   const s = SCENES[kind]({ c, images, label, invalidate: () => { dirty = true; } });
   if (s.fog) scene.fog = new Fog(c.bg, s.fog[0], s.fog[1]);
   scene.add(s.root);
-  camera.position.set(0, s.cam?.y ?? 0, s.cam?.z ?? 5.4);
-  camera.lookAt(0, s.lookY ?? 0, 0);
+  // Soft shadows pooled under the objects on an invisible floor give them real weight (desktop only).
+  // They come from a light almost straight above, so they stay under the object and never reach the
+  // edge of the stage; the floor only shows shadow, never a surface.
+  if (s.ground !== undefined && !small && !thumb) {
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = VSMShadowMap;
+    const top = new DirectionalLight(0xffffff, 0.35); top.position.set(0.6, 9, 1.6); scene.add(top);
+    top.castShadow = true; top.shadow.mapSize.set(1024, 1024); top.shadow.radius = 14; top.shadow.blurSamples = 20; top.shadow.bias = -0.0008;
+    Object.assign(top.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+    s.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: 0.2 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = s.ground; floor.receiveShadow = true; scene.add(floor);
+  }
+  const camY = s.cam?.y ?? 0, camZ = s.cam?.z ?? 5.4, lookY = s.lookY ?? 0;
+  camera.position.set(0, camY, camZ); camera.lookAt(0, lookY, 0);
 
   const resize = () => {
     const w = stage.clientWidth || 1, h = stage.clientHeight || 1;
@@ -597,18 +672,26 @@ function start(section) {
   new ResizeObserver(resize).observe(stage); resize();
 
   const pointer = new Vector2(), target = new Vector2();
-  if (!reduceMotion) window.addEventListener("pointermove", (e) => { target.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
+  let lastMove = -1e9;
+  if (!reduceMotion) window.addEventListener("pointermove", (e) => { lastMove = performance.now(); target.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
 
   const clock = new Clock();
   let visible = false, raf = 0, shown = false, scroll = 0;
   const frame = () => {
     raf = 0;
     const t = reduceMotion ? 1.2 : clock.getElapsedTime();
+    // With no cursor (phones, thumbnails, or a resting mouse) the view drifts on its own, so it never looks frozen.
+    if (!reduceMotion && (thumb || performance.now() - lastMove > 2500)) target.set(Math.sin(t * 0.35) * 0.55, Math.cos(t * 0.27) * 0.3);
     pointer.x = MathUtils.lerp(pointer.x, target.x, 0.06); pointer.y = MathUtils.lerp(pointer.y, target.y, 0.06);
     // How far the hero has scrolled out of view: 0 at the top of the page, 1 once it has gone.
     const box = section.getBoundingClientRect();
     scroll = MathUtils.lerp(scroll, MathUtils.clamp(-box.top / (box.height || 1), 0, 1), 0.1);
     s.update(t, pointer, scroll);
+    // Real parallax: the camera itself moves with the pointer, pulls back as the page scrolls,
+    // and flies in over the first two seconds.
+    const intro = reduceMotion ? 0 : 1 - easeOut(Math.min(1, t / 2.4));
+    camera.position.set(pointer.x * 0.5, camY - pointer.y * 0.3 + scroll * 0.5 + intro * 0.6, camZ + scroll * 1.4 + intro * 2.6);
+    camera.lookAt(0, lookY, 0);
     renderer.render(scene, camera);
     if (!shown) { shown = true; section.classList.add("is-live"); }
     dirty = false;

@@ -135,16 +135,28 @@ describe("3D hero templates", () => {
     return renderSite(doc, tpl, { ...ctxFor("p1"), ...extra } as any, "").html;
   };
 
-  it("ships eight 3D personal templates, at least one of them public", () => {
-    expect(SCENE_IDS.length).toBe(8);
-    expect(SCENE_IDS.every((id) => TEMPLATE_MAP[id].type === "personal")).toBe(true);
-    expect(SCENE_IDS.some((id) => TEMPLATE_MAP[id].tier === "public")).toBe(true);
+  it("ships 16 personal and 4 business 3D templates, with a free one of each type", () => {
+    const of = (type: string) => SCENE_IDS.filter((id) => TEMPLATE_MAP[id].type === type);
+    expect(of("personal").length).toBe(16);
+    expect(of("business").length).toBe(4);
+    for (const type of ["personal", "business"]) expect(of(type).some((id) => TEMPLATE_MAP[id].tier === "public")).toBe(true);
+  });
+
+  it("business 3D heroes lead with the headline and keep the company name above it", () => {
+    const html = page("b3d-spire");
+    expect(html).toContain('class="hero s3d-monolith h3d h3d-full h3d-lead"');
+    expect(html).toMatch(/<span class="eyebrow">Northquay Developments<\/span><h1>Homes on the water, built to stay\.<\/h1>/);
+  });
+
+  it("photo scenes get the site's photos and the ribbon gets its label", () => {
+    for (const id of ["p3d-helix", "p3d-shelf", "p3d-sway"]) expect(page(id), id).toMatch(/data-images="\[&quot;/);
+    expect(page("p3d-ribbon")).toContain('data-label="Strategist and speaker · Mexico City"');
   });
 
   for (const id of SCENE_IDS) {
     it(`${id}: hero has a poster that exists, a canvas and the scene script`, () => {
       const html = page(id);
-      expect(html).toMatch(/<section [^>]*class="hero s3d-[a-z]+ h3d h3d-(split|full)" data-scene="[a-z]+"/);
+      expect(html).toMatch(/<section [^>]*class="hero s3d-[a-z]+ h3d h3d-(split|full)( h3d-lead)?" data-scene="[a-z]+"/);
       expect(html).toContain(`src="/scenes/${id}.webp"`);
       expect(existsSync(`public/scenes/${id}.webp`)).toBe(true);
       expect(html).toContain('<canvas class="h3d-canvas"></canvas>');

@@ -455,7 +455,7 @@ test.describe("3D hero", () => {
     const first = page.locator(".tpl-card").first();
     await expect(first.locator(".badge", { hasText: /^3D$/ })).toBeVisible();
     await page.getByRole("button", { name: "3D", exact: true }).click();
-    await expect(page.locator(".tpl-card")).toHaveCount(8);
+    await expect(page.locator(".tpl-card")).toHaveCount(12); // 16 personal 3D templates, 12 shown before "See more"
     await page.goto("/");
     await page.getByRole("button", { name: "Personal", exact: true }).click();
     await expect(page.locator(".tpl-card", { hasText: "Orbit" })).toBeVisible();

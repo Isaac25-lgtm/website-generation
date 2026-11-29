@@ -241,3 +241,27 @@ Screenshots are in `tests/e2e/screenshots/prod/`. The test support ticket was de
 - In the template gallery and the new-site picker, "3D" is the first style filter after "Any style". 3D templates come first among personal templates and carry a "3D" badge.
 - The home page's personal picks now mix 3D and classic templates: Orbit, Essay, Loop, Tiles, Tide and Poem.
 - Checks: unit 2,467, integration 64, Playwright 18 (local), smoke 39/39 with records cleaned up. The live gallery was checked in a browser.
+
+## 29 November 2026: 3D batch 2 and the first 3D business templates (version 9ad2cce7)
+
+- Eight new personal 3D templates:
+  - Iris: an iridescent faceted form
+  - Mercury: a liquid-metal blob
+  - Helix: the site's photos on a turning helix that winds further on scroll
+  - Shelf: books on a shelf; the nearest one slides out
+  - Sway: a photo that ripples like cloth
+  - Nudge: shapes the cursor pushes around
+  - Current: a particle flow
+  - Ribbon: a ribbon printed with the person's title
+- The first four 3D business templates:
+  - Spire, free to everyone: dark towers with lit floors mirrored in water, for property and architecture
+  - Valley: a flight over a misty valley, for lodges and hotels
+  - Compass: a dotted globe with routes drawing between offices, for firms working across borders
+  - Haze: a moving wash of the brand's colours, for studios and consultancies
+- On business 3D heroes the headline is the big text, with the company name on the small line above it.
+- Library: 319 templates (personal 109, business 67, online store 143), 20 of them 3D. Every 3D template has a still poster in `public/scenes/`. The scene script is 575 KB (about 145 KB gzipped) and loads only on 3D pages.
+- Ideas come from the 29 Nov research (`research/3D_SITES_2026-11-29.md`). All scenes are our own procedural code; no other site's code, text or images were copied.
+- Checks:
+  - unit 2,577, integration 64, Playwright 18 (local, including all 319 templates at phone width)
+  - smoke 39/39, with smoke records cleaned up
+  - the live Spire template was checked in Chrome on a real GPU

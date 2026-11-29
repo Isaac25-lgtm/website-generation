@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "type": "business",
+  "templateId": "b3d-valley",
+  "brand": {
+    "name": "Lake Hollow Lodge",
+    "tagline": "A quiet lodge at the end of the valley."
+  },
+  "seo": {
+    "title": "Lake Hollow Lodge — A quiet lodge at the end of the valley.",
+    "description": "Twelve rooms, a lakeside sauna and guided walks into the hills.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "bg": "#eef1ee",
+      "surface": "#dfe5df",
+      "text": "#18211d",
+      "muted": "#56635c",
+      "primary": "#24412f",
+      "accent": "#8fa58a"
+    },
+    "fontHeading": "fraunces",
+    "fontBody": "dm-sans",
+    "radius": "sm",
+    "density": "airy",
+    "headingScale": "lg",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "Queenstown",
+    "country": "New Zealand",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-21lh1u0",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Mountain lodge · Queenstown",
+            "heading": "A quiet lodge at the end of the valley.",
+            "subheading": "Twelve rooms, a lakeside sauna and guided walks into the hills.",
+            "primaryCta": {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "Our services",
+              "href": "/services"
+            },
+            "image": {
+              "stock": "photo-misty-mountains",
+              "alt": "Lake Hollow Lodge",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "services-21mte9",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "What we do",
+            "intro": "",
+            "items": [
+              {
+                "title": "Rooms and suites",
+                "description": "Twelve rooms with lake or mountain views.",
+                "price": "From NZ$340 a night",
+                "image": {
+                  "stock": "stay-room-green",
+                  "alt": "A guest room",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Dining",
+                "description": "Breakfast and dinner from local farms.",
+                "price": "Breakfast included",
+                "image": {
+                  "stock": "home-dining",
+                  "alt": "The dining room",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Guided walks",
+                "description": "Half-day and full-day trips with our guides.",
+                "price": "From NZ$90",
+                "image": {
+                  "stock": "photo-kayak",
+                  "alt": "Kayaking on the lake",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-21n9ff1",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About Lake Hollow Lodge",
+            "body": "Lake Hollow is a family-run lodge on the shore of a mountain lake, with twelve rooms and a small restaurant.",
+            "image": {
+              "stock": "stay-white-bed",
+              "alt": "A suite",
+              "caption": ""
+            },
+            "highlights": [
+              "Lakeside sauna",
+              "Guided walks every morning",
+              "Twenty minutes from town"
+            ]
+          }
+        },
+        {
+          "id": "cta-21ok5zd",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Ready when you are",
+            "body": "",
+            "cta": {
+              "label": "Contact us",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "title": "About",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "about-21p2huj",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "split",
+          "kind": "about",
+          "data": {
+            "heading": "Our story",
+            "body": "Lake Hollow is a family-run lodge on the shore of a mountain lake, with twelve rooms and a small restaurant.",
+            "image": {
+              "stock": "photo-teal-lake",
+              "alt": "The lake",
+              "caption": ""
+            },
+            "highlights": [
+              "Lakeside sauna",
+              "Guided walks every morning",
+              "Twenty minutes from town"
+            ]
+          }
+        },
+        {
+          "id": "faq-21qeh47",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "faq",
+          "data": {
+            "heading": "Frequently asked questions",
+            "items": [
+              {
+                "q": "What time is check-in?",
+                "a": "From 3 pm. Late arrivals are welcome if you let us know."
+              },
+              {
+                "q": "Do you offer airport transfers?",
+                "a": "Yes, on request."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "slug": "services",
+      "title": "Services",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "services-21rdmw9",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "Services",
+            "intro": "",
+            "items": [
+              {
+                "title": "Rooms and suites",
+                "description": "Twelve rooms with lake or mountain views.",
+                "price": "From NZ$340 a night",
+                "image": {
+                  "stock": "stay-room-green",
+                  "alt": "A guest room",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Dining",
+                "description": "Breakfast and dinner from local farms.",
+                "price": "Breakfast included",
+                "image": {
+                  "stock": "home-dining",
+                  "alt": "The dining room",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Guided walks",
+                "description": "Half-day and full-day trips with our guides.",
+                "price": "From NZ$90",
+                "image": {
+                  "stock": "photo-kayak",
+                  "alt": "Kayaking on the lake",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "quote",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "quote",
+          "data": {
+            "heading": "Request a quote",
+            "intro": "Tell us about your needs and we'll get back to you.",
+            "services": [
+              "Rooms and suites",
+              "Dining",
+              "Guided walks"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-21thfhw",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "stay-white-bed",
+                "alt": "A suite",
+                "caption": ""
+              },
+              {
+                "stock": "photo-teal-lake",
+                "alt": "The lake",
+                "caption": ""
+              },
+              {
+                "stock": "stay-lobby",
+                "alt": "The lounge",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-21ufv8e",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Contact us",
+            "intro": "",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

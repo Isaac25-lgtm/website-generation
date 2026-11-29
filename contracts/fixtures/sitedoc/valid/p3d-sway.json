@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "type": "personal",
+  "templateId": "p3d-sway",
+  "brand": {
+    "name": "Mei Tanaka-Ross",
+    "tagline": "Fashion and portraits with natural light."
+  },
+  "seo": {
+    "title": "Mei Tanaka-Ross — Fashion and portraits with natural light.",
+    "description": "Fashion and portraits with natural light.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "bg": "#f7f5f1",
+      "surface": "#ebe7df",
+      "text": "#1a1917",
+      "muted": "#615e57",
+      "primary": "#1a1917",
+      "accent": "#b4553a"
+    },
+    "fontHeading": "instrument-serif",
+    "fontBody": "inter",
+    "radius": "md",
+    "density": "airy",
+    "headingScale": "xl",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "",
+    "country": "",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-20icezl",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Fashion photographer · London",
+            "heading": "Fashion and portraits with natural light.",
+            "subheading": "Mei Tanaka-Ross, Fashion photographer",
+            "primaryCta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
+            "image": {
+              "stock": "pro-city-woman",
+              "alt": "Mei Tanaka-Ross",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "about-20jax55",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About me",
+            "body": "I shoot editorials, campaigns and portraits, mostly on location and in daylight.",
+            "image": {
+              "stock": "pro-city-woman",
+              "alt": "Mei Tanaka-Ross",
+              "caption": ""
+            },
+            "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Lake communities",
+                "description": "A year with fishing families.",
+                "role": "Photographer",
+                "period": "2025",
+                "tags": [
+                  "Documentary"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-fisherman-gold",
+                    "alt": "Fisherman at golden hour",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Portraits of makers",
+                "description": "Artists photographed where they work.",
+                "role": "Photographer",
+                "period": "2024",
+                "tags": [
+                  "Portraits"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-street-artist",
+                    "alt": "A street artist",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Coastline",
+                "description": "Sea and light along the coast.",
+                "role": "Photographer",
+                "period": "2023",
+                "tags": [
+                  "Landscape"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-sea",
+                    "alt": "The sea",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-20lbh35",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Let's work together",
+            "body": "I'd love to hear about your project.",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "slug": "experience",
+      "title": "Experience",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "experience-20meotn",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "experience",
+          "data": {
+            "heading": "Experience",
+            "items": [
+              {
+                "role": "Photographer",
+                "org": "Independent",
+                "period": "2016 — now",
+                "location": "",
+                "description": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "skills-20n6rgw",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "skills",
+          "data": {
+            "heading": "Skills",
+            "groups": [
+              {
+                "name": "",
+                "items": [
+                  "Portraits",
+                  "Documentary",
+                  "Editorial",
+                  "Film",
+                  "Retouching"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-20of90z",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "photo-portrait-smile",
+                "alt": "Portrait",
+                "caption": ""
+              },
+              {
+                "stock": "photo-teal-lake",
+                "alt": "Lake",
+                "caption": ""
+              },
+              {
+                "stock": "photo-misty-mountains",
+                "alt": "Mountains",
+                "caption": ""
+              },
+              {
+                "stock": "photo-elder",
+                "alt": "Elder",
+                "caption": ""
+              },
+              {
+                "stock": "photo-boat",
+                "alt": "Boat",
+                "caption": ""
+              },
+              {
+                "stock": "photo-kayak",
+                "alt": "Kayak",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-20pd1p5",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Get in touch",
+            "intro": "Based in London.",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

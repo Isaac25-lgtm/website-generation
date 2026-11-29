@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "type": "business",
+  "templateId": "b3d-haze",
+  "brand": {
+    "name": "Linden & Rowe",
+    "tagline": "Brand and strategy for considered companies."
+  },
+  "seo": {
+    "title": "Linden & Rowe — Brand and strategy for considered companies.",
+    "description": "Positioning, naming and identity for founders who want to grow carefully.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "bg": "#f4eee6",
+      "surface": "#e9d9c8",
+      "text": "#1c1712",
+      "muted": "#6b5f53",
+      "primary": "#b0553a",
+      "accent": "#e2b68f"
+    },
+    "fontHeading": "instrument-serif",
+    "fontBody": "inter",
+    "radius": "sm",
+    "density": "airy",
+    "headingScale": "lg",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "Lisbon",
+    "country": "Portugal",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-22599dr",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Brand consultancy · Lisbon",
+            "heading": "Brand and strategy for considered companies.",
+            "subheading": "Positioning, naming and identity for founders who want to grow carefully.",
+            "primaryCta": {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "Our services",
+              "href": "/services"
+            },
+            "image": {
+              "stock": "work-sketches",
+              "alt": "Linden & Rowe",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "services-226asmk",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "What we do",
+            "intro": "",
+            "items": [
+              {
+                "title": "Positioning",
+                "description": "Who you are for, and why they should choose you.",
+                "price": "From €8,000",
+                "image": {
+                  "stock": "biz-window-table",
+                  "alt": "A strategy session",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Naming",
+                "description": "Names that are clear, ownable and available.",
+                "price": "From €6,000",
+                "image": {
+                  "stock": "obj-journal",
+                  "alt": "Naming notes",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Identity",
+                "description": "Logo, type and colour that fit the strategy.",
+                "price": "From €12,000",
+                "image": {
+                  "stock": "work-sketches",
+                  "alt": "Identity sketches",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-2272mh5",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About Linden & Rowe",
+            "body": "Linden & Rowe is a consultancy of seven strategists and designers working with founder-led companies.",
+            "image": {
+              "stock": "work-pattern",
+              "alt": "Pattern studies",
+              "caption": ""
+            },
+            "highlights": [
+              "Senior people on every project",
+              "Fixed proposals",
+              "Workshops in person or online"
+            ]
+          }
+        },
+        {
+          "id": "cta-228jovr",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Ready when you are",
+            "body": "",
+            "cta": {
+              "label": "Contact us",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "title": "About",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "about-229k60s",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "split",
+          "kind": "about",
+          "data": {
+            "heading": "Our story",
+            "body": "Linden & Rowe is a consultancy of seven strategists and designers working with founder-led companies.",
+            "image": {
+              "stock": "home-white-room",
+              "alt": "Our studio",
+              "caption": ""
+            },
+            "highlights": [
+              "Senior people on every project",
+              "Fixed proposals",
+              "Workshops in person or online"
+            ]
+          }
+        },
+        {
+          "id": "faq-22aegpy",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "faq",
+          "data": {
+            "heading": "Frequently asked questions",
+            "items": [
+              {
+                "q": "Do you work with early-stage companies?",
+                "a": "Yes, from the first year of trading."
+              },
+              {
+                "q": "How long does a project take?",
+                "a": "Six to ten weeks for most projects."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "slug": "services",
+      "title": "Services",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "services-22b4p62",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "Services",
+            "intro": "",
+            "items": [
+              {
+                "title": "Positioning",
+                "description": "Who you are for, and why they should choose you.",
+                "price": "From €8,000",
+                "image": {
+                  "stock": "biz-window-table",
+                  "alt": "A strategy session",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Naming",
+                "description": "Names that are clear, ownable and available.",
+                "price": "From €6,000",
+                "image": {
+                  "stock": "obj-journal",
+                  "alt": "Naming notes",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Identity",
+                "description": "Logo, type and colour that fit the strategy.",
+                "price": "From €12,000",
+                "image": {
+                  "stock": "work-sketches",
+                  "alt": "Identity sketches",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "quote",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "quote",
+          "data": {
+            "heading": "Request a quote",
+            "intro": "Tell us about your needs and we'll get back to you.",
+            "services": [
+              "Positioning",
+              "Naming",
+              "Identity"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-22d24br",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "work-pattern",
+                "alt": "Pattern studies",
+                "caption": ""
+              },
+              {
+                "stock": "home-white-room",
+                "alt": "Our studio",
+                "caption": ""
+              },
+              {
+                "stock": "home-bud-vases",
+                "alt": "Studio details",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-22ek4yn",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Contact us",
+            "intro": "",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

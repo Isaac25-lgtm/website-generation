@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "type": "business",
+  "templateId": "b3d-spire",
+  "brand": {
+    "name": "Northquay Developments",
+    "tagline": "Homes on the water, built to stay."
+  },
+  "seo": {
+    "title": "Northquay Developments — Homes on the water, built to stay.",
+    "description": "Waterfront apartments, penthouses and shared gardens on the old harbour.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "dark",
+    "colors": {
+      "bg": "#0a0c10",
+      "surface": "#141820",
+      "text": "#eef0f4",
+      "muted": "#9aa1ad",
+      "primary": "#eef0f4",
+      "accent": "#e4b56a"
+    },
+    "fontHeading": "cormorant",
+    "fontBody": "jost",
+    "radius": "sm",
+    "density": "airy",
+    "headingScale": "lg",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "Rotterdam",
+    "country": "Netherlands",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-21bj9mr",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Residential developer · Rotterdam",
+            "heading": "Homes on the water, built to stay.",
+            "subheading": "Waterfront apartments, penthouses and shared gardens on the old harbour.",
+            "primaryCta": {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "Our services",
+              "href": "/services"
+            },
+            "image": {
+              "stock": "biz-towers",
+              "alt": "Northquay Developments",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "services-21c25tk",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "What we do",
+            "intro": "",
+            "items": [
+              {
+                "title": "Residences",
+                "description": "One- to three-bedroom apartments with views across the harbour.",
+                "price": "From €480,000",
+                "image": {
+                  "stock": "home-loft",
+                  "alt": "An apartment interior",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Penthouses",
+                "description": "Six top-floor homes with private terraces.",
+                "price": "From €1.2m",
+                "image": {
+                  "stock": "home-minimal-living",
+                  "alt": "A penthouse living room",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Building services",
+                "description": "A roof garden, bike storage and an on-site manager.",
+                "price": "",
+                "image": {
+                  "stock": "stay-rooftop",
+                  "alt": "The roof terrace",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-21d2kka",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About Northquay Developments",
+            "body": "Northquay builds a few carefully designed residential buildings at a time, and keeps managing them after handover.",
+            "image": {
+              "stock": "biz-towers",
+              "alt": "The buildings",
+              "caption": ""
+            },
+            "highlights": [
+              "Energy label A++",
+              "Shared roof garden",
+              "Ten-year build guarantee"
+            ]
+          }
+        },
+        {
+          "id": "cta-21edx80",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Ready when you are",
+            "body": "",
+            "cta": {
+              "label": "Contact us",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "title": "About",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "about-21fa6fz",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "split",
+          "kind": "about",
+          "data": {
+            "heading": "Our story",
+            "body": "Northquay builds a few carefully designed residential buildings at a time, and keeps managing them after handover.",
+            "image": {
+              "stock": "home-white-room",
+              "alt": "A finished apartment",
+              "caption": ""
+            },
+            "highlights": [
+              "Energy label A++",
+              "Shared roof garden",
+              "Ten-year build guarantee"
+            ]
+          }
+        },
+        {
+          "id": "faq-21g5yc8",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "faq",
+          "data": {
+            "heading": "Frequently asked questions",
+            "items": [
+              {
+                "q": "When can I move in?",
+                "a": "The first building is handed over next spring."
+              },
+              {
+                "q": "Can I visit a show apartment?",
+                "a": "Yes, every Saturday by appointment."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "slug": "services",
+      "title": "Services",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "services-21h4kxi",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "Services",
+            "intro": "",
+            "items": [
+              {
+                "title": "Residences",
+                "description": "One- to three-bedroom apartments with views across the harbour.",
+                "price": "From €480,000",
+                "image": {
+                  "stock": "home-loft",
+                  "alt": "An apartment interior",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Penthouses",
+                "description": "Six top-floor homes with private terraces.",
+                "price": "From €1.2m",
+                "image": {
+                  "stock": "home-minimal-living",
+                  "alt": "A penthouse living room",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Building services",
+                "description": "A roof garden, bike storage and an on-site manager.",
+                "price": "",
+                "image": {
+                  "stock": "stay-rooftop",
+                  "alt": "The roof terrace",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "quote",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "quote",
+          "data": {
+            "heading": "Request a quote",
+            "intro": "Tell us about your needs and we'll get back to you.",
+            "services": [
+              "Residences",
+              "Penthouses",
+              "Building services"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-21j6z52",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "biz-towers",
+                "alt": "The buildings",
+                "caption": ""
+              },
+              {
+                "stock": "home-white-room",
+                "alt": "A finished apartment",
+                "caption": ""
+              },
+              {
+                "stock": "home-veranda",
+                "alt": "A terrace",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-21k60d",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Contact us",
+            "intro": "",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

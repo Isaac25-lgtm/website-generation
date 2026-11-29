@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "type": "personal",
+  "templateId": "p3d-iris",
+  "brand": {
+    "name": "Maren Solvik",
+    "tagline": "Identities that stay clear at every size."
+  },
+  "seo": {
+    "title": "Maren Solvik — Identities that stay clear at every size.",
+    "description": "Identities that stay clear at every size.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "bg": "#f4f3f1",
+      "surface": "#e8e6e2",
+      "text": "#17161a",
+      "muted": "#5d5b60",
+      "primary": "#17161a",
+      "accent": "#8a72c8"
+    },
+    "fontHeading": "inter-tight",
+    "fontBody": "inter",
+    "radius": "md",
+    "density": "airy",
+    "headingScale": "xl",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "",
+    "country": "",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-1zp4ut9",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Brand designer · Bergen",
+            "heading": "Identities that stay clear at every size.",
+            "subheading": "Maren Solvik, Brand designer",
+            "primaryCta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
+            "image": {
+              "stock": "pro-pinkhair-woman",
+              "alt": "Maren Solvik",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "about-1zqf2x9",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About me",
+            "body": "I design brand identities and the systems that keep them consistent, from logo to signage.",
+            "image": {
+              "stock": "pro-pinkhair-woman",
+              "alt": "Maren Solvik",
+              "caption": ""
+            },
+            "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Booking app redesign",
+                "description": "Cut the booking flow from nine steps to four.",
+                "role": "Lead designer",
+                "period": "2025",
+                "tags": [
+                  "Product",
+                  "Mobile"
+                ],
+                "images": [
+                  {
+                    "stock": "work-wireframes",
+                    "alt": "Wireframes on paper",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Identity for a coffee roaster",
+                "description": "Name, logo and packaging for a new roastery.",
+                "role": "Designer",
+                "period": "2024",
+                "tags": [
+                  "Brand"
+                ],
+                "images": [
+                  {
+                    "stock": "work-sketches",
+                    "alt": "Logo sketches",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Design system",
+                "description": "Components shared by eight product teams.",
+                "role": "Design lead",
+                "period": "2023",
+                "tags": [
+                  "Systems"
+                ],
+                "images": [
+                  {
+                    "stock": "work-pattern",
+                    "alt": "A geometric pattern",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-1zs6ptd",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Let's work together",
+            "body": "I'd love to hear about your project.",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "slug": "experience",
+      "title": "Experience",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "experience-1ztdpt6",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "experience",
+          "data": {
+            "heading": "Experience",
+            "items": [
+              {
+                "role": "Senior designer",
+                "org": "Product studio (fictional)",
+                "period": "2021 — now",
+                "location": "",
+                "description": ""
+              },
+              {
+                "role": "Designer",
+                "org": "Agency (fictional)",
+                "period": "2016 — 2021",
+                "location": "",
+                "description": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "skills-1zuh2o7",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "skills",
+          "data": {
+            "heading": "Skills",
+            "groups": [
+              {
+                "name": "",
+                "items": [
+                  "Product design",
+                  "Brand identity",
+                  "Prototyping",
+                  "Design systems",
+                  "Workshops"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-1zvb0qq",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Get in touch",
+            "intro": "Based in Bergen.",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

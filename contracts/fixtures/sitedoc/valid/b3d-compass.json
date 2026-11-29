@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "type": "business",
+  "templateId": "b3d-compass",
+  "brand": {
+    "name": "Wayline Trade Advisory",
+    "tagline": "Helping companies trade across borders."
+  },
+  "seo": {
+    "title": "Wayline Trade Advisory — Helping companies trade across borders.",
+    "description": "Market entry, customs and supplier checks for companies selling in Asia, Africa and Europe.",
+    "lang": "en"
+  },
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "bg": "#f7f6f2",
+      "surface": "#ecebe5",
+      "text": "#121a24",
+      "muted": "#586270",
+      "primary": "#121a24",
+      "accent": "#d9572b"
+    },
+    "fontHeading": "inter-tight",
+    "fontBody": "inter",
+    "radius": "sm",
+    "density": "airy",
+    "headingScale": "lg",
+    "animation": "subtle",
+    "headerStyle": "minimal",
+    "cardStyle": "flat",
+    "ornament": "none"
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "city": "Singapore",
+    "country": "Singapore",
+    "mapQuery": "",
+    "whatsappFloat": false,
+    "socials": []
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "",
+      "title": "Home",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "hero-21v7s11",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "hero",
+          "data": {
+            "eyebrow": "Trade advisory · Singapore",
+            "heading": "Helping companies trade across borders.",
+            "subheading": "Market entry, customs and supplier checks for companies selling in Asia, Africa and Europe.",
+            "primaryCta": {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "Our services",
+              "href": "/services"
+            },
+            "image": {
+              "stock": "biz-handshake",
+              "alt": "Wayline Trade Advisory",
+              "caption": ""
+            }
+          }
+        },
+        {
+          "id": "services-21w2x6x",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "What we do",
+            "intro": "",
+            "items": [
+              {
+                "title": "Market entry",
+                "description": "Research, partners and a clear plan for a new country.",
+                "price": "",
+                "image": {
+                  "stock": "biz-analytics",
+                  "alt": "Market research",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Customs and compliance",
+                "description": "Classification, paperwork and audits.",
+                "price": "",
+                "image": {
+                  "stock": "biz-papers",
+                  "alt": "Trade documents",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Supplier checks",
+                "description": "Visits and reports on factories and partners.",
+                "price": "",
+                "image": {
+                  "stock": "biz-review",
+                  "alt": "A supplier review",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-21xbcg2",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "about",
+          "data": {
+            "heading": "About Wayline Trade Advisory",
+            "body": "Wayline has advisers in eight cities who help growing companies enter new markets and stay compliant.",
+            "image": {
+              "stock": "biz-boardroom",
+              "alt": "A client meeting",
+              "caption": ""
+            },
+            "highlights": [
+              "Advisers in eight cities",
+              "Fixed-fee projects",
+              "Reports in plain language"
+            ]
+          }
+        },
+        {
+          "id": "cta-21ykanm",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Ready when you are",
+            "body": "",
+            "cta": {
+              "label": "Contact us",
+              "href": "/contact"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "slug": "about",
+      "title": "About",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "about-21z24uc",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "split",
+          "kind": "about",
+          "data": {
+            "heading": "Our story",
+            "body": "Wayline has advisers in eight cities who help growing companies enter new markets and stay compliant.",
+            "image": {
+              "stock": "biz-office",
+              "alt": "Our office",
+              "caption": ""
+            },
+            "highlights": [
+              "Advisers in eight cities",
+              "Fixed-fee projects",
+              "Reports in plain language"
+            ]
+          }
+        },
+        {
+          "id": "faq-2204vn6",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "faq",
+          "data": {
+            "heading": "Frequently asked questions",
+            "items": [
+              {
+                "q": "Which countries do you cover?",
+                "a": "Most of Asia, East Africa and the European Union."
+              },
+              {
+                "q": "How long does a market-entry study take?",
+                "a": "Usually four to six weeks."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "slug": "services",
+      "title": "Services",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "services-2219bmb",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "services",
+          "data": {
+            "heading": "Services",
+            "intro": "",
+            "items": [
+              {
+                "title": "Market entry",
+                "description": "Research, partners and a clear plan for a new country.",
+                "price": "",
+                "image": {
+                  "stock": "biz-analytics",
+                  "alt": "Market research",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Customs and compliance",
+                "description": "Classification, paperwork and audits.",
+                "price": "",
+                "image": {
+                  "stock": "biz-papers",
+                  "alt": "Trade documents",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Supplier checks",
+                "description": "Visits and reports on factories and partners.",
+                "price": "",
+                "image": {
+                  "stock": "biz-review",
+                  "alt": "A supplier review",
+                  "caption": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "quote",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "quote",
+          "data": {
+            "heading": "Request a quote",
+            "intro": "Tell us about your needs and we'll get back to you.",
+            "services": [
+              "Market entry",
+              "Customs and compliance",
+              "Supplier checks"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-223139o",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "biz-boardroom",
+                "alt": "A client meeting",
+                "caption": ""
+              },
+              {
+                "stock": "biz-office",
+                "alt": "Our office",
+                "caption": ""
+              },
+              {
+                "stock": "biz-team",
+                "alt": "The team",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "contact",
+      "title": "Contact",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "contact-2243910",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "contact",
+          "data": {
+            "heading": "Contact us",
+            "intro": "",
+            "showForm": true,
+            "showMap": false
+          }
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "text": ""
+  }
+}

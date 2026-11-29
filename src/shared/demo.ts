@@ -10,7 +10,7 @@ import { PREMIUM_PERSONAS } from "./demo-premium";
 import { BUSINESS4_PERSONAS } from "./demo-business4";
 import { STORE2_PERSONAS } from "./demo-store2";
 import { STORE3_PERSONAS } from "./demo-store3";
-import { SCENE_PERSONAS } from "./demo-3d";
+import { SCENE_BUSINESS_PERSONAS, SCENE_PERSONAS } from "./demo-3d";
 
 // Fictional sample content for template previews and the three public demo
 // sites. Every demo is labelled as a demonstration wherever it is shown.
@@ -244,6 +244,7 @@ export const PERSONAS: Record<string, Persona> = {
   ...STORE2_PERSONAS,
   ...STORE3_PERSONAS,
   ...SCENE_PERSONAS,
+  ...SCENE_BUSINESS_PERSONAS,
 };
 
 /** Expand a demo product list into ProductViews (for template previews rendered in memory). */

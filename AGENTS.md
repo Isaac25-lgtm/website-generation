@@ -1,6 +1,8 @@
 # AGENTS.md: handoff for coding agents (Codex and others)
 
-**Current handoff, 25 November 2026.** Start with the [Claude handoff for the fixes after 6174c29](docs/claude-handoff-6174c29-fixes.md). It covers the fixes in `528c02f`, verification through `8ed61fb`, and the remaining paid-launch work.
+**Current handoff, 29 November 2026 (audit requested).** Start with the [Codex audit handoff for f1c21dc..3231a9e](docs/codex-audit-3d-f1c21dc-3231a9e.md). It covers 3D templates (26), live 3D gallery cards, the $25 business price and the independent ImprintSites AI branding. It lists the audit focus, known gaps (migration 0009 is still pending in production) and test evidence.
+
+**Previous handoff, 25 November 2026.** The [Claude handoff for the fixes after 6174c29](docs/claude-handoff-6174c29-fixes.md) covers the fixes in `528c02f`, verification through `8ed61fb`, and the remaining paid-launch work.
 
 Earlier verification of the [first fix pass](docs/fixes-integrity-review-5a23f67.md) is in the [6174c29 review](docs/integrity-verification-6174c29.md).
 

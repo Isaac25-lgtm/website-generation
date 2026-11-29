@@ -73,7 +73,8 @@ export async function loadStore(env: AppEnv, projectId: string, opts: { includeD
 function safeImages(json: string): ImageRef[] {
   try {
     const arr = JSON.parse(json || "[]");
-    return Array.isArray(arr) ? arr.filter((x) => x && (typeof x.assetId === "string" || (typeof x.stock === "string" && /^[a-z0-9-]{1,48}$/.test(x.stock) && !isOwnerStock(x.stock)))).slice(0, 12).map((x) => ({ assetId: typeof x.assetId === "string" ? x.assetId : undefined, stock: typeof x.assetId === "string" ? undefined : x.stock, alt: String(x.alt || "").slice(0, 300), caption: "" })) : [];
+    // Same asset-ID rule as the SiteDoc schema, so an old row can never carry a malformed media path.
+    return Array.isArray(arr) ? arr.filter((x) => x && ((typeof x.assetId === "string" && /^[a-zA-Z0-9_-]{1,40}$/.test(x.assetId)) || (typeof x.stock === "string" && /^[a-z0-9-]{1,48}$/.test(x.stock) && !isOwnerStock(x.stock)))).slice(0, 12).map((x) => { const ok = typeof x.assetId === "string" && /^[a-zA-Z0-9_-]{1,40}$/.test(x.assetId); return { assetId: ok ? x.assetId : undefined, stock: ok ? undefined : x.stock, alt: String(x.alt || "").slice(0, 300), caption: "" }; }) : [];
   } catch { return []; }
 }
 

@@ -130,6 +130,9 @@ async function serveTemplatePreview(c: Ctx) {
   const nonce = randomToken(16);
   const ctx = { ...renderCtxBase(c, "prj_template_preview", base, "template" as const), nonce, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1" };
   if (tpl.type === "ecommerce") Object.assign(ctx, { store: demoProductViews(persona, doc.store!.currency) });
+  // A signed-out member card shows the hero only (no footer, contact details or notices). Its 3D scene may
+  // still use the template's own demo photos, which the full preview shows anyway once signed in.
+  if (thumbOnly) Object.assign(ctx, { cardOnly: true, sceneSource: full });
   const r = renderSite(doc, tpl, ctx, rest);
   return new Response(r.html, { status: r.status, headers: siteHeaders(nonce, { "cache-control": tpl.tier === "public" ? "public, max-age=600" : "private, no-store", "x-robots-tag": "noindex" }) });
 }

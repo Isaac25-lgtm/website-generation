@@ -189,10 +189,10 @@ describe("3D hero templates", () => {
     expect(html).not.toContain("scenes3d.js");
   });
 
-  it("exports use absolute platform URLs for the poster and the script", () => {
+  it("exports load the script from the platform's absolute URL and carry no demo poster", () => {
     const html = page("p3d-loop", { mode: "export" });
-    expect(html).toContain('src="https://example.test/scenes/p3d-loop.webp"');
     expect(html).toContain('src="https://example.test/vendor/scenes3d.js"');
+    expect(html).not.toContain("/scenes/p3d-loop.webp");
   });
 
   it("the carousel scene is given the site's own photos", () => {
@@ -208,6 +208,85 @@ describe("3D hero templates", () => {
       const html = page(id);
       expect(html, id).not.toContain("scenes3d.js");
       expect(html, id).not.toContain(".h3d-stage");
+    }
+  });
+});
+
+
+describe("audit 3231a9e fixes: 3D heroes on customer sites", () => {
+  const build = (id: string) => {
+    const tpl = TEMPLATE_MAP[id];
+    const doc = generateSiteDoc(tpl.type, tpl.id, PERSONAS[id].answers);
+    const store = tpl.type === "ecommerce" ? demoProductViews(PERSONAS[id], doc.store!.currency) : undefined;
+    return { tpl, doc, store };
+  };
+  const render = (id: string, mutate: (doc: any) => void = () => {}, extra: Record<string, unknown> = {}, path = "") => {
+    const { tpl, doc, store } = build(id);
+    mutate(doc);
+    return renderSite(doc, tpl, { ...ctxFor("p1", store), ...extra } as any, path).html;
+  };
+  const images = (html: string): string[] => {
+    const m = html.match(/data-images="([^"]*)"/);
+    return m ? JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&")) : [];
+  };
+  const photoOf = (doc: any, kind: string) => {
+    for (const page of doc.pages) for (const sec of page.sections) {
+      if (sec.kind === kind && kind === "gallery" && sec.data.images.length) return { sec, stock: sec.data.images[0].stock as string };
+      if (sec.kind === kind && kind === "projects" && sec.data.items.length) return { sec, stock: sec.data.items[0].images[0].stock as string };
+    }
+    throw new Error(`no ${kind} section`);
+  };
+
+  it("a hidden gallery or projects section never reaches the hero's photos, on any page", () => {
+    for (const kind of ["gallery", "projects"]) {
+      let hiddenStock = "";
+      const visible = images(render("p3d-helix"));
+      const html = render("p3d-helix", (doc) => { const f = photoOf(doc, kind); f.sec.hidden = true; hiddenStock = f.stock; });
+      expect(visible.some((u) => u.includes(`/stock/${hiddenStock}.webp`)), `${kind} visible`).toBe(true);
+      expect(images(html).some((u) => u.includes(`/stock/${hiddenStock}.webp`)), `${kind} hidden`).toBe(false);
+    }
+  });
+
+  it("customer sites never show the template's demo poster; previews and demo sites do", () => {
+    for (const id of ["p3d-carousel", "e3d-turntable", "b3d-spire"]) {
+      for (const mode of ["published", "preview", "export"] as const) {
+        const html = render(id, () => {}, { mode });
+        expect(html, `${id} ${mode}`).not.toContain("/scenes/");
+        expect(html, `${id} ${mode}`).toContain('class="h3d-poster h3d-plain"');
+      }
+      expect(render(id)).toContain(`/scenes/${id}.webp`);
+      expect(render(id, () => {}, { mode: "published", isDemo: true })).toContain(`/scenes/${id}.webp`);
+    }
+  });
+
+  it("every 3D hero has a pause button, hidden until the scene starts", () => {
+    expect(render("p3d-orbit")).toContain('<button class="h3d-pause" type="button" aria-pressed="false" hidden>Pause motion</button>');
+  });
+
+  it("the 3D engine ships only on a route that renders a visible 3D hero", () => {
+    expect(render("p3d-orbit")).toContain("/vendor/scenes3d.js");
+    const contact = render("p3d-orbit", () => {}, {}, "contact");
+    expect(contact).not.toContain("scenes3d.js");
+    expect(contact).not.toContain(".h3d-stage");
+    const hiddenHero = render("p3d-orbit", (doc) => { doc.pages[0].sections[0].hidden = true; });
+    expect(hiddenHero).not.toContain("scenes3d.js");
+    const shopProduct = render("e3d-sphere", () => {}, {}, `product/${build("e3d-sphere").store!.products[0].handle}`);
+    expect(shopProduct).not.toContain("scenes3d.js");
+    expect(render("e3d-sphere", () => {}, {}, "cart")).not.toContain("scenes3d.js");
+    expect(render("e3d-sphere", () => {}, {}, "checkout")).not.toContain("scenes3d.js");
+    expect(render("p3d-orbit", () => {}, {}, "does-not-exist")).not.toContain("scenes3d.js");
+  });
+
+  it("a signed-out gallery card is the hero only, yet its photo scene still gets the demo photos", () => {
+    for (const id of ["p3d-carousel", "p3d-helix", "p3d-shelf", "p3d-sway", "b3d-compass"]) {
+      const { tpl, doc, store } = build(id);
+      const card = { ...doc, pages: doc.pages.map((p) => ({ ...p, sections: p.slug === "" ? p.sections.slice(0, 1) : [] })) };
+      const html = renderSite(card, tpl, { ...ctxFor("p1", store), staticMode: true, sceneLive: true, cardOnly: true, sceneSource: doc } as any, "").html;
+      expect(html.match(/<section /g)?.length, id).toBe(1);
+      expect(html, id).not.toContain("<footer");
+      expect(html, id).not.toMatch(/mailto:|tel:/);
+      expect(html, id).not.toContain('id="is-cfg"');
+      if (tpl.variants.hero && ["s3d-gallery", "s3d-spiral", "s3d-shelf", "s3d-cloth"].includes(tpl.variants.hero)) expect(images(html).length, id).toBeGreaterThan(0);
     }
   });
 });

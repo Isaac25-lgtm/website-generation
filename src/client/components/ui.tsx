@@ -122,6 +122,11 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
 }
 
 /** Scaled live iframe thumbnail of a rendered site. */
+/** Live 3D gallery cards currently running, and cards waiting for a free slot. */
+const LIVE_CAP = 4;
+const liveCards = new Set<Element>();
+const liveWaiters = new Set<() => void>();
+
 /**
  * A scaled-down, script-free picture of a site. With `live` (3D templates), the card plays the real 3D scene
  * while it is on screen: a second frame that may run only the platform's 3D script, sandboxed without access
@@ -140,10 +145,20 @@ export function SiteThumb({ src, title, locked, eager, live }: { src: string; ti
   }, []);
   useEffect(() => {
     const el = box.current;
-    if (!live || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => setPlaying(e.intersectionRatio >= 0.5), { threshold: [0, 0.5] });
+    if (!live || !el) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    const update = () => {
+      const want = inView && !motion.matches;
+      // At most LIVE_CAP scenes run at once; others keep their still picture until a slot frees up.
+      if (want && (liveCards.has(el) || liveCards.size < LIVE_CAP)) liveCards.add(el); else liveCards.delete(el);
+      setPlaying(liveCards.has(el));
+    };
+    const io = new IntersectionObserver(([e]) => { inView = e.intersectionRatio >= 0.5; update(); liveWaiters.forEach((f) => f !== update && f()); }, { threshold: [0, 0.5] });
     io.observe(el);
-    return () => io.disconnect();
+    liveWaiters.add(update);
+    motion.addEventListener?.("change", update);
+    return () => { io.disconnect(); motion.removeEventListener?.("change", update); liveWaiters.delete(update); liveCards.delete(el); liveWaiters.forEach((f) => f()); };
   }, [live]);
   const q = src.includes("?") ? "&" : "?";
   return (

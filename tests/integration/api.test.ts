@@ -468,6 +468,20 @@ describe("web address, hosting price and demo content", () => {
     expect(demo.suggestion?.startsWith("demo-")).toBe(false);
     expect((await A.req(`/api/projects/slug-available?slug=${demo.suggestion}`)).json.available).toBe(true);
   });
+  it("publishes only the ImprintSites AI name, never the stored operator name or status note", async () => {
+    const cfg = (await anon.req("/api/config")).json;
+    expect(cfg.operator.name).toBe("ImprintSites AI");
+    expect(cfg.operator.note).toBe("");
+    expect(JSON.stringify(cfg)).not.toMatch(/sole proprietor|Motion Imprints/i);
+  });
+  it("lets other origins read public textures and the 3D module, but not owner photos or uploads", async () => {
+    const acao = async (path: string) => (await anon.req(path, { raw: true })).res.headers.get("access-control-allow-origin");
+    expect(await acao("/stock/home-cushions.webp")).toBe("*");
+    expect(await acao("/scenes/p3d-orbit.webp")).toBe("*");
+    expect(await acao("/vendor/scenes3d.js")).toBe("*");
+    expect(await acao("/stock/owner-ats-civil.webp")).toBeNull();
+    expect(await acao("/media/ast_does_not_exist")).toBeNull();
+  });
   it("exposes the approved hosting & maintenance prices per site type ($3 / $4 / $5 a month)", async () => {
     const cfg = (await anon.req("/api/config")).json;
     expect(cfg.hosting).toMatchObject({ amount: "4", amounts: { personal: "3", business: "4", ecommerce: "5" }, currency: "USD", interval: "month" });

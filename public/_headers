@@ -11,3 +11,8 @@
 
 /scenes/*
   Access-Control-Allow-Origin: *
+
+# Exception: the owner's own photos (owner-*) are licensed for template previews only, not for reuse by other
+# sites, so they never get the cross-origin header. They still display normally in our own pages.
+/stock/owner-*
+  ! Access-Control-Allow-Origin

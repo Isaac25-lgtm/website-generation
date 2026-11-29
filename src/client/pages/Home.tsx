@@ -5,10 +5,11 @@ import { Icon } from "../components/ui";
 import { TemplateGallery } from "./Marketing";
 import { PLANS } from "../../shared/pricing";
 
+// Prices come from the single locked price table, never a copy.
 const PLAN_INFO = [
-  { type: "personal", label: "Personal", price: 2000 },
-  { type: "business", label: "Business", price: 2500 },
-  { type: "ecommerce", label: "Online store", price: 10000 },
+  { type: "personal", label: "Personal", price: PLANS.personal.priceCents },
+  { type: "business", label: "Business", price: PLANS.business.priceCents },
+  { type: "ecommerce", label: "Online store", price: PLANS.ecommerce.priceCents },
 ] as const;
 
 // The three kinds of site, each shown with a real CC0 photo and a link to its live demo.

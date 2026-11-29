@@ -14,7 +14,10 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Reduced motion is followed live: switching it on mid-visit stops every scene, switching it off restarts them.
+const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+let reduceMotion = motionQuery.matches;
+const scenesRunning = [];
 const small = matchMedia("(max-width: 700px)").matches || (navigator.hardwareConcurrency || 8) <= 4;
 /** A live gallery-card thumbnail (`?live=1`): drawn small, so keep the resolution low and skip shadows. */
 const thumb = new URLSearchParams(location.search).get("live") === "1";
@@ -627,7 +630,7 @@ function start(section) {
   const kind = section.getAttribute("data-scene");
   if (!stage || !canvas || !SCENES[kind]) return;
   let renderer;
-  try { renderer = new WebGLRenderer({ canvas, antialias: !small || thumb, alpha: true, powerPreference: small || thumb ? "low-power" : "high-performance" }); } catch { return; } // keep the poster
+  try { renderer = new WebGLRenderer({ canvas, antialias: !small && !thumb, alpha: true, powerPreference: small || thumb ? "low-power" : "high-performance" }); } catch { return; } // keep the poster
   renderer.setPixelRatio(thumb ? 0.6 : Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -637,13 +640,16 @@ function start(section) {
     text: themeColor(section, "--text", "#111"), surface: themeColor(section, "--surface", "#eee"), bg: themeColor(section, "--bg", "#fff"),
   };
   let images = [];
-  try { images = JSON.parse(section.getAttribute("data-images") || "[]").filter((u) => typeof u === "string").slice(0, 8); } catch { images = []; }
+  // Only web image addresses (same site, or the platform's absolute URLs in exports) are drawn as textures.
+  const webUrl = (u) => { try { return /^https?:$/.test(new URL(u, location.href).protocol); } catch { return false; } };
+  try { images = JSON.parse(section.getAttribute("data-images") || "[]").filter((u) => typeof u === "string" && webUrl(u)).slice(0, 8); } catch { images = []; }
   const label = (section.getAttribute("data-label") || "").slice(0, 80);
   let dirty = true;
   const camera = new PerspectiveCamera(38, 1, 0.1, 100);
   environment(renderer, scene);
   lights(scene, c);
-  const s = SCENES[kind]({ c, images, label, invalidate: () => { dirty = true; } });
+  let kick = () => {};
+  const s = SCENES[kind]({ c, images, label, invalidate: () => { dirty = true; kick(); } });
   if (s.fog) scene.fog = new Fog(c.bg, s.fog[0], s.fog[1]);
   scene.add(s.root);
   // Soft shadows pooled under the objects on an invisible floor give them real weight (desktop only).
@@ -673,15 +679,21 @@ function start(section) {
 
   const pointer = new Vector2(), target = new Vector2();
   let lastMove = -1e9;
-  if (!reduceMotion) window.addEventListener("pointermove", (e) => { lastMove = performance.now(); target.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
+  window.addEventListener("pointermove", (e) => { if (reduceMotion) return; lastMove = performance.now(); target.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
 
+  // Scene time only advances while the scene is animating, so pausing freezes it exactly where it is.
   const clock = new Clock();
-  let visible = false, raf = 0, shown = false, scroll = 0;
+  let time = reduceMotion ? 2.5 : 0;
+  let visible = false, raf = 0, shown = false, scroll = 0, paused = false, lost = false;
+  const animating = () => !reduceMotion && !paused && !lost;
   const frame = () => {
     raf = 0;
-    const t = reduceMotion ? 1.2 : clock.getElapsedTime();
+    if (lost) return;
+    const dt = Math.min(clock.getDelta(), 0.1);
+    if (animating()) time += dt;
+    const t = time;
     // With no cursor (phones, thumbnails, or a resting mouse) the view drifts on its own, so it never looks frozen.
-    if (!reduceMotion && (thumb || performance.now() - lastMove > 2500)) target.set(Math.sin(t * 0.35) * 0.55, Math.cos(t * 0.27) * 0.3);
+    if (animating() && (thumb || performance.now() - lastMove > 2500)) target.set(Math.sin(t * 0.35) * 0.55, Math.cos(t * 0.27) * 0.3);
     pointer.x = MathUtils.lerp(pointer.x, target.x, 0.06); pointer.y = MathUtils.lerp(pointer.y, target.y, 0.06);
     // How far the hero has scrolled out of view: 0 at the top of the page, 1 once it has gone.
     const box = section.getBoundingClientRect();
@@ -689,24 +701,50 @@ function start(section) {
     s.update(t, pointer, scroll);
     // Real parallax: the camera itself moves with the pointer, pulls back as the page scrolls,
     // and flies in over the first two seconds.
-    const intro = reduceMotion ? 0 : 1 - easeOut(Math.min(1, t / 2.4));
+    const intro = 1 - easeOut(Math.min(1, t / 2.4));
     camera.position.set(pointer.x * 0.5, camY - pointer.y * 0.3 + scroll * 0.5 + intro * 0.6, camZ + scroll * 1.4 + intro * 2.6);
     camera.lookAt(0, lookY, 0);
     renderer.render(scene, camera);
     if (!shown) { shown = true; section.classList.add("is-live"); }
     dirty = false;
-    if (visible && !reduceMotion) raf = requestAnimationFrame(frame);
+    if (visible && animating()) raf = requestAnimationFrame(frame);
+  };
+  // Start the loop if it should run (never twice), or draw one still frame when something changed.
+  kick = () => {
+    if (!visible || lost) return;
+    if (animating()) { if (!raf) { clock.getDelta(); raf = requestAnimationFrame(frame); } }
+    else if (dirty || !shown) frame();
   };
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && !raf) raf = requestAnimationFrame(frame);
-    if (reduceMotion && visible) {
-      // One still frame, plus redraws when textures arrive.
-      const redraw = () => { if (dirty) frame(); if (visible) setTimeout(redraw, 500); };
-      redraw();
-    }
+    if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    kick();
   }, { threshold: 0.05 }).observe(section);
+
+  // A visible, keyboard-accessible pause button (WCAG 2.2.2). Not shown in gallery cards or with reduced motion.
+  const pause = section.querySelector(".h3d-pause");
+  const syncButton = () => {
+    if (!pause) return;
+    pause.hidden = thumb || reduceMotion;
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.textContent = paused ? "Play motion" : "Pause motion";
+  };
+  pause?.addEventListener("click", () => { paused = !paused; if (paused && raf) { cancelAnimationFrame(raf); raf = 0; } dirty = true; syncButton(); kick(); });
+  syncButton();
+  scenesRunning.push(() => { if (reduceMotion && raf) { cancelAnimationFrame(raf); raf = 0; } syncButton(); dirty = true; kick(); });
+
+  // If the graphics context is lost, show the poster again until a frame has been drawn after recovery.
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    lost = true; shown = false; section.classList.remove("is-live");
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; dirty = true; kick(); });
+  // Free GPU memory when the page goes away (gallery cards are removed and re-added as they scroll).
+  window.addEventListener("pagehide", () => { if (raf) cancelAnimationFrame(raf); renderer.dispose(); });
 }
+
+motionQuery.addEventListener?.("change", (e) => { reduceMotion = e.matches; for (const update of scenesRunning) update(); });
 
 function boot() { document.querySelectorAll("section.h3d[data-scene]").forEach((el) => { try { start(el); } catch { /* keep the poster */ } }); }
 if ("requestIdleCallback" in window) requestIdleCallback(boot, { timeout: 1200 }); else setTimeout(boot, 300);

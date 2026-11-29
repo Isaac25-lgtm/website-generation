@@ -7,7 +7,7 @@ Updated 2026-11-21. Legend: ✅ built and tested · ⚠️ works with a limitati
 | Area | Status | Evidence |
 |---|---|---|
 | Public site: home (photographic rotating hero), pricing, templates, examples, how-it-works, contact, terms, privacy, refunds | ✅ | e2e + prod smoke; axe clean |
-| Fixed prices $20/$30/$100, enforced server-side | ✅ | `src/shared/pricing.ts` (frozen); unit + integration tests; checkout never reads a client amount |
+| Fixed prices $20/$25/$100 (business $25 since 25 Nov 2026), enforced server-side | ✅ | `src/shared/pricing.ts` (frozen); unit + integration tests; checkout never reads a client amount |
 | Auth: email/password, sessions, logout, CSRF, rate limits | ✅ | integration tests |
 | Google sign-in (OAuth + PKCE, safe account linking) | ⚠️ | Code complete; needs the owner's OAuth client |
 | Password reset | ⚠️ | Token flow complete; email delivery not configured, so an admin-generated reset link is the fallback |
@@ -31,7 +31,7 @@ Updated 2026-11-21. Legend: ✅ built and tested · ⚠️ works with a limitati
 | Email notifications | ❌ | Resend adapter ready; no key |
 
 ## Pricing
-- **Build fees:** $20 / $30 / $100, one-time and locked server-side.
+- **Build fees:** $20 / $25 / $100 (business was $30 until 25 Nov 2026), one-time and locked server-side.
 - **Hosting & maintenance:** $3 (personal), $4 (business) or $5 (online store) per site per month. It's shown everywhere; monthly billing is not yet live (status `announced`).
 
 ## Test runs (final)

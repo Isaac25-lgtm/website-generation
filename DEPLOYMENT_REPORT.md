@@ -288,3 +288,22 @@ Screenshots are in `tests/e2e/screenshots/prod/`. The test support ticket was de
   - unit 2,633, integration 64, Playwright 19 (local, including the new live-card test)
   - smoke 39/39, with smoke records cleaned up
   - the live gallery was checked in Chrome: cards animate on a real GPU
+
+## 29 November 2026: fixes for the Codex audit of 3231a9e (version f6707d81)
+
+- Every finding in `docs/integrity-review-3231a9e.md` is fixed. Details and tests are in `docs/claude-fixes-integrity-review-3231a9e.md`.
+- Fixes:
+  - hidden sections no longer feed 3D photos
+  - customer sites have no demo posters
+  - owner photos are excluded from CORS
+  - $25 in link previews; prices come from one table
+  - the public config never carries the stored operator name or note
+  - member cards are hero-only, and photo cards have their demo photos back
+  - 3D heroes have a pause button and follow reduced-motion changes live
+  - poster recovery after graphics-context loss
+  - a release check strips and scans for dev values
+  - the 3D engine loads only on routes with a 3D hero
+  - shops can filter by 3D
+  - exact quote matching for payments, and a provider price check before checkout
+- Checks: unit 2,642, integration 66, Playwright 23 (one full run), smoke 39/39 with cleanup.
+- Migrations 0009 and 0010 are applied locally, not yet in production (owner action).

@@ -88,7 +88,7 @@ class TestProjectRead:
         assert body["project"] == {
             "id": p.id, "name": "Test project", "type": "business", "slug": p.slug, "templateId": "b-savanna",
             "status": "preview_ready", "revision": 3, "isDemo": False, "createdAt": p.created_at, "updatedAt": p.updated_at,
-            "price": 3000, "contentRightsAck": True, "aiReviewAck": False,
+            "price": 2500, "contentRightsAck": True, "aiReviewAck": False,
         }
         assert body["intake"] == {"step": 2, "answers": {"businessName": "Kijani", "currency": "UGX"}, "completedAt": None}
         assert body["doc"] == valid_doc()

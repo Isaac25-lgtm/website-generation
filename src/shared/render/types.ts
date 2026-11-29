@@ -87,6 +87,10 @@ export interface RenderCtx {
   staticMode?: boolean;
   /** A live gallery card (`?static=1&live=1`): still no site scripts, but a 3D hero is allowed to run. */
   sceneLive?: boolean;
+  /** A signed-out gallery card: render the page's sections only, with no header actions, footer or notices. */
+  cardOnly?: boolean;
+  /** The full document a trimmed gallery card may draw its 3D photos from (never rendered as page content). */
+  sceneSource?: import("../schema").SiteDoc;
   /** cache-busting stamp for the HTML (form anti-bot timing) */
   renderedAt?: number;
 }

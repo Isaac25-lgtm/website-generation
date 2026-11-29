@@ -135,10 +135,9 @@ class ConfigView(APIView):
                 "amounts": {t: s.get(f"hosting_fee_amount_{t}") or "" for t in ("personal", "business", "ecommerce")},
                 "currency": s.get("hosting_fee_currency") or "", "interval": s.get("hosting_fee_interval") or "",
             },
-            "operator": {
-                "name": s.get("operator_display_name") or "ImprintSites AI",
-                "note": s.get("operator_status_note") or "", "supportEmail": s.get("support_email") or "",
-            },
+            # ImprintSites AI is presented only under its own name; the stored operator name and status note
+            # are internal admin settings and are never published (same as the Worker).
+            "operator": {"name": "ImprintSites AI", "note": "", "supportEmail": s.get("support_email") or ""},
             "demos": cfg["demos"],
         })
 

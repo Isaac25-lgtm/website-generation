@@ -72,9 +72,13 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
   const store = type === "ecommerce";
   const usedCats = useMemo(() => cats.filter((c) => ofType.some((t) => t.category === c.key)), [cats, ofType]);
   // "3d" always gets a filter button, first after "Any style" (owner, 28 Nov 2026).
-  const styles = useMemo(() => { const all = [...new Set(ofType.flatMap((t) => t.styles))]; return ["all", ...all.filter((x) => x === "3d"), ...all.filter((x) => x !== "3d")].slice(0, 12); }, [ofType]);
+  // Shops filter by category; their only style choice is 3D, which combines with the category.
+  const styles = useMemo(() => {
+    const all = [...new Set(ofType.flatMap((t) => t.styles))];
+    return store ? ["all", ...all.filter((x) => x === "3d")] : ["all", ...all.filter((x) => x === "3d"), ...all.filter((x) => x !== "3d")].slice(0, 12);
+  }, [ofType, store]);
   const sorted = ofType
-    .filter((t) => (!store || cat === "all" || t.category === cat) && (store || style === "all" || t.styles.includes(style)))
+    .filter((t) => (!store || cat === "all" || t.category === cat) && (style === "all" || t.styles.includes(style)))
     .map((t, i) => ({ t, i }))
     .sort((a, b) => RANK_ORDER[a.t.rank] - RANK_ORDER[b.t.rank] || (TYPE_ORDER[a.t.type] ?? 9) - (TYPE_ORDER[b.t.type] ?? 9) || is3d(b.t) - is3d(a.t) || a.i - b.i)
     .map((x) => x.t);
@@ -90,7 +94,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
     <>
       {!fixedType && (
         <div className="filters" role="group" aria-label="Filter by site type">
-          {(showcase ? [["business", "Business"], ["personal", "Personal"], ["ecommerce", "Online store"]] : [["all", "All"], ["business", "Business"], ["personal", "Personal"], ["ecommerce", "Online store"]]).map(([k, l]) => <button key={k} aria-pressed={type === k} onClick={() => { setType(k); setCat("all"); }}>{l}</button>)}
+          {(showcase ? [["business", "Business"], ["personal", "Personal"], ["ecommerce", "Online store"]] : [["all", "All"], ["business", "Business"], ["personal", "Personal"], ["ecommerce", "Online store"]]).map(([k, l]) => <button key={k} aria-pressed={type === k} onClick={() => { setType(k); setCat("all"); setStyle("all"); }}>{l}</button>)}
         </div>
       )}
       {store && !showcase && usedCats.length > 1 && (
@@ -99,7 +103,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
           {usedCats.map((c) => <button key={c.key} aria-pressed={cat === c.key} onClick={() => setCat(c.key)}>{c.label} <span className="muted">{ofType.filter((t) => t.category === c.key).length}</span></button>)}
         </div>
       )}
-      {!store && !showcase && (
+      {!showcase && styles.length > 1 && (
         <div className="filters" role="group" aria-label="Filter by style" style={{ marginTop: fixedType ? 0 : "-1rem" }}>
           {styles.map((s) => <button key={s} aria-pressed={style === s} onClick={() => setStyle(s)} style={{ fontSize: ".85rem", padding: ".3rem .8rem" }}>{s === "all" ? "Any style" : s === "3d" ? "3D" : s}</button>)}
         </div>

@@ -42,8 +42,45 @@ export async function createCheckout(env: AppEnv, input: { productId: string; em
 
 export interface DodoPayment {
   payment_id: string; status: string; total_amount: number; currency: string;
+  /** Tax included in total_amount, in the smallest currency unit (null when none was charged). */
+  tax?: number | null;
+  product_cart?: { product_id: string; quantity: number }[] | null;
   metadata?: Record<string, unknown>; checkout_session_id?: string | null;
   refunds?: unknown[];
+}
+
+export interface DodoProduct {
+  product_id: string;
+  price?: { type?: string; price?: number; currency?: string; tax_inclusive?: boolean | null } | null;
+}
+
+export async function getProduct(env: AppEnv, productId: string): Promise<DodoProduct> {
+  const r = await fetch(`${dodoBase(env)}/products/${encodeURIComponent(productId)}`, {
+    headers: { authorization: `Bearer ${env.DODO_API_KEY}` }, signal: AbortSignal.timeout(15000),
+  });
+  if (!r.ok) throw new Error(`Dodo get product failed with HTTP ${r.status}`);
+  return (await r.json()) as DodoProduct;
+}
+
+/** The provider's product must be a one-time USD price of exactly our locked amount before checkout may open. */
+export function productPriceMatches(product: DodoProduct, expectedCents: number): boolean {
+  const p = product.price;
+  return !!p && String(p.currency).toUpperCase() === "USD" && Number(p.price) === expectedCents && (p.type === undefined || p.type === "one_time_price");
+}
+
+/**
+ * A paid amount matches the stored quote when it is in USD, bought the configured product once, and its
+ * pre-tax amount equals the quote (or, for tax-inclusive pricing, the total equals the quote). A higher
+ * or lower price, another currency or another product never grants the site.
+ */
+export function paymentMatchesQuote(pay: DodoPayment, quoteCents: number, productId: string | undefined): boolean {
+  if (String(pay.currency).toUpperCase() !== "USD") return false;
+  const total = Number(pay.total_amount), tax = Number(pay.tax ?? 0);
+  if (!Number.isFinite(total) || !Number.isFinite(tax) || tax < 0) return false;
+  if (pay.product_cart) {
+    if (!productId || pay.product_cart.length !== 1 || pay.product_cart[0].product_id !== productId || Number(pay.product_cart[0].quantity) !== 1) return false;
+  }
+  return total - tax === quoteCents || total === quoteCents;
 }
 
 export async function getPayment(env: AppEnv, paymentId: string): Promise<DodoPayment> {

@@ -474,6 +474,70 @@ test.describe("3D hero", () => {
     await ctx.close();
   });
 
+  test("the pause button stops the scene, and play resumes it", async () => {
+    test.setTimeout(240_000); // software WebGL makes each comparison slow
+    const ctx = await gl.newContext({ baseURL: BASE, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/api/templates/p3d-orbit/preview/");
+    const hero = page.locator("section.h3d");
+    await expect(hero).toHaveClass(/is-live/, { timeout: 30_000 });
+    const btn = hero.getByRole("button", { name: "Pause motion" });
+    await expect(btn).toBeVisible();
+    // Compare a fixed screen region (an element screenshot would wait for the animation to settle).
+    const clip = (await hero.locator("canvas").boundingBox())!;
+    const moving = async () => { const a = await page.screenshot({ clip }); await page.waitForTimeout(700); const b = await page.screenshot({ clip }); return !a.equals(b); };
+    expect(await moving()).toBe(true);
+    await btn.focus(); await page.keyboard.press("Enter");
+    await expect(hero.getByRole("button", { name: "Play motion" })).toHaveAttribute("aria-pressed", "true");
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(400);
+    expect(await moving()).toBe(false);
+    await hero.getByRole("button", { name: "Play motion" }).click();
+    expect(await moving()).toBe(true);
+    await ctx.close();
+  });
+
+  test("switching on reduced motion mid-visit stops the scene and hides the pause button", async () => {
+    const ctx = await gl.newContext({ baseURL: BASE, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/api/templates/p3d-orbit/preview/");
+    const hero = page.locator("section.h3d");
+    await expect(hero).toHaveClass(/is-live/, { timeout: 30_000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(hero.locator(".h3d-pause")).toBeHidden();
+    await page.waitForTimeout(400);
+    const clip = (await hero.locator("canvas").boundingBox())!;
+    const a = await page.screenshot({ clip }); await page.waitForTimeout(700); const b = await page.screenshot({ clip });
+    expect(a.equals(b)).toBe(true);
+    await ctx.close();
+  });
+
+  test("if the graphics context is lost the poster comes back, and recovery shows the scene again", async () => {
+    const ctx = await gl.newContext({ baseURL: BASE, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/api/templates/p3d-orbit/preview/");
+    const hero = page.locator("section.h3d");
+    await expect(hero).toHaveClass(/is-live/, { timeout: 30_000 });
+    await page.evaluate(() => { const gl = (document.querySelector("canvas.h3d-canvas") as HTMLCanvasElement).getContext("webgl2"); (window as any).__lose = gl!.getExtension("WEBGL_lose_context"); (window as any).__lose.loseContext(); });
+    await expect(hero).not.toHaveClass(/is-live/);
+    await expect(hero.locator(".h3d-poster")).toHaveCSS("opacity", "1");
+    await page.evaluate(() => (window as any).__lose.restoreContext());
+    await expect(hero).toHaveClass(/is-live/, { timeout: 15_000 });
+    await ctx.close();
+  });
+
+  test("shop owners can filter to 3D stores, alone or with a category", async ({ page }) => {
+    await page.goto("/templates");
+    await page.getByRole("group", { name: "Filter by site type" }).getByRole("button", { name: "Online store" }).click();
+    await page.getByRole("group", { name: "Filter by style" }).getByRole("button", { name: "3D", exact: true }).click();
+    await expect(page.locator(".tpl-card")).toHaveCount(6);
+    await page.getByRole("button", { name: /^Jewellery/ }).click();
+    await expect(page.locator(".tpl-card")).toHaveCount(1);
+    await expect(page.locator(".tpl-card").first()).toContainText("Turntable");
+    await page.getByRole("button", { name: /^Beauty/ }).click();
+    await expect(page.locator(".tpl-card")).toHaveCount(0);
+  });
+
   test("visitors who prefer reduced motion still get the scene, drawn once, and it fits a phone", async () => {
     const ctx = await gl.newContext({ baseURL: BASE, reducedMotion: "reduce", viewport: MOBILE });
     const page = await ctx.newPage();

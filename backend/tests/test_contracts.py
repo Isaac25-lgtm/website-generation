@@ -35,7 +35,7 @@ def test_draft_doc_returns_none_for_bad_input():
 
 
 def test_locked_prices_come_from_the_contract():
-    assert {p["type"]: p["priceCents"] for p in contracts.public_config()["plans"]} == {"personal": 2000, "business": 3000, "ecommerce": 10000}
+    assert {p["type"]: p["priceCents"] for p in contracts.public_config()["plans"]} == {"personal": 2000, "business": 2500, "ecommerce": 10000}
     assert all(p["currency"] == "USD" and p["billing"] == "one_time" for p in contracts.public_config()["plans"])
 
 

@@ -4,7 +4,7 @@ import { HttpError, baseUrl, now } from "../env";
 import { audit, enforceRate, requireUser } from "../lib/auth";
 import { newId, sha256Hex } from "../lib/crypto";
 import { activeEntitlement, ownedProject, withdrawIfUnentitled } from "../lib/site";
-import { createCheckout, dodoConfigured, getPayment, paymentsMode, productIdFor, verifyWebhook } from "../lib/dodo";
+import { createCheckout, dodoConfigured, getPayment, getProduct, paymentMatchesQuote, paymentsMode, productIdFor, productPriceMatches, verifyWebhook } from "../lib/dodo";
 import { PLANS, priceFor, type SiteType } from "../../shared/pricing";
 
 export const billing = new Hono<HonoEnv>();
@@ -24,6 +24,16 @@ billing.post("/projects/:id/checkout", async (c) => {
   await enforceRate(c.env, `checkout:${u.id}`, 10, 3600);
   const type = p.site_type as SiteType;
   const amount = priceFor(type); // server-side, never from the client
+  // Never send a customer to pay a different price than the one we show: the provider's product must match.
+  let product;
+  try { product = await getProduct(c.env, productIdFor(c.env, type)!); } catch (e) {
+    console.log("product check error", (e as Error).message);
+    throw new HttpError(503, "Online payment is temporarily unavailable. Your draft is saved; please try again shortly.", "payments_unavailable");
+  }
+  if (!productPriceMatches(product, amount)) {
+    await audit(c.env, u.id, "billing.product_price_mismatch", "project", p.id, { type, expected: amount, provider: product.price ?? null });
+    throw new HttpError(503, "Online payment is temporarily unavailable while we update our prices. Your draft is saved.", "payments_unavailable");
+  }
   const sid = newId("chk");
   const t = now();
   await c.env.DB.prepare("INSERT INTO builder_checkout_sessions (id, project_id, user_id, site_type, amount_cents, currency, provider, mode, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'USD', 'dodo', ?, 'created', ?, ?)")
@@ -106,10 +116,11 @@ async function processEvent(env: HonoEnv["Bindings"], type: string, data: Record
       await env.DB.prepare("UPDATE builder_checkout_sessions SET status = 'failed', updated_at = ? WHERE id = ? AND status != 'completed'").bind(t, sess.id).run();
       return "processed";
     }
-    const expected = priceFor(sess.site_type);
-    // total_amount includes any tax; it must be at least the locked price, in USD.
-    if (String(pay.currency).toUpperCase() !== "USD" || Number(pay.total_amount) < expected) {
-      await audit(env, null, "billing.amount_mismatch", "payment", paymentId, { expected, got: pay.total_amount, currency: pay.currency });
+    // The amount must equal the quote recorded when checkout opened (before tax, or in total for tax-inclusive
+    // prices), for the configured product, in USD. Anything else is recorded for manual review, never granted.
+    const expected = Number(sess.amount_cents);
+    if (!paymentMatchesQuote(pay, expected, productIdFor(env, sess.site_type))) {
+      await audit(env, null, "billing.amount_mismatch", "payment", paymentId, { expected, got: pay.total_amount, tax: pay.tax ?? null, currency: pay.currency, cart: pay.product_cart ?? null });
       return "ignored";
     }
     const payRow = await env.DB.prepare("SELECT id FROM payments WHERE provider = 'dodo' AND provider_payment_id = ?").bind(paymentId).first<{ id: string }>();

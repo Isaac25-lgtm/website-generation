@@ -49,7 +49,7 @@ type BizRow = [id: string, name: string, hero: string, pal: Pal, h: Theme["fontH
 const BIZ_ROWS: BizRow[] = [
   ["b3d-spire", "Spire", "s3d-monolith", ["#0a0c10", "#141820", "#eef0f4", "#9aa1ad", "#eef0f4", "#e4b56a"], "cormorant", "jost", "Dark towers with lit floors standing in still water at night. For property developers and architects.", "real estate developer, architecture firm, property company", { dark: true, tier: "public" }],
   ["b3d-valley", "Valley", "s3d-valley", ["#eef1ee", "#dfe5df", "#18211d", "#56635c", "#24412f", "#8fa58a"], "fraunces", "dm-sans", "A slow flight over a mountain valley fading into morning haze. For lodges, hotels and tour companies.", "lodge, hotel, tour operator, retreat"],
-  ["b3d-compass", "Compass", "s3d-globe", ["#f7f6f2", "#ecebe5", "#121a24", "#586270", "#121a24", "#d9572b"], "inter-tight", "inter", "A dotted globe with your locations marked and routes drawing between them. For firms that work across borders.", "consultancy, logistics, trade advisory, NGO"],
+  ["b3d-compass", "Compass", "s3d-globe", ["#f7f6f2", "#ecebe5", "#121a24", "#586270", "#121a24", "#d9572b"], "inter-tight", "inter", "A dotted globe with routes drawing themselves between world cities: a decorative global network for firms that work across borders.", "consultancy, logistics, trade advisory, NGO"],
   ["b3d-haze", "Haze", "s3d-haze", ["#f4eee6", "#e9d9c8", "#1c1712", "#6b5f53", "#b0553a", "#e2b68f"], "instrument-serif", "inter", "A soft wash of your brand colours moving slowly behind a serif headline. Warm and quietly premium.", "creative studio, consultancy, agency, wellness brand"],
 ];
 

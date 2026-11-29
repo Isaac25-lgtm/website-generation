@@ -69,16 +69,28 @@ export function sceneHero(s: SCtx, sec: Hero, variant: string, actions: string):
   // Some scenes show the site's own work photos; the ribbon is printed with the hero's small line.
   let images = "";
   if (scene === "ribbon") images = ` data-label="${esc(d.eyebrow || name)}"`;
-  if (wantsImages) {
-    const products = (s.ctx.store?.products ?? []).flatMap((p) => p.images.slice(0, 1));
-    const refs = [...products, ...s.doc.pages.flatMap((p) => p.sections).flatMap((x) => (x.kind === "projects" ? x.data.items.flatMap((it) => it.images) : x.kind === "gallery" ? x.data.images : []))];
-    const urls = refs.map((r) => imageSrc(s, r)).filter(Boolean).slice(0, 8);
-    images = ` data-images="${esc(JSON.stringify(urls))}"`;
-  }
-  const poster = platformAsset(s, `/scenes/${s.tpl.id}.webp`);
+  if (wantsImages) images = ` data-images="${esc(JSON.stringify(sceneImageUrls(s)))}"`;
+  // The photographic poster shows the template's demo content, so only template previews and demo sites use it.
+  // A customer's own site gets a neutral, photo-free backdrop instead (also when printing or without WebGL).
+  const demoPoster = s.ctx.mode === "template" || !!s.ctx.isDemo;
+  const poster = demoPoster ? `<img class="h3d-poster" src="${esc(platformAsset(s, `/scenes/${s.tpl.id}.webp`))}" alt="" width="1200" height="900" fetchpriority="high" decoding="async">` : `<div class="h3d-poster h3d-plain"></div>`;
   return `<section id="${esc(sec.id)}" class="hero ${variant} h3d h3d-${layout}${lead || s.tpl.type !== "personal" ? " h3d-lead" : ""}" data-scene="${scene}"${images}>`
-    + `<div class="h3d-stage" aria-hidden="true"><img class="h3d-poster" src="${esc(poster)}" alt="" width="1200" height="900" fetchpriority="high" decoding="async"><canvas class="h3d-canvas"></canvas></div>`
-    + `<div class="wrap h3d-copy">${eyebrow}<h1>${esc(title)}</h1>${line}${actions}</div></section>`;
+    + `<div class="h3d-stage" aria-hidden="true">${poster}<canvas class="h3d-canvas"></canvas></div>`
+    + `<div class="wrap h3d-copy">${eyebrow}<h1>${esc(title)}</h1>${line}${actions}</div>`
+    + `<button class="h3d-pause" type="button" aria-pressed="false" hidden>Pause motion</button></section>`;
+}
+
+/**
+ * Photos for a scene that shows the site's own work: a shop's products first, then gallery and project photos.
+ * Only sections the visitor can see count, so a hidden section never leaks into the hero. A gallery card
+ * renders a trimmed document, so it may name the full document to draw from (`ctx.sceneSource`).
+ */
+export function sceneImageUrls(s: SCtx): string[] {
+  const doc = s.ctx.sceneSource ?? s.doc;
+  const products = (s.ctx.store?.products ?? []).flatMap((p) => p.images.slice(0, 1));
+  const visible = doc.pages.flatMap((p) => p.sections).filter((x) => !x.hidden);
+  const refs = [...products, ...visible.flatMap((x) => (x.kind === "projects" ? x.data.items.flatMap((it) => it.images) : x.kind === "gallery" ? x.data.images : []))];
+  return [...new Set(refs.map((r) => imageSrc(s, r)).filter(Boolean))].slice(0, 8);
 }
 
 export const SCENE_HERO_CSS = `
@@ -86,6 +98,10 @@ export const SCENE_HERO_CSS = `
 .h3d .h3d-stage{position:absolute;inset:0;z-index:0;pointer-events:none}
 .h3d .h3d-poster,.h3d .h3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .h3d .h3d-poster{object-fit:cover;transition:opacity .9s ease}
+.h3d .h3d-plain{background:radial-gradient(60% 55% at 62% 50%,var(--surface) 0,transparent 100%)}
+.h3d-pause{position:absolute;right:1rem;bottom:1rem;z-index:3;font:500 .78rem/1 var(--font-b,inherit);padding:.5rem .8rem;border-radius:999px;border:1px solid var(--text);background:var(--bg);color:var(--text);cursor:pointer;opacity:.82}
+.h3d-pause:hover,.h3d-pause:focus-visible{opacity:1}
+.h3d-pause:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .h3d .h3d-canvas{opacity:0;transition:opacity .9s ease}
 .h3d.is-live .h3d-canvas{opacity:1}
 .h3d.is-live .h3d-poster{opacity:0}

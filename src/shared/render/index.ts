@@ -52,7 +52,9 @@ function header(s: SCtx, current: string): string {
   const logo = doc.brand.logo?.assetId ? img(s, doc.brand.logo, { w: 160, h: 80, eager: true, alt: "" }) : "";
   const brand = `<a class="brand${logo && doc.brand.logoOnly ? " logo-only" : ""}" href="${esc(pageUrl(ctx, ""))}">${logo}<span${logo && doc.brand.logoOnly ? ' class="sr-only"' : ""}>${esc(doc.brand.name)}</span></a>`;
   let actions = "";
-  if (doc.type === "ecommerce") {
+  if (ctx.cardOnly) {
+    // A signed-out gallery card: brand and page names only, no contact details or calls to action.
+  } else if (doc.type === "ecommerce") {
     actions = `<a class="btn btn-primary cart-link" href="${esc(ctx.basePath)}/cart">Cart<span class="cart-count" data-cart-count hidden>0</span></a>`;
   } else {
     const wa = whatsappLink(doc.contact.whatsapp);
@@ -60,7 +62,7 @@ function header(s: SCtx, current: string): string {
     else if (doc.contact.phone) actions = `<a class="btn btn-primary hide-sm" href="tel:${esc(doc.contact.phone.replace(/[^+0-9]/g, ""))}">Call ${esc(doc.contact.phone)}</a>`;
   }
   const menuBtn = `<button class="menu-btn" type="button" data-menu-btn aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>`;
-  const topbar = style === "split" && (doc.contact.phone || doc.contact.email || doc.contact.city)
+  const topbar = !ctx.cardOnly && style === "split" && (doc.contact.phone || doc.contact.email || doc.contact.city)
     ? `<div class="topbar"><div class="wrap"><span>${esc([doc.contact.city, doc.contact.country].filter(Boolean).join(", "))}</span><span>${doc.contact.phone ? `<a href="tel:${esc(doc.contact.phone.replace(/[^+0-9]/g, ""))}">${esc(doc.contact.phone)}</a>` : ""}${doc.contact.phone && doc.contact.email ? " · " : ""}${doc.contact.email ? `<a href="mailto:${esc(doc.contact.email)}">${esc(doc.contact.email)}</a>` : ""}</span></div></div>`
     : "";
   const sidebarExtra = style === "sidebar" ? `<div class="hide-sm" style="margin-top:auto;font-size:.88rem" >${socials(s)}</div>` : "";
@@ -144,7 +146,8 @@ export function renderSite(doc: SiteDoc, tpl: TemplateDef, ctx: RenderCtx, path:
   const t = doc.theme;
   // Only ship the CSS for personal heroes this site actually uses.
   const used = new Set(doc.pages.flatMap((p) => p.sections.map((x) => x.variant || tpl.variants[x.kind as keyof typeof tpl.variants] || "")));
-  const has3d = [...used].some(isSceneHero);
+  // The 3D engine (and its CSS) ships only when this route actually renders a visible 3D hero.
+  const has3d = [...used].some(isSceneHero) && /<section [^>]*class="hero [^"]*\bh3d\b/.test(main);
   const extraCss = [...used].map((v) => PERSONAL_HERO_CSS[v] ?? BUSINESS_HERO_CSS[v] ?? PREMIUM_HERO_CSS[v] ?? "").join("") + (used.has("fame") ? FAME_CSS : "") + (has3d ? SCENE_HERO_CSS : "");
   const fonts = googleFontsHref([t.fontHeading, t.fontBody]);
   const noindex = ctx.mode !== "published";
@@ -185,9 +188,9 @@ ${description ? `<meta property="og:description" content="${esc(description)}">`
 </head>
 <body class="${bodyCls}">
 <a class="skip" href="#main">Skip to content</a>
-${notices}
-<div class="layout">${header(s, current)}<div><main id="main">${main}</main>${footer(s)}</div></div>
-${waFloat}${ribbon}
+${ctx.cardOnly ? "" : notices}
+<div class="layout">${header(s, current)}<div><main id="main">${main}</main>${ctx.cardOnly ? "" : footer(s)}</div></div>
+${ctx.cardOnly ? "" : waFloat}${ribbon}
 ${ctx.staticMode ? "" : `<script type="application/json" id="is-cfg">${cfg}</script>
 <script${nonceAttr}>${SITE_RUNTIME}</script>`}${has3d && (!ctx.staticMode || ctx.sceneLive) ? `
 <script type="module"${nonceAttr} src="${ctx.mode === "export" ? esc(ctx.platformUrl.replace(/\/$/, "")) : ""}/vendor/scenes3d.js"></script>` : ""}

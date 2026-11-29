@@ -90,10 +90,12 @@ test.describe("public marketing site", () => {
     await expect(page).toHaveURL(/\/(#made)?$/);
     // The landing page shows the templates (owner, 25 Nov 2026): six Signature designs per kind of site, as pictures.
     await expect(page.getByRole("heading", { name: "Our templates" })).toBeVisible();
-    // Same cards as the gallery, business first, six at a time.
+    // Same cards as the gallery, online stores first (owner, 29 Nov 2026), six at a time.
     const home = page.locator(".templates-home");
     await expect(home.locator(".tpl-card")).toHaveCount(6);
-    await expect(home.locator(".tpl-card").first()).toContainText("Business");
+    await expect(home.getByRole("group", { name: "Filter by site type" }).getByRole("button")).toHaveText(["Online store", "Business", "Personal"]);
+    await expect(home.getByRole("button", { name: "Online store" })).toHaveAttribute("aria-pressed", "true");
+    await expect(home.locator(".tpl-card").first()).toContainText("Sphere"); // 3D shops lead the stores
     await home.getByRole("button", { name: "Personal" }).click();
     await expect(home.locator(".tpl-card").first()).toContainText("Orbit");
     await expect(home.locator(".tpl-card").nth(5)).toContainText("Poem");

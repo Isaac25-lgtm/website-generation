@@ -19,7 +19,7 @@ const KINDS = [
   { t: "ecommerce", name: "Online store", img: "/hero/store-bright-boutique.webp", alt: "A bright fashion boutique with clothing rails", desc: "A real shop with products in sizes and colours, live stock levels, a cart and a checkout. Orders arrive in your dashboard, ready to confirm and deliver.", shot: "/showcase/store-full.webp", address: "/s/demo-store/" },
 ] as const;
 
-// "Our templates" (owner, 25 Nov 2026): the template gallery cards themselves, business first,
+// "Our templates" (owner, 25 Nov 2026): the template gallery cards themselves, online stores first (was business first until 29 Nov 2026),
 // six per kind of site, with a link to the full gallery. Replaces "Made with ImprintSites".
 // Personal picks chosen by the owner (25 Nov 2026); other tabs show the best Signature templates first.
 const HOME_PICKS: Record<string, string[]> = {
@@ -169,8 +169,8 @@ export default function Home() {
 
       <section className="section templates-home" aria-labelledby="made">
         <div className="container">
-          <div className="section-head"><span className="eyebrow">Templates</span><h2 id="made">Our templates</h2><p>Complete sites, ready for your content. Business, personal and online-store designs, with the best shown first.</p></div>
-          <TemplateGallery initialType="business" showcase={6} featured={HOME_PICKS} />
+          <div className="section-head"><span className="eyebrow">Templates</span><h2 id="made">Our templates</h2><p>Complete sites, ready for your content. Online-store, business and personal designs, with the best shown first.</p></div>
+          <TemplateGallery initialType="ecommerce" showcase={6} featured={HOME_PICKS} />
         </div>
       </section>
 

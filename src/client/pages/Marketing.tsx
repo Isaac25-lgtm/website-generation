@@ -54,8 +54,8 @@ const RANK_ORDER = { signature: 0, premium: 1, standard: 2 } as const;
 const is3d = (t: { styles: string[] }) => (t.styles.includes("3d") ? 1 : 0);
 /** Cards shown before "See more": the best few first (owner rule, 24 Nov 2026). */
 const FIRST = 12;
-/** Business templates lead everywhere (owner, 25 Nov 2026), then personal, then online stores. */
-const TYPE_ORDER: Record<string, number> = { business: 0, personal: 1, ecommerce: 2 };
+/** Online stores lead everywhere, then business, then personal (owner, 29 Nov 2026; was business first). */
+const TYPE_ORDER: Record<string, number> = { ecommerce: 0, business: 1, personal: 2 };
 
 export function TemplateGallery({ embedded, onPick, type: fixedType, selected, initialType, showcase, featured }: { embedded?: boolean; onPick?: (id: string) => void; type?: string; selected?: string; initialType?: string; showcase?: number; featured?: Record<string, string[]> }) {
   const [list, setList] = useState<Tpl[]>([]);
@@ -94,7 +94,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
     <>
       {!fixedType && (
         <div className="filters" role="group" aria-label="Filter by site type">
-          {(showcase ? [["business", "Business"], ["personal", "Personal"], ["ecommerce", "Online store"]] : [["all", "All"], ["business", "Business"], ["personal", "Personal"], ["ecommerce", "Online store"]]).map(([k, l]) => <button key={k} aria-pressed={type === k} onClick={() => { setType(k); setCat("all"); setStyle("all"); }}>{l}</button>)}
+          {(showcase ? [["ecommerce", "Online store"], ["business", "Business"], ["personal", "Personal"]] : [["all", "All"], ["ecommerce", "Online store"], ["business", "Business"], ["personal", "Personal"]]).map(([k, l]) => <button key={k} aria-pressed={type === k} onClick={() => { setType(k); setCat("all"); setStyle("all"); }}>{l}</button>)}
         </div>
       )}
       {store && !showcase && usedCats.length > 1 && (

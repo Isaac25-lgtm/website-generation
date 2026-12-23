@@ -54,8 +54,8 @@ describe("1. one renewal at a time", () => {
     later(2 * DAY); await hostingTick(x.env, URL_);
     expect(autos(x)).toHaveLength(1);
     await settle(x, autos(x)[0].id); expect(ymd(x.host().paid_through)).toBe("2027-05-22");
-    // The customer finishes the old page after all. They get the time they paid for.
-    expect(await settle(x, manual)).toBe("paid"); expect(ymd(x.host().paid_through)).toBe("2027-06-22");
+    // The customer finishes the old page after all. It was for the same month, so a person returns it.
+    expect(await settle(x, manual)).toBe("review"); expect(ymd(x.host().paid_through)).toBe("2027-05-22");
   });
   it("an unanswered card charge is never repeated, even after three days, and a late answer still counts", async () => {
     const x = setup(FLW), w = flutterwaveWorld();
@@ -177,7 +177,7 @@ describe("5. the bank asks the customer to confirm", () => {
   it("shows and emails the way to confirm, asks once, and finishes when it is done", async () => {
     const { x, w, id } = await ready();
     expect(world.mails.at(-1)!.subject).toMatch(/confirm/i);
-    expect((await x.req(`/s/projects/${PID}`)).json.hosting.confirm).toEqual({ order: id, url: `https://bank.flw.test/3ds/${id}` });
+    expect((await x.req(`/s/projects/${PID}`)).json.hosting.confirm).toEqual({ order: id, url: `https://bank.flw.test/3ds/${id}`, otherWayFrom: iso("2027-04-25") });
     for (let i = 0; i < 2; i++) { later(DAY); await reconcileOrders(x.env); await hostingTick(x.env, URL_); }
     expect(w.charges).toHaveLength(1);
     w.pay(id); expect((await x.req(`/s/orders/${id}/check`, {})).json.status).toBe("paid");
@@ -191,9 +191,14 @@ describe("5. the bank asks the customer to confirm", () => {
     expect(world.mails.some((m) => m.subject.startsWith("Renew"))).toBe(true);
     expect((await checkout(x)).checkoutUrl).toMatch(/^https:\/\/checkout/);
   });
-  it("they can pay another way straight away", async () => {
-    const { x } = await ready(); const r = await checkout(x);
-    expect(r.checkoutUrl).toMatch(/^https:\/\/checkout/);
+  it("until the bank is done with it they are sent back to confirm; then they can pay another way", async () => {
+    const { x, w, id } = await ready();
+    for (let i = 0; i < 3; i++) { const r = await checkout(x); expect(r).toMatchObject({ code: "confirm_first", confirmUrl: `https://bank.flw.test/3ds/${id}` }); expect(r.error).toContain("25 April 2027"); later(DAY - 1); }
+    expect(x.orders()).toHaveLength(2); expect(x.host().state).not.toBe("paused");
+    later(3); expect((await checkout(x)).checkoutUrl).toMatch(/^https:\/\/checkout/); expect(w.charges).toHaveLength(1);
+  });
+  it("if the bank says no, they can pay another way at once", async () => {
+    const { x, w, id } = await ready(); w.tx[id].status = "failed"; expect((await checkout(x)).checkoutUrl).toMatch(/^https:\/\/checkout/);
   });
 });
 

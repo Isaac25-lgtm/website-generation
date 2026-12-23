@@ -193,7 +193,9 @@ export async function startPayment(env: AppEnv, o: NewOrder, again = false): Pro
     if (r === "paid") return { id: prev.id, redirectUrl: null, paid: true };
     if (r !== "failed" && (r === "review" || prev.status === "review")) throw new HttpError(409, "We're checking an earlier payment for this and will email you. Please don't pay again.", "in_review");
     if (r !== "pending" && r !== "none") continue;
-    // The bank may be about to answer. A charge waiting for the customer to confirm takes nothing unless they do.
+    // The bank may still say yes to a card charge, even one the customer hasn't confirmed yet. Until that can no longer be
+    // done, they are sent back to it: a second page beside it could take the money twice.
+    if (prev.auto && prev.action_url && (r === "none" || now() - prev.created_at < CONFIRM_MS)) throw new HttpError(409, `Your bank is waiting for you to confirm this payment. Please use "Confirm payment". If that doesn't work, you can pay another way after ${dayOf(prev.created_at + CONFIRM_MS)}.`, "confirm_first", { confirmUrl: prev.action_url });
     if (prev.auto && !prev.action_url) throw new HttpError(409, "Your saved card is being charged right now, so there's nothing to pay. Please check again in a few minutes.", "card_in_progress");
     if (!prev.auto && prev.redirect_url && prev.status === "redirected" && prev.months === o.months && prev.charge_currency === o.currency && prev.charge_minor === minor && !!prev.save_card === !!o.saveCard && prev.covered_until === (o.coveredUntil ?? null) && now() - prev.created_at < 20 * 3600_000) return { id: prev.id, redirectUrl: prev.redirect_url };
     await closeOrder(env, prev.id, "expired");
@@ -204,6 +206,9 @@ export async function startPayment(env: AppEnv, o: NewOrder, again = false): Pro
   return r;
 }
 
+/** How long the customer has to confirm a card charge at their bank. After this it is let go, and they can pay another way. */
+export const CONFIRM_MS = 3 * DAY;
+export const dayOf = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 /** The payment company answers within 15 seconds or not at all; an order still "created" after this was abandoned by a crash. */
 const OPENING_MS = 60_000;
 
@@ -264,6 +269,13 @@ const statusOf = async (env: AppEnv, id: string) => (await env.DB.prepare("SELEC
 /** SQL: nobody is disputing this payment. The order is bound. */
 const UNDISPUTED = "NOT EXISTS (SELECT 1 FROM service_disputes WHERE order_id = ? AND resolved_at IS NULL)";
 
+/**
+ * SQL: this order and one that has already been counted were for the same renewal, and were open at the same time. Only
+ * one can have been meant. Months bought after an earlier payment had gone through were meant, and always count.
+ */
+const PAID_TWICE = `EXISTS (SELECT 1 FROM service_orders me JOIN service_orders x ON x.project_id = me.project_id AND x.kind = 'hosting' AND x.mode = me.mode AND x.id != me.id
+  AND x.covered_until = me.covered_until AND x.status = 'paid' AND x.applied_at >= me.created_at WHERE me.id = ?)`;
+
 async function applyHosting(env: AppEnv, o: ServiceOrder, c: PaymentCheck): Promise<void> {
   // The customer agreed to automatic charges when starting this payment. It counts now that they have paid, on
   // this card and this site only, unless they switched renewal off in the meantime.
@@ -271,7 +283,7 @@ async function applyHosting(env: AppEnv, o: ServiceOrder, c: PaymentCheck): Prom
   const r = await changeHosting(env, o.project_id, {
     add: { orderId: o.id, months: o.months, mode: paymentsMode(env) },
     ...(token ? { set: { sql: `auto_renew = CASE WHEN COALESCE(auto_off_at, 0) < ? AND ${UNDISPUTED} THEN 1 ELSE auto_renew END`, args: [o.created_at, o.id] } } : {}),
-    onlyIf: { sql: "EXISTS (SELECT 1 FROM service_orders WHERE id = ? AND applied_at IS NULL)", args: [o.id] },
+    onlyIf: { sql: `EXISTS (SELECT 1 FROM service_orders WHERE id = ? AND applied_at IS NULL) AND NOT ${PAID_TWICE}`, args: [o.id, o.id] },
     with: (won, t, p) => {
       const agreed = `${won.sql} AND EXISTS (SELECT 1 FROM site_hosting WHERE project_id = ? AND COALESCE(auto_off_at, 0) < ?) AND ${UNDISPUTED}`, args = [...won.args, o.project_id, o.created_at, o.id];
       return [
@@ -284,9 +296,17 @@ async function applyHosting(env: AppEnv, o: ServiceOrder, c: PaymentCheck): Prom
         ] : []),
       ];
     },
-    done: async () => !!(await env.DB.prepare("SELECT 1 FROM service_orders WHERE id = ? AND applied_at IS NOT NULL").bind(o.id).first()),
+    done: async () => !!(await env.DB.prepare(`SELECT 1 FROM service_orders WHERE id = ? AND (applied_at IS NOT NULL OR ${PAID_TWICE})`).bind(o.id, o.id).first()),
   });
-  if (r) await audit(env, o.user_id, "services.paid", "project", o.project_id, { order: o.id, kind: "hosting", until: r.until });
+  if (r) return audit(env, o.user_id, "services.paid", "project", o.project_id, { order: o.id, kind: "hosting", until: r.until });
+  // The money is recorded, but it adds no time and changes nothing else: a person returns it.
+  const t = now(), twice = await env.DB.prepare(`UPDATE service_orders SET status = 'review', review_reason = ?, claim_key = NULL, applied_at = ?, provider_payment_id = ?, updated_at = ? WHERE id = ? AND applied_at IS NULL AND ${PAID_TWICE}`)
+    .bind("A second payment for a renewal that was already paid. It added no time. Refund it, or ask the customer whether they want the extra months.", t, c.paymentId, t, o.id, o.id).run();
+  if (twice.meta.changes) {
+    await audit(env, o.user_id, "services.paid_twice", "project", o.project_id, { order: o.id });
+    const u = await env.DB.prepare("SELECT u.email, p.name FROM users u, projects p WHERE u.id = ? AND p.id = ?").bind(o.user_id, o.project_id).first<{ email: string; name: string }>();
+    if (u) await notifyOnce(env, `twice:${o.id}`, { to: u.email, subject: `We received a second payment for "${u.name}"`, text: `We received ${received(o)} for a renewal that was already paid. It hasn't been used. We're looking into it and will contact you, so there's nothing you need to do.\n\nReference: ${o.id}\n` });
+  } else if (!(await env.DB.prepare("SELECT 1 FROM service_orders WHERE id = ? AND applied_at IS NOT NULL").bind(o.id).first())) throw new Error("The other payment for this renewal has just changed; will retry");
 }
 
 /** What the customer agreed to have charged, kept with the consent. */
@@ -298,7 +318,7 @@ async function refunded(env: AppEnv, o: ServiceOrder): Promise<"refunded"> {
   if (o.status === "refunded") return "refunded";
   const mark = (t: number, guard: string, args: unknown[]) => env.DB.prepare(`UPDATE service_orders SET status = 'refunded', claim_key = NULL, review_reason = NULL, provider_payment_id = COALESCE(provider_payment_id, ?), applied_at = COALESCE(applied_at, ?), updated_at = ? WHERE id = ? AND status != 'refunded' AND ${guard}`).bind(o.provider_payment_id, t, t, o.id, ...args);
   let changed = true;
-  if (o.kind === "hosting" && o.applied_at) {
+  if (o.kind === "hosting" && o.applied_at && o.status !== "review") {
     changed = !!(await changeHosting(env, o.project_id, {
       reverse: o.id,
       set: { sql: "auto_renew = 0, auto_off_at = ?", args: [now()] },
@@ -307,7 +327,7 @@ async function refunded(env: AppEnv, o: ServiceOrder): Promise<"refunded"> {
       done: async () => !!(await env.DB.prepare("SELECT 1 FROM service_orders WHERE id = ? AND status = 'refunded'").bind(o.id).first()),
     }));
   } else {
-    // An order that was waiting for a person bought no domain, so there is nothing to take back.
+    // An order that was waiting for a person bought nothing, so there is nothing to take back.
     const t = now(), r = await env.DB.batch([mark(t, "applied_at IS ? AND status = ?", [o.applied_at, o.status]), ...(o.kind !== "hosting" && o.applied_at && o.status !== "review" ? [domainRefunded(env, o.domain_id!, t, o.id)] : [])]);
     changed = !!r[0].meta.changes;
     // Something else happened to this order since we read it, such as its payment being applied. Look again before taking anything back.
@@ -449,7 +469,7 @@ export async function reconcileOrders(env: AppEnv, limit = 25): Promise<void> {
       if (o.status === "created") await closeOrder(env, o.id, "failed"); // we stopped before asking for any money
       else {
         const r = await settleOrder(env, o.id);
-        if (o.status === "redirected" && ((r === "none" && age > DAY) || (r === "pending" && age > 3 * DAY))) {
+        if (o.status === "redirected" && ((r === "none" && age > DAY) || (r === "pending" && age > CONFIRM_MS))) {
           // We asked for this card to be charged. Until the payment company says it failed, it may still go through, even if they
           // know nothing of it yet. So it keeps its claim and is never repeated: a person finds out, and closes it if nothing was taken.
           const why = r === "none" ? "We asked for the card to be charged, but the payment company has no record of it. If their dashboard shows nothing was taken, close this and it will be tried again." : "The card was charged but the payment company never said how it ended. Check their dashboard.";

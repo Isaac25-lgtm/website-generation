@@ -4,7 +4,7 @@ import { addMonths, DAY, DOMAIN_GRACE_DAYS } from "../../shared/hosting";
 import { audit } from "./auth";
 import { newId } from "./crypto";
 import { paymentsMode } from "./dodo";
-import { notifyOnce } from "./notices";
+import { notifyOnce, notifyWhileTrue } from "./notices";
 import { eachPage } from "./pages";
 import { cf, registrar, type Contact } from "./registrar";
 import { sandboxOn } from "./services";
@@ -283,6 +283,6 @@ export async function renewalNotices(env: AppEnv, siteUrl: string, limit = 100):
     const left = (d.expires_at! - t) / DAY, step = [1, 7, 14, 30, 45].find((n) => left <= n);
     if (!step || !d.renewal_cents) return;
     const when = new Date(d.expires_at!).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    await notifyOnce(env, `domain:${d.id}:${d.expires_at}:${step}`, { to: d.email, subject: `Renew ${d.hostname} by ${when}`, text: `Your address ${d.hostname} is paid until ${when}. If it isn't renewed, your website and any email on it will stop working, and someone else could take the name.\n\nRenew for $${(d.renewal_cents / 100).toFixed(2)} for one more year:\n${siteUrl}/projects/${d.project_id}/publish\n` });
+    await notifyWhileTrue(env, `domain:${d.id}:${d.expires_at}:${step}`, { to: d.email, subject: `Renew ${d.hostname} by ${when}`, text: `Your address ${d.hostname} is paid until ${when}. If it isn't renewed, your website and any email on it will stop working, and someone else could take the name.\n\nRenew for $${(d.renewal_cents / 100).toFixed(2)} for one more year:\n${siteUrl}/projects/${d.project_id}/publish\n` });
   });
 }

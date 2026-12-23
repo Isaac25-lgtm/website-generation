@@ -127,7 +127,7 @@ describe("3. one payment page at a time", () => {
 describe("4. a refund never blocks the next renewal", () => {
   it("by hand", async () => {
     const x = setup(), a = await checkout(x); await settle(x, a.order); later(1000);
-    await settle(x, (await checkout(x)).order); await settle(x, a.order, "refunded"); expect(ymd(x.host().paid_through)).toBe("2027-04-22");
+    await settle(x, (await checkout(x)).order); await settle(x, a.order, "refunded"); expect(ymd(x.host().paid_through)).toBe("2027-04-22"); later(1000);
     const again = await checkout(x); expect(again.checkoutUrl).toBeTruthy(); expect(await settle(x, again.order)).toBe("paid"); expect(ymd(x.host().paid_through)).toBe("2027-05-22");
   });
   it("on the saved card, for a period that was charged before", async () => {

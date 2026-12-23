@@ -66,6 +66,18 @@ test.describe("subscription and own address", () => {
     expect(new Set(said.map((x) => x.status))).toEqual(new Set(["paid"]));
     expect((await until()) - was).toBeLessThan(32 * 86400_000); expect(await until()).toBeGreaterThan(was + 27 * 86400_000);
 
+    // The bank wants a card renewal confirmed: that is offered, and no second way to pay beside it.
+    sql(`INSERT INTO service_orders (id, kind, project_id, user_id, months, amount_cents, charge_currency, charge_minor, provider, mode, auto, status, action_url, created_at, updated_at) SELECT 'svc_e2e${run}', 'hosting', id, owner_id, 1, 400, 'USD', 400, 'sandbox', 'test', 1, 'redirected', 'https://bank.example/confirm', ${Date.now()}, ${Date.now()} FROM projects WHERE id = '${id}'`);
+    await page.reload();
+    await expect(page.getByRole("link", { name: "Confirm payment" })).toHaveAttribute("href", "https://bank.example/confirm");
+    await expect(page.getByText(/you can pay another way here after/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Pay $12" })).toHaveCount(0);
+    await page.screenshot({ path: `${SHOTS}/62-confirm-payment-mobile.png`, fullPage: true });
+    const second = await page.request.post(`${api}/hosting/pay`, { headers: H, data: { months: 1, currency: "USD", expectedCents: 400 } });
+    expect(second.status()).toBe(409); expect((await second.json()).code).toBe("confirm_first");
+    sql(`DELETE FROM service_orders WHERE id = 'svc_e2e${run}'`);
+    await page.reload(); await expect(page.getByRole("button", { name: "Pay $12" })).toBeVisible();
+
     // An address they already own: one record, or our team does it.
     await page.getByRole("button", { name: "I already have one" }).click();
     await page.getByLabel("The address you own").fill(`https://mybakery-${run}.co.ug/`);

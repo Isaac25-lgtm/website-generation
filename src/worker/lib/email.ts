@@ -15,6 +15,8 @@ export async function sendEmail(env: AppEnv, msg: { to: string; subject: string;
       body: JSON.stringify({ from: env.EMAIL_FROM, to: [msg.to], subject: msg.subject.slice(0, 200), text: msg.text.slice(0, 20000) }),
       signal: AbortSignal.timeout(8000),
     });
+    // The same key with other words: they sent the first version, and only their answer to it was lost.
+    if (r.status === 409 && onceKey && /invalid_idempotent_request/.test(await r.text())) return { sent: true };
     return r.ok ? { sent: true } : { sent: false, reason: `provider_${r.status}` };
   } catch {
     return { sent: false, reason: "network" };

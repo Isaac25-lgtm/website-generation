@@ -65,7 +65,7 @@ export function SubscriptionCard({ id, data, reload }: { id: string; data: any; 
   const [busy, setBusy] = useState(false);
   const h = data?.hosting;
   if (!h?.active) return null;
-  const run = async (fn: () => Promise<void>) => { setBusy(true); try { await fn(); } catch (e) { toast((e as Error).message, "err"); if ((e as { code?: string }).code === "price_changed") reload(); } setBusy(false); };
+  const run = async (fn: () => Promise<void>) => { setBusy(true); try { await fn(); } catch (e) { toast((e as Error).message, "err"); if ((e as { code?: string }).code === "price_changed" || (e as { code?: string }).code === "confirm_first") reload(); } setBusy(false); };
   const pay = (currency: string) => run(async () => { const r = await api(`/api/services/projects/${id}/hosting/pay`, { body: { months, ...amounts(h.monthlyCents * months, h.ugxPerUsd, currency), autoRenew: auto && months === 1 && currency === "USD" } }); go(r, () => { toast(EARLIER); reload(); }); });
   const badge = h.phase === "paused" ? ["Paused", ""] : h.phase === "grace" ? ["Renew soon", "amber"] : ["Active", "green"];
   return (
@@ -76,9 +76,9 @@ export function SubscriptionCard({ id, data, reload }: { id: string; data: any; 
           {h.phase === "paused" ? <div className="alert warn small">Your site is hidden from visitors because the subscription ended on {fmtDate(h.coveredUntil)}. Everything is saved. Renew to bring it back straight away.</div>
             : h.phase === "grace" ? <div className="alert warn small">Your subscription ended on {fmtDate(h.coveredUntil)}. Renew before {fmtDate(h.pausesAt)} to keep your site online.</div>
               : <p className="small" style={{ margin: 0 }}>{h.phase === "included" ? "Included with your site" : "Covered"} until <b>{fmtDate(h.coveredUntil)}</b>. {h.autoRenew && !h.askAgain ? `Then ${usd(h.monthlyCents)} a month on your card.` : "We won't charge you automatically."}</p>}
-          {h.confirm && <div className="alert warn small stack-sm"><span>Your bank wants you to confirm this month's payment. Nothing has been taken yet.</span><a className="btn btn-sm btn-primary" style={{ justifySelf: "start" }} href={h.confirm.url}>Confirm payment</a></div>}
+          {h.confirm && <div className="alert warn small stack-sm"><span>Your bank wants you to confirm this month's payment. Nothing has been taken yet. If you can't confirm it, you can pay another way here after {fmtDate(h.confirm.otherWayFrom)}.</span><a className="btn btn-sm btn-primary" style={{ justifySelf: "start" }} href={h.confirm.url}>Confirm payment</a></div>}
           {h.askAgain && <div className="alert warn small stack-sm"><span>The subscription is now {usd(h.monthlyCents)} a month. You agreed to {usd(h.card.agreedCents ?? 0)}, so we won't charge your card until you agree to the new price.</span><button className="btn btn-sm btn-primary" style={{ justifySelf: "start" }} disabled={busy} onClick={() => run(async () => { await api(`/api/services/projects/${id}/hosting/auto-renew`, { body: { on: true, expectedCents: h.monthlyCents } }); toast("Thank you. Your card renews at the new price."); reload(); })}>Agree to {usd(h.monthlyCents)} a month</button></div>}
-          {h.canPay && (
+          {h.canPay && !h.confirm && (
             <>
               <div className="seg" role="group" aria-label="How long to renew for" style={{ justifySelf: "start" }}>{h.terms.map((m: number) => <button key={m} type="button" aria-pressed={months === m} onClick={() => setMonths(m)}>{m === 12 ? "1 year" : `${m} month${m === 1 ? "" : "s"}`} · {usd(h.monthlyCents * m)}</button>)}</div>
               {months === 1 && h.savedCards && !h.autoRenew && <label className="check small"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Renew automatically every month on this card ({usd(h.monthlyCents)} a month). I can switch this off at any time.</label>}

@@ -8,7 +8,7 @@ import { newId, timingSafeEqual } from "../lib/crypto";
 import { paymentsMode } from "../lib/dodo";
 import { advanceOwned, recheckDomain, connectAvailable, connectDomain, domainTick, getDomain, HOSTNAME, isBareName, removeDomain, startPurchase, type DomainRow } from "../lib/domains";
 import { monthlyPrice } from "../lib/hosting";
-import { agreedTo, applyOrder, cardToken, chargeAmount, hostingActiveFrom, hostingClaim, hostingRecord, priceChanged, recordDispute, recordRefund, settings, startPayment, stopAutoRenew, type Started } from "../lib/orders";
+import { CONFIRM_MS, agreedTo, applyOrder, cardToken, chargeAmount, hostingActiveFrom, hostingClaim, hostingRecord, priceChanged, recordDispute, recordRefund, settings, startPayment, stopAutoRenew, type Started } from "../lib/orders";
 import { registrar } from "../lib/registrar";
 import { providerById, sandboxOn, serviceProvider, setSandbox } from "../lib/services";
 import { ownedProject } from "../lib/site";
@@ -34,7 +34,7 @@ async function hostingView(c: Ctx, projectId: string, type: "personal" | "busine
   const provider = serviceProvider(c.env);
   const [card, confirm] = provider ? await Promise.all([
     c.env.DB.prepare("SELECT last4, expiry, agreed_cents AS agreedCents FROM project_cards WHERE project_id = ? AND provider = ? AND mode = ?").bind(projectId, provider.id, paymentsMode(c.env)).first<{ last4: string | null; expiry: string | null; agreedCents: number | null }>(),
-    c.env.DB.prepare("SELECT id, action_url FROM service_orders WHERE project_id = ? AND mode = ? AND status = 'redirected' AND applied_at IS NULL AND action_url IS NOT NULL ORDER BY created_at DESC LIMIT 1").bind(projectId, paymentsMode(c.env)).first<{ id: string; action_url: string }>(),
+    c.env.DB.prepare("SELECT id, action_url, created_at FROM service_orders WHERE project_id = ? AND mode = ? AND status = 'redirected' AND applied_at IS NULL AND action_url IS NOT NULL ORDER BY created_at DESC LIMIT 1").bind(projectId, paymentsMode(c.env)).first<{ id: string; action_url: string; created_at: number }>(),
   ]) : [null, null];
   return {
     active: !!activeFrom, monthlyCents: price, terms: TERMS, canPay: !!activeFrom && !!provider && !!h,
@@ -42,7 +42,7 @@ async function hostingView(c: Ctx, projectId: string, type: "personal" | "busine
     // Agreed to a lower price than today's: nothing is charged until they agree to the new one.
     askAgain: !!h?.auto_renew && !!card && price > (card.agreedCents ?? 0),
     // The customer's bank wants them to approve a renewal.
-    confirm: confirm ? { order: confirm.id, url: confirm.action_url } : null,
+    confirm: confirm ? { order: confirm.id, url: confirm.action_url, otherWayFrom: confirm.created_at + CONFIRM_MS } : null,
     ...(h ? { startedAt: h.started_at, autoRenew: !!h.auto_renew && !!card, ...coverage(h, now(), activeFrom) } : {}),
   };
 }

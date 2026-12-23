@@ -68,6 +68,7 @@ One statement reserves a suggestion. Failures and no-change results aren't count
 - Domain renewals finish by hand in Admin → Services.
 - Mobile money can't renew automatically; those customers pay from a reminder.
 - Purchased names can't be transferred out from the interface; customers contact support.
+- The builder's own pages send no anti-framing header (true before this range too).
 - Hosting reminders handle at most 200 sites per 15-minute run, nearest end date first.
 
 ## Switches and production defaults

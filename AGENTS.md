@@ -1,6 +1,8 @@
 # AGENTS.md: handoff for coding agents (Codex and others)
 
-**Latest, 29 November 2026: audit fixes.** Codex's [3231a9e audit](docs/integrity-review-3231a9e.md) and [Claude's fixes for every finding](docs/claude-fixes-integrity-review-3231a9e.md) (deployed `f6707d81`). Paid launch stays on hold. Owner actions: apply migrations 0009 and 0010 remotely, set the Dodo business product to $25, rotate the DeepSeek key.
+**Latest, 23 December 2026 (audit requested).** Start with the [Codex audit handoff for 96ccfe8..HEAD](docs/codex-audit-billing-domains.md): payment recovery, the AI limit, the subscription and customers' own domains. The last two are deployed but switched off. Migrations up to 0012 are applied in production. Where the older sections below disagree (monthly billing, custom domains, test counts), the handoff is right.
+
+**29 November 2026: audit fixes.** Codex's [3231a9e audit](docs/integrity-review-3231a9e.md) and [Claude's fixes for every finding](docs/claude-fixes-integrity-review-3231a9e.md) (deployed `f6707d81`). Paid launch stays on hold. Owner actions: set the Dodo business product to $25, rotate the DeepSeek key.
 
 **Earlier, 29 November 2026 (audit requested).** Start with the [Codex audit handoff for f1c21dc..3231a9e](docs/codex-audit-3d-f1c21dc-3231a9e.md). It covers 3D templates (26), live 3D gallery cards, the $25 business price and the independent ImprintSites AI branding. It lists the audit focus, known gaps (migration 0009 is still pending in production) and test evidence.
 

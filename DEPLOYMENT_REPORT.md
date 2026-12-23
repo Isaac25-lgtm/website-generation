@@ -306,4 +306,16 @@ Screenshots are in `tests/e2e/screenshots/prod/`. The test support ticket was de
   - shops can filter by 3D
   - exact quote matching for payments, and a provider price check before checkout
 - Checks: unit 2,642, integration 66, Playwright 23 (one full run), smoke 39/39 with cleanup.
-- Migrations 0009 and 0010 are applied locally, not yet in production (owner action).
+- Migrations 0009 and 0010 were applied in production by the owner the same day.
+
+## 23 December 2026: payment recovery, AI limit, subscription and domains (version b5b12761)
+
+Commits `a0ca027` and `3a03c53`. The audit handoff is `docs/codex-audit-billing-domains.md`.
+
+- **On now:** missed-payment recovery every 15 minutes, a fairer AI suggestion limit with a daily service cap, better template matching, and complete exports (photos, 3D scene, shop policy pages).
+- **Deployed but off:** the subscription with hosting included, and customers' own domains. Checked live: hosting `announced`, domains `connect: false, buy: false`, the pretend payment page answers 404, and the Flutterwave webhook answers 503.
+- **Database:** backed up first with `npm run backup` (49 tables, restored, row counts equal). Migrations 0011 and 0012 were rehearsed on that copy, then applied in production.
+- **Checks on this build:**
+  - unit 2,697; integration 68 (3 skipped); Python contracts 337
+  - Playwright: 23 of 24 passed in the full run, 1 skipped. The other (personal wizard) failed on one `ERR_CONNECTION_RESET` while other jobs were running, and passed when rerun alone. The skipped tests need a hosted Python database.
+  - smoke 39/39 on the live site, with its records removed

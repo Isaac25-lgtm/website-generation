@@ -374,14 +374,14 @@ function contact(s: SCtx, sec: Extract<Section, { kind: "contact" }>, alt: boole
   const mapQ = s.doc.contact.mapQuery || [s.doc.contact.address, s.doc.contact.city, s.doc.contact.country].filter(Boolean).join(", ");
   const left = `${head(d.heading, d.intro)}${contactList(s)}${socials(s)}${d.showMap ? mapEmbed(mapQ) : ""}`;
   if (!d.showForm) return wrapSec(sec, left, "", alt);
-  const fields = `<div class="row2"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" maxlength="200" autocomplete="email"></label></div><label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label><label>Message<textarea name="message" required maxlength="4000"></textarea></label>`;
+  const fields = `<div class="row2"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" maxlength="200" spellcheck="false" autocomplete="email"></label></div><label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label><label>Message<textarea name="message" required maxlength="4000"></textarea></label>`;
   return wrapSec(sec, `<div class="contact-grid"><div>${left}</div>${formShell(s, "contact", fields)}</div>`, "", alt);
 }
 
 function quote(s: SCtx, sec: Extract<Section, { kind: "quote" }>, alt: boolean): string {
   const d = sec.data;
   const opts = d.services.filter(Boolean);
-  const fields = `<div class="row2"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" maxlength="200" autocomplete="email"></label></div><div class="row2"><label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>${opts.length ? `<label>Service<select name="service"><option value="">Choose a service</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select></label>` : `<label>Service needed<input name="service" maxlength="80"></label>`}</div><div class="row2"><label>Budget (optional)<input name="budget" maxlength="60"></label><label>Timeline (optional)<input name="timeline" maxlength="60"></label></div><label>Project details<textarea name="details" required maxlength="4000"></textarea></label>`;
+  const fields = `<div class="row2"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" maxlength="200" spellcheck="false" autocomplete="email"></label></div><div class="row2"><label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>${opts.length ? `<label>Service<select name="service"><option value="">Choose a service</option>${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select></label>` : `<label>Service needed<input name="service" maxlength="80"></label>`}</div><div class="row2"><label>Budget (optional)<input name="budget" maxlength="60"></label><label>Timeline (optional)<input name="timeline" maxlength="60"></label></div><label>Project details<textarea name="details" required maxlength="4000"></textarea></label>`;
   return wrapSec(sec, `<div class="contact-grid"><div>${head(d.heading, d.intro)}${contactList(s)}</div>${formShell(s, "quote", fields)}</div>`, "", alt);
 }
 

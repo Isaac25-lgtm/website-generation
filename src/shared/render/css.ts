@@ -28,6 +28,7 @@ h1,h2,h3,h4{font-family:var(--font-h);line-height:1.08;margin:0 0 .6em;font-weig
 h1{font-size:var(--h1)}h2{font-size:var(--h2)}h3{font-size:1.25rem;line-height:1.25}
 p{margin:0 0 1em;text-wrap:pretty}
 .muted{color:var(--muted)}
+a,button,input,select,textarea,summary{touch-action:manipulation}
 .wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
 .skip{position:absolute;left:-9999px;top:0;z-index:999;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem}
 .skip:focus{left:1rem;top:1rem}
@@ -105,7 +106,7 @@ body.cs-glass .card{background:color-mix(in srgb,var(--surface) 62%,transparent)
 .sec.alt .card{background:var(--bg)}
 .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 0;padding:0;list-style:none}
 .tag{font-size:.8rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:99px;line-height:1.2}
-.price{font-weight:700}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
 .compare{text-decoration:line-through;color:var(--muted);font-weight:400;margin-left:.4rem}
 /* hero */
 .hero{padding-block:clamp(3.5rem,8vw,7.5rem);position:relative;overflow:hidden}

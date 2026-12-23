@@ -272,3 +272,28 @@ test("a website you love can be typed the way people say it, without https", asy
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/prj_\w+\/setup/);
 });
+
+test("wording is polished the way the customer describes it, and shown before and after", async ({ page }) => {
+  await join(page, "polish", "/dashboard/new?type=business");
+  await page.getByLabel("Business name").fill("Nile Repairs");
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByLabel(/Short description/).fill("We repair phones and laptops in Kampala. Bring your device to our shop on Kampala Road and we tell you the price before we start.");
+  await page.getByRole("button", { name: /Review & generate/ }).click();
+  // The same box is offered while setting up, once AI wording is chosen.
+  await page.getByLabel(/Polish my wording with AI/).check();
+  await expect(page.getByLabel("How should it read? (optional)")).toBeVisible();
+  await page.getByLabel(/Polish my wording with AI/).uncheck();
+  await page.getByLabel(/I confirm that I own/).check();
+  await page.getByRole("button", { name: /Generate my website/ }).click();
+  await expect(page).toHaveURL(/\/editor$/, { timeout: 30_000 });
+  await page.getByLabel("Describe how the wording should read (optional)").fill("Friendlier and shorter, and say we open on Sundays");
+  await page.getByRole("button", { name: "Polish wording" }).click();
+  const compare = page.getByRole("region", { name: "Compare the suggestion with your site" });
+  await expect(compare).toBeVisible({ timeout: 40_000 });
+  await expect(page.frameLocator('iframe[title="Site preview"]').locator("main")).toContainText(/Sunday/, { timeout: 15_000 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${SHOTS}/59-polish-wording.png` });
+  await compare.getByRole("button", { name: "Keep this" }).click();
+  await expect(compare).toHaveCount(0);
+});

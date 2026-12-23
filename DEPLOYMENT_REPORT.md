@@ -328,3 +328,16 @@ Commits `f99a32b` to `da3faa5`. Details: `docs/claude-fixes-integrity-review-783
 - **Deployed but off:** the subscription and customers' own domains. Payments are in test mode with no provider configured.
 - **Database:** backed up first. Migrations 0013 and 0014 applied (both only add).
 - **Checks:** Playwright 29 passed, 1 skipped; integration 68 (3 skipped); smoke 39/39, records removed. The audit's tests were run on the old code first: 43 of 60 failed there, and all pass now.
+
+## 23 December 2026: finished-looking sites, example layouts, described wording (versions 9b8bbeec and 15cd4515)
+
+Commits `7e0ee54` and `e323030`, then the one that adds this section. No new migrations.
+
+- **New sites look finished:** free starter photos by trade when the customer has none, and labelled example products in the private preview of an empty shop. Templates themselves are unchanged.
+- **Example websites:** their layout is followed as well as their colours and fonts, never their text, photos, logo or code. Addresses typed without https are accepted.
+- **Design requests** such as "warmer colours and softer corners" now apply. Warm pages are cream, not yellow.
+- **Polish wording** takes the customer's own description, in the editor and in set-up. Facts they state may be used; style words never become claims.
+- **Small usability details** (15cd4515): prices line up, taps respond without a delay, no spell-check marks on email boxes.
+- **Checks on 15cd4515:** unit 3,233; smoke 40/40 (now includes reading an example's layout in Cloudflare's browser), records removed.
+- **Checks on 9b8bbeec:** browser suite against the live site, 29 passed and 1 skipped (it changes a local database). Three journeys weren't in that run: two needed more sign-ups than the live hourly limit, and `services.spec.ts` needs the local database.
+- **Local browser suite before the wording box was added:** 31 passed, 1 skipped, 1 failed. The 3D gallery card test ran out of time with 0.7 GB of memory free, then passed 3 of 3 alone, and passed on the live site. Integration 68 passed, 3 skipped, also before the wording box.

@@ -26,8 +26,9 @@ billing.post("/projects/:id/checkout", async (c) => {
   const type = p.site_type as SiteType;
   const amount = priceFor(type); // server-side, never from the client
   // Never send a customer to pay a different price than the one we show: the provider's product must match.
+  const productId = productIdFor(c.env, type)!;
   let product;
-  try { product = await getProduct(c.env, productIdFor(c.env, type)!); } catch (e) {
+  try { product = await getProduct(c.env, productId); } catch (e) {
     console.log("product check error", (e as Error).message);
     throw new HttpError(503, "Online payment is temporarily unavailable. Your draft is saved; please try again shortly.", "payments_unavailable");
   }
@@ -37,11 +38,11 @@ billing.post("/projects/:id/checkout", async (c) => {
   }
   const sid = newId("chk");
   const t = now();
-  await c.env.DB.prepare("INSERT INTO builder_checkout_sessions (id, project_id, user_id, site_type, amount_cents, currency, provider, mode, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'USD', 'dodo', ?, 'created', ?, ?)")
-    .bind(sid, p.id, u.id, type, amount, paymentsMode(c.env), t, t).run();
+  await c.env.DB.prepare("INSERT INTO builder_checkout_sessions (id, project_id, user_id, site_type, amount_cents, currency, provider, mode, product_id, tax_inclusive, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'USD', 'dodo', ?, ?, ?, 'created', ?, ?)")
+    .bind(sid, p.id, u.id, type, amount, paymentsMode(c.env), productId, product.price?.tax_inclusive ? 1 : 0, t, t).run();
   try {
     const session = await createCheckout(c.env, {
-      productId: productIdFor(c.env, type)!, email: u.email, name: u.name,
+      productId, email: u.email, name: u.name,
       returnUrl: `${baseUrl(c)}/projects/${p.id}/publish?checkout=${sid}`,
       metadata: { checkout_id: sid, project_id: p.id, user_id: u.id, site_type: type },
     });

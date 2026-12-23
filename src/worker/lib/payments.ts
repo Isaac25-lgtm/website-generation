@@ -2,7 +2,7 @@ import type { AppEnv } from "../env";
 import { now } from "../env";
 import { audit } from "./auth";
 import { newId } from "./crypto";
-import { dodoConfigured, getCheckout, getPayment, paymentMatchesQuote, paymentsMode, productIdFor, type DodoPayment } from "./dodo";
+import { dodoConfigured, getCheckout, getPayment, paymentsMode, quoteProblem, type DodoPayment } from "./dodo";
 import { withdrawIfUnentitled } from "./site";
 
 // Builder payments. Providers deliver events late, twice, or out of order, so an event is only ever a hint:
@@ -32,8 +32,7 @@ export async function syncDodoPayment(env: AppEnv, paymentId: string): Promise<P
   const refund = refundState(pay);
   const status = refund === "full" ? "refunded" : refund === "partial" ? "partially_refunded" : STATUS[pay.status] ?? "processing";
   const paid = pay.status === "succeeded";
-  const problem = paid && !paymentMatchesQuote(pay, Number(sess.amount_cents), productIdFor(env, sess.site_type));
-  const review = problem ? `Paid ${pay.total_amount} ${pay.currency} (tax ${pay.tax ?? 0}), expected ${sess.amount_cents} USD before tax` : null;
+  const problem = paid ? quoteProblem(pay, { amountCents: Number(sess.amount_cents), productId: sess.product_id, checkoutId: sess.provider_session_id, taxInclusive: !!sess.tax_inclusive }) : null;
   const t = now();
 
   // A refunded payment never goes back to "succeeded", whatever order the reads finish in.
@@ -44,7 +43,7 @@ export async function syncDodoPayment(env: AppEnv, paymentId: string): Promise<P
                     WHEN payments.status = 'partially_refunded' AND excluded.status != 'refunded' THEN 'partially_refunded'
                     ELSE excluded.status END,
       raw_status = excluded.raw_status, review_reason = excluded.review_reason, updated_at = excluded.updated_at`)
-    .bind(newId("pay"), paymentId, mode, sess.id, sess.project_id, sess.user_id, pay.total_amount, pay.currency, status, pay.status, review, t, t).run();
+    .bind(newId("pay"), paymentId, mode, sess.id, sess.project_id, sess.user_id, pay.total_amount, pay.currency, status, pay.status, problem, t, t).run();
   const row = await env.DB.prepare("SELECT id, status FROM payments WHERE provider = 'dodo' AND provider_payment_id = ?").bind(paymentId).first<{ id: string; status: string }>();
 
   if (row!.status === "refunded") {
@@ -62,7 +61,7 @@ export async function syncDodoPayment(env: AppEnv, paymentId: string): Promise<P
     return "processed";
   }
   if (problem) {
-    await audit(env, null, "billing.amount_mismatch", "payment", paymentId, { expected: sess.amount_cents, got: pay.total_amount, tax: pay.tax ?? null, currency: pay.currency, cart: pay.product_cart ?? null });
+    await audit(env, null, "billing.amount_mismatch", "payment", paymentId, { problem, expected: sess.amount_cents, got: pay.total_amount, tax: pay.tax ?? null, currency: pay.currency, cart: pay.product_cart ?? null });
     return "ignored"; // kept for manual review, never granted
   }
   const [granted] = await env.DB.batch([

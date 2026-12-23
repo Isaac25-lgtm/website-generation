@@ -46,6 +46,26 @@ export function nextPeriod(h: HostingRow, months: number, now: number, activeFro
   return { start, end: addMonths(start, months, day) };
 }
 
+/** Shillings per dollar, or null when it isn't set or isn't believable. The admin form and the checkout both use this. */
+export function ugxRate(value: string | undefined | null): number | null {
+  const n = value?.trim() ? Number(value) : NaN;
+  return n >= 1000 && n <= 20000 ? n : null;
+}
+
+/** Subscription time given to a site by one payment, or free by an admin. */
+export interface Period { months: number; granted_at: number; active_from: number | null; ends_at: number }
+
+/**
+ * When the paid time ends, from every period that still counts, in the order they were given. Taking one away
+ * closes the gap it leaves in time bought back to back, and never touches a later stretch bought after a lapse.
+ */
+export function paidThrough(h: Omit<HostingRow, "paid_through">, periods: Period[]): number | null {
+  let end: number | null = null;
+  // A period never grows because an earlier one was refunded.
+  for (const p of periods) end = Math.max(end ?? 0, Math.min(p.ends_at, nextPeriod({ ...h, paid_through: end }, p.months, p.granted_at, p.active_from).end));
+  return end;
+}
+
 export function monthlyCents(amounts: Partial<Record<SiteType, string>>, type: SiteType, fallback: string): number {
   const v = Number(amounts[type] || fallback);
   return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : 0;

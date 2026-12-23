@@ -1,4 +1,5 @@
 import type { AppEnv } from "../env";
+import { paymentsMode } from "./dodo";
 import { sandboxOn } from "./services";
 
 // Where domain names are bought. One small interface, so a reseller can be added without changing the flow.
@@ -63,7 +64,8 @@ const sandbox: Registrar = {
 };
 
 export function registrar(env: AppEnv): Registrar | null {
-  if (env.DOMAIN_REGISTRAR === "cloudflare") return env.CF_API_TOKEN && env.CF_ACCOUNT_ID ? cloudflare : null;
+  // Names cost real money, so they are only sold for real payments.
+  if (env.DOMAIN_REGISTRAR === "cloudflare") return env.CF_API_TOKEN && env.CF_ACCOUNT_ID && paymentsMode(env) === "live" ? cloudflare : null;
   if (env.DOMAIN_REGISTRAR === "sandbox") return sandboxOn(env) ? sandbox : null;
   return null;
 }

@@ -81,19 +81,20 @@ export function productPriceMatches(product: DodoProduct, expectedCents: number)
     && !p.pay_what_you_want && !p.discount_bps && !p.purchasing_power_parity;
 }
 
+export interface Quote { amountCents: number; productId: string | null; checkoutId: string | null; taxInclusive: boolean }
+
 /**
- * A paid amount matches the stored quote when it is in USD, bought the configured product once, and its
- * pre-tax amount equals the quote (or, for tax-inclusive pricing, the total equals the quote). A higher
- * or lower price, another currency or another product never grants the site.
+ * Why a payment can't be matched to what the customer was quoted, or null when it matches: our checkout, the product
+ * it was opened for (once), US dollars, and the quoted price with or without tax, as the price was set up. Everything
+ * is compared with what was stored when the checkout opened. Whatever isn't stated is a question for a person, not a yes.
  */
-export function paymentMatchesQuote(pay: DodoPayment, quoteCents: number, productId: string | undefined): boolean {
-  if (String(pay.currency).toUpperCase() !== "USD") return false;
+export function quoteProblem(pay: DodoPayment, q: Quote): string | null {
+  const paid = `Paid ${pay.total_amount} ${pay.currency} (tax ${pay.tax ?? 0}), expected ${q.amountCents} USD ${q.taxInclusive ? "including" : "before"} tax`;
+  if (!q.productId || pay.product_cart?.length !== 1 || pay.product_cart[0].product_id !== q.productId || Number(pay.product_cart[0].quantity) !== 1) return `Not clearly the quoted product. ${paid}`;
+  if (!q.checkoutId || pay.checkout_session_id !== q.checkoutId) return `Not clearly from our checkout. ${paid}`;
+  if (String(pay.currency).toUpperCase() !== "USD") return paid;
   const total = Number(pay.total_amount), tax = Number(pay.tax ?? 0);
-  if (!Number.isFinite(total) || !Number.isFinite(tax) || tax < 0) return false;
-  if (pay.product_cart) {
-    if (!productId || pay.product_cart.length !== 1 || pay.product_cart[0].product_id !== productId || Number(pay.product_cart[0].quantity) !== 1) return false;
-  }
-  return total - tax === quoteCents || total === quoteCents;
+  return Number.isFinite(total) && Number.isFinite(tax) && tax >= 0 && (q.taxInclusive ? total : total - tax) === q.amountCents ? null : paid;
 }
 
 export async function getPayment(env: AppEnv, paymentId: string): Promise<DodoPayment> {

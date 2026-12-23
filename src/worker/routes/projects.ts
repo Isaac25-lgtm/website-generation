@@ -516,6 +516,13 @@ projects.patch("/:id/leads/:lid", async (c) => {
   return c.json({ ok: true });
 });
 
+/** The files a site refers to: every `assetId`, wherever it sits. The same characters in ordinary text don't count. */
+function assetRefs(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) for (const x of v) assetRefs(x, out);
+  else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (k === "assetId" && typeof x === "string") out.add(x); else assetRefs(x, out); }
+  return out;
+}
+
 // ───── Export (static HTML + JSON + assets as a ZIP) ─────
 projects.get("/:id/export", async (c) => {
   const u = requireUser(c);
@@ -524,11 +531,11 @@ projects.get("/:id/export", async (c) => {
   if (!doc) throw new HttpError(400, "Nothing to export yet.");
   await enforceRate(c.env, `export:${u.id}`, 10, 3600);
   const tpl = getTemplate(doc.templateId, doc.type);
-  const all = await c.env.DB.prepare("SELECT id, mime, storage, storage_key FROM site_assets WHERE project_id = ? AND deleted_at IS NULL").bind(p.id).all<{ id: string; mime: string; storage: string; storage_key: string }>();
+  const all = await c.env.DB.prepare("SELECT id, mime, storage, storage_key FROM site_assets WHERE project_id = ? AND deleted_at IS NULL AND visibility = 'public'").bind(p.id).all<{ id: string; mime: string; storage: string; storage_key: string }>();
   const store = doc.type === "ecommerce" ? await loadStore(c.env, p.id) : undefined;
-  // Only files the site itself uses. Inspiration screenshots and unused uploads stay private to the account.
-  const usedIn = JSON.stringify(doc) + JSON.stringify(store ?? {});
-  const assets = { results: all.results.filter((a) => usedIn.includes(a.id)) };
+  // Only public files a page or product names as its picture or document. Inspiration screenshots and unused uploads stay with the account.
+  const used = assetRefs([doc, store]);
+  const assets = { results: all.results.filter((a) => used.has(a.id)) };
   const extMap = Object.fromEntries(assets.results.map((a) => [a.id, extFor(a.mime)]));
   const ctx = { mode: "export" as const, basePath: "", projectId: p.id, apiBase: baseUrl(c), assetUrl: (id: string) => `/assets/${id}.${extMap[id] ?? "bin"}`, assets: await loadAssetMeta(c.env, p.id), store, platformName: c.env.APP_NAME, platformUrl: baseUrl(c), renderedAt: now() };
   const files: { name: string; data: Uint8Array }[] = [];

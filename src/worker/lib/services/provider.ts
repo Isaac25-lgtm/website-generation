@@ -9,7 +9,9 @@ export interface OrderRequest {
   reference: string; description: string; currency: string; amountMinor: number;
   email: string; name: string; returnUrl: string; siteUrl: string;
 }
-export type PaymentState = "paid" | "failed" | "pending" | "refunded";
+/** "none": the payment company has no payment under this reference. "pending": it has one, still undecided. */
+export type PaymentState = "paid" | "failed" | "pending" | "none" | "refunded";
+export interface RefundRecord { id: string; paymentId: string; amount: number; done: boolean }
 export interface PaymentCheck {
   state: PaymentState; reference: string; currency: string; amountMinor: number; paymentId: string | null;
   card?: { token: string; last4?: string; expiry?: string; email: string };
@@ -23,7 +25,11 @@ export interface ServiceProvider {
   create(env: AppEnv, o: OrderRequest): Promise<{ redirectUrl: string; providerRef: string | null }>;
   /** Read the payment back from the provider. Its answer, never a webhook body, decides what happens. */
   check(env: AppEnv, reference: string, providerRef: string | null): Promise<PaymentCheck>;
-  chargeCard?(env: AppEnv, o: OrderRequest & { token: string }): Promise<void>;
+  /** Charge a saved card. If the customer's bank wants them to confirm it, returns the page where they do. */
+  chargeCard?(env: AppEnv, o: OrderRequest & { token: string }): Promise<{ actionUrl: string | null }>;
+  /** Refunds are separate records at the payment company; the payment itself goes on saying "successful". Amounts are in whole currency units. */
+  refund?(env: AppEnv, id: string): Promise<RefundRecord | null>;
+  refundsSince?(env: AppEnv, day: string): Promise<RefundRecord[]>;
 }
 
 const DECIMALS: Record<string, number> = { UGX: 0, RWF: 0, TZS: 0 };
@@ -37,4 +43,5 @@ export async function call(url: string, init: RequestInit, what: string): Promis
   return j;
 }
 
-export const sandboxOn = (env: AppEnv) => env.SERVICE_SANDBOX === "1" && paymentsMode(env) === "test";
+/** The pretend provider: local development only, whatever else is configured. */
+export const sandboxOn = (env: AppEnv) => env.SERVICE_SANDBOX === "1" && String(env.APP_ENV) === "development" && paymentsMode(env) === "test";

@@ -58,6 +58,14 @@ test.describe("subscription and own address", () => {
     await page.getByRole("button", { name: "Pay $12" }).click();
     await expect.poll(async () => (await (await page.request.get(`/api/services/projects/${id}`)).json()).hosting.coveredUntil).toBeGreaterThan(before + 85 * 86400_000);
 
+    // One payment, reported by ten workers at the same moment on a real D1 database, adds its time once.
+    const api = `/api/services/projects/${id}`, until = async () => (await (await page.request.get(api)).json()).hosting.coveredUntil;
+    const was = await until(), order = (await (await page.request.post(`${api}/hosting/pay`, { headers: H, data: { months: 1, currency: "USD" } })).json());
+    await page.request.get(order.checkoutUrl, { maxRedirects: 0 });
+    const said = await Promise.all(Array.from({ length: 10 }, async () => (await page.request.post(`/api/services/orders/${order.order}/check`, { headers: H, data: {} })).json()));
+    expect(new Set(said.map((x) => x.status))).toEqual(new Set(["paid"]));
+    expect((await until()) - was).toBeLessThan(32 * 86400_000); expect(await until()).toBeGreaterThan(was + 27 * 86400_000);
+
     // An address they already own: one record, or our team does it.
     await page.getByRole("button", { name: "I already have one" }).click();
     await page.getByLabel("The address you own").fill(`https://mybakery-${run}.co.ug/`);

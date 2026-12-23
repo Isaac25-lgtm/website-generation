@@ -42,6 +42,9 @@ async function storeAsset(c: Ctx, projectId: string, ownerId: string, bytes: Uin
   return c.env.DB.prepare("SELECT * FROM site_assets WHERE id = ?").bind(id).first();
 }
 
+/** A picture of somebody else's website, shown to us as an example. Never public, never offered as a photo for the site. */
+const INSPIRATION = { kind: "screenshot", visibility: "private" } as const;
+
 assets.get("/projects/:id/assets", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
@@ -60,7 +63,7 @@ assets.post("/projects/:id/assets", async (c) => {
   const f = file as File;
   if (f.size > MAX_DOC_BYTES) throw new HttpError(413, "File too large.");
   const bytes = new Uint8Array(await f.arrayBuffer());
-  const row = await storeAsset(c, p.id, u.id, bytes, f.name || "upload", { alt: String(form!.get("alt") || "") });
+  const row = await storeAsset(c, p.id, u.id, bytes, f.name || "upload", { alt: String(form!.get("alt") || ""), ...(form!.get("purpose") === "inspiration" ? INSPIRATION : {}) });
   return c.json({ asset: assetJson(row) });
 });
 
@@ -172,6 +175,10 @@ assets.post("/projects/:id/inspiration/screenshot", async (c) => {
   if (!body.success) throw new HttpError(400, "Upload a screenshot first.");
   const brief = briefFromSampledColors(body.data.colors, p.site_type, body.data.notes, p.id);
   const id = newId("ins");
+  if (body.data.assetId) {
+    const r = await c.env.DB.prepare("UPDATE site_assets SET kind = ?, visibility = ? WHERE id = ? AND project_id = ? AND deleted_at IS NULL").bind(INSPIRATION.kind, INSPIRATION.visibility, body.data.assetId, p.id).run();
+    if (!r.meta.changes) throw new HttpError(400, "Upload a screenshot first.");
+  }
   await c.env.DB.prepare("INSERT INTO inspiration_references (id, project_id, user_id, method, status, brief_json, screenshot_asset_id, created_at) VALUES (?, ?, ?, 'screenshot', 'ok', ?, ?, ?)").bind(id, p.id, u.id, JSON.stringify(brief), body.data.assetId ?? null, now()).run();
   return c.json({ id, brief });
 });

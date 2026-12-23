@@ -17,7 +17,7 @@ PUBLIC_BASE_URL=http://localhost:8788
 
 # Subscription and domain payments. Leave unset to keep them off.
 # SERVICE_PROVIDER=flutterwave
-# FLUTTERWAVE_SECRET_KEY=                      # FLWSECK_TEST-...
+# FLUTTERWAVE_SECRET_KEY=                      # FLWSECK_TEST-... in test mode, FLWSECK-... in live mode; the other kind is refused
 # FLUTTERWAVE_WEBHOOK_HASH=                    # the "secret hash" you choose in Flutterwave's webhook settings
 # Customers' own domains (docs/domain-publishing.md)
 # CF_API_TOKEN=
@@ -27,6 +27,7 @@ PUBLIC_BASE_URL=http://localhost:8788
 # DOMAIN_REGISTRAR=cloudflare
 # PLATFORM_HOSTS=
 # Local testing without any provider (never in production):
+# APP_ENV=development                          # required for the pretend provider; production keeps "production"
 # SERVICE_SANDBOX=1
 # SERVICE_PROVIDER=sandbox
 # DOMAIN_REGISTRAR=sandbox

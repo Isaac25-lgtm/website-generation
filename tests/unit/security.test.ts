@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PLANS, priceFor, SITE_TYPES } from "../../src/shared/pricing";
 import { checkUrlShape, isIpLiteral } from "../../src/worker/lib/ssrf";
-import { verifyWebhook, paymentMatchesQuote, productPriceMatches } from "../../src/worker/lib/dodo";
+import { verifyWebhook, quoteProblem, productPriceMatches } from "../../src/worker/lib/dodo";
 import { readFileSync } from "node:fs";
 import { b64, hashPassword, hmac, verifyPassword } from "../../src/worker/lib/crypto";
 import { sniffMime, imageSize } from "../../src/worker/lib/storage";
@@ -134,21 +134,22 @@ describe("template accessibility", () => {
 });
 
 
+const matches = (p: any, amountCents: number, productId: string, taxInclusive = false) => quoteProblem({ checkout_session_id: "cks_1", ...p }, { amountCents, productId, checkoutId: "cks_1", taxInclusive }) === null;
 describe("audit 3231a9e: payments must match the quoted price exactly", () => {
   const pay = (total: number, tax: number | null, extra: Record<string, unknown> = {}) => ({ payment_id: "p", status: "succeeded", total_amount: total, tax, currency: "USD", product_cart: [{ product_id: "prod_biz", quantity: 1 }], ...extra });
   it("accepts $25 plus tax, and a $25 tax-inclusive total", () => {
-    expect(paymentMatchesQuote(pay(2500 + 450, 450), 2500, "prod_biz")).toBe(true);
-    expect(paymentMatchesQuote(pay(2500, 417), 2500, "prod_biz")).toBe(true);
-    expect(paymentMatchesQuote(pay(2500, null), 2500, "prod_biz")).toBe(true);
+    expect(matches(pay(2500 + 450, 450), 2500, "prod_biz")).toBe(true);
+    expect(matches(pay(2500, 417), 2500, "prod_biz", true)).toBe(true);
+    expect(matches(pay(2500, null), 2500, "prod_biz")).toBe(true);
   });
   it("rejects a stale $30 product, an old $30 quote paid at $25, another currency or product", () => {
-    expect(paymentMatchesQuote(pay(3000, 0), 2500, "prod_biz")).toBe(false);
-    expect(paymentMatchesQuote(pay(3000 + 540, 540), 2500, "prod_biz")).toBe(false);
-    expect(paymentMatchesQuote(pay(2500, 0), 3000, "prod_biz")).toBe(false);
-    expect(paymentMatchesQuote(pay(2500, 0, { currency: "EUR" }), 2500, "prod_biz")).toBe(false);
-    expect(paymentMatchesQuote(pay(2500, 0, { product_cart: [{ product_id: "prod_other", quantity: 1 }] }), 2500, "prod_biz")).toBe(false);
-    expect(paymentMatchesQuote(pay(5000, 0, { product_cart: [{ product_id: "prod_biz", quantity: 2 }] }), 2500, "prod_biz")).toBe(false);
-    expect(paymentMatchesQuote(pay(2500, -10), 2500, "prod_biz")).toBe(false);
+    expect(matches(pay(3000, 0), 2500, "prod_biz")).toBe(false);
+    expect(matches(pay(3000 + 540, 540), 2500, "prod_biz")).toBe(false);
+    expect(matches(pay(2500, 0), 3000, "prod_biz")).toBe(false);
+    expect(matches(pay(2500, 0, { currency: "EUR" }), 2500, "prod_biz")).toBe(false);
+    expect(matches(pay(2500, 0, { product_cart: [{ product_id: "prod_other", quantity: 1 }] }), 2500, "prod_biz")).toBe(false);
+    expect(matches(pay(5000, 0, { product_cart: [{ product_id: "prod_biz", quantity: 2 }] }), 2500, "prod_biz")).toBe(false);
+    expect(matches(pay(2500, -10), 2500, "prod_biz")).toBe(false);
   });
   it("only opens checkout when the provider's product is a one-time USD price equal to ours", () => {
     expect(productPriceMatches({ product_id: "x", price: { type: "one_time_price", price: 2500, currency: "USD" } }, 2500)).toBe(true);

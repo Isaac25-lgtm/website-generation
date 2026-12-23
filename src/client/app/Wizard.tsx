@@ -164,7 +164,7 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
     setBusy(true); setErr("");
     try {
       const colors = await sampleColors(f);
-      const fd = new FormData(); fd.append("file", await compressImage(f), f.name);
+      const fd = new FormData(); fd.append("file", await compressImage(f), f.name); fd.append("purpose", "inspiration");
       const up = await api(`/api/projects/${projectId}/assets`, { form: fd });
       const r = await api(`/api/projects/${projectId}/inspiration/screenshot`, { body: { colors, notes: answers.inspiration?.notes || "", assetId: up.asset.id } });
       setBrief(r.brief); setShot(up.asset.url);

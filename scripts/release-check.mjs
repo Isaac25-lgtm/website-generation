@@ -21,8 +21,9 @@ const walk = (dir) => {
 };
 walk(dist);
 
+// APP_ENV=development is an ordinary word that the site's own text uses, not a secret.
 const secrets = existsSync(".dev.vars")
-  ? readFileSync(".dev.vars", "utf8").split(/\r?\n/).map((l) => l.replace(/^\s*[\w.-]+\s*=\s*/, "").replace(/^["']|["']$/g, "").trim()).filter((v) => v.length >= 8 && !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(v))
+  ? readFileSync(".dev.vars", "utf8").split(/\r?\n/).filter((l) => !/^\s*APP_ENV\s*=\s*["']?development["']?\s*$/.test(l)).map((l) => l.replace(/^\s*[\w.-]+\s*=\s*/, "").replace(/^["']|["']$/g, "").trim()).filter((v) => v.length >= 8 && !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(v))
   : [];
 const leaks = [];
 for (const f of files) {

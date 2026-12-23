@@ -9,6 +9,8 @@ import { TEMPLATES } from "./templates";
 export interface StyleFeatures {
   mode: "light" | "dark"; serif: boolean; mono: boolean; radius: string;
   glass: boolean; imageHeavy: boolean; bold: boolean; minimal: boolean;
+  /** The example's opening and menu, when it could be measured. */
+  hero?: string; header?: string;
 }
 
 /** One list for both the reference site and our templates, so the two sides can never disagree. */
@@ -29,6 +31,8 @@ export function scoreTemplate(t: (typeof TEMPLATES)[number], f: StyleFeatures): 
   if (f.mono && MONO_FONTS.has(font)) s += 3;
   if (f.bold && HEAVY_FONTS.has(font)) s += 2;
   if (f.minimal && t.theme.ornament === "none") s += 1;
+  if (f.hero && t.variants.hero === f.hero) s += 3;
+  if (f.header && t.theme.headerStyle === f.header) s += 1;
   return s;
 }
 

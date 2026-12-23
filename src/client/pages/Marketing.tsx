@@ -32,7 +32,7 @@ export function Pricing() {
             <p className="muted small">Creating your website with our builder and templates, setting up your web address, publishing, unlimited manual editing and republishing, and your data export. AI suggestions are limited to {config?.ai.perProjectLimit ?? 20} per site (manual editing is unlimited).</p>
           </div>
           <div className="card">
-            <h3>Hosting &amp; maintenance: {hp.range} per site per {hp.interval}</h3>
+            <h3>Subscription, hosting included: {hp.range} per site per {hp.interval}</h3>
             <p className="small" style={{ margin: "0 0 .5rem" }}><strong>{hp.byType.personal}</strong> personal · <strong>{hp.byType.business}</strong> business · <strong>{hp.byType.ecommerce}</strong> online store, per site per {hp.interval}.</p>
             <p className="muted small">
               Keeps your site online at its web address over secure https, with backups, security and platform updates, and support. {hp.notice}
@@ -195,7 +195,7 @@ export function HowItWorks() {
           {[
             ["1. Choose your website type", "Personal ($20), Business ($25) or E-commerce ($100). Each has its own guided questions. The store setup is the most detailed because it covers products, stock, delivery, payments and policies."],
             ["2. Answer guided questions", "Add your bio, services or products, photos, contact details and preferences. Upload your own images, or choose openly licensed photos with attribution handled for you. Answers save automatically, so you can come back later."],
-            ["3. Pick a template or paste an inspiration link", `Choose from ${TEMPLATE_COUNT} complete templates for businesses, people and online stores (browse them all; a free account opens them in full). Or paste a website you admire: we read its high-level style (colours, fonts, spacing, shapes) using an automated browser where available, and apply it to an original design. We never copy text, images, logos or code.`],
+            ["3. Pick a template or paste an inspiration link", `Choose from ${TEMPLATE_COUNT} complete templates for businesses, people and online stores (browse them all; a free account opens them in full). Or paste a website you admire: we open it, measure its layout, colours, fonts, spacing and shapes, and build yours to follow them with your own words and pictures. We never take its text, images, logo or code.`],
             ["4. Generate & preview", "Your site is built from your answers using our template engine. Optional AI can polish your wording, but it never adds facts. You review everything. Preview it privately on desktop, tablet and mobile."],
             ["5. Edit and refine", "Change text, images, colours, fonts and layout, reorder sections, add pages, or type requests like “use more space” or “make it more elegant”. Every change can be undone, and checkpoints are kept."],
             ["6. Pick your web address", "Choose the name for your site's address, for example /s/your-business. We check that it's free and set it up automatically with a secure https connection when you publish, so there's nothing to configure. " + ownAddressNote(config?.domains)],

@@ -1,7 +1,10 @@
 import type { SiteType } from "./pricing";
 import { FONT_KEYS, parseSiteDoc, type FontKey, type ImageRef, type Page, type Section, type SiteDoc, type StoreSettings, type Theme } from "./schema";
 import { getTemplate } from "./templates";
-import { chosenGoal, enquiryFor, heroWords, homeAbout, mainAction, teaser, type MainAction } from "./facts";
+import { followOutline, Outline } from "./outline";
+import { contrastRatio, ensureContrast, mix } from "./util";
+import { starterPhotos } from "./starter-photos";
+import { chosenGoal, enquiryFor, heroWords, homeAbout, mainAction, offerFrom, teaser, type MainAction } from "./facts";
 
 // ────────────────────────────────────────────────────────────────────────────
 // Deterministic site generator. Uses ONLY facts supplied by the customer:
@@ -10,7 +13,7 @@ import { chosenGoal, enquiryFor, heroWords, homeAbout, mainAction, teaser, type 
 // ────────────────────────────────────────────────────────────────────────────
 
 export interface StyleAnswers {
-  primary?: string; accent?: string; bg?: string; text?: string;
+  primary?: string; accent?: string; bg?: string; surface?: string; text?: string;
   mode?: "light" | "dark"; fontHeading?: string; fontBody?: string;
   radius?: Theme["radius"]; density?: Theme["density"]; animation?: Theme["animation"];
   headerStyle?: Theme["headerStyle"]; headingScale?: Theme["headingScale"];
@@ -21,7 +24,7 @@ export interface CommonAnswers {
   socials?: { network: string; url: string }[];
   seoTitle?: string; seoDescription?: string; lang?: string;
   style?: StyleAnswers;
-  inspiration?: { sourceHost?: string; notes?: string; tokens?: StyleAnswers };
+  inspiration?: { sourceHost?: string; notes?: string; tokens?: StyleAnswers; likes?: string[]; brief?: { outline?: unknown; recommendedTemplates?: string[] } };
   logo?: ImageRef; logoOnly?: boolean; heroImage?: ImageRef;
   testimonials?: { quote: string; name: string; role?: string }[];
   faqs?: { q: string; a: string }[];
@@ -89,6 +92,12 @@ export function applyStyle(theme: Theme, st?: StyleAnswers): Theme {
   if (hexOk(st.accent)) t.colors.accent = st.accent!;
   if (hexOk(st.bg)) t.colors.bg = st.bg!;
   if (hexOk(st.text)) t.colors.text = st.text!;
+  // Panels and quiet text belong to the page colour they sit on, so they follow it instead of staying from the template.
+  if (hexOk(st.bg) || hexOk(st.surface)) {
+    const { bg, text } = t.colors;
+    t.colors.surface = hexOk(st.surface) && contrastRatio(text, st.surface!) >= 4.5 ? st.surface! : mix(bg, text, 0.05);
+    t.colors.muted = ensureContrast(ensureContrast(mix(text, bg, 0.35), bg, text, 4.5), t.colors.surface, text, 4.5);
+  }
   if (fontOk(st.fontHeading)) t.fontHeading = st.fontHeading;
   if (fontOk(st.fontBody)) t.fontBody = st.fontBody;
   if (st.radius) t.radius = st.radius;
@@ -160,13 +169,19 @@ function page(id: string, slug: string, title: string, sections: Section[], inNa
   return { id, slug, title, inNav, sections };
 }
 
-export function generateSiteDoc(type: SiteType, templateId: string | undefined, answers: AnyAnswers): SiteDoc {
+/** `starters: false` for template previews and demo sites, which show exactly what their designer placed. */
+export function generateSiteDoc(type: SiteType, templateId: string | undefined, answers: AnyAnswers, opts: { starters?: boolean } = {}): SiteDoc {
   const tpl = getTemplate(templateId, type);
   let theme: Theme = { ...tpl.theme, colors: { ...tpl.theme.colors } };
   theme = applyStyle(theme, answers.inspiration?.tokens);
   theme = applyStyle(theme, answers.style);
   const a = answers;
   const pages: Page[] = [];
+  // Real photography of their trade until they add their own. What they sell counts most, a passing mention least.
+  const starters = starterPhotos((a.services ?? []).map((x) => x?.title).join(" "), a.industry, a.title, a.tagline, a.description, a.storeName ?? a.businessName, a.about ?? a.bio);
+  // Never mixed with their own pictures: one photo of theirs, and the site is all theirs.
+  const theirs = opts.starters === false || [a.headshot, a.heroImage, ...(a.gallery ?? []), ...(a.projects ?? []).flatMap((x) => x?.images ?? []), ...(a.services ?? []).map((x) => x?.image), ...(a.team ?? []).map((x) => x?.image)].some((x) => img(x));
+  const scene = (own: ImageRef | undefined, i: number) => own ?? (theirs ? undefined : starters[i % starters.length]);
   let brandName = "";
   let tagline = "";
   let seoDesc = "";
@@ -178,11 +193,13 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     const primary = mainAction("personal", a);
     const hasWork = !!a.projects?.some((p) => s(p.title));
     const secondary = primary.goal !== "projects" && hasWork ? { label: "See my work", href: "/#work" } : primary.href !== "/contact" ? { label: "Contact me", href: "/contact" } : undefined;
+    // Most openings show the name themselves, so the heading says what this person does: their tagline, or their own first sentence.
+    const line = s(a.tagline, 160) || offerFrom(a.bio).offer;
     home.push(sec("hero", {
       eyebrow: [s(a.title, 60), s(a.location, 60)].filter(Boolean).join(" · "),
-      heading: s(a.tagline, 160) ? s(a.tagline, 160) : brandName,
-      subheading: s(a.tagline, 160) ? `${brandName}${s(a.title) ? `, ${s(a.title, 100)}` : ""}` : s(a.title, 300),
-      primaryCta: { label: primary.label, href: primary.href }, secondaryCta: secondary, image: img(a.headshot ?? a.heroImage, brandName),
+      heading: line || brandName,
+      subheading: line ? `${brandName}${s(a.title) ? `, ${s(a.title, 100)}` : ""}` : s(a.title, 300),
+      primaryCta: { label: primary.label, href: primary.href }, secondaryCta: secondary, image: scene(img(a.headshot ?? a.heroImage, brandName), 0),
     }));
     if (s(a.bio)) home.push(sec("about", { heading: `About ${brandName}`.slice(0, 120), body: s(a.bio, 4000), image: img(a.headshot, brandName), highlights: [] }));
     const projects = (a.projects ?? []).filter((p) => s(p.title));
@@ -240,7 +257,7 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
       eyebrow: [s(a.industry, 60), s(a.city, 60)].filter(Boolean).join(" · "),
       ...words,
       primaryCta: { label: primary.label.slice(0, 60), href: primary.href }, secondaryCta: services.length && primary.href !== "/services" ? { label: "Our services", href: "/services" } : undefined,
-      image: img(a.heroImage, brandName),
+      image: scene(img(a.heroImage, brandName), 0),
     }));
     const priced = services.length > 0 && services.every((x) => s(x.price));
     const servicesHeading = s(a.servicesHeading, 80) || `${priced ? "Services and prices" : "Services"}${s(a.city) ? ` in ${s(a.city, 60)}` : ""}`;
@@ -248,7 +265,7 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     const benefits = lines(a.benefits).slice(0, 8);
     const onAboutPage = aboutPageText(a.about, (a.team ?? []).filter((x) => s(x.name)).length, (a.faqs ?? []).filter((x) => s(x.q) && s(x.a)).length);
     const homeText = onAboutPage ? homeAbout(s(a.about, 4000)) : s(a.about, 4000);
-    if (s(a.about) || benefits.length) home.push(sec("about", { heading: s(a.about) ? `About ${brandName}` : `Why choose ${brandName}`, body: homeText, image: img(a.gallery?.[0]), highlights: benefits }));
+    if (s(a.about) || benefits.length) home.push(sec("about", { heading: s(a.about) ? `About ${brandName}` : `Why choose ${brandName}`, body: homeText, image: scene(img(a.gallery?.[0]), 1), highlights: benefits }));
     commonTail(a, home, brandName);
     closing(home, primary, brandName, a);
     pages.push(page("home", "", "Home", home));
@@ -256,7 +273,7 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     const about: Section[] = [];
     const team = (a.team ?? []).filter((x) => s(x.name));
     const faqs = (a.faqs ?? []).filter((x) => s(x.q) && s(x.a));
-    if (onAboutPage) about.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: img(a.gallery?.[1] ?? a.gallery?.[0]), highlights: [] }, { variant: "split" }));
+    if (onAboutPage) about.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: scene(img(a.gallery?.[1] ?? a.gallery?.[0]), 2), highlights: [] }, { variant: "split" }));
     if (team.length) about.push(sec("team", { heading: "Our team", members: team.map((m) => ({ name: s(m.name, 80), role: s(m.role, 80), bio: s(m.bio, 400), image: img(m.image, s(m.name)) })) }));
     if (faqs.length) about.push(sec("faq", { heading: "Frequently asked questions", items: faqs.map((x) => ({ q: s(x.q, 200), a: s(x.a, 1200) })) }));
     if (about.length) pages.push(page("about", "about", "About", about));
@@ -294,17 +311,17 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     home.push(sec("hero", {
       eyebrow: s(a.industry, 60), ...heroWords(a, brandName), primaryCta: { label: primary.label.slice(0, 60), href: primary.href },
       secondaryCta: primary.href !== "/shop" ? { label: "Shop now", href: "/shop" } : hasAboutPage && s(a.about) ? { label: "About us", href: "/about" } : undefined,
-      image: img(a.heroImage, brandName),
+      image: scene(img(a.heroImage, brandName), 0),
     }));
     home.push(sec("collections", { heading: "Shop by category", intro: "" }));
     home.push(sec("products", { heading: s(a.featuredHeading, 120) || "Featured products", intro: "", mode: "featured", collectionHandle: "", limit: 8 }));
     const homeText = aboutPageText(a.about, 0, aboutFaqs ? 1 : 0) ? homeAbout(s(a.about, 4000)) : s(a.about, 4000);
-    if (s(a.about)) home.push(sec("about", { heading: `About ${brandName}`, body: homeText, image: img(a.gallery?.[0]), highlights: [] }));
+    if (s(a.about)) home.push(sec("about", { heading: `About ${brandName}`, body: homeText, image: scene(img(a.gallery?.[0]), 1), highlights: [] }));
     commonTail(a, home, brandName);
     pages.push(page("home", "", "Home", home));
     pages.push(page("shop", "shop", "Shop", [sec("products", { heading: "", intro: "", mode: "all", collectionHandle: "", limit: 48 })]));
     const about: Section[] = [];
-    if (aboutPageText(a.about, 0, aboutFaqs ? 1 : 0)) about.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: img(a.gallery?.[1] ?? a.gallery?.[0]), highlights: [] }));
+    if (aboutPageText(a.about, 0, aboutFaqs ? 1 : 0)) about.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: scene(img(a.gallery?.[1] ?? a.gallery?.[0]), 2), highlights: [] }));
     const faqs = (a.faqs ?? []).filter((x) => s(x.q) && s(x.a));
     if (faqs.length) about.push(sec("faq", { heading: "Frequently asked questions", items: faqs.map((x) => ({ q: s(x.q, 200), a: s(x.a, 1200) })) }));
     if (about.length) pages.push(page("about", "about", "About", about));
@@ -343,9 +360,23 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     store,
     inspiration: a.inspiration?.sourceHost ? { sourceHost: s(a.inspiration.sourceHost, 200), notes: s(a.inspiration.notes, 600) } : undefined,
   };
-  const parsed = parseSiteDoc(doc);
+  const outline = outlineToFollow(answers, tpl.id);
+  const parsed = parseSiteDoc(outline ? followOutline(doc, outline) : doc);
   if (!parsed.ok) throw new Error(`Generator produced an invalid document: ${parsed.error}`);
   return parsed.doc;
+}
+
+/**
+ * The example's arrangement, once the customer has said to use it. Someone who picked a different template themselves, or
+ * who ticked only its colours, say, keeps the template's own arrangement.
+ */
+export function outlineToFollow(a: AnyAnswers & { templateChosen?: unknown }, templateId: string): Outline | null {
+  const i = a.inspiration;
+  if (!i?.tokens || !i.brief?.outline) return null;
+  if (Array.isArray(i.likes) && i.likes.length && !i.likes.includes("layout")) return null;
+  if (a.templateChosen && !i.brief.recommendedTemplates?.includes(templateId)) return null;
+  const o = Outline.safeParse(i.brief.outline);
+  return o.success ? o.data : null;
 }
 
 /** Switch template while keeping all content; theme resets to the new template's defaults + user style. */

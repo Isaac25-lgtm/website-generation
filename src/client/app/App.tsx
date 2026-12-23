@@ -286,7 +286,7 @@ export function Publish() {
                 <span className="tiny muted">To see it first, open the editor or create a private preview link below.</span>
               </div>
             )}
-            {data.doc && <SiteNotes doc={data.doc} title="Worth improving before you publish" />}
+            {data.doc && <SiteNotes doc={data.doc} projectId={p.id} title="Worth improving before you publish" />}
             {!p.contentRightsAck && <label className="check"><input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} /> I own or have permission to use all content and images on this site.</label>}
             {hasAi && <label className="check"><input type="checkbox" checked={aiAck} onChange={(e) => setAiAck(e.target.checked)} /> I've reviewed the AI-suggested text and confirm it's accurate.</label>}
             {problems.length > 0 && <div className="alert warn"><b>Before publishing:</b><ul style={{ margin: ".4rem 0 0" }}>{problems.map((x) => <li key={x}>{x}</li>)}</ul></div>}
@@ -330,7 +330,7 @@ export function Publish() {
           <PaymentsHistory id={id!} />
           {svc.data && <ServiceHistory orders={svc.data.orders} />}
           {svc.waiting && <div className="alert info small" role="status"><Spinner /> Checking your payment…</div>}
-          {config && config.hosting.status !== "active" && <p className="tiny muted">Hosting &amp; maintenance: {hostingPrice(config, p.type).label} per site per {hostingPrice(config, p.type).interval}. {hostingPrice(config, p.type).notice}</p>}
+          {config && config.hosting.status !== "active" && <p className="tiny muted">Subscription, hosting included: {hostingPrice(config, p.type).label} per site per {hostingPrice(config, p.type).interval}. {hostingPrice(config, p.type).notice}</p>}
         </div>
       </div>
     </div>

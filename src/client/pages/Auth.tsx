@@ -65,7 +65,7 @@ export function Signup() {
   return (
     <main id="main" className="auth-wrap">
       <div className="card auth-card stack" style={{ padding: "2rem" }}>
-        <div className="center"><Logo /><h1 style={{ fontSize: "1.7rem", marginTop: "1.25rem" }}>Create your free account</h1><p className="muted">Build and preview free. Unlock all 18 templates.</p></div>
+        <div className="center"><Logo /><h1 style={{ fontSize: "1.7rem", marginTop: "1.25rem" }}>Create your free account</h1><p className="muted">Build and preview free, and open every template.</p></div>
         <GoogleButton next={next} label="Sign up with Google" />
         {!config?.google.enabled && <p className="tiny muted center" style={{ marginTop: "-.5rem" }}>Google sign-in is being set up. Use email for now.</p>}
         <div className="divider">or with email</div>

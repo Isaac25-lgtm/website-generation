@@ -5,7 +5,7 @@ import { BASE_CSS, themeVars } from "./css";
 import { googleFontsHref } from "../fonts";
 import { esc, whatsappFloatOn, whatsappLink } from "../util";
 import { img, linkAttrs, pageUrl, renderSection, socials, type SCtx } from "./sections";
-import { cartPage, checkoutPage, orderPage, policyPage, productPage } from "./store";
+import { cartPage, checkoutPage, exampleProducts, orderPage, policyPage, productPage } from "./store";
 import { SITE_RUNTIME } from "./runtime";
 import { LAYOUT_CSS, STORE_HERO_CSS } from "./layouts";
 import { SITE_HERO_CSS, SITE_LAYOUT_CSS } from "./site-layouts";
@@ -105,6 +105,8 @@ function sceneLoader(src: string): string {
 export function renderSite(doc: SiteDoc, tpl: TemplateDef, ctx: RenderCtx, path: string): RenderResult {
   const route = resolveRoute(doc, path);
   const home = doc.pages.find((p) => p.slug === "") ?? doc.pages[0];
+  // A shop with nothing in it yet can't be judged, so its private preview (never the live site) shows labelled examples.
+  if (ctx.mode === "preview" && doc.type === "ecommerce" && !ctx.isDemo && !ctx.store?.products.length) ctx = { ...ctx, store: { collections: ctx.store?.collections ?? [], products: exampleProducts(doc) } };
   const s: SCtx = { doc, tpl, ctx, page: route.page ?? home };
   let main = "";
   let status = 200;

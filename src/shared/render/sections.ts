@@ -1,10 +1,10 @@
 import type { ImageRef, Link, Page, Section, SiteDoc } from "../schema";
 import type { TemplateDef } from "../templates";
 import type { RenderCtx } from "./types";
-import { artDataUri } from "../art";
+import { artDataUri, calmPanel } from "../art";
 import { isOwnerStock } from "../owner-photos";
 import { esc, formatMoney, isExternal, paragraphs, safeHref, whatsappLink } from "../util";
-import { renderProductsSection, renderCollectionsSection } from "./store";
+import { productUrl, renderProductsSection, renderCollectionsSection } from "./store";
 import { personalHero } from "./personal-heroes";
 import { businessHero } from "./business-heroes";
 import { premiumHero } from "./premium-heroes";
@@ -81,7 +81,7 @@ export function img(s: SCtx, ref: ImageRef | undefined, opts: { w?: number; h?: 
   } else if (allowedStock(s, ref?.stock)) {
     src = stockUrl(s.ctx, ref.stock);
   } else if (ref?.art || opts.fallbackSeed) {
-    src = artDataUri(ref?.art || opts.fallbackSeed!, s.tpl.art, s.doc.theme.colors, w, h);
+    src = ref?.art || s.ctx.mode === "template" || s.ctx.isDemo ? artDataUri(ref?.art || opts.fallbackSeed!, s.tpl.art, s.doc.theme.colors, w, h) : calmPanel(s.doc.theme.colors, w, h);
     // decorative artwork: empty alt unless an explicit description exists
     alt = ref?.alt || "";
   }
@@ -223,7 +223,8 @@ function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
   const text = `${eyebrow}${h1}${sub}${actions}`;
   const id = esc(sec.id);
   const personal = sceneHero(s, sec, variant, actions) ?? personalHero(s, sec, variant, actions) ?? businessHero(s, sec, variant, actions) ?? premiumHero(s, sec, variant, actions);
-  if (personal) return personal;
+  // With nothing to say but the name, an opening that shows the name and then the heading would say it twice.
+  if (personal) return d.heading === s.doc.brand.name ? personal.replace(new RegExp(`<p(?: class="(?:sub|being|l|lede)")?>(?:<em>)?${esc(d.heading).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:</em>)?</p>`), "") : personal;
   switch (variant) {
     case "centered":
       return `<section id="${id}" class="hero centered"><div class="wrap">${text}${d.image ? `<div class="hero-media">${img(s, d.image, { w: 1600, h: 800, eager: true })}</div>` : ""}</div></section>`;
@@ -249,7 +250,7 @@ function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
     }
     case "nameplate": {
       const chips = (d.eyebrow || "").split("·").map((x) => x.trim()).filter(Boolean).map((x) => `<span class="chip-s">${esc(x)}</span>`).join("");
-      return `<section id="${id}" class="hero nameplate"><div class="wrap">${chips ? `<div class="np-meta">${chips}</div>` : ""}<h1>${esc(s.doc.brand.name || d.heading)}</h1><div class="np-row"><div class="np-photo">${img(s, d.image, { w: 920, h: 1150, eager: true, fallbackSeed: seed })}</div><div><p class="np-line">${esc(d.heading)}</p>${actions}</div></div></div></section>`;
+      return `<section id="${id}" class="hero nameplate"><div class="wrap">${chips ? `<div class="np-meta">${chips}</div>` : ""}<h1>${esc(s.doc.brand.name || d.heading)}</h1><div class="np-row"><div class="np-photo">${img(s, d.image, { w: 920, h: 1150, eager: true, fallbackSeed: seed })}</div><div>${d.heading === s.doc.brand.name ? "" : `<p class="np-line">${esc(d.heading)}</p>`}${actions}</div></div></div></section>`;
     }
     case "cvhead":
       return `<section id="${id}" class="hero cvhead"><div class="wrap"><div><h1>${esc(s.doc.brand.name || d.heading)}</h1>${d.eyebrow ? `<p class="role">${esc(d.eyebrow)}</p>` : ""}</div><div><p class="statement">${esc(d.heading)}</p>${actions}</div></div></section>`;
@@ -266,7 +267,7 @@ function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
     case "sunlit":
       return `<section id="${id}" class="hero sunlit"><div class="sl-img">${img(s, d.image, { w: 1920, h: 1100, eager: true, fallbackSeed: seed })}</div><div class="sl-card">${text}</div></section>`;
     case "wordgrid": {
-      const items = (s.ctx.store?.products ?? []).slice(0, 4).map((p) => `<a href="${esc(`${s.ctx.basePath}/product/${encodeURIComponent(p.handle)}`)}">${img(s, p.images[0], { w: 500, h: 500, fallbackSeed: p.title, alt: p.title })}<span>${esc(p.title)}</span></a>`).join("");
+      const items = (s.ctx.store?.products ?? []).slice(0, 4).map((p) => `<a href="${esc(productUrl(s, p))}">${img(s, p.images[0], { w: 500, h: 500, fallbackSeed: p.title, alt: p.title })}<span>${esc(p.title)}</span></a>`).join("");
       const word = s.doc.brand.name || d.heading;
       // Size the wordmark so its longest word always fits the screen width.
       const longest = Math.max(...word.split(/\s+/).map((w) => w.length), 1);
@@ -281,7 +282,7 @@ function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
       return `<section id="${id}" class="hero action"><div class="ac-img">${img(s, d.image, { w: 1920, h: 1100, eager: true, fallbackSeed: seed })}</div><div class="wrap ac-copy">${eyebrow}${h1}${sub}${actions}</div>${specs ? `<ul class="ac-specs" aria-label="Collections">${specs}</ul>` : ""}</section>`;
     }
     case "tablescape": {
-      const menu = (s.ctx.store?.products ?? []).slice(0, 3).map((p) => `<li><a href="${esc(`${s.ctx.basePath}/product/${encodeURIComponent(p.handle)}`)}">${esc(p.title)}</a><span class="ts-dots" aria-hidden="true"></span><span>${esc(formatMoney(p.variants.length ? Math.min(...p.variants.map((v) => v.priceMinor)) : p.priceMinor, p.currency))}</span></li>`).join("");
+      const menu = (s.ctx.store?.products ?? []).filter((p) => !p.example).slice(0, 3).map((p) => `<li><a href="${esc(productUrl(s, p))}">${esc(p.title)}</a><span class="ts-dots" aria-hidden="true"></span><span>${esc(formatMoney(p.variants.length ? Math.min(...p.variants.map((v) => v.priceMinor)) : p.priceMinor, p.currency))}</span></li>`).join("");
       return `<section id="${id}" class="hero tablescape"><div class="ts-grid"><div class="ts-media">${img(s, d.image, { w: 1200, h: 1400, eager: true, fallbackSeed: seed })}</div><div class="ts-copy">${eyebrow}${h1}${sub}${menu ? `<ul class="ts-menu">${menu}</ul>` : ""}${actions}</div></div></section>`;
     }
     case "workbench": {

@@ -162,7 +162,7 @@ async function serveTemplatePreview(c: Ctx) {
     return c.html(`<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;display:grid;place-items:center;min-height:95vh;background:#fafafa;color:#171717;margin:0"><div style="text-align:center;padding:2rem"><h1 style="font-size:1.3rem">Sign in to unlock “${tpl.name}”</h1><p style="opacity:.75">Members get access to the full template library.</p></div></body>`, 200, { "cache-control": "private, no-store" });
   }
   const persona = PERSONAS[tpl.id];
-  const full = generateSiteDoc(tpl.type, tpl.id, persona.answers);
+  const full = generateSiteDoc(tpl.type, tpl.id, persona.answers, { starters: false });
   const doc = thumbOnly ? thumbnailDoc(full) : full;
   const url = new URL(c.req.url);
   const base = `/api/templates/${tpl.id}/preview`;

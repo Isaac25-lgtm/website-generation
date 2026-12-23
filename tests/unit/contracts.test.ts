@@ -42,8 +42,8 @@ describe("contracts shared with the Python backend", () => {
   });
 
   it("the fixture corpus matches every registered template exactly (catalog-to-fixture equality)", () => {
-    for (const tpl of TEMPLATES) writeFixture("valid", tpl.id, generateSiteDoc(tpl.type, tpl.id, PERSONAS[tpl.id].answers));
-    const base = () => generateSiteDoc("business", "b-savanna", PERSONAS["b-savanna"].answers) as any;
+    for (const tpl of TEMPLATES) writeFixture("valid", tpl.id, generateSiteDoc(tpl.type, tpl.id, PERSONAS[tpl.id].answers, { starters: false }));
+    const base = () => generateSiteDoc("business", "b-savanna", PERSONAS["b-savanna"].answers, { starters: false }) as any;
     const cases: Record<string, (d: any) => void> = {
       "no-home-page": (d) => { d.pages[0].slug = "start"; },
       "duplicate-page-slug": (d) => { d.pages[1].slug = d.pages[0].slug; },

@@ -1,5 +1,5 @@
 Demo-site and showcase photos. All CC0 1.0 (public domain dedication, https://creativecommons.org/publicdomain/zero/1.0/).
-No attribution required; recorded for provenance. Used only in clearly labelled demo sites and template previews.
+No attribution required; recorded for provenance. Used in demo sites, template previews, and as starter photos on customer sites until customers add their own (src/shared/starter-photos.ts). Files named owner-* are never used on customer sites.
 
 safari-hero.webp — "Woman Safari" by World Travel Adventures, via StockSnap. https://stocksnap.io/photo/woman-safari-XBQEKA8D1B CC0 1.0
 safari-drive.webp — "Safari Adventure" by World Travel Adventures, via StockSnap. https://stocksnap.io/photo/safari-adventure-SRPONB3LGZ CC0 1.0

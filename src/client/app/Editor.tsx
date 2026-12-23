@@ -245,7 +245,7 @@ export default function Editor() {
               {config?.ai.available && left !== null && <p className="tiny muted" aria-live="polite" style={{ margin: 0 }}><b>{left} of {ai!.limit}</b> AI suggestions left for this site. {left ? "Each one you're shown uses one, kept or not. If AI can't help, nothing is used." : "Our built-in designer still handles design requests, and you can edit everything yourself."}</p>}
             </div>
           </div>
-          <div className="panel"><SiteNotes doc={doc} onOpen={(n) => { setPageId(n.pageId!); setSel(n.sectionId ? { kind: "section", pageId: n.pageId!, sectionId: n.sectionId } : { kind: "page", pageId: n.pageId! }); }} /></div>
+          <div className="panel"><SiteNotes doc={doc} projectId={id!} onOpen={(n) => { setPageId(n.pageId!); setSel(n.sectionId ? { kind: "section", pageId: n.pageId!, sectionId: n.sectionId } : { kind: "page", pageId: n.pageId! }); }} /></div>
           <div className="panel">
             {sel.kind === "theme" && <><h3>Theme</h3><Fields specs={THEME_SPECS} value={doc} onChange={(v) => change(v.theme.mode !== doc.theme.mode ? switchMode({ ...v, theme: { ...v.theme, mode: doc.theme.mode } }, v.theme.mode) : v)} projectId={id!} /></>}
             {sel.kind === "site" && <><h3>Site settings</h3><Fields specs={SITE_SPECS} value={{ ...doc, contact: { ...doc.contact, whatsappFloat: whatsappFloatOn(doc.type, doc.contact) } }} onChange={(v) => change(v)} projectId={id!} /></>}

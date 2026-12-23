@@ -15,9 +15,9 @@
 
 Publishing for that website at `/s/<slug>/` on the platform, unlimited manual editing and republishing, version rollback, and export. AI suggestions are capped per site; the default is 20 and it's set in admin under `ai_generations_per_project`.
 
-## Hosting & maintenance per published site per month (owner-approved 2026-11-21)
+## Subscription, hosting included: per published site per month (owner-approved 2026-11-21)
 
-| Site type | Monthly hosting & maintenance |
+| Site type | Monthly subscription, hosting included |
 |---|---|
 | Personal / portfolio | **USD 3** |
 | Business | **USD 4** |

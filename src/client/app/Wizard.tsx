@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { describeOutline, KIND_WORDS, toSupply } from "../../shared/outline";
 import { Link, useNavigate, useParams } from "react-router";
 import { api, money, priceError, toMajor, toMinor, useApp } from "../lib";
 import { Fields, type FieldSpec } from "../components/forms";
@@ -88,6 +89,7 @@ export default function Wizard() {
     setStep(n); window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const actionHint = <ActionHint type={type} answers={answers} />;
   return (
     <div className="container app-main">
       <div className="page-title">
@@ -102,8 +104,7 @@ export default function Wizard() {
         <section className="card" style={{ padding: "clamp(1.25rem, 3vw, 2rem)" }} aria-labelledby="step-title">
           <h2 id="step-title" style={{ fontSize: "1.5rem" }}>{cur.title}</h2>
           {cur.intro && <p className="muted">{cur.intro}</p>}
-          {cur.fields && <Fields specs={cur.fields} value={answers} onChange={update} projectId={id!} />}
-          {step === 0 && <ActionHint type={type} answers={answers} />}
+          {cur.fields && <Fields specs={cur.fields} value={answers} onChange={update} projectId={id!} notes={step === 0 ? { primaryCta: actionHint, primaryGoal: actionHint } : undefined} />}
           {cur.special === "style" && <StyleStep projectId={id!} type={type} answers={answers} onChange={update} templateId={templateId} setTemplateId={(t) => { setTemplateId(t); latest.current.templateId = t; save().catch(() => {}); }} />}
           {cur.special === "products" && <ProductsManager projectId={id!} currency={answers.currency || "USD"} />}
           {cur.special === "store-payments" && <PaymentsStep answers={answers} onChange={update} />}
@@ -130,7 +131,7 @@ export default function Wizard() {
 /** Says plainly when the chosen first action still needs something before its button can work. */
 function ActionHint({ type, answers }: { type: string; answers: any }) {
   const action = mainAction(type as SiteType, answers);
-  return action.missing ? <div className="alert info small" role="status" style={{ marginTop: "1rem" }}>That button needs {action.missing}. You can add it in the next steps. Until then the button says “{action.label}”.</div> : null;
+  return action.missing ? <div className="alert info small" role="status">That button needs {action.missing}. You can add it in the next steps. Until then the button says “{action.label}”.</div> : null;
 }
 
 const STYLE_FIELDS: FieldSpec[] = [
@@ -196,12 +197,12 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
   return (
     <div className="stack" style={{ gap: "2rem" }}>
       <div className="ai-box stack">
-        <div><div className="row" style={{ gap: ".5rem" }}><strong>Paste a website you love</strong><span className="reco-pill">Recommended</span></div><p className="muted small" style={{ margin: ".35rem 0 0" }}>The quickest way to a site that looks the way you want. We read its style (colours, fonts, spacing, shapes) and design an original site for you in that spirit. We never copy its words, images or logo.</p></div>
+        <div><div className="row" style={{ gap: ".5rem" }}><strong>Paste a website you love</strong><span className="reco-pill">Recommended</span></div><p className="muted small" style={{ margin: ".35rem 0 0" }}>The quickest way to a site that looks the way you want. We follow its layout, colours, fonts, spacing and shapes, and fill it with your own words and pictures. We never take its words, images or logo, because those belong to someone else.</p></div>
         <div className="row"><input className="input" style={{ flex: 1, minWidth: 220 }} placeholder="https://www.example.com" value={url} onChange={(e) => setUrl(e.target.value)} aria-label="Inspiration website address" /><button className="btn btn-primary" disabled={busy || url.length < 4} onClick={analyze}>{busy ? <Spinner /> : "Analyse style"}</button></div>
         <div className="row small"><span className="muted">Site blocks automated visits?</span><button className="btn btn-sm" onClick={() => fileRef.current?.click()} disabled={busy}>Upload a screenshot instead</button><input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => e.target.files?.[0] && fromScreenshot(e.target.files[0])} /></div>
         <LikesPicker value={likes} onChange={setLikes} />
         <label className="field"><span>Describe the style you want (optional)</span><input value={answers.inspiration?.notes || ""} maxLength={600} placeholder="e.g. minimal and elegant, lots of white space, bold photos" onChange={(e) => onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), notes: e.target.value } })} /></label>
-        {busy && <div className="alert info small" role="status"><Spinner /> Reading the website's style. This usually takes 5 to 30 seconds.</div>}
+        {busy && <div className="alert info small" role="status"><Spinner /> Studying the website's design. This usually takes 5 to 30 seconds.</div>}
         {err && <div className="alert err" role="alert">{err}</div>}
         {brief && (
           <div className="card stack-sm">
@@ -212,6 +213,8 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
             </div>}
             <div className="row">{brief.palette.slice(0, 8).map((p: any) => <span key={p.hex} title={p.hex} style={{ width: 32, height: 32, borderRadius: 8, background: p.hex, border: "1px solid var(--line)" }} />)}</div>
             <span className="small">Feel: <b>{brief.mood.join(", ")}</b> · <b>{brief.mode === "dark" ? "Dark" : "Light"}</b> background · Fonts: <b>{brief.typography.feel}</b></span>
+            {brief.outline && (!likes.length || likes.includes("layout")) && <div className="small stack-sm" data-outline><span>Layout we'll follow: <b>{describeOutline(brief.outline)}</b></span>
+              {toSupply(brief.outline).length > 0 && <span className="muted">For the closest match, add your own {toSupply(brief.outline).map((k) => KIND_WORDS[k].replace(/^(?:your|a) /, "")).join(", ")} in the next steps. They'll appear in the same places.</span>}</div>}
             {brief.phone && <span className="small">On a phone: {[brief.phone.pictureFirst ? "a picture comes first" : "words come first", brief.phone.stickyHeader ? "the top bar stays in view" : "", brief.phone.menuButton ? "the menu opens from a button" : "", brief.phone.fitsScreen ? "" : "it doesn't quite fit the screen; yours will"].filter(Boolean).join(", ")}.</span>}
             <div className="stack-sm"><span className="small"><b>Templates that match this style</b> (tap one to use it)</span>
               <div className="row">{brief.recommendedTemplates.map((tid: string, i: number) => TEMPLATE_MAP[tid] && <button key={tid} type="button" className={`btn btn-sm ${templateId === tid ? "btn-primary" : ""}`} onClick={() => pick(tid)}>{TEMPLATE_MAP[tid].name}{i === 0 ? " · best match" : ""}{templateId === tid ? " ✓" : ""}</button>)}</div>
@@ -220,7 +223,7 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
             {applied
               ? <span className="badge green" style={{ justifySelf: "start" }}>✓ Your site will use this style</span>
               : <button className="btn btn-primary" style={{ justifySelf: "start" }} onClick={apply}>Use this style for my site</button>}
-            <span className="tiny muted">{likes.length ? "This applies only what you ticked above" : "This applies its colours, fonts and shapes"}{answers.templateChosen ? " to the template you chose." : " and picks the best-matching template."} You can change anything later in the editor.</span>
+            <span className="tiny muted">{likes.length ? "This applies only what you ticked above" : "This applies its layout, colours, fonts and shapes"}{answers.templateChosen ? " to the template you chose." : " and picks the best-matching template."} You can change anything later in the editor.</span>
           </div>
         )}
         {answers.inspiration?.sourceHost && !brief && <span className="badge green">Using style from {answers.inspiration.sourceHost}</span>}

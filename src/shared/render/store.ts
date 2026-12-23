@@ -4,9 +4,21 @@ import type { SCtx } from "./sections";
 import { img, imageSrc, pageUrl } from "./sections";
 import { esc, formatMoney, paragraphs, whatsappLink } from "../util";
 import { LAYOUT_DEFAULTS } from "./layouts";
+import { photosForDoc } from "../starter-photos";
+import type { SiteDoc } from "../schema";
 
 export function productUrl(s: SCtx, p: ProductView): string {
+  if (p.example) return pageUrl(s.ctx, "shop");
   return `${s.ctx.basePath}/product/${encodeURIComponent(p.handle)}`;
+}
+
+/** So the owner can judge the design before adding products. Each one says it is an example, and none can be opened or bought. */
+export function exampleProducts(doc: SiteDoc): ProductView[] {
+  const photos = photosForDoc(doc);
+  return [0, 1, 2].map((i) => ({
+    id: `example-${i}`, title: `Your product ${i + 1}`, handle: "", description: "", priceMinor: 0, compareAtMinor: null, currency: doc.store?.currency ?? "USD",
+    images: [photos[(i + 1) % photos.length]], tags: [], collections: [], featured: true, productType: "physical", option1Name: null, option2Name: null, maxPerOrder: 1, variants: [], createdAt: 0, example: true,
+  }));
 }
 
 function productAvailable(p: ProductView): boolean {
@@ -43,6 +55,7 @@ export function productCard(s: SCtx, p: ProductView, variant = ""): string {
   const avail = productAvailable(p);
   const [w, h] = cardSize(variant);
   const second = variant === "jewel" && p.images[1] ? `<span class="alt-img" aria-hidden="true">${img(s, p.images[1], { w, h, alt: "" })}</span>` : "";
+  if (p.example) return `<a class="product-card" href="${esc(productUrl(s, p))}"><div class="ph">${img(s, p.images[0], { w, h, alt: "" })}<span class="badge">Example</span></div><div class="info"><span class="p-title">${esc(p.title)}</span><span class="price">Your price</span></div></a>`;
   const meta = collectionName(s, p);
   const price = minPrice(p);
   const multi = new Set(p.variants.map((v) => v.priceMinor)).size > 1;

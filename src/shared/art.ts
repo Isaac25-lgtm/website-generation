@@ -87,3 +87,9 @@ export function svgArt(seed: string, style: ArtStyle, p: ArtPalette, w = 1200, h
 export function artDataUri(seed: string, style: ArtStyle, p: ArtPalette, w = 1200, h = 800): string {
   return `data:image/svg+xml,${encodeURIComponent(svgArt(seed, style, p, w, h))}`;
 }
+
+/** An empty picture slot on a customer's site: a quiet tonal panel. Patterns belong to previews, where they are explained. */
+export function calmPanel(p: ArtPalette, w = 1200, h = 800): string {
+  const a = mix(p.surface, p.accent, 0.1), b = mix(p.surface, p.text, 0.08);
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#c)"/></svg>`)}`;
+}

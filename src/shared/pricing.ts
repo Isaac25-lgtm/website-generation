@@ -7,7 +7,7 @@ export const HOSTING_DEFAULTS = { personal: "3", business: "4", ecommerce: "5" }
 export function hostingNotice(status = "not_set"): string {
   return ({
     active: "The first 3 months are included and start when your site is published. We remind you before anything is due, and never charge a card you haven't agreed to.",
-    announced: "Hosting has been announced but is not being charged automatically.",
+    announced: "It has been announced, but nothing is being charged yet.",
     not_set: "The hosting fee has not been announced. Automatic recurring collection is unavailable.",
   } as Record<string, string>)[status] ?? "Contact support to confirm the hosting status.";
 }

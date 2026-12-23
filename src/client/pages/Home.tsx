@@ -153,7 +153,7 @@ export default function Home() {
               <div className="kind-body">
                 <h3>{k.name}</h3>
                 <p className="muted">{k.desc}</p>
-                <div className="kind-actions"><span className="small muted">{usd(PLAN_INFO.find((x) => x.type === k.t)?.price ?? 0)} one-time build</span><button className="btn btn-sm" onClick={() => startPlan(k.t)} aria-label={`Start a ${k.name.toLowerCase()} website`}>Start</button></div>
+                <div className="kind-actions"><span className="small muted">{usd(PLAN_INFO.find((x) => x.type === k.t)?.price ?? 0)} one-time build</span><button className="btn btn-sm" onClick={() => startPlan(k.t)} aria-label={`Start ${k.t === "ecommerce" ? "an" : "a"} ${k.name.toLowerCase()} website`}>Start</button></div>
               </div>
             </article>
           ))}

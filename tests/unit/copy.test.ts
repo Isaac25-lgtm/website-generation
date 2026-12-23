@@ -4,7 +4,9 @@ import { PERSONAS } from "../../src/shared/demo";
 import { generateSiteDoc, type AnyAnswers } from "../../src/shared/generate";
 import { chosenGoal, enquiryFor, mainAction, offerFrom, teaser, unsupportedClaim } from "../../src/shared/facts";
 import { reviewSite } from "../../src/shared/quality";
-import { applyPatch, RefinePatch, ruleRefine, tasteful } from "../../src/shared/refine";
+import { applyPatch, currentDesign, patchFromReply, RefinePatch, RefineReply, ruleRefine, switchMode, tasteful } from "../../src/shared/refine";
+import { FONT_KEYS } from "../../src/shared/schema";
+import { contrastRatio, readableOn } from "../../src/shared/util";
 import { renderSite } from "../../src/shared/render";
 import { getTemplate } from "../../src/shared/templates";
 import type { SiteType } from "../../src/shared/pricing";
@@ -97,7 +99,7 @@ describe("every template's finished sample site", () => {
     it(`${tpl.id}: nothing generic, repeated, dead or left as sample text`, () => {
       const d = make(tpl.type, PERSONAS[tpl.id].answers, tpl.id);
       // Sample sites are fictional, so their example.com addresses and their figures are allowed.
-      const notes = reviewSite({ ...d, contact: { ...d.contact, email: "" } }).filter((n) => n.code !== "claim");
+      const notes = reviewSite({ ...d, contact: { ...d.contact, email: "" } }).filter((n) => !["claim", "starter"].includes(n.code));
       expect(notes, JSON.stringify(notes)).toEqual([]);
     });
   }
@@ -105,8 +107,8 @@ describe("every template's finished sample site", () => {
 
 describe("the review a careful designer would give", () => {
   const base = () => make("business", { businessName: "Acme", description: "We repair phones in Kampala.", services: [{ title: "Screens" }], about: "We fix phones." });
-  const codes = (change: (d: any) => void) => { const d = base(); change(d); return reviewSite(d).map((n) => n.code); };
-  it("passes a specific, honest site", () => expect(reviewSite(base())).toEqual([]));
+  const codes = (change: (d: any) => void) => { const d = base(); change(d); return reviewSite(d).map((n) => n.code).filter((c) => c !== "starter"); };
+  it("passes a specific, honest site", () => expect(reviewSite(base()).filter((n) => n.code !== "starter")).toEqual([]));
   it("catches each kind of weak content", () => {
     expect(codes((d) => { d.pages[0].sections[0].data.heading = "Welcome to our website"; })).toContain("hero");
     expect(codes((d) => { d.pages[0].sections[0].data.primaryCta = undefined; })).toContain("action");
@@ -139,12 +141,53 @@ describe("restraint in AI design changes", () => {
   it("drops decoration nobody asked for and keeps the rest", () => expect(tasteful(patch, "make it warmer").theme).toEqual({ fontHeading: "lora" }));
   it("respects what the customer asks for", () => expect(tasteful(patch, "frosted glass cards, organic shapes and more movement").theme).toEqual(patch.theme));
   it("the built-in designer still follows explicit words", () => expect(ruleRefine(make("business", { businessName: "A" }), "glass cards").theme.cardStyle).toBe("glass"));
-  it("an AI patch with a layout we don't have is refused by the schema the AI is shown", async () => {
-    const { REFINE_JSON_SCHEMA } = await import("../../src/worker/lib/ai");
-    for (const v of REFINE_JSON_SCHEMA.properties.heroVariant.enum) expect(RefinePatch.safeParse({ theme: {}, heroVariant: v }).success, v).toBe(true);
-    expect(JSON.stringify(REFINE_JSON_SCHEMA)).not.toMatch(/blobs|glass/);
+  it("everything the AI is offered is something we can apply, and unasked-for decoration isn't offered", async () => {
+    const { refineSchema } = await import("../../src/worker/lib/ai");
+    const d = make("business", { businessName: "A" }), schema = refineSchema(currentDesign(d), FONT_KEYS) as any, now = currentDesign(d);
+    expect(JSON.stringify(schema)).not.toMatch(/blobs|glass/);
+    for (const v of schema.properties.heroVariant.enum) expect(RefineReply.safeParse({ theme: now, heroVariant: v }).success, v).toBe(true);
+    for (const [k, spec] of Object.entries<any>(schema.properties.theme.properties)) for (const v of spec.enum ?? []) expect(RefineReply.safeParse({ theme: { ...now, [k]: v }, heroVariant: "keep" }).success, `${k}=${v}`).toBe(true);
+    // A site that already has glass cards can keep them.
+    expect(JSON.stringify(refineSchema({ ...now, cardStyle: "glass" }, FONT_KEYS))).toMatch(/glass/);
   });
   it("applies cleanly", () => expect(applyPatch(make("business", { businessName: "A" }), tasteful(patch, "x")).theme.fontHeading).toBe("lora"));
+});
+
+describe("reading the AI's design answer", () => {
+  const d = make("business", { businessName: "A" }), now = currentDesign(d);
+  const answer = (theme: object, heroVariant = "keep", request = "x") => { const p = patchFromReply(d, RefineReply.parse({ theme: { ...now, ...theme }, heroVariant }), request); return { p, after: applyPatch(d, p) }; };
+  it("a copy of the current design changes nothing", () => { const { p, after } = answer({}); expect(p.theme).toEqual({}); expect(p.explanation).toBe(""); expect(after).toEqual(d); });
+  it("keeps only real differences and describes those, whatever the AI claims", () => {
+    const other = now.radius === "xl" ? "none" : "xl";
+    const { p } = answer({ radius: other });
+    expect(p.theme).toEqual({ radius: other }); expect(p.explanation).toBe(other === "xl" ? "Softer corners." : "Squarer corners.");
+  });
+  it("pale grey text on a pale page is made readable", () => {
+    const c = answer({ mode: "light", bg: "#f2f2f2", surface: "#e5e5e5", text: "#aaaaaa", muted: "#95a5a6" }).after.theme.colors;
+    for (const bg of [c.bg, c.surface]) for (const ink of [c.text, c.muted]) expect(contrastRatio(ink, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+  it("any page colour ends with readable text and a matching light or dark mode", () => {
+    const shades = ["#000000", "#2f2f2f", "#777777", "#8a8a8a", "#c0392b", "#ffd700", "#f5f5dc", "#ffffff"];
+    for (const mode of ["light", "dark"]) for (const bg of shades) for (const surface of shades) for (const ink of shades) {
+      const { theme } = answer({ mode, bg, surface, text: ink, muted: ink }).after, c = theme.colors, at = `${mode} ${bg} ${surface} ${ink}`;
+      if (JSON.stringify(theme) === JSON.stringify(d.theme)) continue;
+      expect(contrastRatio(c.text, c.bg), at).toBeGreaterThanOrEqual(4.4); expect(contrastRatio(c.text, c.surface), at).toBeGreaterThanOrEqual(4.4);
+      expect(contrastRatio(c.muted, c.bg), at).toBeGreaterThanOrEqual(4.4); expect(contrastRatio(c.muted, c.surface), at).toBeGreaterThanOrEqual(4.4);
+      expect(readableOn(c.bg) === "#ffffff" ? "dark" : "light", at).toBe(theme.mode);
+    }
+  });
+  it("dark mode with the old pale page still turns dark", () => { const l = switchMode(d, "light"); const p = patchFromReply(l, RefineReply.parse({ theme: { ...currentDesign(l), mode: "dark" }, heroVariant: "keep" }), "dark mode"); const t = applyPatch(l, p).theme; expect(t.mode).toBe("dark"); expect(readableOn(t.colors.bg)).toBe("#ffffff"); });
+  it("refuses an answer with no design in it", () => { expect(RefineReply.safeParse({ explanation: "Warmer colours applied" }).success).toBe(false); expect(RefineReply.safeParse({ theme: { bg: "beige" }, heroVariant: "keep" }).success).toBe(false); });
+});
+
+describe("the built-in designer understands everyday words", () => {
+  const d = switchMode(make("business", { businessName: "A" }), "light");
+  it("warmer colours and softer corners", () => {
+    const p = ruleRefine({ ...d, theme: { ...d.theme, radius: "none" } }, "warmer colours and softer corners"), t = applyPatch(d, p).theme;
+    expect(p.theme.radius).toBe("sm"); expect(t.colors.bg).not.toBe(d.theme.colors.bg); expect(t.colors.primary).toBe(d.theme.colors.primary); expect(p.explanation).toMatch(/warmer/);
+  });
+  it("cooler colours, in dark as well", () => { const t = applyPatch(d, ruleRefine(d, "dark mode in cooler colours")).theme; expect(t.mode).toBe("dark"); expect(readableOn(t.colors.bg)).toBe("#ffffff"); expect(contrastRatio(t.colors.text, t.colors.bg)).toBeGreaterThan(7); });
+  it("ordinary uses of the words are left alone", () => expect(ruleRefine(d, "make it cool").theme).toEqual({}));
 });
 
 describe("photo focal point", () => {

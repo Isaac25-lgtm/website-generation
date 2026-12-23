@@ -120,7 +120,7 @@ describe("design refinement", () => {
     expect(parseSiteDoc(next).ok).toBe(true);
     expect(next.theme.colors.primary).toBe("#1f8a4c");
   });
-  it("explains when nothing matched", () => { expect(ruleRefine(doc, "zzzz").explanation).toMatch(/No recognised/); });
+  it("explains when nothing matched", () => { expect(ruleRefine(doc, "zzzz").explanation).toMatch(/couldn.t tell what/); });
 });
 
 describe("template accessibility", () => {

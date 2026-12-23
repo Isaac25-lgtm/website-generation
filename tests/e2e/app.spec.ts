@@ -49,7 +49,7 @@ test.describe("public marketing site", () => {
     await expect(page.getByText("$20").first()).toBeVisible();
     await expect(page.getByText("$25").first()).toBeVisible();
     await expect(page.getByText("$100").first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Hosting & maintenance: \$3–\$5 per site per month/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Subscription, hosting included: \$3–\$5 per site per month/ })).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/03-pricing.png`, fullPage: true });
     await noSeriousA11y(page, "pricing");
     for (const [path, h] of [["/terms", "Terms of Service"], ["/privacy", "Privacy Policy"], ["/refunds", "Refund & Cancellation Policy"]]) {

@@ -51,7 +51,7 @@ export function cssSlop(css: string): string | null {
 // ───── The finished site: what a careful designer would send back ─────
 
 export interface SiteNote {
-  code: "hero" | "action" | "dead-link" | "generic" | "placeholder" | "claim" | "slop" | "repeat" | "duplicate-action" | "alt" | "empty";
+  code: "hero" | "action" | "dead-link" | "generic" | "placeholder" | "claim" | "slop" | "repeat" | "duplicate-action" | "alt" | "empty" | "starter";
   message: string; pageId?: string; sectionId?: string;
 }
 
@@ -91,6 +91,7 @@ export function reviewSite(doc: SiteDoc): SiteNote[] {
     return !!anchor && !page.sections.some((x) => x.id === anchor && !x.hidden);
   };
   const seen = new Map<string, string>();
+  let starter: { pageId: string; sectionId: string } | null = null;
   for (const page of doc.pages) {
     const visible = page.sections.filter((x) => !x.hidden);
     const at = (sec?: Section) => ({ pageId: page.id, sectionId: sec?.id });
@@ -122,9 +123,11 @@ export function reviewSite(doc: SiteDoc): SiteNote[] {
       }
       const before = visible[i - 1];
       if (sec.kind === "cta" && before?.kind === "hero" && sec.data.cta?.href && sec.data.cta.href === before.data.primaryCta?.href) notes.push({ code: "duplicate-action", message: "This section repeats the button right above it. Remove it, or put something useful between them.", ...at(sec) });
+      if (!starter && pictures(sec.data).some((x) => x.stock && !x.assetId)) starter = { pageId: page.id, sectionId: sec.id };
       const undescribed = pictures(sec.data).filter((x) => x.assetId && !x.alt?.trim()).length;
       if (undescribed) notes.push({ code: "alt", message: `${undescribed === 1 ? "A photo has" : `${undescribed} photos have`} no description. People using screen readers and search engines rely on it.`, ...at(sec) });
     }
   }
+  if (starter) notes.push({ code: "starter", message: "Your site is using our starter photos. They are free to use, but your own photos will win more trust.", ...(starter as object) });
   return notes;
 }

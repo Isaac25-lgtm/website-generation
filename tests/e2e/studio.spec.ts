@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { measurePage, outlineOf, revealPage } from "../../src/shared/outline";
 import { totp } from "../../src/worker/lib/admin-step";
 
 // The journeys added on 23 Dec 2026: an example screenshot from the home page, choosing the first action, comparing a
@@ -54,7 +55,11 @@ test("a screenshot chosen on the home page reaches the Style step, privately, an
   // One question decides the main button, and says plainly what it still needs.
   await expect(page.getByLabel("Short description")).toHaveValue("I sell birthday cakes in Jinja.");
   await page.getByLabel(/What should a visitor do first/).selectOption("whatsapp");
-  await expect(page.getByText(/That button needs a WhatsApp number/)).toBeVisible();
+  const need = page.getByText(/That button needs a WhatsApp number/);
+  await expect(need).toBeVisible();
+  // It appears right under the question, not at the end of the step where nobody would connect the two.
+  const [question, note] = [await page.getByLabel(/What should a visitor do first/).boundingBox(), await need.boundingBox()];
+  expect(note!.y - (question!.y + question!.height)).toBeLessThan(90);
   await page.getByLabel(/What should a visitor do first/).selectOption("quote");
   await expect(page.getByText(/That button needs/)).toHaveCount(0);
   await expect(page.getByText("All changes saved")).toBeVisible({ timeout: 10_000 });
@@ -212,4 +217,50 @@ test("every template on a phone: the offer and the main button are on the first 
   await Promise.all([work(), work()]);
   await context.close();
   expect(problems).toEqual([]);
+});
+
+test("an example website's layout is read in a real browser, and none of its words come with it", async ({ page }) => {
+  const card = (t: string) => `<div style="flex:1;padding:20px;min-height:90px"><h3>${t}</h3>Secret wording about ${t}</div>`;
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setContent(`<body style="margin:0;background:#fff;font:16px Arial"><header style="height:80px;text-align:center"><a href="#"><img alt="" width="60" height="30" style="display:block;margin:0 auto" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a><a href="#">One</a> <a href="#">Two</a> <a href="#">Three</a></header>
+    <main><section style="height:700px;background:url(data:image/gif;base64,R0lGODlhAQABAAAAACw=) #345;display:grid;place-items:center"><h1 style="text-align:center">Secret headline</h1></section>
+    <section style="padding:120px 40px"><h2>What clients say</h2><blockquote>Secret praise from somebody</blockquote></section>
+    <section style="padding:120px 40px"><h2>Services</h2><div style="display:flex">${card("Alpha")}${card("Beta")}${card("Gamma")}</div></section>
+    <section style="padding:120px 40px"><h2>Write to us</h2><form><input type="text"><input type="email"><textarea></textarea><button style="border-radius:14px;padding:12px 30px;background:#123;border:0">Send it</button></form></section></main><footer style="height:200px">Secret footer</footer></body>`);
+  await page.evaluate("globalThis.__name = globalThis.__name || ((f) => f)");
+  await page.evaluate(revealPage);
+  const measured = await page.evaluate(measurePage);
+  expect(JSON.stringify(measured)).not.toMatch(/secret|alpha|praise|write to us/i);
+  expect(measured.radius).toBe(14);
+  const outline = outlineOf(measured, "business")!;
+  expect(outline).toMatchObject({ header: "centered", hero: { picture: "behind", centered: true }, density: "airy" });
+  expect(outline.sections.map((x) => x.kind)).toEqual(["testimonials", "services", "contact"]);
+  expect(outline.sections[1].columns).toBe(3);
+});
+
+test("a new shop with no photos and no products still looks finished, and says what is only an example", async ({ page }) => {
+  await join(page, "starter", "/dashboard/new?type=ecommerce");
+  await page.getByLabel("Store name").fill("Nile Cakes");
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel(/Short description/).fill("I sell birthday cakes in Jinja.");
+  await page.getByRole("button", { name: /Review & generate/ }).click();
+  await page.getByLabel(/I confirm that I own/).check();
+  await page.getByRole("button", { name: /Generate my website/ }).click();
+  await expect(page).toHaveURL(/\/editor$/, { timeout: 30_000 });
+  const site = page.frameLocator('iframe[title="Site preview"]');
+  const photo = site.locator(".hero img").first();
+  await expect(photo).toHaveAttribute("src", /\/stock\/food-/, { timeout: 15_000 });
+  expect(await photo.evaluate((x: HTMLImageElement) => x.decode().then(() => x.naturalWidth))).toBeGreaterThan(600);
+  await expect(site.getByText("Example", { exact: true })).toHaveCount(3);
+  await expect(page.getByText("Your shop has nothing on sale yet.")).toBeVisible();
+  await expect(page.getByText(/using our starter photos/)).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/58-new-shop-starter-photos.png` });
+  // Swap it for another starter photo, or take it away.
+  await page.getByRole("button", { name: "Hero banner" }).click();
+  await page.getByText("This is a free starter photo. See others").click();
+  await page.getByRole("button", { name: /Use this photo: A stack of chocolate chip cookies/ }).click();
+  await expect(photo).toHaveAttribute("src", /food-cookies/, { timeout: 15_000 });
+  await page.getByRole("button", { name: "Remove", exact: true }).first().click();
+  await expect(photo).not.toHaveAttribute("src", /stock/, { timeout: 15_000 });
 });

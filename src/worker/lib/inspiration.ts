@@ -1,5 +1,6 @@
 import type { AppEnv } from "../env";
 import { featuresFromLikes, featuresFromNotes, NO_RECENT, recommendTemplates, SERIF_FONTS, type Recent } from "../../shared/match";
+import { hexOf, isRobotCheck, measurePage, revealPage, outlineFeatures, outlineOf, type Measured, type Outline } from "../../shared/outline";
 import type { Like } from "../../shared/taste";
 import { HttpError } from "../env";
 import { FONT_KEYS, type FontKey } from "../../shared/schema";
@@ -14,7 +15,7 @@ declare const getComputedStyle: (el: any) => any;
 
 // Produces a HIGH-LEVEL design brief (palette, type feel, density, shape, layout
 // rhythm). It never stores or reproduces the reference site's text, images,
-// logos or code. Output feeds the generator as style tokens for an original design.
+// logos or code. Output feeds the generator as style tokens and an arrangement for an original design.
 
 export interface InspirationBrief {
   sourceHost: string;
@@ -27,6 +28,8 @@ export interface InspirationBrief {
   layout: { navLinks: number; sections: number; images: number; imageHeavy: boolean; hasVideo: boolean; uppercaseHeadings: boolean };
   /** How the same page is arranged at phone size (390 px). Only when it could be opened in a real browser. */
   phone?: { headingPx: number; stickyHeader: boolean; menuButton: boolean; pictureFirst: boolean; fitsScreen: boolean };
+  /** How its home page is arranged. Only when it could be opened in a real browser. */
+  outline?: Outline;
   motion: boolean;
   mood: string[];
   recommendedTemplates: string[];
@@ -136,7 +139,7 @@ async function scanHtml(html: string, sig: RawSignals, baseUrl: URL): Promise<st
 export interface Taste { notes: string; likes: readonly Like[]; recent: Recent }
 export const NO_TASTE: Taste = { notes: "", likes: [], recent: NO_RECENT };
 
-function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSignals, type: SiteType, seed: string, taste: Taste, computed?: { bg?: string; text?: string; buttons?: string[]; h1Font?: string; bodyFont?: string; h1Px?: number; phone?: InspirationBrief["phone"] }): InspirationBrief {
+function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSignals, type: SiteType, seed: string, taste: Taste, computed?: { bg?: string; text?: string; buttons?: string[]; h1Font?: string; bodyFont?: string; h1Px?: number; phone?: InspirationBrief["phone"]; measured?: Measured }): InspirationBrief {
   const uncertainties: string[] = [];
   const all = [...sig.colors.entries()].sort((a, b) => b[1] - a[1]);
   const bgCandidates = [...sig.bgColors.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
@@ -161,7 +164,8 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
   const serif = SERIF_FONTS.has(fontHeading);
   const mono = fontHeading === "jetbrains-mono";
 
-  const medRadius = sig.radii.length ? sig.radii.sort((a, b) => a - b)[Math.floor(sig.radii.length / 2)] : 8;
+  const measured = computed?.measured, outline = measured ? outlineOf(measured, type) : null;
+  const medRadius = measured && measured.radius >= 0 ? measured.radius : sig.radii.length ? sig.radii.sort((a, b) => a - b)[Math.floor(sig.radii.length / 2)] : 8;
   const radius = medRadius <= 1 ? "none" : medRadius <= 6 ? "sm" : medRadius <= 12 ? "md" : medRadius <= 20 ? "lg" : "xl";
   const imageHeavy = sig.images >= 12;
   const density = sig.sections >= 8 ? "comfortable" : imageHeavy ? "airy" : "comfortable";
@@ -178,9 +182,13 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
   if (!mood.length) mood.push("clean");
 
   // The customer's own words about the style they want are read before templates are ranked.
-  const features = featuresFromLikes(featuresFromNotes({ mode, serif, mono, radius: String(radius), glass: sig.glass, imageHeavy, bold: mood.includes("bold"), minimal: mood.includes("minimal") }, taste.notes), taste.likes);
+  const features = featuresFromLikes(featuresFromNotes({ mode, serif, mono, radius: String(radius), glass: sig.glass, imageHeavy, bold: mood.includes("bold"), minimal: mood.includes("minimal"), ...outlineFeatures(outline) }, taste.notes), taste.likes);
   const recommendedTemplates = recommendTemplates(type, features, seed, 3, taste.recent);
 
+  // The panel colour is the page's most common band colour that isn't the page itself but is on the same side of light and dark.
+  const bands = (measured?.blocks ?? []).map((b) => hexOf(b.bg)).filter((c): c is string => !!c && c !== bg && contrastRatio(text, c) >= 4.5 && contrastRatio(bg, c) < 1.6);
+  const surface = bands.sort((a, b) => bands.filter((x) => x === b).length - bands.filter((x) => x === a).length)[0];
+  if (method === "browser" && !outline) uncertainties.push("Its layout couldn't be measured, so the template's own layout is used.");
   const h1Px = computed?.h1Px ?? 0;
   const headingScale: StyleAnswers["headingScale"] | undefined = h1Px >= 88 ? "xl" : h1Px >= 56 ? "lg" : h1Px >= 36 ? "md" : h1Px > 0 ? "sm" : undefined;
   const motion = sig.motion > 0 || sig.hasVideo;
@@ -189,17 +197,20 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
   return {
     sourceHost: host, method, palette, mode,
     suggested: {
-      mode, ...(primary ? { primary } : {}), ...(accent ? { accent } : {}),
-      fontHeading, fontBody, radius: radius as StyleAnswers["radius"], density, ...(headingScale ? { headingScale } : {}),
+      mode, ...(computed?.bg ? { bg, text } : {}), ...(surface ? { surface } : {}), ...(primary ? { primary } : {}), ...(accent ? { accent } : {}),
+      fontHeading, fontBody, radius: radius as StyleAnswers["radius"], density: outline?.density ?? density, ...(headingScale ? { headingScale } : {}),
       animation: "subtle", // livelier only when the customer says they like the movement (likedTokens)
     },
     typography: { headingFamilies: [...new Set(headingFams)].slice(0, 3), bodyFamilies: [...new Set(bodyFams)].slice(0, 3), feel: serif ? "serif / editorial" : mono ? "monospace / technical" : "sans-serif / modern" },
     shape: { radius, glass: sig.glass, shadows: sig.shadows > 4 },
     layout: { navLinks: sig.navLinks, sections: sig.sections, images: sig.images, imageHeavy, hasVideo: sig.hasVideo, uppercaseHeadings: sig.uppercase > 6 },
+    ...(outline ? { outline } : {}),
     motion, ...(computed?.phone ? { phone: computed.phone } : {}),
     mood, recommendedTemplates, uncertainties,
   };
 }
+
+const robotCheck = () => new HttpError(422, "This website checks that its visitors are people, so we can't open it for you.", "robot_check");
 
 export const PHONE = { width: 390, height: 844 } as const;
 
@@ -261,16 +272,23 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, se
           html: document.documentElement.outerHTML.slice(0, 600000),
         };
       });
+      const words = (await page.evaluate("[document.title, (document.body ? document.body.innerText : '').slice(0, 3000)]")) as [string, string];
+      if (isRobotCheck(words[0], words[1])) throw robotCheck();
+      // The bundler may name inner functions with a helper that doesn't exist in the visited page.
+      await page.evaluate("globalThis.__name = globalThis.__name || ((f) => f)");
+      await page.evaluate(revealPage).catch(() => undefined);
+      const measured = (await page.evaluate(measurePage).catch((e: unknown) => { console.log("layout not measured:", (e as Error)?.message?.slice(0, 200)); return undefined; })) as Measured | undefined;
       const shot = (await page.screenshot({ type: "jpeg", quality: 60 })) as Uint8Array;
       const { phone, phoneShot } = await phoneView(page);
       const sig = emptySignals();
       await scanHtml(computed.html, sig, finalUrl);
       const brief = buildBrief(finalUrl.hostname, "browser", sig, type, seed, taste, {
         bg: normColor(computed.bg) ?? undefined, text: normColor(computed.text) ?? undefined,
-        buttons: computed.buttons, h1Font: computed.h1Font, bodyFont: computed.bodyFont, h1Px: computed.h1Px, phone,
+        buttons: computed.buttons, h1Font: computed.h1Font, bodyFont: computed.bodyFont, h1Px: computed.h1Px, phone, measured,
       });
       return { brief, screenshot: shot, phoneShot };
     } catch (e) {
+      if (e instanceof HttpError && e.code === "robot_check") throw e;
       console.log("browser-run fallback:", (e as Error)?.message?.slice(0, 200));
     } finally {
       try { await browser?.close(); } catch { /* ignore */ }
@@ -282,6 +300,7 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, se
   if (page.status >= 400) throw new HttpError(422, `The website responded with an error (HTTP ${page.status}). Try another page, or upload a screenshot.`, "fetch_status");
   if (!/html/i.test(page.contentType)) throw new HttpError(422, "That link isn't a web page. Paste a website address, or upload a screenshot.", "not_html");
   const html = new TextDecoder().decode(page.bytes);
+  if (isRobotCheck("", html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim())) throw robotCheck();
   const sig = emptySignals();
   const sheets = await scanHtml(html, sig, page.url);
   for (const href of sheets.slice(0, 3)) {

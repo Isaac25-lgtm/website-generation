@@ -191,7 +191,7 @@ describe("assistant facts come from the same source as /api/config", () => {
     expect(systemPrompt(cfg(), "home")).toContain("not switched on yet");
     expect(systemPrompt(cfg({ payments: { provider: "dodo", configured: true, mode: "test" } }), "home")).toContain("test mode");
     expect(systemPrompt(cfg({ payments: { provider: "dodo", configured: true, mode: "live" } }), "home")).toContain("paying the one-time build fee online");
-    expect(systemPrompt(cfg(), "home")).toContain("announced but is not being charged automatically");
+    expect(systemPrompt(cfg(), "home")).toContain("announced, but nothing is being charged yet");
   });
 
   it("only talks about own addresses the way they work right now", () => {

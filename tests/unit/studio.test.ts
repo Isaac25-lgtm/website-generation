@@ -6,9 +6,10 @@ import { likedTokens, templateGoals } from "../../src/shared/taste";
 import { TEMPLATES } from "../../src/shared/templates";
 import { totp } from "../../src/worker/lib/admin-step";
 import { aiSpend, costMicros, holdSpend, settleSpend } from "../../src/worker/lib/ai-budget";
-import { aiJson, REFINE_JSON_SCHEMA } from "../../src/worker/lib/ai";
+import { aiJson, refineSchema } from "../../src/worker/lib/ai";
 import { sha256Hex } from "../../src/worker/lib/crypto";
-import { RefinePatch } from "../../src/shared/refine";
+import { currentDesign, RefineReply } from "../../src/shared/refine";
+import { FONT_KEYS } from "../../src/shared/schema";
 import { freshEnv, seedProject } from "../helpers/d1";
 
 const PID = "prj_test000001";
@@ -76,7 +77,7 @@ describe("before and after", () => {
   it("says so when a request changes nothing", async () => {
     const x = await setup();
     const r = await x.call(`/api/projects/${PID}/refine`, "usr_1", { request: "hmmm", preview: true });
-    expect(r.json.proposal).toBeNull(); expect(r.json.explanation).toMatch(/No recognised/);
+    expect(r.json.proposal).toBeNull(); expect(r.json.explanation).toMatch(/couldn.t tell what/);
   });
   it("counts an AI suggestion that was shown, and reports how many are left", async () => {
     const { AI } = aiSays({ theme: { primary: "#123456", cardStyle: "glass" }, explanation: "Deeper blue." });
@@ -86,6 +87,15 @@ describe("before and after", () => {
     const theme = JSON.parse((x.db.prepare("SELECT doc_json FROM design_proposals").get() as any).doc_json).theme;
     expect(theme.colors.primary).toBe("#123456"); expect(theme.cardStyle).not.toBe("glass"); // nobody asked for glass
     expect((await x.call(`/api/projects/${PID}`, "usr_1")).json.ai).toMatchObject({ used: 1, limit: 20 });
+  });
+  it("describes what really changed, and says so when the site already has it", async () => {
+    const now = currentDesign(doc()), { AI } = aiSays({ theme: { ...now, primary: "#7a4b2a" }, heroVariant: "keep", explanation: "I also changed your prices." });
+    const x = await setup({ AI });
+    expect((await x.call(`/api/projects/${PID}/refine`, "usr_1", { request: "brown", preview: true })).json).toMatchObject({ engine: "ai", explanation: "A new main colour." });
+    const z = await setup({ AI: aiSays({ theme: { ...now, density: "airy" }, heroVariant: "keep" }).AI });
+    z.db.prepare("UPDATE projects SET draft_json = ? WHERE id = ?").run(JSON.stringify({ ...doc(), theme: { ...doc().theme, density: "airy" } }), PID);
+    const r = await z.call(`/api/projects/${PID}/refine`, "usr_1", { request: "more space", preview: true });
+    expect(r.json).toMatchObject({ proposal: null, ai: { used: 0 } }); expect(r.json.explanation).toMatch(/already has this/);
   });
   it("polished wording drops invented claims and keeps the customer's words", async () => {
     const { AI } = aiSays({ heroHeading: "Kampala's trusted phone repairs", heroSubheading: "", about: "We fix phones here in Kampala.", serviceDescriptions: ["Cracked screens replaced in 30 minutes."], seoDescription: "" });
@@ -132,7 +142,7 @@ describe("the monthly limit on AI spending", () => {
   it("counts both tries when the first answer was unusable", async () => {
     const { AI, run } = aiSays({ nonsense: true });
     const x = await setup({ AI });
-    expect((await aiJson(x.env, { system: "s", user: "u", jsonSchema: REFINE_JSON_SCHEMA, schema: RefinePatch.extend({ explanation: RefinePatch.shape.explanation.unwrap() }).strict() })).ok).toBe(false);
+    expect((await aiJson(x.env, { system: "s", user: "u", jsonSchema: refineSchema(currentDesign(doc()), FONT_KEYS), schema: RefineReply })).ok).toBe(false);
     expect(run).toHaveBeenCalledTimes(2);
     expect((await aiSpend(x.env)).usd).toBeCloseTo((2 * costMicros("@cf/meta/llama-3.3-70b-instruct-fp8-fast", 100, 50)) / 1e6, 9);
   });

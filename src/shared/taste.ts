@@ -19,7 +19,7 @@ export function likedTokens(t: StyleAnswers, likes: readonly Like[]): StyleAnswe
   if (!likes.length) return t;
   const on = (k: Like) => likes.includes(k), out: StyleAnswers = {};
   const take = (keys: (keyof StyleAnswers)[]) => { for (const k of keys) if (t[k] !== undefined) (out as Record<string, unknown>)[k] = t[k]; };
-  if (on("colours")) take(["mode", "primary", "accent", "bg", "text"]);
+  if (on("colours")) take(["mode", "primary", "accent", "bg", "surface", "text"]);
   if (on("fonts")) take(["fontHeading", "fontBody", "headingScale"]);
   if (on("layout")) take(["radius", "density"]);
   if (on("movement")) out.animation = "lively";

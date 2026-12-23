@@ -33,6 +33,8 @@ export interface ProductView {
   maxPerOrder: number;
   variants: VariantView[];
   createdAt: number;
+  /** A stand-in shown only in a private preview of a shop that has nothing on sale yet. Never published, never for sale. */
+  example?: boolean;
 }
 
 export interface CollectionView {

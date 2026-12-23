@@ -63,7 +63,7 @@ ImprintSites AI turns a plain-language description into a polished, mobile-ready
 | **Business** | Multi-page site with services, gallery, map, opening hours, WhatsApp, contact and quote forms | **$25** |
 | **Online store** | Product catalogue with variants and stock, search and filters, cart, checkout, orders dashboard | **$100** |
 
-Every published site also has **hosting & maintenance per site per month: $3 for a personal site, $4 for a business site, $5 for an online store**.
+Every published site also has **a monthly subscription with hosting included, per site: $3 for a personal site, $4 for a business site, $5 for an online store**.
 
 **How a site is made:**
 
@@ -120,7 +120,7 @@ Every published site also has **hosting & maintenance per site per month: $3 for
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/templates.jpg" alt="Template gallery" /><br /><sub><b>Template gallery</b>: 325 templates with type, category and style filters; a free account opens member templates in full</sub></td>
-<td width="50%"><img src="docs/screenshots/pricing.jpg" alt="Pricing table" /><br /><sub><b>Pricing</b>: one-time build fee ($20 / $25 / $100) plus $3–$5/month hosting & maintenance</sub></td>
+<td width="50%"><img src="docs/screenshots/pricing.jpg" alt="Pricing table" /><br /><sub><b>Pricing</b>: one-time build fee ($20 / $25 / $100) plus $3–$5/month the monthly subscription</sub></td>
 </tr>
 </table>
 
@@ -170,10 +170,10 @@ Every published site also has **hosting & maintenance per site per month: $3 for
 | | Personal & portfolio | Business | Online store |
 |---|---:|---:|---:|
 | **Build fee (one-time)** | $20 | $25 | $100 |
-| **Hosting & maintenance** | $3 / month | $4 / month | $5 / month |
+| **Subscription, hosting included** | $3 / month | $4 / month | $5 / month |
 
 - **Build fees** are locked in [`src/shared/pricing.ts`](src/shared/pricing.ts) and are never accepted from the client.
-- **Hosting & maintenance** is stored in `system_settings` and can be changed in the admin console. Monthly billing is not live yet; customers are told they'll agree to the plan before any monthly charge.
+- **The subscription price** is stored in `system_settings` and can be changed in the admin console. Monthly billing is not live yet; customers are told they'll agree to the plan before any monthly charge.
 - **Store revenue** belongs to each seller and never passes through the platform's payment account.
 
 Full details: [PRICING_AND_BILLING.md](PRICING_AND_BILLING.md).

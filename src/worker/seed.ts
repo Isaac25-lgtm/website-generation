@@ -59,7 +59,7 @@ export async function ensureDemos(env: AppEnv): Promise<void> {
     const exists = await env.DB.prepare("SELECT id FROM projects WHERE slug = ?").bind(demo.slug).first();
     if (exists) continue;
     const persona = PERSONAS[demo.templateId];
-    const doc = generateSiteDoc(demo.type, demo.templateId, persona.answers);
+    const doc = generateSiteDoc(demo.type, demo.templateId, persona.answers, { starters: false });
     const pid = newId("prj");
     const vid = newId("ver");
     const json = JSON.stringify(doc);

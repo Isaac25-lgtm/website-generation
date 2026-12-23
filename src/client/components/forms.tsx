@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { api, compressImage, useApp } from "../lib";
 import { Icon, Modal, Spinner } from "./ui";
+import { isStarter, starterRef, TOPICS } from "../../shared/starter-photos";
 
 /** `when`: show the field only while this is true for the current answers. */
 export type FieldSpec = { when?: (answers: any) => boolean } & (
@@ -8,7 +9,7 @@ export type FieldSpec = { when?: (answers: any) => boolean } & (
   | { k: string; label: string; t: "select"; options: [string, string][]; help?: string }
   | { k: string; label: string; t: "toggle"; help?: string }
   | { k: string; label: string; t: "color"; help?: string }
-  | { k: string; label: string; t: "image"; help?: string }
+  | { k: string; label: string; t: "image"; help?: string; starters?: boolean }
   | { k: string; label: string; t: "images"; help?: string; max?: number }
   | { k: string; label: string; t: "doc"; help?: string }
   | { k: string; label: string; t: "link"; help?: string }
@@ -31,10 +32,11 @@ export function setPath(obj: any, path: string, value: any): any {
 
 export interface Asset { id: string; kind: string; mime: string; url: string; alt: string; name: string; bytes: number; license?: string | null; attribution?: string | null; source?: string }
 
-export function Fields({ specs, value, onChange, projectId }: { specs: FieldSpec[]; value: any; onChange: (v: any) => void; projectId: string }) {
+/** `notes` puts a message directly under the field with that key, where the reader is looking. */
+export function Fields({ specs, value, onChange, projectId, notes }: { specs: FieldSpec[]; value: any; onChange: (v: any) => void; projectId: string; notes?: Record<string, ReactNode> }) {
   return (
     <div className="stack">
-      {specs.filter((s) => !s.when || s.when(value)).map((s) => <FieldInput key={s.k} spec={s} value={getPath(value, s.k)} onChange={(v) => onChange(setPath(value, s.k, v))} projectId={projectId} />)}
+      {specs.filter((s) => !s.when || s.when(value)).map((s) => <Fragment key={s.k}><FieldInput spec={s} value={getPath(value, s.k)} onChange={(v) => onChange(setPath(value, s.k, v))} projectId={projectId} />{notes?.[s.k]}</Fragment>)}
     </div>
   );
 }
@@ -57,7 +59,7 @@ function FieldInput({ spec, value, onChange, projectId }: { spec: FieldSpec; val
     case "strings":
       return <label className="field" htmlFor={id}><span>{spec.label}</span><textarea id={id} rows={4} placeholder={spec.ph} value={(value ?? []).join("\n")} onChange={(e) => onChange(e.target.value.split("\n").map((x) => x.trimStart()).slice(0, 30))} /><span className="help">{spec.help ?? "One per line."}</span></label>;
     case "image":
-      return <ImageField label={spec.label} help={spec.help} value={value} onChange={onChange} projectId={projectId} />;
+      return <ImageField label={spec.label} help={spec.help} starters={spec.starters} value={value} onChange={onChange} projectId={projectId} />;
     case "images":
       return <ImagesField label={spec.label} help={spec.help} value={value ?? []} onChange={onChange} projectId={projectId} max={spec.max ?? 24} />;
     case "doc":
@@ -90,21 +92,37 @@ function ListField({ spec, value, onChange, projectId }: { spec: Extract<FieldSp
   );
 }
 
-function ImageField({ label, help, value, onChange, projectId }: { label: string; help?: string; value: any; onChange: (v: any) => void; projectId: string }) {
+function ImageField({ label, help, value, onChange, projectId, starters }: { label: string; help?: string; starters?: boolean; value: any; onChange: (v: any) => void; projectId: string }) {
   const [open, setOpen] = useState(false);
+  const starter = isStarter(value);
   return (
     <div className="field">
       <span>{label}</span>
       <div className="row">
-        {value?.assetId ? <img src={`/media/${value.assetId}`} alt={value.alt || ""} style={{ width: 84, height: 64, objectFit: "cover", borderRadius: 10, border: "1px solid var(--line)" }} /> : <div className="dropzone" style={{ width: 84, height: 64, padding: 0, display: "grid", placeItems: "center" }} aria-hidden="true">＋</div>}
-        <button type="button" className="btn btn-sm" onClick={() => setOpen(true)}>{value?.assetId ? "Change" : "Choose image"}</button>
-        {value?.assetId && <button type="button" className="btn btn-sm btn-ghost" onClick={() => onChange(undefined)}>Remove</button>}
+        {value?.assetId || starter ? <img src={starter ? `/stock/${value.stock}.webp` : `/media/${value.assetId}`} alt={value.alt || ""} style={{ width: 84, height: 64, objectFit: "cover", borderRadius: 10, border: "1px solid var(--line)" }} /> : <div className="dropzone" style={{ width: 84, height: 64, padding: 0, display: "grid", placeItems: "center" }} aria-hidden="true">＋</div>}
+        <button type="button" className="btn btn-sm" onClick={() => setOpen(true)}>{starter ? "Use my own photo" : value?.assetId ? "Change" : "Choose image"}</button>
+        {(value?.assetId || starter) && <button type="button" className="btn btn-sm btn-ghost" onClick={() => onChange(undefined)}>Remove</button>}
       </div>
-      {value?.assetId && <input aria-label={`${label} description (alt text)`} placeholder="Describe the image for screen readers" value={value.alt ?? ""} maxLength={300} onChange={(e) => onChange({ ...value, alt: e.target.value })} />}
-      {value?.assetId && <label className="row small" style={{ gap: ".5rem" }}><span className="muted">When it's cropped, keep in view:</span><select aria-label={`${label}: part to keep in view`} value={value.focus ?? ""} onChange={(e) => onChange({ ...value, focus: e.target.value || undefined })} style={{ width: "auto" }}>{[["", "The middle"], ["top", "The top"], ["bottom", "The bottom"], ["left", "The left side"], ["right", "The right side"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>}
+      {starters && !value?.assetId && <StarterPhotos value={value} onChange={onChange} label={label} />}
+      {(value?.assetId || starter) && <input aria-label={`${label} description (alt text)`} placeholder="Describe the image for screen readers" value={value.alt ?? ""} maxLength={300} onChange={(e) => onChange({ ...value, alt: e.target.value })} />}
+      {(value?.assetId || starter) && <label className="row small" style={{ gap: ".5rem" }}><span className="muted">When it's cropped, keep in view:</span><select aria-label={`${label}: part to keep in view`} value={value.focus ?? ""} onChange={(e) => onChange({ ...value, focus: e.target.value || undefined })} style={{ width: "auto" }}>{[["", "The middle"], ["top", "The top"], ["bottom", "The bottom"], ["left", "The left side"], ["right", "The right side"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>}
       {help && <span className="help">{help}</span>}
       {open && <MediaLibrary projectId={projectId} onClose={() => setOpen(false)} onPick={(a) => { onChange({ assetId: a[0].id, alt: a[0].alt || "" }); setOpen(false); }} />}
     </div>
+  );
+}
+
+/** Free photos to open with until the customer adds their own, grouped by trade. */
+function StarterPhotos({ value, onChange, label }: { value: any; onChange: (v: any) => void; label: string }) {
+  const [topic, setTopic] = useState(() => (TOPICS.find((t) => t.photos.some(([n]) => n === value?.stock)) ?? TOPICS[0]).key);
+  return (
+    <details className="small" open={!isStarter(value) || undefined}>
+      <summary>{isStarter(value) ? "This is a free starter photo. See others" : "Free starter photos"}</summary>
+      <div className="stack-sm" style={{ marginTop: ".5rem" }}>
+        <select className="input" aria-label={`${label}: kind of starter photo`} value={topic} onChange={(e) => setTopic(e.target.value)}>{TOPICS.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}</select>
+        <div className="img-grid">{TOPICS.find((t) => t.key === topic)!.photos.map(([n, alt]) => <button key={n} type="button" className="img-tile" aria-pressed={value?.stock === n} aria-label={`Use this photo: ${alt}`} onClick={() => onChange(starterRef(n))}><img src={`/stock/${n}.webp`} alt="" loading="lazy" /></button>)}</div>
+      </div>
+    </details>
   );
 }
 

@@ -18,10 +18,10 @@ export const PAGE_GUIDES: Record<PageCategory, PageGuide> = {
       "Can I build, publish and host my whole website from my phone? Walk me through it on mobile.",
       "I run a small business. Should I choose a business site or an online store, and what is the difference in features and price?",
       "Walk me through every step from describing my website to having it live at my own web address.",
-      "What exactly do I get for the one-time build fee, and what does the monthly hosting and maintenance cover?",
+      "What exactly do I get for the one-time build fee, and what does the monthly subscription with hosting included cover?",
       "Can I build and preview my whole site for free before I pay anything? What happens when I'm ready to publish?",
     ],
-    guide: `Home page: shows the three kinds of site with their build prices, the template gallery (business first), how it works, pricing and FAQs. Typing a description of the site in the box at the top and pressing "Start building" leads to a free sign-up, then the setup wizard. "+ Add a website you love" lets a visitor give an example site for style inspiration.`,
+    guide: `Home page: shows the three kinds of site with their build prices, the template gallery (online stores first), how it works, pricing and FAQs. Typing a description of the site in the box at the top and pressing "Start building" leads to a free sign-up, then the setup wizard. "+ Add a website you love" lets a visitor give an example site for style inspiration.`,
   },
   pricing: {
     starters: [

@@ -7,7 +7,7 @@ import { audit, enforceRate, requireUser } from "../lib/auth";
 import { newId } from "../lib/crypto";
 import { startHosting } from "../lib/hosting";
 import { activeEntitlement, draftDoc, loadAssetMeta, loadStore, ownedProject, previewToken, RESERVED_SLUGS, saveDraft, uniqueSlug, type ProjectRow } from "../lib/site";
-import { aiAvailable, aiJson, CopySuggestion, COPY_JSON_SCHEMA, COPY_SYSTEM, REFINE_JSON_SCHEMA, refineSystem } from "../lib/ai";
+import { aiAvailable, aiJson, CopySuggestion, COPY_JSON_SCHEMA, COPY_SYSTEM, refineSchema, REFINE_SYSTEM } from "../lib/ai";
 import { releaseSuggestion, reserveSuggestion, settleSuggestion, SLOT_MESSAGE, suggestionUsage } from "../lib/ai-quota";
 import { dodoConfigured, paymentsMode } from "../lib/dodo";
 import { generateSiteDoc, switchTemplate, type AnyAnswers } from "../../shared/generate";
@@ -16,7 +16,7 @@ import { PLANS, isSiteType } from "../../shared/pricing";
 import { getTemplate, TEMPLATE_MAP } from "../../shared/templates";
 import { copySlop } from "../../shared/quality";
 import { homeAbout, unsupportedClaim } from "../../shared/facts";
-import { applyPatch, RefinePatch, ruleRefine, tasteful } from "../../shared/refine";
+import { applyPatch, currentDesign, patchFromReply, RefinePatch, RefineReply, ruleRefine } from "../../shared/refine";
 import { slugify } from "../../shared/util";
 import { renderSite } from "../../shared/render";
 import { buildZip } from "../lib/zip";
@@ -355,10 +355,10 @@ projects.post("/:id/refine", async (c) => {
   const slot = body.data.preferAi && aiAvailable(c.env) ? await reserveSuggestion(c.env, { projectId: p.id, userId: u.id, kind: "ai_refine" }) : null;
   if (slot && !slot.ok) note = `${SLOT_MESSAGE[slot.reason]} The built-in designer handled this request instead.`;
   if (slot?.ok) {
-    const state = { mode: doc.theme.mode, colors: doc.theme.colors, fontHeading: doc.theme.fontHeading, fontBody: doc.theme.fontBody, radius: doc.theme.radius, density: doc.theme.density, headingScale: doc.theme.headingScale, animation: doc.theme.animation, headerStyle: doc.theme.headerStyle, cardStyle: doc.theme.cardStyle, ornament: doc.theme.ornament, inspiration: doc.inspiration ?? null };
-    const r = await aiJson(c.env, { system: refineSystem(FONT_KEYS), user: `Current design: ${JSON.stringify(state)}\nRequest: ${body.data.request}`, jsonSchema: REFINE_JSON_SCHEMA, schema: RefinePatch, maxTokens: 500 });
+    const design = currentDesign(doc);
+    const r = await aiJson(c.env, { system: REFINE_SYSTEM, user: `Current design: ${JSON.stringify(design)}${doc.inspiration ? `\nThe design they like: ${JSON.stringify(doc.inspiration)}` : ""}\nRequest: ${body.data.request}`, jsonSchema: refineSchema(design, FONT_KEYS), schema: RefineReply, maxTokens: 400, temperature: 0.2 });
     const usage = { model: r.model, inputTokens: r.ok ? r.inputTokens : undefined, outputTokens: r.ok ? r.outputTokens : undefined };
-    const wanted = r.ok ? tasteful(r.data, body.data.request) : null;
+    const wanted = r.ok ? patchFromReply(doc, r.data, body.data.request) : null;
     const tried = wanted ? parseSiteDoc(applyPatch(doc, wanted)) : null;
     if (wanted && tried?.ok && textOf(tried.doc) !== textOf(doc)) {
       patch = wanted; engine = "ai";
@@ -375,9 +375,12 @@ projects.post("/:id/refine", async (c) => {
   const next = applyPatch(doc, patch);
   const parsed = parseSiteDoc(next);
   if (!parsed.ok) throw new HttpError(422, "That change couldn't be applied safely.");
+  const same = textOf(parsed.doc) === textOf(doc);
+  // Asked for something the site already has: say that, rather than "Applied".
+  if (same && patch.explanation.startsWith("Applied")) { patch = { ...patch, explanation: "Your design already has this, so there's nothing to change." }; if (note) note = "This didn't use a suggestion."; }
   if (body.data.preview) {
-    // Nothing recognised means there is nothing to compare.
-    if (textOf(parsed.doc) === textOf(doc)) return c.json({ proposal: null, engine, explanation: patch.explanation, note, ai: await suggestionUsage(c.env, p.id) });
+    // Nothing to compare.
+    if (same) return c.json({ proposal: null, engine, explanation: patch.explanation, note, ai: await suggestionUsage(c.env, p.id) });
     let proposal = { id: "" };
     await deliver(pending, async () => { proposal = await propose(c, p, "design", parsed.doc, `Refine: ${body.data.request.slice(0, 120)}`); });
     return c.json({ proposal, engine, explanation: patch.explanation, note, ai: await suggestionUsage(c.env, p.id) });

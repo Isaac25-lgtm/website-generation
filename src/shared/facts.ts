@@ -120,6 +120,14 @@ const CLAIMS = /\b(?:award\w*|certif\w+|licen[sc]ed|insured|accredited|guarante\
 const COUNTS = /\b(?:two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|dozens?|hundreds?|thousands?|millions?)\b/gi;
 const COMMON = new Set(["the", "and", "for", "with", "from", "our", "your", "you", "are", "all", "that", "this", "when", "where", "what", "how", "who", "not", "out", "into", "its", "can", "will", "get", "see", "new", "one", "every", "each", "made", "make"]);
 
+/**
+ * New facts the customer states while asking for a rewrite ("say we open on Sundays"). Only what follows such a verb
+ * counts: "make it faster to read" is about style and must not let the AI claim a fast service.
+ */
+export function statedFacts(request: string): string {
+  return [...request.matchAll(/(?<!\b(?:don['’]?t|do not|never|not|stop|without|avoid)\s+)\b(?:say|saying|mention|mentioning|add|include|including|state|tell (?:people|visitors|customers|them))\b\s+(?:that\s+)?([^.;\n]+(?:\.\d[^.;\n]*)*)/gi)].map((m) => m[1].trim()).join(". ");
+}
+
 /** The first claim in `suggested` that the customer's own answers do not support, or null. */
 export function unsupportedClaim(suggested: string, source: string): string | null {
   const known = source.toLowerCase();

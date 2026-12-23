@@ -20,7 +20,7 @@ Describe the website you need, preview it on every device, refine it in a live e
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Hono](https://img.shields.io/badge/Hono-API-E36002?logo=hono&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-Django%206%20·%20Neon%20Postgres-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-unit%202389%20·%20integration%2064%20·%20e2e%2015%20·%20python%20335-2ea44f)
+![Tests](https://img.shields.io/badge/tests-unit%203233%20·%20integration%2068%20·%20e2e%2032%20·%20python%20337-2ea44f)
 
 <sub>A Locus Analytics product, built by Omoding Isaac</sub>
 
@@ -120,7 +120,7 @@ Every published site also has **a monthly subscription with hosting included, pe
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/templates.jpg" alt="Template gallery" /><br /><sub><b>Template gallery</b>: 325 templates with type, category and style filters; a free account opens member templates in full</sub></td>
-<td width="50%"><img src="docs/screenshots/pricing.jpg" alt="Pricing table" /><br /><sub><b>Pricing</b>: one-time build fee ($20 / $25 / $100) plus $3–$5/month the monthly subscription</sub></td>
+<td width="50%"><img src="docs/screenshots/pricing.jpg" alt="Pricing table" /><br /><sub><b>Pricing</b>: one-time build fee ($20 / $25 / $100) plus $3–$5 a month, hosting included</sub></td>
 </tr>
 </table>
 
@@ -325,12 +325,12 @@ Step-by-step owner setup: [docs/cloudflare-setup.md](docs/cloudflare-setup.md).
 
 | Suite | Command | What it covers |
 |---|---|---|
-| **Unit** (3,158) | `npm run test:unit` | All 325 templates render every page, with one h1, working links and their declared hero; HTML escaping and link sanitising; no invented content; locked pricing; SSRF URL checks; webhook signatures; password hashing; upload type sniffing; CSV parsing; WCAG contrast of every template in light and dark mode; strict price parsing; Google account-linking rules; contracts |
+| **Unit** (3,233) | `npm run test:unit` | All 325 templates render every page, with one h1, working links and their declared hero; HTML escaping and link sanitising; no invented content; locked pricing; SSRF URL checks; webhook signatures; password hashing; upload type sniffing; CSV parsing; WCAG contrast of every template in light and dark mode; strict price parsing; Google account-linking rules; contracts |
 | **Integration** (68, +3 parity) | `npm run test:integration` | Against a running Worker: auth and CSRF, private previews, payment-gated publishing, versions and rollback, leads, tenant isolation, upload security, SSRF, checkout, concurrent orders that can't oversell, exactly-once restocking, web-address picker, webhook verification |
-| **End-to-end** (30) | `npx playwright test` | Real browser flows with axe-core accessibility checks and console-error checks: marketing pages, demo sites on desktop and mobile, full store purchase, sign-up → wizard → editor → publish gate, comparing a suggested design, subscriptions and own addresses with pretend payments, the administrator's second step, every template on a desktop and a phone; saves screenshots |
+| **End-to-end** (33) | `npx playwright test` | Real browser flows with axe-core accessibility checks and console-error checks: marketing pages, demo sites on desktop and mobile, full store purchase, sign-up → wizard → editor → publish gate, following an example website's layout, a new shop with starter photos, comparing a suggested design, subscriptions and own addresses with pretend payments, the administrator's second step, every template on a desktop and a phone; saves screenshots |
 | **Merchant regressions** (18, part of integration) | `npx vitest run -c vitest.integration.config.ts tests/integration/merchant-regressions.test.ts` | Audit findings: one store currency everywhere; CSV re-import keeps variants and stock; editing or replaying a save after a sale never reverses it; strict decimal-comma prices; variant-SKU rows price only that variant; duplicate SKUs refused |
 | **Python backend** (53) | `cd backend && .venv/Scripts/python -m pytest` | Contracts, legacy session auth, project read shape and errors, D1 → PostgreSQL importer. Worker ↔ Python parity and a browser test are documented in [backend/README.md](backend/README.md) |
-| **Production smoke** (39) | `node scripts/smoke-prod.mjs <url>` | Live checks, with separate checks that Workers AI and Browser Run really ran (not a fallback); deletes its project and writes exact-id cleanup SQL for anything else |
+| **Production smoke** (40) | `node scripts/smoke-prod.mjs <url>` | Live checks, with separate checks that Workers AI and Browser Run really ran (not a fallback); deletes its project and writes exact-id cleanup SQL for anything else |
 
 Integration and end-to-end tests read `TEST_BASE_URL` (default `http://localhost:8788`), so the same suites run against production:
 

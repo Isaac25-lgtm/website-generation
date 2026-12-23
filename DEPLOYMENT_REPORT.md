@@ -4,7 +4,7 @@
 |---|---|
 | Public URL | **https://imprintsites.omodingisaac123.workers.dev** |
 | Worker name | `imprintsites` |
-| Deployed | 2026-11-20 (UTC); latest version `e88ffde5-cf81-4ba1-9b99-7ca2c264816b` |
+| First deployed | 2026-11-20 (UTC). The latest version is in the last section of this file |
 | Environment | `APP_ENV=production`, `PAYMENTS_MODE=test` |
 | D1 database | `imprintsites-db` (`60f0763d-31e0-4c2c-871f-a24ac493af5d`, region WEUR); migration `0001_initial.sql` applied |
 | Bindings | `DB` (D1), `AI` (Workers AI), `BROWSER` (Browser Run), `ASSETS` (static assets) |
@@ -319,3 +319,12 @@ Commits `a0ca027` and `3a03c53`. The audit handoff is `docs/codex-audit-billing-
   - unit 2,697; integration 68 (3 skipped); Python contracts 337
   - Playwright: 23 of 24 passed in the full run, 1 skipped. The other (personal wizard) failed on one `ERR_CONNECTION_RESET` while other jobs were running, and passed when rerun alone. The skipped tests need a hosted Python database.
   - smoke 39/39 on the live site, with its records removed
+
+## 23 December 2026: fixes for the Codex audit of 783a4df, and ten improvements (version 97303b8a)
+
+Commits `f99a32b` to `da3faa5`. Details: `docs/claude-fixes-integrity-review-783a4df.md`.
+
+- **On now:** private example screenshots, stricter exports, suggested designs shown before and after, a $25 monthly AI spending limit, the administrator's second step, goals in the gallery, main buttons on the first phone screen for every template, and wording that uses only the customer's facts.
+- **Deployed but off:** the subscription and customers' own domains. Payments are in test mode with no provider configured.
+- **Database:** backed up first. Migrations 0013 and 0014 applied (both only add).
+- **Checks:** Playwright 29 passed, 1 skipped; integration 68 (3 skipped); smoke 39/39, records removed. The audit's tests were run on the old code first: 43 of 60 failed there, and all pass now.

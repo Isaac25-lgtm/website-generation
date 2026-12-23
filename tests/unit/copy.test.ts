@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TEMPLATES } from "../../src/shared/templates";
 import { PERSONAS } from "../../src/shared/demo";
 import { generateSiteDoc, type AnyAnswers } from "../../src/shared/generate";
-import { chosenGoal, enquiryFor, mainAction, offerFrom, teaser, unsupportedClaim } from "../../src/shared/facts";
+import { chosenGoal, enquiryFor, mainAction, offerFrom, teaser, statedFacts, unsupportedClaim } from "../../src/shared/facts";
 import { reviewSite } from "../../src/shared/quality";
 import { applyPatch, currentDesign, patchFromReply, RefinePatch, RefineReply, ruleRefine, switchMode, tasteful } from "../../src/shared/refine";
 import { FONT_KEYS } from "../../src/shared/schema";
@@ -136,10 +136,32 @@ describe("AI wording may only rearrange confirmed facts", () => {
   it("does not mistake part of a number for the number", () => expect(unsupportedClaim("80 screens", src)).toBe("80"));
 });
 
+describe("facts stated in a wording request", () => {
+  it.each([
+    ["friendlier, and say we open on Sundays", "we open on Sundays"],
+    ["Mention that we started in 2015. Keep it short", "we started in 2015"],
+    ["add delivery within Kampala from $2.50 a trip", "delivery within Kampala from $2.50 a trip"],
+    ["make it faster to read and more trusted", ""],
+    ["don't mention free delivery", ""], ["do not say we are certified", ""], ["never mention prices", ""],
+    ["", ""],
+  ])("%s", (ask, fact) => expect(statedFacts(ask)).toBe(fact));
+});
+
 describe("restraint in AI design changes", () => {
   const patch = RefinePatch.parse({ theme: { cardStyle: "glass", ornament: "blobs", animation: "lively", fontHeading: "lora" } });
   it("drops decoration nobody asked for and keeps the rest", () => expect(tasteful(patch, "make it warmer").theme).toEqual({ fontHeading: "lora" }));
   it("respects what the customer asks for", () => expect(tasteful(patch, "frosted glass cards, organic shapes and more movement").theme).toEqual(patch.theme));
+  const page = (bg: string, ask: string) => tasteful(RefinePatch.parse({ theme: { bg, surface: bg } }), ask).theme;
+  it("a warm page is cream, not yellow-green", () => {
+    for (const c of ["#f5f5dc", "#fafad2", "#fffde7", "#f7f7e0"]) {
+      const { bg, surface } = page(c, "warmer colours"), [r, g, b] = [1, 3, 5].map((i) => parseInt(bg!.slice(i, i + 2), 16));
+      expect(surface).toBe(bg); expect(r - g, c).toBeGreaterThanOrEqual(4); expect(g).toBeGreaterThan(b);
+    }
+  });
+  it("leaves creams, white, cool, mint and dark pages alone, and any yellow or green asked for by name", () => {
+    for (const c of ["#faf6f0", "#f5ede3", "#ffffff", "#eef3f8", "#e6f4ea", "#14171c", "#ffd23f"]) expect(page(c, "warmer colours").bg, c).toBe(c);
+    expect(page("#fffde7", "a pale yellow background").bg).toBe("#fffde7");
+  });
   it("the built-in designer still follows explicit words", () => expect(ruleRefine(make("business", { businessName: "A" }), "glass cards").theme.cardStyle).toBe("glass"));
   it("everything the AI is offered is something we can apply, and unasked-for decoration isn't offered", async () => {
     const { refineSchema } = await import("../../src/worker/lib/ai");

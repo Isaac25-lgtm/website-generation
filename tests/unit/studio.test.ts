@@ -107,6 +107,31 @@ describe("before and after", () => {
   });
 });
 
+describe("polishing the wording as asked", () => {
+  const out = { heroHeading: "Phone repairs in Kampala, open on Sundays", heroSubheading: "", about: "Free screen checks, done fast.", serviceDescriptions: [""], seoDescription: "" };
+  const asked = (run: any) => JSON.parse(run.mock.calls[0][1].messages[1].content).ownerRequest;
+  const shown = (x: any) => (x.db.prepare("SELECT doc_json FROM design_proposals").get() as any)?.doc_json as string | undefined;
+  it("sends the request to the AI and allows a fact the owner states in it, but no other claim", async () => {
+    const { AI, run } = aiSays(out), x = await setup({ AI });
+    const r = await x.call(`/api/projects/${PID}/ai/copy`, "usr_1", { preview: true, request: "faster to read, and say we open on Sundays" });
+    expect(r.status).toBe(200); expect(asked(run)).toBe("faster to read, and say we open on Sundays");
+    expect(shown(x)).toContain("open on Sundays"); expect(shown(x)).not.toMatch(/Free screen|done fast/);
+  });
+  it("an empty box is a general tidy-up, and an unusable one is ignored", async () => {
+    for (const request of [undefined, "   ", 7, "x".repeat(401)]) {
+      const { AI, run } = aiSays({ ...out, heroHeading: "Phone repairs in Kampala" }), x = await setup({ AI });
+      expect((await x.call(`/api/projects/${PID}/ai/copy`, "usr_1", { preview: true, request })).status).toBe(200);
+      expect(asked(run)).toBeUndefined();
+    }
+  });
+  it("says how to add a new fact when nothing could be used, and doesn't count it", async () => {
+    const { AI } = aiSays({ heroHeading: "Certified phone repairs", heroSubheading: "", about: "", serviceDescriptions: [], seoDescription: "" }), x = await setup({ AI });
+    const r = await x.call(`/api/projects/${PID}/ai/copy`, "usr_1", { preview: true, request: "sound more official" });
+    expect(r.status).toBe(503); expect(r.json.error).toMatch(/facts on your site.*say we open on Sundays/); expect(shown(x)).toBeUndefined();
+    expect((await x.call(`/api/projects/${PID}`, "usr_1")).json.ai).toMatchObject({ used: 0 });
+  });
+});
+
 describe("the monthly limit on AI spending", () => {
   const small = { source: "suggestion" as const, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", maxInput: 1_000_000, maxOutput: 0 }; // $0.293
   const limit = (x: { db: any }, usd: string) => x.db.prepare("UPDATE system_settings SET value = ? WHERE key = 'ai_monthly_budget_usd'").run(usd);

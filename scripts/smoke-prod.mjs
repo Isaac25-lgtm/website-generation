@@ -81,6 +81,9 @@ check("inspiration analysis", ins.status === 200, `method=${ins.json.brief?.meth
 check("provider: Workers AI wrote copy", g.json.ai?.used === true, `used=${g.json.ai?.used}`);
 check("provider: Workers AI refined design", rf.json.engine === "ai", `engine=${rf.json.engine}`);
 check("provider: Browser Run analysed inspiration", ins.json.brief?.method === "browser", `method=${ins.json.brief?.method}`);
+// A real page: its layout must be measured by Cloudflare's browser, which only runs in production.
+const lay = await req(`/api/projects/${pid}/inspiration`, { body: { url: "https://basecamp.com" } });
+check("provider: an example's layout is read", lay.json.brief?.method === "browser" && lay.json.brief?.outline?.sections?.length >= 3, `sections=${lay.json.brief?.outline?.sections?.length ?? 0} ${lay.ms}ms ${lay.json.error ?? ""}`);
 const ssrf = await req(`/api/projects/${pid}/inspiration`, { body: { url: "http://169.254.169.254/latest/meta-data" } });
 check("SSRF blocked", ssrf.status === 400);
 const fd = new FormData(); fd.append("file", new Blob([PNG], { type: "image/png" }), "smoke.png");

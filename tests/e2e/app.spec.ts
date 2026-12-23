@@ -314,7 +314,10 @@ test.describe("builder flows (signed in)", () => {
     await page.getByRole("button", { name: /Generate my website/ }).click();
     await expect(page).toHaveURL(/\/editor$/, { timeout: 30000 });
     const frame = page.frameLocator('iframe[title="Site preview"]');
-    await expect(frame.getByRole("heading", { level: 1 })).toContainText(/Nia Achieng|UX designer/);
+    // The opening leads with the person's own sentence, and still says who they are and what they do.
+    await expect(frame.getByRole("heading", { level: 1 })).toHaveText("I design calm, useful digital products for health and education teams");
+    await expect(frame.locator(".hero")).toContainText("Nia Achieng");
+    await expect(frame.locator(".hero")).toContainText("UX designer");
     await page.screenshot({ path: `${SHOTS}/24-editor-personal.png` });
 
     // In-app dialogs keep keyboard focus inside, close on Escape and hand focus back to the button that opened them.

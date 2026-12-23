@@ -109,10 +109,10 @@ export default function Wizard() {
           {cur.special === "products" && <ProductsManager projectId={id!} currency={answers.currency || "USD"} />}
           {cur.special === "store-payments" && <PaymentsStep answers={answers} onChange={update} />}
           {cur.special === "store-delivery" && <DeliveryStep answers={answers} onChange={update} />}
-          {cur.special === "review" && <ReviewStep proj={proj} answers={answers} steps={steps} goTo={go} aiAvailable={!!config?.ai.available} onGenerate={async (useAi, rights) => {
+          {cur.special === "review" && <ReviewStep proj={proj} answers={answers} steps={steps} goTo={go} aiAvailable={!!config?.ai.available} onGenerate={async (useAi, rights, wording) => {
             window.clearTimeout(timer.current);
             await save(rights ? { contentRightsAck: true } : {});
-            const r = await api(`/api/projects/${id}/generate`, { body: { useAi } });
+            const r = await api(`/api/projects/${id}/generate`, { body: { useAi, wording } });
             if (useAi && !r.ai.used && r.ai.error) toast(r.ai.error, "err");
             nav(`/projects/${id}/editor`);
           }} />}
@@ -202,7 +202,7 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
         <div className="row small"><span className="muted">Site blocks automated visits?</span><button className="btn btn-sm" onClick={() => fileRef.current?.click()} disabled={busy}>Upload a screenshot instead</button><input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => e.target.files?.[0] && fromScreenshot(e.target.files[0])} /></div>
         <LikesPicker value={likes} onChange={setLikes} />
         <label className="field"><span>Describe the style you want (optional)</span><input value={answers.inspiration?.notes || ""} maxLength={600} placeholder="e.g. minimal and elegant, lots of white space, bold photos" onChange={(e) => onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), notes: e.target.value } })} /></label>
-        {busy && <div className="alert info small" role="status"><Spinner /> Studying the website's design. This usually takes 5 to 30 seconds.</div>}
+        {busy && <div className="alert info small" role="status"><Spinner /> Studying the website's design. This can take up to a minute.</div>}
         {err && <div className="alert err" role="alert">{err}</div>}
         {brief && (
           <div className="card stack-sm">
@@ -298,9 +298,10 @@ export function DeliveryStep({ answers, onChange }: { answers: any; onChange: (a
   );
 }
 
-function ReviewStep({ proj, answers, steps, goTo, onGenerate, aiAvailable }: { proj: any; answers: any; steps: Step[]; goTo: (n: number) => void; onGenerate: (ai: boolean, rights: boolean) => Promise<void>; aiAvailable: boolean }) {
+function ReviewStep({ proj, answers, steps, goTo, onGenerate, aiAvailable }: { proj: any; answers: any; steps: Step[]; goTo: (n: number) => void; onGenerate: (ai: boolean, rights: boolean, wording: string) => Promise<void>; aiAvailable: boolean }) {
   const type = proj.project.type;
   const [useAi, setUseAi] = useState(false);
+  const [wording, setWording] = useState("");
   const [rights, setRights] = useState(!!proj.project.contentRightsAck);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -319,12 +320,13 @@ function ReviewStep({ proj, answers, steps, goTo, onGenerate, aiAvailable }: { p
       {type === "ecommerce" && <p className="small muted">Products are managed in the Products step and your store dashboard. Publishing requires at least one active product.</p>}
       <div className="ai-box">
         <label className="check"><input type="checkbox" checked={useAi} disabled={!aiAvailable} onChange={(e) => setUseAi(e.target.checked)} /> <span><b>Polish my wording with AI</b> (optional)<br /><span className="muted small">{aiAvailable ? "AI may rephrase your headline, about text and descriptions for clarity, using only facts you gave. Suggested text is highlighted for your review before publishing." : "AI suggestions are not enabled on the platform right now. Your site is still generated fully from your answers."}</span></span></label>
+        {useAi && <label className="field" style={{ marginTop: ".75rem" }}><span>How should it read? (optional)</span><textarea className="input" rows={2} style={{ minHeight: 60 }} maxLength={400} placeholder="e.g. friendly and short, or formal for law firms" value={wording} onChange={(e) => setWording(e.target.value)} /></label>}
       </div>
       <label className="check"><input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} /> <span>I confirm that I own or have permission to use all text, photos, logos and files I've added, and that they don't infringe anyone's rights.</span></label>
       {err && <div className="alert err" role="alert">{err}</div>}
       <div className="row between" style={{ marginTop: "1rem" }}>
         <button className="btn" onClick={() => goTo(steps.length - 2)}>Back</button>
-        <button className="btn btn-primary btn-lg" disabled={busy || !rights} onClick={async () => { setBusy(true); setErr(""); try { await onGenerate(useAi, rights); } catch (e) { setErr((e as Error).message); setBusy(false); } }}>{busy ? <><Spinner /> Generating…</> : <>Generate my website</>}</button>
+        <button className="btn btn-primary btn-lg" disabled={busy || !rights} onClick={async () => { setBusy(true); setErr(""); try { await onGenerate(useAi, rights, useAi ? wording : ""); } catch (e) { setErr((e as Error).message); setBusy(false); } }}>{busy ? <><Spinner /> Generating…</> : <>Generate my website</>}</button>
       </div>
     </div>
   );

@@ -68,8 +68,17 @@ export function tasteful(patch: RefinePatch, request: string): RefinePatch {
   if (theme.cardStyle === "glass" && !/glass|frost|transparent|see-through/.test(r)) delete theme.cardStyle;
   if (theme.ornament === "blobs" && !/blob|organic shape/.test(r)) delete theme.ornament;
   if (theme.ornament === "grid" && !/grid|graph paper|blueprint/.test(r)) delete theme.ornament;
+  if (!/yellow|lemon|lime|green|olive|butter|khaki/.test(r)) for (const k of ["bg", "surface"] as const) if (theme[k]) theme[k] = cream(theme[k]);
   if (theme.animation === "lively" && !/animat|motion|movement|moving|lively|playful|fun\b/.test(r)) delete theme.animation;
   return { ...patch, theme };
+}
+
+/** "Warm" from an AI is often a pale yellow-green page, which looks sickly. Those tints become cream of the same lightness. */
+function cream(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), top = Math.max(r, g), tint = top - b;
+  if (Math.min(r, g) < 215 || tint < 10 || r - g > tint * 0.3 || g - r > tint * 0.25) return hex;
+  const d = Math.min(tint, 16);
+  return "#" + [top, top - 0.42 * d, top - d].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 }
 
 /** The settings an AI design change may touch, as one flat list: what the AI is shown and what it sends back. */

@@ -205,7 +205,7 @@ export function NewProject() {
             <div className={`start-card${loveUrl.trim() || shot ? " on" : ""}`}>
               <strong>2. Share a website you love</strong>
               <p className="muted small">Paste its link and we'll match its style: colours, fonts and layout. We never copy its words, photos or logo.</p>
-              <input ref={loveRef} type="url" inputMode="url" aria-label="Link to a website you love" placeholder="e.g. www.example.com" maxLength={300} value={loveUrl} onChange={(e) => setLoveUrl(e.target.value)} />
+              <input ref={loveRef} type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" aria-label="Link to a website you love" placeholder="e.g. www.example.com" maxLength={300} value={loveUrl} onChange={(e) => setLoveUrl(e.target.value)} />
               <input ref={shotRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Screenshot of a website you love" onChange={(e) => { addShot(e.target.files?.[0]); e.target.value = ""; }} />
               {shot ? <span className="shot-chip small"><img src={shot.dataUrl} alt="The example you added" /> Screenshot added <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShot(null)}>Remove</button></span>
                 : <button type="button" className="btn btn-sm" style={{ justifySelf: "start" }} onClick={() => shotRef.current?.click()}>Or upload a screenshot</button>}

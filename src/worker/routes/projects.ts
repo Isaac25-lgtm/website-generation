@@ -15,7 +15,7 @@ import { FONT_KEYS, parseSiteDoc, type SiteDoc } from "../../shared/schema";
 import { PLANS, isSiteType } from "../../shared/pricing";
 import { getTemplate, TEMPLATE_MAP } from "../../shared/templates";
 import { copySlop } from "../../shared/quality";
-import { homeAbout, unsupportedClaim } from "../../shared/facts";
+import { homeAbout, statedFacts, unsupportedClaim } from "../../shared/facts";
 import { applyPatch, currentDesign, patchFromReply, RefinePatch, RefineReply, ruleRefine } from "../../shared/refine";
 import { slugify } from "../../shared/util";
 import { renderSite } from "../../shared/render";
@@ -201,7 +201,7 @@ async function logJob(c: Ctx, projectId: string, userId: string, kind: "determin
 /** An AI result that has not been delivered yet. Call `settle` once the draft is saved (or could not be). */
 interface PendingAi { settle: (delivered: boolean) => Promise<void> }
 
-async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, firstBuild = false): Promise<{ doc: SiteDoc; ai: { used: boolean; error?: string }; pending?: PendingAi }> {
+async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, opts: { firstBuild?: boolean; request?: string } = {}): Promise<{ doc: SiteDoc; ai: { used: boolean; error?: string }; pending?: PendingAi }> {
   if (!aiAvailable(c.env)) return { doc, ai: { used: false, error: "AI is not enabled on this platform yet." } };
   const home = doc.pages.find((pg) => pg.slug === "")!;
   const hero = home.sections.find((s) => s.kind === "hero");
@@ -215,9 +215,10 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, f
     about: about?.data.body ?? "",
     services: items.map((i) => ({ title: i.title, description: i.description })),
   };
-  const slot = await reserveSuggestion(c.env, { projectId: p.id, userId, kind: "ai_copy", firstBuild });
+  const request = opts.request ?? "";
+  const slot = await reserveSuggestion(c.env, { projectId: p.id, userId, kind: "ai_copy", firstBuild: opts.firstBuild });
   if (!slot.ok) return { doc, ai: { used: false, error: SLOT_MESSAGE[slot.reason] } };
-  const r = await aiJson(c.env, { system: COPY_SYSTEM, user: JSON.stringify(input), jsonSchema: COPY_JSON_SCHEMA, schema: CopySuggestion, maxTokens: 1400 });
+  const r = await aiJson(c.env, { system: COPY_SYSTEM, user: JSON.stringify(request ? { ...input, ownerRequest: request } : input), jsonSchema: COPY_JSON_SCHEMA, schema: CopySuggestion, maxTokens: 1400 });
   if (!r.ok && r.budget) { await releaseSuggestion(c.env, slot.id); return { doc, ai: { used: false, error: SLOT_MESSAGE.budget } }; }
   if (!r.ok) {
     await settleSuggestion(c.env, slot.id, "failed", { model: r.model, error: r.error });
@@ -225,7 +226,7 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, f
   }
   const usage = { model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens };
   // Any suggested field with cliché phrasing, emoji or a claim the customer never made is dropped, keeping their own words.
-  const facts = JSON.stringify(input);
+  const facts = `${JSON.stringify(input)} ${statedFacts(request)}`;
   const clean = (x: string) => (copySlop(x) || unsupportedClaim(x, facts) ? "" : x);
   const d = { ...r.data, heroHeading: clean(r.data.heroHeading), heroSubheading: clean(r.data.heroSubheading), about: clean(r.data.about), seoDescription: clean(r.data.seoDescription), serviceDescriptions: r.data.serviceDescriptions.map(clean) };
   const pages = doc.pages.map((pg) => ({
@@ -246,7 +247,7 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, f
   }
   if (textOf(parsed.doc) === textOf(doc)) {
     await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: "no change" });
-    return { doc, ai: { used: false, error: "The AI had no improvements to suggest, so nothing changed. This didn't use a suggestion." } };
+    return { doc, ai: { used: false, error: request ? "AI couldn't do that with the facts on your site, so nothing changed. This didn't use a suggestion. To add something new, write it out, for example: say we open on Sundays." : "The AI had no improvements to suggest, so nothing changed. This didn't use a suggestion." } };
   }
   return { doc: parsed.doc, ai: { used: true }, pending: { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) } };
 }
@@ -260,10 +261,13 @@ async function deliver(pending: PendingAi | undefined, save: () => Promise<unkno
   await pending?.settle(true);
 }
 
+/** How the customer wants the wording to read, in their own words. Optional. */
+const wordingRequest = z.string().trim().max(400).default("").catch("");
+
 projects.post("/:id/generate", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
-  const body = z.object({ useAi: z.boolean().default(false) }).parse(await c.req.json().catch(() => ({})));
+  const body = z.object({ useAi: z.boolean().default(false), wording: wordingRequest }).parse(await c.req.json().catch(() => ({})));
   await enforceRate(c.env, `gen:${u.id}`, 40, 3600, "You've generated many times in the last hour. Please wait a little.");
   const intake = await c.env.DB.prepare("SELECT data_json FROM project_intake WHERE project_id = ?").bind(p.id).first<{ data_json: string }>();
   const answers = stripOwnerPhotos(JSON.parse(intake?.data_json || "{}")) as AnyAnswers;
@@ -276,7 +280,7 @@ projects.post("/:id/generate", async (c) => {
   await logJob(c, p.id, u.id, "deterministic", "succeeded", { provider: "builtin" });
   let ai: { used: boolean; error?: string } = { used: false };
   let pending: PendingAi | undefined;
-  if (body.useAi) ({ doc, ai, pending } = await polishCopy(c, p, u.id, doc, true));
+  if (body.useAi) ({ doc, ai, pending } = await polishCopy(c, p, u.id, doc, { firstBuild: true, request: body.wording }));
   const rev = p.draft_revision + 1;
   await deliver(pending, () => saveDraft(c.env, p.id, doc, rev, u.id, ai.used ? "Generated with AI copy suggestions" : "Generated from your answers", true));
   await c.env.DB.batch([
@@ -319,7 +323,7 @@ projects.delete("/:id/proposal/:prop", async (c) => {
   return c.json({ ok: true });
 });
 
-const wantsProposal = z.object({ preview: z.boolean().default(false) });
+const copyBody = z.object({ preview: z.boolean().default(false).catch(false), request: wordingRequest });
 
 projects.post("/:id/ai/copy", async (c) => {
   const u = requireUser(c);
@@ -327,9 +331,10 @@ projects.post("/:id/ai/copy", async (c) => {
   const doc = draftDoc(p);
   if (!doc) throw new HttpError(400, "Generate your site first.");
   await enforceRate(c.env, `ai:${u.id}`, 30, 3600);
-  const r = await polishCopy(c, p, u.id, doc);
+  const body = copyBody.parse(await c.req.json().catch(() => ({})) ?? {});
+  const r = await polishCopy(c, p, u.id, doc, { request: body.request });
   if (!r.ai.used) throw new HttpError(503, r.ai.error || "AI unavailable", "ai_unavailable");
-  if (wantsProposal.catch({ preview: false }).parse(await c.req.json().catch(() => ({}))).preview) {
+  if (body.preview) {
     let proposal = { id: "" };
     await deliver(r.pending, async () => { proposal = await propose(c, p, "copy", r.doc, "AI copy suggestions"); });
     return c.json({ proposal, engine: "ai", explanation: "Suggested wording, using only the facts you gave.", note: "", ai: await suggestionUsage(c.env, p.id) });

@@ -56,6 +56,10 @@ The owner approved ten improvements and a set of quality rules. Migration `0014_
 7. **Undo history.** Undo, redo and ordinary edits could record the new version as the one to go back to. Fixed in `Editor.tsx` and covered in `studio.spec.ts`. The fault was older than this range.
 8. **Phone openings.** Every template now has its main button on the first 390 × 844 screen; 33 didn't. (The commit note of `5e696c4` says 34; that count included gallery cards.)
 
+9. **Reading an example's layout** (added last, least reviewed). `src/shared/outline.ts`, `src/worker/lib/inspiration.ts`. `measurePage` runs inside a stranger's page in Cloudflare's browser. Only numbers, yes/no answers and fixed words may leave it, and the strict `Outline` schema checks them again. Look for a way for the page's own text to get through, and for a page that makes it hang.
+10. **Starter photos and example products.** `src/shared/starter-photos.ts`, `exampleProducts` in `render/store.ts`. Stock photos are used only when the customer supplied no picture at all, never portraits or the owner's own photos, and the editor says so. Example products appear only in the private preview of an empty shop. Look for either reaching a published site as if it were the customer's own.
+11. **AI design changes.** `src/shared/refine.ts`, `lib/ai.ts`. The model now returns every design setting and the code works out the difference; the old format often described a change without making it. `legible` refuses unreadable colour pairs.
+
 ## Running the checks
 
 ```bash

@@ -264,3 +264,11 @@ test("a new shop with no photos and no products still looks finished, and says w
   await page.getByRole("button", { name: "Remove", exact: true }).first().click();
   await expect(photo).not.toHaveAttribute("src", /stock/, { timeout: 15_000 });
 });
+
+test("a website you love can be typed the way people say it, without https", async ({ page }) => {
+  await join(page, "typed", "/dashboard/new?type=business&start=inspiration");
+  await page.getByLabel("Link to a website you love").fill("www.example.com");
+  await page.getByLabel("Business name").fill("Typed Link Test");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/prj_\w+\/setup/);
+});

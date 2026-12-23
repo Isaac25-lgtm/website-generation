@@ -17,6 +17,11 @@ Updated 2026-12-23. Legend: ✅ built and tested · ⚠️ works with a limitati
 | Deterministic generator (never invents facts) + optional Workers AI copy polish with strict JSON validation | ✅ | unit + prod smoke (real AI call) |
 | Editor: pages/sections, inspector, theme, undo/redo, checkpoints, template switch, device previews, click-to-select | ✅ | e2e |
 | AI refine with rule-based fallback, labelled honestly | ✅ | prod (`engine=ai`) + integration (`engine=rules`) |
+| A new site with no photos looks finished: free starter photos by trade, labelled example products in the private preview | ✅ | unit + e2e |
+| Follow the layout of a website the customer loves (never its words, photos, logo or code) | ⚠️ | unit + e2e. Needs the real browser: a screenshot or a site that blocks visitors gives colours only |
+| Suggested designs shown before and after, then kept or discarded | ✅ | e2e |
+| Monthly AI spending limit ($25, set in Admin → Settings) | ✅ | unit |
+| Administrator's second step (authenticator code) | ✅ | unit + e2e |
 | Private previews (owner session or signed 7-day link, watermarked, noindex) | ✅ | integration |
 | Publishing to `/s/<slug>/`, versioning, rollback, unpublish | ✅ | integration |
 | Contact and quote forms → leads inbox (honeypot, timing, rate limits) | ✅ | integration |

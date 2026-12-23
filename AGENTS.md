@@ -1,6 +1,8 @@
 # AGENTS.md: handoff for coding agents (Codex and others)
 
-**Latest, 23 December 2026 (audit requested).** Start with the [Codex audit handoff for 96ccfe8..HEAD](docs/codex-audit-billing-domains.md): payment recovery, the AI limit, the subscription and customers' own domains. The last two are deployed but switched off. Migrations up to 0012 are applied in production. Where the older sections below disagree (monthly billing, custom domains, test counts), the handoff is right.
+**Latest, 23 December 2026 (audit requested).** Start with the [fixes for your 783a4df audit and the next range, 783a4df..HEAD](docs/claude-fixes-integrity-review-783a4df.md): all 12 findings, the administrator's second step, the monthly AI budget, suggestions compared before keeping, starter photos, and following an example site's layout. Migrations up to 0014 are applied in production. Payments are in test mode; the subscription and domains are off. Release results: last sections of [DEPLOYMENT_REPORT.md](DEPLOYMENT_REPORT.md).
+
+**Earlier, 23 December 2026.** The [Codex audit handoff for 96ccfe8..783a4df](docs/codex-audit-billing-domains.md): payment recovery, the AI limit, the subscription and customers' own domains. The last two are deployed but switched off. Where the older sections below disagree (monthly billing, custom domains, test counts), the handoff is right.
 
 **29 November 2026: audit fixes.** Codex's [3231a9e audit](docs/integrity-review-3231a9e.md) and [Claude's fixes for every finding](docs/claude-fixes-integrity-review-3231a9e.md) (deployed `f6707d81`). Paid launch stays on hold. Owner actions: set the Dodo business product to $25, rotate the DeepSeek key.
 
@@ -29,7 +31,7 @@ Written 2026-11-20 at the end of the first build session. Read this file first, 
 
 **ImprintSites AI** is an independent no-code website builder (owner, 25 Nov 2026: it is not a product of Motion Imprints Technologies or any other company). The operator name shown on the site comes from the `operator_display_name` setting, default "ImprintSites AI". Customers describe a site, pick a template (or paste an inspiration URL), edit it in a live editor, pay, and publish.
 
-- **Live:** https://imprintsites.omodingisaac123.workers.dev (Cloudflare Worker `imprintsites`, latest version `712e0968-5fd8-4fb2-a3c0-63b8b61bd824`)
+- **Live:** https://imprintsites.omodingisaac123.workers.dev (Cloudflare Worker `imprintsites`; the version history is in `DEPLOYMENT_REPORT.md`)
 - **Demo sites:** `/s/demo-portfolio/` (Lens template, Lisbon photographer), `/s/demo-business/` (Meridian, Kingsway Advisory, London), `/s/demo-store/` (Maison, Maison Nia, Paris, EUR)
 - **Brand:** wordmark "ImprintSites" plus a blue "AI", tagline **"Imagine it. Build it. Launch it."**, logo `public/logo-mark.svg`.
 - **Original spec:** the owner's master prompt *"Motion Imprints Website Builder: Claude Code Master Build Prompt"*. It isn't in the repo; the key rules are restated in section 3.

@@ -35,6 +35,7 @@ export default function Editor() {
   const [frameRev, setFrameRev] = useState(0);
   const [modal, setModal] = useState<"" | "template" | "history" | "addSection" | "addPage">("");
   const [refine, setRefine] = useState("");
+  const [wording, setWording] = useState("");
   const [refineMsg, setRefineMsg] = useState<string>("");
   const [busy, setBusy] = useState("");
   /** A suggested version being compared with the current site. Nothing is changed until it is kept. */
@@ -129,7 +130,7 @@ export default function Editor() {
     setBusy(what); setRefineMsg("");
     try {
       if (!(await persist())) return; // the suggestion must be based on what is on screen
-      const r = await api(what === "refine" ? `/api/projects/${id}/refine` : `/api/projects/${id}/ai/copy`, { body: what === "refine" ? { request: refine, preview: true } : { preview: true } });
+      const r = await api(what === "refine" ? `/api/projects/${id}/refine` : `/api/projects/${id}/ai/copy`, { body: what === "refine" ? { request: refine, preview: true } : { request: wording, preview: true } });
       if (r.ai) setAi(r.ai);
       if (!r.proposal) { setRefineMsg(`${r.explanation}${r.note ? ` ${r.note}` : ""}`); return; }
       setIdea({ id: r.proposal.id, engine: r.engine, explanation: r.explanation, note: r.note }); setView("after");
@@ -140,7 +141,7 @@ export default function Editor() {
     if (!idea) return;
     setBusy("decide");
     try {
-      if (keep) { const r = await api(`/api/projects/${id}/proposal/${idea.id}/keep`, { body: {} }); replaceFromServer(r.doc, r.revision); setRefine(""); toast("Change kept. You can still undo it."); }
+      if (keep) { const r = await api(`/api/projects/${id}/proposal/${idea.id}/keep`, { body: {} }); replaceFromServer(r.doc, r.revision); setRefine(""); setWording(""); toast("Change kept. You can still undo it."); }
       else await api(`/api/projects/${id}/proposal/${idea.id}`, { method: "DELETE" });
       setIdea(null);
     } catch (e) { toast((e as Error).message, "err"); if (["conflict", "not_found"].includes((e as { code?: string }).code ?? "")) setIdea(null); }
@@ -241,7 +242,13 @@ export default function Editor() {
                 <div className="row between"><span className="tiny muted">You'll see it before and after, then decide.</span><button className="btn btn-primary btn-sm" disabled={!!busy || refine.trim().length < 2}>{busy === "refine" ? <Spinner /> : "Show me"}</button></div>
               </form>
               {refineMsg && <p className="tiny" style={{ margin: 0 }}>{refineMsg}</p>}
-              {config?.ai.available && <button className="btn btn-sm" disabled={!!busy || left === 0} onClick={() => suggest("copy")}>{busy === "copy" ? <Spinner /> : "Polish wording with AI"}</button>}
+              {config?.ai.available && (
+                <form className="stack-sm" style={{ borderTop: "1px solid var(--line)", paddingTop: ".75rem" }} onSubmit={(e) => { e.preventDefault(); if (!busy && left !== 0) suggest("copy"); }}>
+                  <strong className="small">Polish the wording with AI</strong>
+                  <textarea className="input" rows={2} style={{ minHeight: 60 }} placeholder="e.g. friendlier and shorter, more formal, say we open on Sundays" value={wording} onChange={(e) => setWording(e.target.value)} aria-label="Describe how the wording should read (optional)" maxLength={400} />
+                  <div className="row between"><span className="tiny muted">Leave it empty for a general tidy-up.</span><button className="btn btn-sm" disabled={!!busy || left === 0}>{busy === "copy" ? <Spinner /> : "Polish wording"}</button></div>
+                </form>
+              )}
               {config?.ai.available && left !== null && <p className="tiny muted" aria-live="polite" style={{ margin: 0 }}><b>{left} of {ai!.limit}</b> AI suggestions left for this site. {left ? "Each one you're shown uses one, kept or not. If AI can't help, nothing is used." : "Our built-in designer still handles design requests, and you can edit everything yourself."}</p>}
             </div>
           </div>

@@ -73,7 +73,7 @@ All of the following work and are tested locally and on production:
    - `DODO_PRODUCT_PERSONAL`, `DODO_PRODUCT_BUSINESS`, `DODO_PRODUCT_ECOMMERCE`
 
    See `docs/dodo-integration.md`.
-5. The owner needs an admin account: they sign up on the site, then run `node scripts/make-admin.mjs <email>`.
+5. The owner needs an admin account: they sign up on the site, then run `node scripts/make-admin.mjs <email>`. It prints a one-time setup code; sign in, open Admin, enter the code and connect an authenticator app. Run it again if the phone is lost.
 6. Optional: Resend email (`RESEND_API_KEY`, `EMAIL_FROM`).
 
 **Not built yet** (next priorities):

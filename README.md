@@ -68,7 +68,7 @@ Every published site also has **hosting & maintenance per site per month: $3 for
 **How a site is made:**
 
 1. A **guided wizard** collects the customer's content. Answers save automatically, and the store flow is the most detailed of the three.
-2. The customer **chooses a template** from **nearly 300 complete templates** (63 business, 93 personal, 143 online store), **shares the link of a website they love**, or both. The platform reads that site's high-level style (palette, type, spacing, shapes, layout rhythm), names the best-matching templates and applies the style to an original design. Nothing is copied.
+2. The customer **chooses a template** from **nearly 300 complete templates** (67 business, 109 personal, 149 online store), **shares the link of a website they love**, or both. The platform reads that site's high-level style (palette, type, spacing, shapes, layout rhythm), names the best-matching templates and applies the style to an original design. Nothing is copied.
 3. A **deterministic generator** builds a strictly validated site document from the answers. Optional **Workers AI** can polish the wording, but it never adds facts, and the owner reviews every suggestion.
 4. The **editor** shows the real site at desktop, tablet and mobile sizes, with a one-click **Light / Dark** switch, sections, theme controls, undo/redo, checkpoints, template switching, and plain-English design requests ("make it more elegant").
 5. The customer **picks a web address** (availability-checked, set up automatically with HTTPS), chooses light or dark one last time on the publish page, pays the one-time build fee, and the site goes live with version history and rollback. A ZIP copy of the site can be downloaded at any time.
@@ -104,7 +104,7 @@ Every published site also has **hosting & maintenance per site per month: $3 for
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/editor.jpg" alt="Site editor with live preview" /><br /><sub><b>Editor</b>: pages, sections, theme and live preview</sub></td>
-<td width="50%"><img src="docs/screenshots/editor-refine.jpg" alt="Editor refine request on a mobile preview" /><br /><sub><b>Refine with AI</b>: plain-English design changes, previewed on mobile</sub></td>
+<td width="50%"><img src="docs/screenshots/editor-refine.jpg" alt="Editor refine request on a mobile preview" /><br /><sub><b>Refine with AI</b>: plain-English design changes, compared before and after</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/dashboard.jpg" alt="Dashboard with the two ways to start a website" /><br /><sub><b>Dashboard</b>: start from a template or a website you love</sub></td>
@@ -119,7 +119,7 @@ Every published site also has **hosting & maintenance per site per month: $3 for
 <td width="50%"><img src="docs/screenshots/checkout.jpg" alt="Store checkout" /><br /><sub><b>Store checkout</b>: server-priced totals and delivery options</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/templates.jpg" alt="Template gallery" /><br /><sub><b>Template gallery</b>: 299 templates with type, category and style filters; a free account opens member templates in full</sub></td>
+<td width="50%"><img src="docs/screenshots/templates.jpg" alt="Template gallery" /><br /><sub><b>Template gallery</b>: 325 templates with type, category and style filters; a free account opens member templates in full</sub></td>
 <td width="50%"><img src="docs/screenshots/pricing.jpg" alt="Pricing table" /><br /><sub><b>Pricing</b>: one-time build fee ($20 / $25 / $100) plus $3–$5/month hosting & maintenance</sub></td>
 </tr>
 </table>
@@ -135,7 +135,7 @@ Every published site also has **hosting & maintenance per site per month: $3 for
 
 ### Builder
 - **Three intake wizards** with autosave, repeatable lists (experience, projects, services, team, FAQs), media library, CSV/PDF uploads and Openverse photos with licence and attribution recorded.
-- **299 complete-site templates** (63 business, 93 personal, 143 online store), each a full multi-page site with its own hero design and fictional sample content; Signature designs first, then Premium, then the rest.
+- **325 complete-site templates** (67 business, 109 personal, 149 online store), each a full multi-page site with its own hero design and fictional sample content; Signature designs first, then Premium, then the rest.
 - **Ask ImprintSites AI:** a DeepSeek-powered help assistant on every platform page, with page-specific starter questions, detailed step-by-step answers, a service-wide daily token cap and no server-side storage of conversations.
 - **Inspiration from a link (recommended in the UI):** Cloudflare Browser Run renders the page and extracts computed styles, with an HTML/CSS fallback and a screenshot-upload fallback. The result is a plain-language style brief, a palette and named, clickable template matches. A link pasted on the home page is analysed automatically when the customer reaches the design step.
 - **Editor:** page and section management, inspector forms for 21 section types, theme tokens (colours, fonts, radius, density, motion), undo/redo, checkpoints, template switching, click-to-select in the preview, and true-size device previews.
@@ -240,7 +240,7 @@ More detail: [docs/architecture.md](docs/architecture.md).
 │   ├── shared/              # Used by Worker and tests
 │   │   ├── schema.ts        # SiteDoc schema (Zod)
 │   │   ├── pricing.ts       # Locked build fees
-│   │   ├── templates.ts     # template registry (299 templates across several files)
+│   │   ├── templates.ts     # template registry (325 templates across several files)
 │   │   ├── generate.ts      # Wizard answers -> SiteDoc (never invents facts)
 │   │   ├── refine.ts        # Design patches + rule-based refine engine
 │   │   ├── demo.ts          # Demo personas and public demo sites
@@ -256,7 +256,7 @@ More detail: [docs/architecture.md](docs/architecture.md).
 │       └── components/      # UI kit, spec-driven forms, media library
 ├── backend/                 # Python backend (Django + DRF), migration in progress: see backend/README.md
 ├── contracts/               # SiteDoc JSON Schema, public config and fixtures shared by TypeScript and Python
-├── migrations/              # D1 schema and settings migrations (0001–0006)
+├── migrations/              # D1 schema and settings migrations (0001–0014)
 ├── public/                  # Logo, hero photos, demo photos (CC0), showcase screenshots
 ├── tests/
 │   ├── unit/                # Renderer (all templates), security, pricing, webhooks
@@ -325,9 +325,9 @@ Step-by-step owner setup: [docs/cloudflare-setup.md](docs/cloudflare-setup.md).
 
 | Suite | Command | What it covers |
 |---|---|---|
-| **Unit** (2,389) | `npm run test:unit` | All 299 templates render every page, with one h1, working links and their declared hero; HTML escaping and link sanitising; no invented content; locked pricing; SSRF URL checks; webhook signatures; password hashing; upload type sniffing; CSV parsing; WCAG contrast of every template in light and dark mode; strict price parsing; Google account-linking rules; contracts |
-| **Integration** (64, +3 parity) | `npm run test:integration` | Against a running Worker: auth and CSRF, private previews, payment-gated publishing, versions and rollback, leads, tenant isolation, upload security, SSRF, checkout, concurrent orders that can't oversell, exactly-once restocking, web-address picker, webhook verification |
-| **End-to-end** (15) | `npx playwright test` | Real browser flows with axe-core accessibility checks and console-error checks: marketing pages, demo sites on desktop and mobile, full store purchase, sign-up → wizard → editor → publish gate, all 18 templates; saves screenshots |
+| **Unit** (3,158) | `npm run test:unit` | All 325 templates render every page, with one h1, working links and their declared hero; HTML escaping and link sanitising; no invented content; locked pricing; SSRF URL checks; webhook signatures; password hashing; upload type sniffing; CSV parsing; WCAG contrast of every template in light and dark mode; strict price parsing; Google account-linking rules; contracts |
+| **Integration** (68, +3 parity) | `npm run test:integration` | Against a running Worker: auth and CSRF, private previews, payment-gated publishing, versions and rollback, leads, tenant isolation, upload security, SSRF, checkout, concurrent orders that can't oversell, exactly-once restocking, web-address picker, webhook verification |
+| **End-to-end** (30) | `npx playwright test` | Real browser flows with axe-core accessibility checks and console-error checks: marketing pages, demo sites on desktop and mobile, full store purchase, sign-up → wizard → editor → publish gate, comparing a suggested design, subscriptions and own addresses with pretend payments, the administrator's second step, every template on a desktop and a phone; saves screenshots |
 | **Merchant regressions** (18, part of integration) | `npx vitest run -c vitest.integration.config.ts tests/integration/merchant-regressions.test.ts` | Audit findings: one store currency everywhere; CSV re-import keeps variants and stock; editing or replaying a save after a sale never reverses it; strict decimal-comma prices; variant-SKU rows price only that variant; duplicate SKUs refused |
 | **Python backend** (53) | `cd backend && .venv/Scripts/python -m pytest` | Contracts, legacy session auth, project read shape and errors, D1 → PostgreSQL importer. Worker ↔ Python parity and a browser test are documented in [backend/README.md](backend/README.md) |
 | **Production smoke** (39) | `node scripts/smoke-prod.mjs <url>` | Live checks, with separate checks that Workers AI and Browser Run really ran (not a fallback); deletes its project and writes exact-id cleanup SQL for anything else |
@@ -358,7 +358,7 @@ The release checklist is in [docs/quality-checklist.md](docs/quality-checklist.m
 
 ## Operations
 
-- **Make yourself admin:** sign up on the site, then run `node scripts/make-admin.mjs you@example.com`.
+- **Make yourself admin:** sign up on the site, then run `node scripts/make-admin.mjs you@example.com`. It prints a one-time setup code; sign in, open Admin, enter the code and connect an authenticator app. Run it again if the phone is lost.
 - **Demo sites** are seeded lazily from [`src/shared/demo.ts`](src/shared/demo.ts). Bump `SEED_VERSION` in [`src/worker/seed.ts`](src/worker/seed.ts) to regenerate them after changing personas.
 - **Showcase screenshots** for the home page come from `node scripts/make-showcase.mjs <url>`. Re-run it after visual changes to the demos, then rebuild.
 - **Hosting fee and operator details** are edited in Admin → Settings and shown on every page that mentions them.
@@ -381,7 +381,7 @@ Full threat model and residual risks: [SECURITY_NOTES.md](SECURITY_NOTES.md).
 
 ## Status and roadmap
 
-**Live and tested:** marketing site, accounts, wizards, generator, 299 templates, the help assistant, inspiration analysis, editor with AI refine and a Light / Dark switch, publishing with versions and rollback, web-address picker, stores with orders and stock control, leads, admin console, billing code.
+**Live and tested:** marketing site, accounts, wizards, generator, 325 templates, the help assistant, inspiration analysis, editor with AI refine and a Light / Dark switch, publishing with versions and rollback, web-address picker, stores with orders and stock control, leads, admin console, billing code.
 
 **Release decision:** paid launch is on hold until the remaining production-audit items are closed, chiefly billing-webhook handling and taking sites down when access is revoked ([docs/production-audit.md](docs/production-audit.md), [docs/release-audit-6a1cc2c.md](docs/release-audit-6a1cc2c.md)).
 

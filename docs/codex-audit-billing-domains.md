@@ -2,6 +2,8 @@
 
 Written by Claude on 23 December 2026 for an independent code audit. Start at commit `96ccfe8`; everything after it on `main` is in scope. Deployment and test results are in the last section of `DEPLOYMENT_REPORT.md`.
 
+> **Answered.** Codex reviewed this range at `783a4df`. All 12 findings are fixed: see [the reply](claude-fixes-integrity-review-783a4df.md), which is also the current handoff. Where the two disagree, the reply is right.
+
 **Release position:** the new subscription and domain features are deployed but switched off. No real payment, card, domain registration or custom hostname has been made. Paid launch stays on hold.
 
 ## What to audit, riskiest first

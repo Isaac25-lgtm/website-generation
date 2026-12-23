@@ -167,7 +167,7 @@ ${SM}{.hero.prologue .split{grid-template-columns:1fr}.hero.prologue .media{min-
 .hero.library td{border-bottom:1px solid #c9b78c;padding:.55rem .4rem;height:2.2rem}
 .hero.library .stamp{color:#9c2b20;font-weight:700;letter-spacing:.06em}
 .hero.library h1{font-size:clamp(2.2rem,4.6vw,3.8rem)}
-${SM}{.hero.library .wrap{grid-template-columns:1fr}}`,
+${SM}{.hero.library .wrap{grid-template-columns:1fr}.hero.library .copy{order:-1}}`,
 
   poem: `.hero.poem .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center;min-height:70vh}
 .hero.poem h1{font-weight:400;font-style:italic;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.3}

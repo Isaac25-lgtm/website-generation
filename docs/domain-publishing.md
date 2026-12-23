@@ -11,7 +11,7 @@ Customers aren't expected to know what DNS is.
 | **Get a new address** | Search, enter registrant details, pay | Register the name to them, create its zone, attach apex and `www` to the Worker |
 | **I already have one** | Add one CNAME record, or press "Do it for me" | Check the record, request the certificate, go live |
 
-- **Proof of ownership:** each site gets its own CNAME value (`dom-<id>.<DOMAIN_TARGET>`), so the record proves both who owns the name and which site it is for. Unproven claims expire after 7 days.
+- **Proof of ownership:** each site gets its own CNAME value (`dom-<id>.<DOMAIN_TARGET>`), so the record proves both who owns the name and which site it is for. Unproven claims expire after 7 days. Live addresses are checked again: the first bad answer stops visitors being redirected, and three in a row mean it has to be proved again. A DNS outage changes nothing.
 - **Registration costs money, so it is requested once.** The step is claimed before the request. If the answer is lost, the name is looked up and never bought again automatically; it shows in Admin → Services as "Needs a person".
 - **Serving:** `serveCustomHost` in `src/worker/routes/sites.ts`. A customer's address serves only that site, its public forms and its images: never the builder, sign-in or private APIs. The free address redirects to it.
 - **Renewal:** reminders 45, 30, 14, 7 and 1 days before. Cloudflare's registrar API has no renewal call, so after payment a person renews it at the registrar and presses "Renewed" in Admin → Services.

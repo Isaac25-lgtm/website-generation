@@ -4,7 +4,7 @@
 1. **Browser ↔ Worker API:** cookie session (`is_session`: HttpOnly, Secure, SameSite=Lax, 30 days; only its SHA-256 is stored in D1).
 2. **Public visitors ↔ published sites and public APIs** (`/s/*`, `/api/public/*`): no cookies are used. CORS `*` applies only to these endpoints.
 3. **Worker ↔ external services:** Dodo, Google OAuth, Openverse, user-supplied inspiration URLs, Workers AI and Browser Run.
-4. **Admin:** the `role='admin'` database flag, or a Google-**verified** email listed in the `ADMIN_EMAILS` secret. A client cannot claim admin.
+4. **Admin:** the `role='admin'` database flag, or a Google-**verified** email listed in the `ADMIN_EMAILS` secret. A client cannot claim admin. The role alone opens nothing: each session also needs a code from the administrator's authenticator app, which lasts 8 hours (`lib/admin-step.ts`).
 
 ## Controls
 - **Tenant isolation:** every project-scoped query goes through `ownedProject()` (owner or member). Cross-tenant access returns 404, so existence isn't leaked. Product images and categories are checked to belong to the same project. This is covered by integration tests.
@@ -38,6 +38,7 @@
   - Order pages need a 32-character HMAC token, compared in constant time.
 - **Abuse:** honeypots, minimum fill times and D1-backed rate limits protect signup, login, forms, orders, AI, uploads and inspiration. Admins can suspend sites and accounts, and takedown reports go through the support form.
 - **Secrets:** stored only as Wrangler secrets or in the local `.dev.vars` (git-ignored). Logs contain error IDs and messages, never request bodies or credentials. IP addresses are stored only as salted hashes.
+- **AI spending:** every paid AI call first reserves the most it could cost against a monthly limit (`lib/ai-budget.ts`; $25 by default, changed in Admin → Settings, 0 pauses AI).
 - **Admin actions** (demo grants, suspensions, reset links, setting changes) are written to `audit_logs`.
 
 ## Residual risks and recommendations

@@ -88,7 +88,8 @@ ${SM}{.hero.levels .wrap{grid-template-columns:1fr}}`,
 .hero.stickies h1{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:2rem}
 .hero.stickies .st-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-bottom:1.5rem}
 .hero.stickies .st-n{background:#fff59d;color:#2b2a1d;padding:1.2rem 1.1rem;min-height:170px;font-size:1rem;line-height:1.4;box-shadow:0 12px 24px -16px rgba(0,0,0,.45)}
-.hero.stickies .st-0{transform:rotate(-2deg)}.hero.stickies .st-1{background:#b3e5fc;transform:rotate(1.5deg)}.hero.stickies .st-2{background:#f8bbd0;transform:rotate(-1deg)}.hero.stickies .st-3{background:#c8e6c9;transform:rotate(2deg)}.hero.stickies .st-4{background:#ffe0b2;transform:rotate(-1.5deg)}`,
+.hero.stickies .st-0{transform:rotate(-2deg)}.hero.stickies .st-1{background:#b3e5fc;transform:rotate(1.5deg)}.hero.stickies .st-2{background:#f8bbd0;transform:rotate(-1deg)}.hero.stickies .st-3{background:#c8e6c9;transform:rotate(2deg)}.hero.stickies .st-4{background:#ffe0b2;transform:rotate(-1.5deg)}
+${SM}{.hero.stickies .wrap{display:flex;flex-direction:column}.hero.stickies h1{margin-bottom:0}.hero.stickies .actions{margin:1.25rem 0 1.75rem}.hero.stickies .st-board{order:2}}`,
 
   initials: `.hero.initials{background:#0c0c0c;color:#f1f1ef;overflow:hidden}
 .hero.initials .in-big{margin:0;font-family:var(--font-h);font-size:clamp(9rem,34vw,30rem);line-height:.78;letter-spacing:-.06em;font-weight:700}

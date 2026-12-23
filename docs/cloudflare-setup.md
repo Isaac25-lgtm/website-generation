@@ -7,7 +7,7 @@ Dashboard → Workers & Pages → Plans. No code change is needed; the app is al
 
 ## 2. Make yourself admin
 1. Sign up on the live site with your email.
-2. Run: `node scripts/make-admin.mjs you@yourdomain.com`
+2. Run: `node scripts/make-admin.mjs you@yourdomain.com`. It prints a one-time setup code; sign in, open Admin, enter the code and connect an authenticator app. Run it again if the phone is lost.
 
 Alternatively, once Google sign-in is set up, run `npx wrangler secret put ADMIN_EMAILS` (a comma-separated list). A Google-verified email in that list becomes admin automatically.
 

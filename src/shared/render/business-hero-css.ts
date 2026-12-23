@@ -59,7 +59,7 @@ ${SM}{.hero.coordinates .foot{flex-direction:column;align-items:flex-start}}`,
 .hero.catalogue .wide{position:relative;margin-top:clamp(3rem,7vw,5rem);aspect-ratio:21/9;overflow:hidden}.hero.catalogue .wide img{width:100%;height:100%;object-fit:cover}
 .hero.catalogue .cat-card{position:absolute;right:clamp(1rem,4vw,3rem);bottom:clamp(1rem,4vw,3rem);width:min(340px,80%);background:var(--bg);text-align:left;padding:1.3rem 1.4rem;border-radius:var(--radius)}
 .hero.catalogue .cat-card p{font-size:.92rem;color:var(--muted)}
-${SM}{.hero.catalogue .wide{aspect-ratio:4/5}}`,
+${SM}{.hero.catalogue{padding-top:2.5rem}.hero.catalogue .wide{aspect-ratio:1/1;margin-top:2rem}}`,
 
   monolith: `.hero.monolith{padding-top:1rem;overflow:hidden}
 .hero.monolith .word{font-weight:800;font-size:clamp(4rem,16vw,15rem);line-height:.8;letter-spacing:-.06em;margin:0;font-stretch:85%;text-transform:uppercase}

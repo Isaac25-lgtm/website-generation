@@ -9,7 +9,7 @@ export function SiteNotes({ doc, onOpen, title = "Worth improving" }: { doc: Sit
   return (
     <details className="site-notes" open={notes.length <= 3}>
       <summary className="small"><b>{title}</b> <span className="badge amber">{notes.length}</span></summary>
-      <ul className="small">{notes.map((n, i) => <li key={i}>{n.message}{onOpen && n.pageId && <> <button type="button" className="link" onClick={() => onOpen(n)}>Show me</button></>}</li>)}</ul>
+      <ul className="small">{notes.map((n, i) => <li key={i}>{n.message}{onOpen && n.pageId && <> <button type="button" className="link" onClick={() => onOpen(n)}>Take me there</button></>}</li>)}</ul>
     </details>
   );
 }

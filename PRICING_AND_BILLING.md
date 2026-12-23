@@ -30,7 +30,7 @@ History: USD 5 flat, reduced to USD 4 flat on 2026-11-20, then set per site type
 - It's stored in `system_settings`: `hosting_fee_amount=4`, `hosting_fee_currency=USD`, `hosting_fee_interval=month`, `hosting_fee_status=announced` (migrations `0002`, `0003`). Admins can change these under Admin → Settings, and every page reads them.
 - **Terms (owner, 23 Dec 2026):** three calendar months are included from first publication. Then customers renew for 1, 3 or 12 months. After the end there are 14 days' grace, then the site shows a "paused" page; content is kept at least 90 days, and renewing brings it straight back. Constants are in `src/shared/hosting.ts`.
 - **Status:** built, switched **off** in production (`hosting_fee_status=announced`). While off, nothing is charged, reminded or paused, and public pages don't mention the three months. Admin refuses `active` until a subscription payment provider and email are configured. Sites already online then get at least 30 days.
-- **Automatic renewal** is opt-in, by saved card only, one month at a time, and never before the paid period is over. Attempts are on days 0, 3, 6, 9 and 12, and none is made while an earlier one is unanswered.
+- **Automatic renewal** is opt-in, by saved card only, one month at a time, and never before the paid period is over. Attempts are on days 0, 3, 6, 9 and 12. Only one payment, manual or automatic, can be open for a period, and an unanswered charge is never repeated. If the bank asks the customer to confirm, they get the link once. Consent counts only when the payment it was given on succeeds, and covers one card for one site. Any refund switches it off.
 
 ## Domains
 
@@ -52,7 +52,8 @@ Each site gets a web address it chooses (`/s/<name>`), checked for availability 
   3. `POST /api/webhooks/dodo` verifies the Standard Webhooks signature (5-minute tolerance) and stores `webhook-id` for idempotency.
   4. It then **re-fetches the payment** via `GET /payments/{id}` and checks its status, USD currency, an amount at or above the locked price, and that the metadata matches our session and mode.
   5. Only then does it grant an entitlement.
-- **Refunds:** `refund.succeeded` revokes the entitlement and unpublishes the site when no other entitlement exists.
+- **Subscription and domain refunds:** refunds made at Flutterwave are read back and take away only the time they paid for. Partial refunds and disputes go to a person in Admin → Services.
+- **Build-fee refunds:** `refund.succeeded` revokes the entitlement and unpublishes the site when no other entitlement exists.
 - A redirect back to `/projects/:id/publish?checkout=…` **never** unlocks anything by itself; the page only polls status.
 
 ## Marketplace segregation

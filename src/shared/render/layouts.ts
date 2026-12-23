@@ -224,7 +224,7 @@ export const STORE_HERO_CSS = `
 .hero.lookbook{min-height:min(88vh,860px);display:flex;align-items:flex-end;justify-content:center;color:#fff;padding-block:clamp(3rem,8vw,6rem);text-align:center}
 .hero.lookbook .bgimg{position:absolute;inset:0}
 .hero.lookbook .bgimg img{width:100%;height:100%;object-fit:cover}
-.hero.lookbook::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.hero.lookbook::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.68))}
 .hero.lookbook .wrap{position:relative;z-index:2}
 .hero.lookbook h1{font-weight:400;max-width:18ch;margin-inline:auto;color:#fff}
 .hero.lookbook .sub{color:rgba(255,255,255,.9);margin-inline:auto;font-size:1.02rem}
@@ -313,6 +313,7 @@ export const STORE_HERO_CSS = `
  .hero.wordgrid .wg-row{flex-direction:column;align-items:flex-start}
  .hero.statement .wrap,.hero.room .head{grid-template-columns:1fr}
  .hero.panel .grid2{grid-template-columns:1fr}
+ .hero.lookbook,.lay .hero.hero.lookbook{min-height:76vh}
  .hero.panel .media{min-height:38vh}
  .hero.panel .copy{padding-block:2rem}.hero.panel .copy::before{height:28px;margin-bottom:1rem}
  .hero.room .hero-media{aspect-ratio:4/3}

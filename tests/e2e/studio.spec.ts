@@ -9,6 +9,11 @@ const SHOTS = process.env.SHOTS_DIR || "tests/e2e/screenshots";
 const run = Date.now().toString(36);
 const LOCAL = /localhost|127\.0\.0\.1/.test(process.env.TEST_BASE_URL || "localhost");
 
+// The whole suite makes more accounts than one network may create in an hour. Only this computer's counter is cleared.
+test.beforeAll(() => {
+  if (LOCAL) execFileSync("npx", ["wrangler", "d1", "execute", "imprintsites-db", "--local", "--command", process.platform === "win32" ? `"DELETE FROM rate_limits WHERE key LIKE 'signup:%'"` : "DELETE FROM rate_limits WHERE key LIKE 'signup:%'"], { shell: process.platform === "win32", stdio: "ignore" });
+});
+
 async function join(page: Page, name: string, next = "/dashboard") {
   const email = `${name}-${run}@test.example`;
   await page.goto(`/signup?next=${encodeURIComponent(next)}`);
@@ -192,7 +197,7 @@ test("every template on a phone: the offer and the main button are on the first 
     const page = await context.newPage();
     await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
     for (let id = queue.shift(); id; id = queue.shift()) {
-      await page.goto(`/api/templates/${id}/preview/?static=1`, { waitUntil: "domcontentloaded" });
+      await page.goto(`/api/templates/${id}/preview/?static=1`, { waitUntil: "load" }); // pictures change the height
       const r = await page.evaluate(() => {
         const box = (el: Element | null | undefined) => el?.getBoundingClientRect();
         const hero = document.querySelector("main section.hero"), h1 = document.querySelector("h1"), btn = hero?.querySelector(".btn-primary");

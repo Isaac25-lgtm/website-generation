@@ -21,7 +21,8 @@ const sql = [
 const file = "make-admin.tmp.sql"; // only the code's hash is written, never the code
 const wrangler = (...args) => execFileSync("npx", ["wrangler", "d1", "execute", "DB", local ? "--local" : "--remote", "--yes", ...args], { encoding: "utf8", shell: process.platform === "win32", stdio: ["ignore", "pipe", "inherit"] });
 try { writeFileSync(file, sql); wrangler("--file", file); } finally { rmSync(file, { force: true }); }
-const out = wrangler("--json", "--command", `"SELECT email, role FROM users WHERE email = '${email}'"`);
+const query = `SELECT email, role FROM users WHERE email = '${email}'`;
+const out = wrangler("--json", "--command", process.platform === "win32" ? `"${query}"` : query); // only the Windows shell needs the quotes
 const rows = JSON.parse(out.slice(out.indexOf("["))).flatMap((r) => r.results ?? []);
 if (!rows.length) { console.log("No account with that email. Sign up on the site first."); process.exit(1); }
 console.log(`${rows[0].email} is now an administrator.\n\nSetup code (works once, for 24 hours):\n\n    ${code}\n\nSign in on the site, open Admin and enter it there. Don't share it with anyone.`);

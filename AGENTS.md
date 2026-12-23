@@ -1,6 +1,10 @@
 # AGENTS.md: handoff for coding agents (Codex and others)
 
-**Latest, 23 December 2026 (audit requested).** Start with the [fixes for your 783a4df audit and the next range, 783a4df..HEAD](docs/claude-fixes-integrity-review-783a4df.md): all 12 findings, the administrator's second step, the monthly AI budget, suggestions compared before keeping, starter photos, and following an example site's layout. Migrations up to 0014 are applied in production. Payments are in test mode; the subscription and domains are off. Release results: last sections of [DEPLOYMENT_REPORT.md](DEPLOYMENT_REPORT.md).
+**Latest, 23 December 2026 (check requested).** The [fixes for your d8c56dd follow-up](docs/claude-fixes-integrity-verification-d8c56dd.md): two payments for one renewal, and emails that are no longer true. Payments are in test mode; the subscription and domains stay off.
+
+**Before that, 23 December 2026.** The [fixes for your 2bdd304 audit](docs/claude-fixes-integrity-review-2bdd304.md): all 23 findings, with permanent tests in `tests/unit/audit-2bdd304.test.ts`. Migration 0015 is applied in production. Payments are in test mode; the subscription and domains are off, and stay off until this is checked.
+
+**Before that, 23 December 2026.** The [fixes for your 783a4df audit and the next range, 783a4df..HEAD](docs/claude-fixes-integrity-review-783a4df.md): all 12 findings, the administrator's second step, the monthly AI budget, suggestions compared before keeping, starter photos, and following an example site's layout. Migrations up to 0014 are applied in production. Payments are in test mode; the subscription and domains are off. Release results: last sections of [DEPLOYMENT_REPORT.md](DEPLOYMENT_REPORT.md).
 
 **Earlier, 23 December 2026.** The [Codex audit handoff for 96ccfe8..783a4df](docs/codex-audit-billing-domains.md): payment recovery, the AI limit, the subscription and customers' own domains. The last two are deployed but switched off. Where the older sections below disagree (monthly billing, custom domains, test counts), the handoff is right.
 

@@ -355,3 +355,23 @@ The code is in the commit that adds this section. No new migrations.
 - **Checks on this code:** unit 3,500; Python contracts passed; every template drawn at 390 px with nothing wider than the screen.
 - **Live checks:** smoke 40/40 on cd39e87a. The app browser suite passed across 07df09af and 27515519; three tests first failed on `ERR_CONNECTION_CLOSED` and passed when rerun. Test records removed; 0 test accounts left.
 - **Not run:** the integration suite, which needs a local server. No Worker source file changed in this release, but shared rendering code did.
+
+## 23 December 2026: fixes for the Codex audit of 2bdd304 (versions 970cc0dc and faf9af84)
+
+All 23 findings, each with a permanent test. Details: `docs/claude-fixes-integrity-review-2bdd304.md`. Migration 0015 is applied in production. Payments stay in test mode; the subscription and domains stay off.
+
+- **People using the site today:** the editor says "Saved" only when the newest change is stored, retries by itself, and keeps you on the page until it is. Publishing can't undo a refund or a suspension. "Polish wording" no longer promises what the customer asked to leave out.
+- **Before payments are switched on:** agreed prices, one debit a month, refund and dispute states, names bought only for payments that were kept, test and live kept apart, receipts in the currency paid.
+- **Shops:** any number of featured products fills its last row.
+- **Also:** example-website visits have an overall time limit, and 3D pages carry on after the Back button.
+- **Checks:** unit 3,572; API suite 68 passed, 3 skipped; browser suite passed on a local Worker with the same build, because the connection was too slow for the whole suite on the live site.
+- **Live checks:** smoke 40/40 and the key journeys on 970cc0dc; details in the document above.
+
+## 23 December 2026: fixes for Codex's d8c56dd follow-up (version 2b856d3c)
+
+Two findings, both fixed. Details: `docs/claude-fixes-integrity-verification-d8c56dd.md`. No new migration.
+
+- **One renewal, one payment:** while a bank is waiting for the customer to confirm, no second payment page is offered. If two payments still arrive, the second adds no time and goes to a person to return.
+- **Emails:** reminders and requests are written from the current facts each time, never resent from an old copy.
+- **Checks:** unit 3,591; API suite 68 passed, 3 skipped; the payment journey on a phone.
+- **Live checks:** smoke 40/40; six browser journeys passed, one of them on a second run. Test records removed; the 5 real accounts are untouched.

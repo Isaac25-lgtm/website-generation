@@ -88,6 +88,7 @@ test("a screenshot chosen on the home page reaches the Style step, privately, an
 });
 
 test("the editor never says Saved before the newest change is, and never loses it", async ({ page }) => {
+  test.setTimeout(LOCAL ? 150_000 : 300_000);
   await join(page, "saving", "/dashboard/new?type=business");
   await page.getByLabel("Business name").fill("Nile Repairs");
   await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 30_000 });
@@ -101,15 +102,16 @@ test("the editor never says Saved before the newest change is, and never loses i
   const stored = async () => (await (await page.request.get(`/api/projects/${id}`)).json()).doc.brand.name;
   await page.getByRole("button", { name: "Site settings & contact" }).click();
   const name = page.getByLabel("Site / business name");
-  await expect(state).toHaveText("Saved");
+  await expect(state).toHaveText("Saved", { timeout: 60_000 });
 
-  // How the next saves go: held until told, saved with the answer lost, or never arriving.
+  // How the next saves go: held until told, stalled for good, saved with the answer lost, or never arriving.
   let mode = "ok", sent = 0, busy = 0, most = 0, go: () => void = () => undefined;
   await page.route("**/draft", async (route) => {
     sent++; most = Math.max(most, ++busy);
     try {
       const m = mode; if (m === "hold") await new Promise<void>((ok) => { go = ok; });
       if (m === "offline") return await route.abort();
+      if (m === "stall") return await new Promise<void>(() => undefined);
       const r = await route.fetch(); if (m === "deaf") return await route.abort();
       await route.fulfill({ response: r });
     } finally { busy--; }
@@ -119,17 +121,21 @@ test("the editor never says Saved before the newest change is, and never loses i
   mode = "hold"; await name.fill("One"); await expect.poll(() => sent).toBe(1);
   await name.fill("Two"); await page.waitForTimeout(1500); expect(sent).toBe(1);
   go(); await expect.poll(() => sent).toBe(2); await expect(state).not.toHaveText("Saved"); expect(await stored()).toBe("One");
-  mode = "ok"; go(); await expect(state).toHaveText("Saved"); expect(await stored()).toBe("Two"); expect(most).toBe(1);
+  mode = "ok"; go(); await expect(state).toHaveText("Saved", { timeout: 60_000 }); expect(await stored()).toBe("Two"); expect(most).toBe(1);
 
   // The save arrived but its answer didn't: the next one is not mistaken for another person's change.
   mode = "deaf"; await name.fill("Three"); await expect(state).toContainText("Save failed"); expect(await stored()).toBe("Three");
-  await name.fill("Four"); mode = "ok"; await expect(state).toHaveText("Saved", { timeout: 30_000 }); expect(await stored()).toBe("Four");
+  await name.fill("Four"); mode = "ok"; await expect(state).toHaveText("Saved", { timeout: 60_000 }); expect(await stored()).toBe("Four");
 
   // No connection: it says so, leaving asks first, and it is saved by itself when the connection returns.
   mode = "offline"; await name.fill("Five"); await expect(state).toContainText("Save failed");
   await page.getByRole("link", { name: "Publish" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Stay" }).click(); await expect(page).toHaveURL(/\/editor$/);
-  mode = "ok"; await expect(state).toHaveText("Saved", { timeout: 30_000 }); expect(await stored()).toBe("Five");
+  mode = "ok"; await expect(state).toHaveText("Saved", { timeout: 60_000 }); expect(await stored()).toBe("Five");
+
+  // A stalled connection, which never answers and never fails, doesn't hold up later saves for ever.
+  mode = "stall"; let was = sent; await name.fill("Stalled"); await expect.poll(() => sent).toBe(was + 1);
+  mode = "ok"; await name.fill("Moving"); await expect(state).toHaveText("Saved", { timeout: 60_000 }); expect(await stored()).toBe("Moving");
 
   // Straight to Publish after typing: the page opens once the change is saved.
   mode = "hold"; const n = sent; await name.fill("Six"); await page.getByRole("link", { name: "Publish" }).click();

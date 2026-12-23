@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { whatsappFloatOn } from "../../shared/util";
 import { Link, useBlocker, useParams } from "react-router";
-import { api, fmtDate, useApp } from "../lib";
+import { api, ApiError, fmtDate, useApp } from "../lib";
 import { Fields } from "../components/forms";
 import { Icon, LoadingPage, Modal, Spinner } from "../components/ui";
 import { TemplateGallery } from "../pages/Marketing";
@@ -12,6 +12,7 @@ import { SiteNotes } from "../components/SiteNotes";
 
 type Sel = { kind: "section"; pageId: string; sectionId: string } | { kind: "theme" } | { kind: "site" } | { kind: "store" } | { kind: "page"; pageId: string };
 const DEVICES = { desktop: 1280, tablet: 820, mobile: 390 } as const;
+const SAVE_MS = 25_000;
 const sid = (k: string) => `${k}-${Math.random().toString(36).slice(2, 9)}`;
 
 const ALLOWED: Record<string, string[]> = {
@@ -72,7 +73,16 @@ export default function Editor() {
     const sent = docRef.current;
     if (sent === savedRef.current && !checkpoint && !unheard.current.length) { setStatus("saved"); return true; }
     setStatus("saving");
-    const put = (doc = sent) => api(`/api/projects/${id}/draft`, { method: "PUT", body: { doc, baseRevision: revRef.current, ...(doc === sent ? { checkpoint, note } : {}) } });
+    const put = async (doc = sent) => {
+      // A stalled connection can hang without ever failing. After this long it counts as unanswered, so the saves behind it can go.
+      const stop = new AbortController(), limit = window.setTimeout(() => stop.abort(), SAVE_MS);
+      try {
+        const r = await api(`/api/projects/${id}/draft`, { method: "PUT", signal: stop.signal, body: { doc, baseRevision: revRef.current, ...(doc === sent ? { checkpoint, note } : {}) } });
+        if (!r.revision) throw new ApiError(0, "The answer was cut off."); // the connection dropped halfway through it
+        return r;
+      }
+      finally { window.clearTimeout(limit); }
+    };
     try {
       let r;
       try { r = await put(); } catch (e: any) {

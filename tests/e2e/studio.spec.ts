@@ -1,0 +1,210 @@
+import { test, expect, type Page } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { totp } from "../../src/worker/lib/admin-step";
+
+// The journeys added on 23 Dec 2026: an example screenshot from the home page, choosing the first action, comparing a
+// suggestion before keeping it, gallery goals, the administrator's second step, and every template's phone first screen.
+const SHOTS = process.env.SHOTS_DIR || "tests/e2e/screenshots";
+const run = Date.now().toString(36);
+const LOCAL = /localhost|127\.0\.0\.1/.test(process.env.TEST_BASE_URL || "localhost");
+
+async function join(page: Page, name: string, next = "/dashboard") {
+  const email = `${name}-${run}@test.example`;
+  await page.goto(`/signup?next=${encodeURIComponent(next)}`);
+  await fillSignup(page, email);
+  return email;
+}
+async function fillSignup(page: Page, email: string) {
+  await page.getByLabel("Your name").fill("E2E Studio");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill("Sup3r-Secret-Pass");
+  await page.getByLabel(/I agree to the/).check();
+  await page.getByRole("button", { name: "Create account" }).click();
+}
+const theme = (page: Page) => page.frameLocator('iframe[title="Site preview"]').locator("body").evaluate((b) => getComputedStyle(b).backgroundColor);
+
+test("a screenshot chosen on the home page reaches the Style step, privately, and the site says what is sold", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Describe your website").fill("I sell birthday cakes in Jinja.");
+  await page.getByRole("group", { name: "Website type" }).getByRole("button", { name: /Online store/ }).click();
+  await page.getByRole("button", { name: /Add a website you love/ }).click();
+  await page.getByLabel("Screenshot of a website you love").setInputFiles("public/showcase/store-shop.webp");
+  await expect(page.getByText("Screenshot added")).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/50-home-screenshot.png` });
+  await page.getByRole("button", { name: "Start building" }).first().click();
+  await expect(page).toHaveURL(/\/signup/);
+  await fillSignup(page, `cakes-${run}@test.example`);
+  await expect(page).toHaveURL(/\/dashboard\/new\?from=prompt/);
+  await expect(page.getByText("Screenshot added")).toBeVisible();
+  await page.getByRole("button", { name: "Fonts" }).click();
+  await page.getByRole("button", { name: "Colours" }).click();
+  await page.getByLabel("Store name").fill("Nakato Bakes");
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await page.screenshot({ path: `${SHOTS}/51-new-site-example.png`, fullPage: true });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page).toHaveURL(/\/setup$/, { timeout: 30_000 });
+  const id = page.url().match(/prj_[a-z0-9]+/)![0];
+
+  // One question decides the main button, and says plainly what it still needs.
+  await expect(page.getByLabel("Short description")).toHaveValue("I sell birthday cakes in Jinja.");
+  await page.getByLabel(/What should a visitor do first/).selectOption("whatsapp");
+  await expect(page.getByText(/That button needs a WhatsApp number/)).toBeVisible();
+  await page.getByLabel(/What should a visitor do first/).selectOption("quote");
+  await expect(page.getByText(/That button needs/)).toHaveCount(0);
+  await expect(page.getByText("All changes saved")).toBeVisible({ timeout: 10_000 });
+
+  await page.locator(".wizard-steps button").filter({ hasText: /Style|Look|Design/ }).first().click();
+  const shot = page.getByAltText(/Your example/);
+  await expect(shot).toBeVisible();
+  await expect(page.getByRole("button", { name: "✓ Fonts" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Use this style for my site" }).click();
+  await page.screenshot({ path: `${SHOTS}/52-style-step.png`, fullPage: true });
+  // Someone who isn't signed in can't open the picture.
+  const stranger = await (await page.context().browser()!.newContext()).request.get(new URL((await shot.getAttribute("src"))!, page.url()).toString());
+  expect(stranger.status()).toBe(404);
+
+  await page.getByRole("button", { name: /Review & generate/ }).click();
+  await page.getByLabel(/I confirm that I own/).check();
+  await page.getByRole("button", { name: /Generate my website/ }).click();
+  await expect(page).toHaveURL(/\/editor$/, { timeout: 30_000 });
+  const site = page.frameLocator('iframe[title="Site preview"]');
+  await expect(site.getByRole("heading", { level: 1 })).toHaveText("Birthday cakes in Jinja");
+  await expect(site.getByRole("link", { name: "Ask about an order" }).first()).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/53-cakes-editor.png` });
+  await page.goto(`/preview/${id}/contact`);
+  await expect(page.getByRole("heading", { name: "Tell us about your cake" })).toBeVisible();
+  await expect(page.getByText(/the date you need it, how many people it should serve and the flavour/)).toBeVisible();
+});
+
+test("a suggested design is compared first: discard changes nothing, keep applies it, undo returns", async ({ page }) => {
+  await join(page, "compare", "/dashboard/new?type=business");
+  await page.getByLabel("Business name").fill("Nile Repairs");
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel(/Short description/).fill("We repair phones in Kampala.");
+  await page.getByRole("button", { name: /Review & generate/ }).click();
+  await page.getByLabel(/I confirm that I own/).check();
+  await page.getByRole("button", { name: /Generate my website/ }).click();
+  await expect(page).toHaveURL(/\/editor$/, { timeout: 30_000 });
+  await expect(page.frameLocator('iframe[title="Site preview"]').getByRole("heading", { level: 1 })).toHaveText("We repair phones in Kampala");
+  const light = await theme(page);
+
+  const ask = async () => { await page.getByLabel("Describe a design change").fill("dark mode"); await page.getByRole("button", { name: "Show me" }).click(); };
+  const compare = page.getByRole("region", { name: "Compare the suggestion with your site" });
+  await ask();
+  await expect(compare).toBeVisible({ timeout: 30_000 });
+  await expect.poll(() => theme(page)).not.toBe(light);
+  await compare.getByRole("button", { name: "Before" }).click();
+  await expect.poll(() => theme(page)).toBe(light);
+  await page.screenshot({ path: `${SHOTS}/54-compare-before.png` });
+  await compare.getByRole("button", { name: "Discard" }).click();
+  await expect(compare).toHaveCount(0);
+  await page.reload();
+  await expect.poll(() => theme(page), { timeout: 15_000 }).toBe(light);
+
+  await ask();
+  await expect(compare).toBeVisible({ timeout: 30_000 });
+  await compare.getByRole("button", { name: "Keep this" }).click();
+  await expect(compare).toHaveCount(0);
+  await expect.poll(() => theme(page)).not.toBe(light);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect.poll(() => theme(page), { timeout: 15_000 }).toBe(light);
+  await page.getByRole("button", { name: "Redo" }).click();
+  await expect.poll(() => theme(page), { timeout: 15_000 }).not.toBe(light);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect.poll(() => theme(page), { timeout: 15_000 }).toBe(light);
+
+  // Ordinary edits made quickly one after the other undo one step at a time.
+  await page.getByRole("button", { name: "Site settings & contact" }).click();
+  const name = page.getByLabel("Site / business name");
+  await name.fill("Nile Repairs A"); await name.fill("Nile Repairs AB"); await name.fill("Nile Repairs ABC");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(name).toHaveValue("Nile Repairs AB");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(name).toHaveValue("Nile Repairs A");
+  await page.getByRole("button", { name: "Redo" }).click();
+  await expect(name).toHaveValue("Nile Repairs AB");
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible({ timeout: 10_000 });
+
+  // Phone size: the comparison is usable without a mouse or a wide screen.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ask();
+  await expect(compare.getByRole("button", { name: "Keep this" })).toBeVisible({ timeout: 30_000 });
+  await compare.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/55-compare-phone.png` });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+});
+
+test("gallery: filter by goal, and the Back button returns to the same place", async ({ page }) => {
+  await join(page, "gallery", "/templates");
+  await expect(page.locator(".tpl-card").first()).toBeVisible();
+  const goals = page.getByRole("group", { name: "Filter by what your site should do" });
+  await goals.getByRole("button", { name: "Get bookings" }).click();
+  await page.getByRole("button", { name: /See more templates/ }).click();
+  const shown = await page.locator(".tpl-card").count();
+  expect(shown).toBeGreaterThan(12);
+  await page.locator(".tpl-card").nth(14).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  const y = await page.evaluate(() => window.scrollY);
+  expect(y).toBeGreaterThan(800);
+  await page.locator(".tpl-card").nth(14).getByRole("link", { name: "Use template" }).click();
+  await expect(page).toHaveURL(/\/dashboard\/new/);
+  await page.goBack();
+  await expect(page.locator(".tpl-card")).toHaveCount(shown);
+  await expect(goals.getByRole("button", { name: "Get bookings" })).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - y)).toBeLessThan(120);
+  // A fresh visit starts from the beginning.
+  await page.goto("/pricing");
+  await page.getByRole("link", { name: "Templates" }).first().click();
+  await expect(goals.getByRole("button", { name: "Any goal" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("an administrator needs the phone code, set up with a one-time code from the make-admin script", async ({ page }) => {
+  test.skip(!LOCAL || !existsSync("scripts/make-admin.mjs"), "changes the local database only");
+  const email = await join(page, "boss");
+  await expect(page).toHaveURL(/\/dashboard/);
+  const out = execFileSync(process.execPath, ["scripts/make-admin.mjs", email, "--local"], { encoding: "utf8" });
+  const setupCode = out.match(/[A-Z2-9]{4}(?:-[A-Z2-9]{4}){3}/)![0];
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "Protect your admin account" })).toBeVisible();
+  await page.getByLabel("One-time setup code").fill(setupCode);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByAltText("QR code for your authenticator app")).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/56-admin-setup.png` });
+  const secret = (await page.locator("code").innerText()).trim();
+  await page.getByLabel("Code", { exact: true }).fill(await totp(secret, Math.floor(Date.now() / 30_000)));
+  await page.getByRole("button", { name: "Open admin" }).click();
+  await expect(page.getByRole("heading", { name: "Admin" })).toBeVisible();
+  await expect(page.getByText(/AI spending, 20\d\d-\d\d/)).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/57-admin-overview.png` });
+});
+
+test("every template on a phone: the offer and the main button are on the first screen, and nothing runs off the side", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const first = await context.newPage();
+  await join(first, "phones");
+  await expect(first).toHaveURL(/\/dashboard/);
+  const { templates } = await (await context.request.get("/api/templates")).json() as { templates: { id: string }[] };
+  const queue = templates.map((t) => t.id), problems: string[] = [];
+  const work = async () => {
+    const page = await context.newPage();
+    await page.route(/fonts\.(googleapis|gstatic)\.com|google\.com\/maps/, (r) => r.abort());
+    for (let id = queue.shift(); id; id = queue.shift()) {
+      await page.goto(`/api/templates/${id}/preview/?static=1`, { waitUntil: "domcontentloaded" });
+      const r = await page.evaluate(() => {
+        const box = (el: Element | null | undefined) => el?.getBoundingClientRect();
+        const hero = document.querySelector("main section.hero"), h1 = document.querySelector("h1"), btn = hero?.querySelector(".btn-primary");
+        return { h1: box(h1)?.top ?? null, words: h1?.textContent?.trim().length ?? 0, btn: box(btn)?.bottom ?? null, wide: document.documentElement.scrollWidth };
+      });
+      if (r.wide > 391) problems.push(`${id}: ${r.wide}px wide`);
+      if (r.h1 === null || r.h1 > 844 || !r.words) problems.push(`${id}: heading at ${r.h1}`);
+      if (r.btn === null || r.btn > 844) problems.push(`${id}: main button ends at ${r.btn}`);
+    }
+    await page.close();
+  };
+  await Promise.all([work(), work()]);
+  await context.close();
+  expect(problems).toEqual([]);
+});

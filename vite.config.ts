@@ -37,6 +37,7 @@ function pythonApi(target = process.env.PY_API): Plugin {
 
 export default defineConfig({
   // pythonApi() is listed first so its middleware runs before the Worker's.
-  plugins: [pythonApi(), react(), cloudflare()],
+  // The debugger port is off: when it was taken, the local server restarted into its own port and answered every request with 500.
+  plugins: [pythonApi(), react(), cloudflare({ inspectorPort: false })],
   build: { chunkSizeWarningLimit: 900 },
 });

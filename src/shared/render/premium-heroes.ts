@@ -124,7 +124,7 @@ export function premiumHero(s: SCtx, sec: Hero, variant: string, actions: string
       return H("centername", `<div class="wrap"><h1>${esc(name)}</h1><p class="sub">${esc(d.heading)}</p>${actions}</div>`);
     case "photogrid": {
       const grid = pics.slice(0, 9).map((im) => `<figure>${img(s, im, { w: 600, h: 750 })}</figure>`).join("");
-      return H("photogrid", `<div class="wrap"><div class="pgr-head"><h1>${esc(name)}</h1><p>${esc(d.heading)}</p></div><div class="pgr-grid">${grid}</div></div>`);
+      return H("photogrid", `<div class="wrap"><div class="pgr-head"><div><h1>${esc(name)}</h1><p>${esc(d.heading)}</p></div>${actions}</div><div class="pgr-grid">${grid}</div></div>`);
     }
     case "gridpaper":
       return H("gridpaper", `<div class="wrap"><h1>${esc(name)}</h1><p class="gp-bio">${esc(bio || d.heading)}</p>${actions}</div>`);

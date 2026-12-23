@@ -303,7 +303,8 @@ export const STORE_HERO_CSS = `
 .hero.workbench .wb-p0{grid-row:1/3}
 @media(max-width:860px){
  .hero.popstack .ps-grid,.hero.tablescape .ts-grid,.hero.workbench .wb-grid{grid-template-columns:1fr}
- .hero.tablescape .ts-media{min-height:55vh}
+ .hero.tablescape .ts-media{min-height:34vh}
+ .hero.tablescape .ts-copy{padding-block:1.75rem}.hero.tablescape .ts-menu{order:2;margin:1.5rem 0 0}
  .hero.action .ac-copy{bottom:clamp(4.5rem,18vw,6rem)}
  .hero.action .ac-specs{display:flex;overflow-x:auto}
  .hero.action .ac-specs li{flex:none;padding:.85rem 1rem}
@@ -312,7 +313,8 @@ export const STORE_HERO_CSS = `
  .hero.wordgrid .wg-row{flex-direction:column;align-items:flex-start}
  .hero.statement .wrap,.hero.room .head{grid-template-columns:1fr}
  .hero.panel .grid2{grid-template-columns:1fr}
- .hero.panel .media{min-height:58vh}
+ .hero.panel .media{min-height:38vh}
+ .hero.panel .copy{padding-block:2rem}.hero.panel .copy::before{height:28px;margin-bottom:1rem}
  .hero.room .hero-media{aspect-ratio:4/3}
 }
 `;

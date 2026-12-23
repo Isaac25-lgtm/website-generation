@@ -28,6 +28,24 @@ describe("finding 1: signed-out gallery thumbnails are deliberately limited", ()
     for (const p of t.pages.filter((p) => p.slug !== "")) expect(p.sections).toEqual([]);
     expect(doc.pages.find((p) => p.slug === "")!.sections.length).toBeGreaterThan(1); // the original is untouched
   });
+
+  it("always shows the opening section, and that section carries the main button, for every template", () => {
+    const missing: string[] = [];
+    for (const id of Object.keys(TEMPLATE_MAP)) {
+      const { tpl, doc, store } = demo(id);
+      const sections = thumbnailDoc(doc).pages.find((p) => p.slug === "")!.sections;
+      const hero = sections[0];
+      if (sections.length !== 1 || hero.kind !== "hero") { missing.push(`${id}: thumbnail shows ${sections.map((x) => x.kind).join(", ") || "nothing"}`); continue; }
+      const label = hero.data.primaryCta?.label;
+      const opening = (html: string) => { const from = html.indexOf(`<section id="${hero.id}"`); return html.slice(from, html.indexOf("</section>", from)); };
+      const section = opening(renderSite(doc, tpl, ctxFor("template", store), "").html);
+      const card = renderSite(thumbnailDoc(doc), tpl, { ...ctxFor("template", store), cardOnly: true, sceneSource: doc } as any, "").html;
+      if (opening(card) !== section) missing.push(`${id}: the signed-out card differs from the real opening`);
+      if ((card.match(/<section /g) ?? []).length !== 1) missing.push(`${id}: the signed-out card shows more than the opening section`);
+      if (label && !/class="btn btn-primary"/.test(section)) missing.push(`${id}: no main button in the opening section`);
+    }
+    expect(missing).toEqual([]);
+  });
 });
 
 describe("finding 2: owner-only photos never render outside template previews", () => {

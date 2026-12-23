@@ -83,7 +83,7 @@ export function personalHero(s: SCtx, sec: Hero, variant: string, actions: strin
       if (skills.length) t.push(["Skills", link("experience")]);
       t.push(["Contact", contactHref]);
       const tiles = t.slice(0, 6).map(([l, h], i) => `<a class="hubtile" href="${esc(h)}"><span class="no">0${i + 1}</span>${ICONS[i % ICONS.length]}<span class="lbl">${esc(l)}</span></a>`).join("");
-      return head("tilehub", `<div class="wrap"><div class="tgrid"><div class="who">${d.image ? `<div class="pic">${photo(400, 400)}</div>` : ""}<div><h1>${esc(name)}</h1>${role ? `<p>${esc(role)}${place ? ` · ${esc(place)}` : ""}</p>` : ""}</div><p class="tline">${esc(d.heading)}</p></div>${tiles}</div></div>`);
+      return head("tilehub", `<div class="wrap"><div class="tgrid"><div class="who">${d.image ? `<div class="pic">${photo(400, 400)}</div>` : ""}<div><h1>${esc(name)}</h1>${role ? `<p>${esc(role)}${place ? ` · ${esc(place)}` : ""}</p>` : ""}</div><div class="tline"><p>${esc(d.heading)}</p>${actions}</div></div>${tiles}</div></div>`);
     }
 
     case "warmbento": {
@@ -152,7 +152,7 @@ export function personalHero(s: SCtx, sec: Hero, variant: string, actions: strin
 
     case "cinema": {
       const frames = projects.slice(0, 6).map((p, i) => `<a class="frame" href="${esc(work)}">${img(s, p.images[0], { w: 360, h: 240, fallbackSeed: p.title })}<span>0${i + 1} ${esc(p.title)}</span></a>`).join("");
-      return head("cinema", `<div class="bgimg">${photo(1920, 1080)}</div><div class="wrap"><div class="title">${d.eyebrow ? `<span class="eyebrow">${esc(d.eyebrow)}</span>` : ""}<h1>${esc(name)}</h1><p class="sub">${esc(d.heading)}</p></div>${frames ? `<div class="strip">${frames}</div>` : ""}</div>`);
+      return head("cinema", `<div class="bgimg">${photo(1920, 1080)}</div><div class="wrap"><div class="title">${d.eyebrow ? `<span class="eyebrow">${esc(d.eyebrow)}</span>` : ""}<h1>${esc(name)}</h1><p class="sub">${esc(d.heading)}</p>${actions}</div>${frames ? `<div class="strip">${frames}</div>` : ""}</div>`);
     }
 
     case "gazette": {
@@ -174,7 +174,7 @@ export function personalHero(s: SCtx, sec: Hero, variant: string, actions: strin
     case "slides": {
       const lead = projects[0];
       const ref = lead?.images[0] ?? d.image;
-      return head("slides", `<div class="bgimg">${photo(1920, 1080, ref)}</div><div class="wrap"><span class="count">01 / ${String(Math.max(projects.length, 1)).padStart(2, "0")}</span><h1>${esc(lead?.title || name)}</h1><p class="sub">${esc(name)}${role ? ` — ${esc(role)}` : ""}</p>${projects.length > 1 ? `<ol class="index">${projects.slice(0, 6).map((p, i) => `<li><a href="${esc(work)}"><span>0${i + 1}</span>${esc(p.title)}</a></li>`).join("")}</ol>` : ""}</div>`);
+      return head("slides", `<div class="bgimg">${photo(1920, 1080, ref)}</div><div class="wrap"><span class="count">01 / ${String(Math.max(projects.length, 1)).padStart(2, "0")}</span><h1>${esc(lead?.title || name)}</h1><p class="sub">${esc(name)}${role ? ` — ${esc(role)}` : ""}</p>${actions}${projects.length > 1 ? `<ol class="index">${projects.slice(0, 6).map((p, i) => `<li><a href="${esc(work)}"><span>0${i + 1}</span>${esc(p.title)}</a></li>`).join("")}</ol>` : ""}</div>`);
     }
 
     case "roles": {
@@ -193,7 +193,7 @@ export function personalHero(s: SCtx, sec: Hero, variant: string, actions: strin
       for (const p of navPages) if (p.slug && p.slug !== "contact") spots.push([p.title, link(p.slug), 76, 60]);
       spots.push(["Contact", contactHref, 60, 82]);
       const pins = spots.slice(0, 4).map(([l, h, x, y]) => `<a class="spot" href="${esc(h)}" style="left:${x}%;top:${y}%"><i></i><span>${esc(l)}</span></a>`).join("");
-      return head("hotspots", `<div class="wrap"><div class="copy"><h1>${esc(name)}</h1><p class="sub">${esc(d.heading)}</p></div><div class="scene">${photo(1600, 1000)}${pins}</div></div>`);
+      return head("hotspots", `<div class="wrap"><div class="copy"><div><h1>${esc(name)}</h1><p class="sub">${esc(d.heading)}</p></div>${actions}</div><div class="scene">${photo(1600, 1000)}${pins}</div></div>`);
     }
 
     case "landscape":
@@ -201,7 +201,7 @@ export function personalHero(s: SCtx, sec: Hero, variant: string, actions: strin
 
     case "bento": {
       const projTiles = projects.slice(0, 3).map((p) => `<a class="b proj" href="${esc(work)}">${img(s, p.images[0], { w: 600, h: 400, fallbackSeed: p.title })}<span>${esc(p.title)}${p.period ? `<small>${esc(p.period)}</small>` : ""}</span></a>`).join("");
-      return head("bento", `<div class="wrap"><div class="bgrid"><div class="b intro"><h1>${esc(name)}</h1><p>${esc(d.heading)}</p></div>${place ? `<div class="b where"><span class="lbl">Based in</span><strong>${esc(place)}</strong></div>` : ""}<div class="b hello">${photo(900, 600)}<span>hello</span></div>${skills.length ? `<div class="b list"><span class="lbl">Services</span><ul>${skills.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${projTiles}${role ? `<div class="b status"><span class="lbl">Current role</span><strong>${esc(role)}</strong></div>` : ""}<a class="b talk" href="${esc(contactHref)}"><span class="lbl">Let's talk</span><strong>Start a conversation →</strong></a></div></div>`);
+      return head("bento", `<div class="wrap"><div class="bgrid"><div class="b intro"><h1>${esc(name)}</h1><p>${esc(d.heading)}</p>${actions}</div>${place ? `<div class="b where"><span class="lbl">Based in</span><strong>${esc(place)}</strong></div>` : ""}<div class="b hello">${photo(900, 600)}<span>hello</span></div>${skills.length ? `<div class="b list"><span class="lbl">Services</span><ul>${skills.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${projTiles}${role ? `<div class="b status"><span class="lbl">Current role</span><strong>${esc(role)}</strong></div>` : ""}<a class="b talk" href="${esc(contactHref)}"><span class="lbl">Let's talk</span><strong>Start a conversation →</strong></a></div></div>`);
     }
 
     case "champion":

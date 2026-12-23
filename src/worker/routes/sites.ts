@@ -144,7 +144,9 @@ sites.get("/api/templates", (c) => {
 
 /** The limited document behind a signed-out gallery card: the home page's first section only, no other page content. */
 export function thumbnailDoc(doc: SiteDoc): SiteDoc {
-  return { ...doc, pages: doc.pages.map((p) => ({ ...p, sections: p.slug === "" ? p.sections.slice(0, 1) : [] })) };
+  // The opening section, not whatever comes first: some shops start with a thin announcement bar, which made a blank card.
+  const opening = (p: SiteDoc["pages"][number]) => { const s = p.sections.find((x) => x.kind === "hero" && !x.hidden) ?? p.sections[0]; return s ? [s] : []; };
+  return { ...doc, pages: doc.pages.map((p) => ({ ...p, sections: p.slug === "" ? opening(p) : [] })) };
 }
 
 async function serveTemplatePreview(c: Ctx) {
@@ -168,7 +170,7 @@ async function serveTemplatePreview(c: Ctx) {
   const nonce = randomToken(16);
   const ctx = { ...renderCtxBase(c, "prj_template_preview", base, "template" as const), nonce, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1" };
   if (tpl.type === "ecommerce") Object.assign(ctx, { store: demoProductViews(persona, doc.store!.currency) });
-  // A signed-out member card shows the hero only (no footer, contact details or notices). Its 3D scene may
+  // A signed-out member card shows the hero only (no footer, contact details or notices). The hero may
   // still use the template's own demo photos, which the full preview shows anyway once signed in.
   if (thumbOnly) Object.assign(ctx, { cardOnly: true, sceneSource: full });
   const r = renderSite(doc, tpl, ctx, rest);

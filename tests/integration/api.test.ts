@@ -47,6 +47,7 @@ beforeAll(async () => {
     expect(r.status).toBe(200);
   }
   sql(`UPDATE users SET role='admin' WHERE email='${emails.b}'`);
+  sql(`UPDATE sessions SET admin_until=${Date.now() + 8 * 3600_000} WHERE user_id=(SELECT id FROM users WHERE email='${emails.b}')`); // the authenticator step itself is covered in tests/unit/studio.test.ts
 }, 120_000);
 
 describe("public site & policies", () => {

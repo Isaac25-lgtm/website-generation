@@ -39,6 +39,7 @@ describe.skipIf(!PY)("Python read path matches the Worker", () => {
     stranger = await signup("pystranger");
     const admin = await signup("pyadmin");
     sql(`UPDATE users SET role='admin' WHERE email='pyadmin-${run}@test.example'`);
+    sql(`UPDATE sessions SET admin_until=${Date.now() + 8 * 3600_000} WHERE user_id=(SELECT id FROM users WHERE email='pyadmin-${run}@test.example')`); // the authenticator step itself is covered in tests/unit/studio.test.ts
     const worker = await call(BASE, "/api/health-check-none", { cookie: owner });
     expect(worker.headers.get("x-served-by"), "TEST_BASE_URL must be the Worker without PY_API").toBeNull();
 

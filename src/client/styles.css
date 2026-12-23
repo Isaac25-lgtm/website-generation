@@ -129,7 +129,7 @@ button { font: inherit; }
 .hero-types { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: .9rem; max-width: 660px; }
 .hero-types > button { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; border-radius: 999px; padding: .38rem .85rem; font-size: .86rem; cursor: pointer; }
 .hero-types > button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
-.hero-types > button.link { border: 0; background: none; color: rgba(255,255,255,.85); text-decoration: underline; text-underline-offset: 3px; padding: .38rem .4rem; }
+.hero-types > button.link, .hero-shot button.link { font-size: .86rem; cursor: pointer; border: 0; background: none; color: rgba(255,255,255,.85); text-decoration: underline; text-underline-offset: 3px; padding: .38rem .4rem; }
 .hero-url { display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 0 .8rem; min-height: 34px; color: #fff; flex: 1 1 240px; }
 .hero-url input { border: 0; outline: none; background: transparent; color: #fff; font: inherit; font-size: .86rem; flex: 1; min-width: 0; }
 .hero-url input::placeholder { color: rgba(255,255,255,.6); }

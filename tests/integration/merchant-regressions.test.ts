@@ -61,6 +61,7 @@ beforeAll(async () => {
     expect((await c.req("/api/auth/signup", { body: { name: who, email: `${who}-${run}@test.example`, password: "Sup3r-Secret-Pass", acceptTerms: true } })).status).toBe(200);
   }
   sql(`UPDATE users SET role='admin' WHERE email='admin-${run}@test.example'`);
+  sql(`UPDATE sessions SET admin_until=${Date.now() + 8 * 3600_000} WHERE user_id=(SELECT id FROM users WHERE email='admin-${run}@test.example')`); // the authenticator step itself is covered in tests/unit/studio.test.ts
 }, 180_000);
 
 describe("audit #1: the store currency chosen during setup is used everywhere", () => {

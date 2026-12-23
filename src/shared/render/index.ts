@@ -126,7 +126,10 @@ export function renderSite(doc: SiteDoc, tpl: TemplateDef, ctx: RenderCtx, path:
           ? ({ ...sec, data: { ...sec.data, heading: "" } } as typeof sec)
           : sec;
       });
-      main = pageHead + sections.map((sec, i) => renderSection(s, sec, i)).join("");
+      // A gallery card draws one section of a trimmed document, but openings such as picture grids show photos kept in other
+      // sections, so that one section reads from the full document and looks exactly as it does on the real page.
+      const from: SCtx = ctx.cardOnly && ctx.sceneSource ? { ...s, doc: ctx.sceneSource } : s;
+      main = pageHead + sections.map((sec, i) => renderSection(from, sec, i)).join("");
       if (page.slug) title = `${page.title} · ${doc.brand.name}`;
       break;
     }

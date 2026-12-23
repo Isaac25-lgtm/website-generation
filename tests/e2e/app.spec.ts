@@ -25,8 +25,8 @@ test.describe("public marketing site", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Imagine it. Build it. Launch it.");
     await expect(page.getByLabel("Describe your website")).toBeVisible();
     for (const p of ["$20", "$25", "$100"]) await expect(page.getByText(p).first()).toBeVisible();
-    for (const fee of ["+ $3 / month hosting & maintenance", "+ $4 / month hosting & maintenance", "+ $5 / month hosting & maintenance"]) await expect(page.getByText(fee).first()).toBeAttached();
-    await expect(page.getByText(/Hosting and maintenance are then \$3–\$5 per site per month, depending on the site type/)).toBeAttached();
+    for (const fee of ["+ $3 / month, hosting included", "+ $4 / month, hosting included", "+ $5 / month, hosting included"]) await expect(page.getByText(fee).first()).toBeAttached();
+    await expect(page.getByText(/The subscription, with hosting included, is then \$3–\$5 per site per month, depending on the site type/)).toBeAttached();
     await page.waitForTimeout(1200);
     await page.screenshot({ path: `${SHOTS}/01-home-desktop.png` });
     await page.screenshot({ path: `${SHOTS}/01b-home-desktop-full.png`, fullPage: true });
@@ -126,7 +126,7 @@ test.describe("Ask ImprintSites AI", () => {
 });
 
 test("admin edits only the selected setting after the registry has initialized", async ({ page }) => {
-  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "admin-test", name: "Admin", isAdmin: true } } }));
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "admin-test", name: "Admin", isAdmin: true, adminUnlocked: true } } }));
   await page.route("**/api/admin/overview", route => route.fulfill({ json: null }));
   const settings = [
     { key: "template_registry", value: "current" },
@@ -332,8 +332,12 @@ test.describe("builder flows (signed in)", () => {
     await expect(del).toBeFocused();
 
     await page.getByLabel("Describe a design change").fill("dark mode with more space");
-    await page.getByRole("button", { name: "Apply" }).click();
-    await expect(page.getByText(/^(AI|Rule-based designer):/)).toBeVisible({ timeout: 30000 });
+    await page.getByRole("button", { name: "Show me" }).click();
+    const compare = page.getByRole("region", { name: "Compare the suggestion with your site" });
+    await expect(compare).toBeVisible({ timeout: 30000 });
+    await page.screenshot({ path: `${SHOTS}/24b-editor-compare.png` });
+    await compare.getByRole("button", { name: "Keep this" }).click();
+    await expect(compare).toHaveCount(0);
     await page.getByRole("button", { name: "Mobile" }).click();
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${SHOTS}/25-editor-mobile-dark.png` });

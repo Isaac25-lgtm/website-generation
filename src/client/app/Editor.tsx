@@ -74,15 +74,17 @@ export default function Editor() {
     }
   }, [id]);
 
+  // React may run these updaters after docRef has moved on, so the version to go back to is read first.
   const change = (next: any, immediate = false) => {
-    setPast((p) => [...p.slice(-60), docRef.current]); setFuture([]);
+    const was = docRef.current;
+    setPast((p) => [...p.slice(-60), was]); setFuture([]);
     docRef.current = next; setDoc(next); setStatus("dirty");
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => persist(), immediate ? 50 : 800);
   };
-  const replaceFromServer = (d: any, r: number) => { setPast((p) => [...p.slice(-60), docRef.current]); setFuture([]); docRef.current = d; setDoc(d); revRef.current = r; setRev(r); setFrameRev(r); setStatus("saved"); };
-  const undo = () => { if (!past.length) return; const prev = past[past.length - 1]; setPast(past.slice(0, -1)); setFuture((f) => [docRef.current, ...f]); docRef.current = prev; setDoc(prev); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
-  const redo = () => { if (!future.length) return; const nx = future[0]; setFuture(future.slice(1)); setPast((p) => [...p, docRef.current]); docRef.current = nx; setDoc(nx); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
+  const replaceFromServer = (d: any, r: number) => { const was = docRef.current; setPast((p) => [...p.slice(-60), was]); setFuture([]); docRef.current = d; setDoc(d); revRef.current = r; setRev(r); setFrameRev(r); setStatus("saved"); };
+  const undo = () => { if (!past.length) return; const prev = past[past.length - 1], was = docRef.current; setPast(past.slice(0, -1)); setFuture((f) => [was, ...f]); docRef.current = prev; setDoc(prev); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
+  const redo = () => { if (!future.length) return; const nx = future[0], was = docRef.current; setFuture(future.slice(1)); setPast((p) => [...p, was]); docRef.current = nx; setDoc(nx); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !idea && !(e.target as HTMLElement)?.closest("input,textarea")) { e.preventDefault(); e.shiftKey ? redo() : undo(); } };
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);

@@ -63,6 +63,7 @@ export const SITE_HERO_CSS = `
 @media(max-width:860px){
  .hero.nameplate .np-row,.hero.cvhead .wrap,.hero.panelcard .frame,.hero.firm .firm-grid{grid-template-columns:1fr}
  .hero.panelcard .pc-photo{min-height:340px;border-left:0;border-top:1px solid var(--border)}
+ .hero.nameplate .np-photo{aspect-ratio:1/1}
  .hero.firm .media{min-height:56vh}
  .hero.calm .calm-media{aspect-ratio:4/3}
  .awards td:nth-child(2),.awards th:nth-child(2){display:none}

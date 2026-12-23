@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-7333lz",
+          "id": "hero-7d222h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-74h12j",
+          "id": "collections-7e8891",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-753pp3",
+          "id": "products-7f5tzr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-76jwo2",
+          "id": "about-7gl9kk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Holloway & Daughters",
-            "body": "Holloway & Daughters has bought, restored and sold jewellery in Edinburgh's Old Town for three generations. Every antique piece is checked, cleaned and re-strung in our workshop.\n\nWe also make a small range of new silver pieces.",
+            "body": "Holloway & Daughters has bought, restored and sold jewellery in Edinburgh's Old Town for three generations.",
             "image": {
               "stock": "jewel-sketching",
               "alt": "Designs on the workshop bench",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-77ap6c",
+          "id": "products-7hhtor",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-78c7wh",
+          "id": "about-7i4xvs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Holloway & Daughters",
             "body": "Holloway & Daughters has bought, restored and sold jewellery in Edinburgh's Old Town for three generations. Every antique piece is checked, cleaned and re-strung in our workshop.\n\nWe also make a small range of new silver pieces.",
             "image": {
               "stock": "jewel-rings-grey",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-79ktpa",
+          "id": "faq-7jd65a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-7ac8bt",
+          "id": "contact-7k2o1b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Holloway & Daughters",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-7bcqla",
+          "id": "hours-7l4ade",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

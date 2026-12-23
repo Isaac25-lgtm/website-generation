@@ -1,3 +1,4 @@
+import { holdSpend, settleSpend } from "../lib/ai-budget";
 import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv, HonoEnv } from "../env";
@@ -148,6 +149,14 @@ assistant.post("/", async (c) => {
     return c.json({ error: "The assistant has answered as many questions as it can today. For help now, use the Contact page.", code: "daily_limit" }, 503);
   }
 
+  const model = c.env.DEEPSEEK_MODEL || DEFAULT_MODEL;
+  const hold = await holdSpend(c.env, { source: "assistant", model, maxInput: reserve - MAX_OUTPUT_TOKENS, maxOutput: MAX_OUTPUT_TOKENS });
+  if (!hold) {
+    await settleTokens(c.env, ticket, 0);
+    return c.json({ error: "The assistant is resting for the rest of this month. For help now, use the Contact page.", code: "monthly_limit" }, 503);
+  }
+  let spent: { input?: number; output?: number; free?: boolean } = {};
+
   // Once dispatched, an ambiguous outcome may still have incurred a provider charge.
   let used = reserve;
   const ctl = new AbortController();
@@ -156,13 +165,13 @@ assistant.post("/", async (c) => {
     const r = await fetch("https://api.deepseek.com/chat/completions", {
       method: "POST", signal: ctl.signal,
       headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model: c.env.DEEPSEEK_MODEL || DEFAULT_MODEL, messages, max_tokens: MAX_OUTPUT_TOKENS, temperature: 0.3, stream: false }),
+      body: JSON.stringify({ model, messages, max_tokens: MAX_OUTPUT_TOKENS, temperature: 0.3, stream: false }),
     });
     if (!r.ok) {
       // Operator configuration problems (bad key, unknown model, no balance) are logged distinctly from
       // transient provider trouble. Only the status code is logged, never the conversation.
       const config = [400, 401, 402, 403, 404, 422].includes(r.status);
-      if (config || r.status === 429) used = 0;
+      if (config || r.status === 429) { used = 0; spent = { free: true }; }
       console.error(JSON.stringify({ event: config ? "assistant.provider_config_error" : "assistant.provider_unavailable", status: r.status }));
       return c.json({ error: "The assistant is busy right now. Please try again in a moment.", code: config ? "provider_config" : "upstream" }, 502);
     }
@@ -170,7 +179,7 @@ assistant.post("/", async (c) => {
     const input = j.usage?.prompt_tokens;
     const output = j.usage?.completion_tokens;
     if (typeof input === "number" && Number.isSafeInteger(input) && input >= 0 &&
-        typeof output === "number" && Number.isSafeInteger(output) && output >= 0) used = input + output;
+        typeof output === "number" && Number.isSafeInteger(output) && output >= 0) { used = input + output; spent = { input, output }; }
     const reply = (j.choices?.[0]?.message?.content || "").trim().slice(0, ASSISTANT_MAX_TURN);
     if (!reply) return c.json({ error: "The assistant didn't answer. Please try again.", code: "empty" }, 502);
     return c.json({ reply });
@@ -178,6 +187,7 @@ assistant.post("/", async (c) => {
     return c.json({ error: "The assistant took too long to answer. Please try again.", code: "timeout" }, 504);
   } finally {
     clearTimeout(timer);
+    await settleSpend(c.env, hold, spent).catch(() => console.error("assistant.spend_deferred", hold.id));
     await settleTokens(c.env, ticket, used).catch(() => console.error("assistant.settlement_deferred", ticket.id));
   }
 });

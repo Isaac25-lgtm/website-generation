@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-2367dpb",
+          "id": "hero-22lgiyb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-237zvw",
+          "id": "collections-22my06",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-238qfw",
+          "id": "products-22ndwfg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-2398o7h",
+          "id": "about-22obf0r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-23a6bi1",
+          "id": "products-22p9y4r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-23bc6v3",
+          "id": "about-22q689v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Loom & Field",
             "body": "Loom & Field weaves linen and wool throws, cushions and bedding with mills in Scotland and Ireland.",
             "image": {
               "stock": "home-white-jug",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-23ck1yr",
+          "id": "faq-22rtf1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-23djuvf",
+          "id": "contact-22sd5qv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Loom & Field",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-23eigcc",
+          "id": "hours-22t3ku4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

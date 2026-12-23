@@ -47,6 +47,9 @@ export interface SessionUser {
   status: string;
   google_sub: string | null;
   has_password: number;
+  /** The account is an administrator. On its own this opens nothing. */
+  adminRole: boolean;
+  /** Administrator AND this session passed the second step recently. The only flag that grants access. */
   isAdmin: boolean;
 }
 

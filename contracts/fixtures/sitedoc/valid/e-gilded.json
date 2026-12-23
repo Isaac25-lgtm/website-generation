@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-7v7ldp",
+          "id": "hero-854eg6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-7w7gxh",
+          "id": "collections-868ctl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-7x2582",
+          "id": "products-87gqgl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-7y25e8",
+          "id": "about-886rgu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Solenne",
-            "body": "Solenne makes statement pieces in high-carat gold: heavy hoops, wide bands and pendants. Each design starts as a wax carving at our Dubai bench.\n\nEvery piece is hallmarked.",
+            "body": "Solenne makes statement pieces in high-carat gold: heavy hoops, wide bands and pendants. Each design starts as a wax carving at our Dubai bench.",
             "image": {
               "stock": "jewel-sketching",
               "alt": "Design drawings",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-7za21j",
+          "id": "products-8955z3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-80jtbz",
+          "id": "about-8afsk3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Solenne",
             "body": "Solenne makes statement pieces in high-carat gold: heavy hoops, wide bands and pendants. Each design starts as a wax carving at our Dubai bench.\n\nEvery piece is hallmarked.",
             "image": {
               "stock": "jewel-pendant",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-81b06t",
+          "id": "faq-8b36hp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-82h21r",
+          "id": "contact-8cfegu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Solenne",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-83fnqc",
+          "id": "hours-8dl2y5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

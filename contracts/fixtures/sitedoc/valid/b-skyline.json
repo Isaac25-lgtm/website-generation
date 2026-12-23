@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-j81uep",
+          "id": "hero-ix554c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-j94kf2",
+          "id": "services-iy3i75",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Panama City",
             "intro": "",
             "items": [
               {
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-ja8nxe",
+          "id": "about-izkl56",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -126,49 +126,18 @@
           }
         },
         {
-          "id": "cta-jbe9ry",
+          "id": "cta-j0224",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Altamar Estates",
             "body": "",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-jccob6",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Altamar works with a small number of buyers each year, across five countries. Every property is visited by a partner before it is offered.",
-            "image": {
-              "stock": "stay-rooftop",
-              "alt": "A rooftop pool",
-              "caption": ""
-            },
-            "highlights": [
-              "Five countries",
-              "Six partner firms",
-              "Over forty homes sold",
-              "Every home visited by a partner",
-              "One point of contact"
-            ]
           }
         }
       ]
@@ -180,13 +149,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-jdlep6",
+          "id": "services-j1ct4b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Panama City",
             "intro": "",
             "items": [
               {
@@ -216,7 +185,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-jecbgo",
+          "id": "gallery-j2fc38",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -247,13 +216,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-jf8q2l",
+          "id": "contact-j33wk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Altamar Estates",
             "intro": "",
             "showForm": true,
             "showMap": false

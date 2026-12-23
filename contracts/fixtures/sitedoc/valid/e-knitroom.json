@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1fd31i5",
+          "id": "hero-1eszk9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1fe1ek5",
+          "id": "collections-1etilj9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1ff62el",
+          "id": "products-1eukz0h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1fgap55",
+          "id": "about-1evgzde",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1fhgt1d",
+          "id": "products-1ewi7ck",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1fi1btl",
+          "id": "about-1ex18vs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Wool & Water",
             "body": "Wool & Water designs jumpers and cardigans knitted by a small mill on the west coast of Norway.",
             "image": {
               "stock": "fashion-olive-jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1fjjv40",
+          "id": "faq-1eyanzi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1fkfeiv",
+          "id": "contact-1ezdpbu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Wool & Water",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1fl6aq6",
+          "id": "hours-1f01he1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

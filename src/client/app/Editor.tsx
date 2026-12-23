@@ -8,6 +8,7 @@ import { TemplateGallery } from "../pages/Marketing";
 import { NEW_SECTION_DATA, SECTION_LABELS, SECTION_SPECS, SITE_SPECS, STORE_POLICY_SPECS, THEME_SPECS } from "./editorSpecs";
 import { DeliveryStep, PaymentsStep } from "./Wizard";
 import { switchMode } from "../../shared/refine";
+import { SiteNotes } from "../components/SiteNotes";
 
 type Sel = { kind: "section"; pageId: string; sectionId: string } | { kind: "theme" } | { kind: "site" } | { kind: "store" } | { kind: "page"; pageId: string };
 const DEVICES = { desktop: 1280, tablet: 820, mobile: 390 } as const;
@@ -36,6 +37,10 @@ export default function Editor() {
   const [refine, setRefine] = useState("");
   const [refineMsg, setRefineMsg] = useState<string>("");
   const [busy, setBusy] = useState("");
+  /** A suggested version being compared with the current site. Nothing is changed until it is kept. */
+  const [idea, setIdea] = useState<{ id: string; engine: "ai" | "rules"; explanation: string; note: string } | null>(null);
+  const [view, setView] = useState<"before" | "after">("after");
+  const [ai, setAi] = useState<{ used: number; limit: number } | null>(null);
   const revRef = useRef(0);
   const docRef = useRef<any>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -50,7 +55,7 @@ export default function Editor() {
 
   useEffect(() => {
     api(`/api/projects/${id}`).then((r) => {
-      setProj(r); setDoc(r.doc); docRef.current = r.doc; setRev(r.project.revision); revRef.current = r.project.revision; setFrameRev(r.project.revision);
+      setProj(r); setAi(r.ai); setDoc(r.doc); docRef.current = r.doc; setRev(r.project.revision); revRef.current = r.project.revision; setFrameRev(r.project.revision);
       if (!r.doc) return;
     }).catch((e) => toast(e.message, "err"));
   }, [id]);
@@ -62,6 +67,7 @@ export default function Editor() {
       const r = await api(`/api/projects/${id}/draft`, { method: "PUT", body: { doc: docRef.current, baseRevision: revRef.current, checkpoint, note } });
       revRef.current = r.revision; setRev(r.revision); setFrameRev(r.revision); setStatus("saved");
       if (checkpoint) toast("Checkpoint saved");
+      return true;
     } catch (e: any) {
       setStatus("error");
       toast(e.code === "conflict" ? "This site changed in another tab. Reload the page to continue." : e.message, "err");
@@ -78,7 +84,7 @@ export default function Editor() {
   const undo = () => { if (!past.length) return; const prev = past[past.length - 1]; setPast(past.slice(0, -1)); setFuture((f) => [docRef.current, ...f]); docRef.current = prev; setDoc(prev); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
   const redo = () => { if (!future.length) return; const nx = future[0]; setFuture(future.slice(1)); setPast((p) => [...p, docRef.current]); docRef.current = nx; setDoc(nx); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !(e.target as HTMLElement)?.closest("input,textarea")) { e.preventDefault(); e.shiftKey ? redo() : undo(); } };
+    const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !idea && !(e.target as HTMLElement)?.closest("input,textarea")) { e.preventDefault(); e.shiftKey ? redo() : undo(); } };
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
   });
   useEffect(() => { const h = (e: BeforeUnloadEvent) => { if (status === "dirty" || status === "saving") e.preventDefault(); }; window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h); }, [status]);
@@ -115,13 +121,36 @@ export default function Editor() {
   const moveSection = (pid: string, i: number, d: number) => updPage(pid, (p) => { const s = [...p.sections]; const j = i + d; if (j < 0 || j >= s.length) return p; [s[i], s[j]] = [s[j], s[i]]; return { ...p, sections: s }; });
   const selSection = sel.kind === "section" ? doc.pages.find((p: any) => p.id === sel.pageId)?.sections.find((s: any) => s.id === sel.sectionId) : null;
   const selPage = sel.kind === "page" ? doc.pages.find((p: any) => p.id === sel.pageId) : null;
-  const src = `/preview/${id}/${page?.slug ? page.slug : ""}?r=${frameRev}`;
+  const src = `/preview/${id}/${page?.slug ? page.slug : ""}?r=${frameRev}${idea && view === "after" ? `&proposal=${idea.id}` : ""}`;
+  /** Ask for a suggestion and show it beside the current site. */
+  const suggest = async (what: "refine" | "copy") => {
+    setBusy(what); setRefineMsg("");
+    try {
+      if (!(await persist())) return; // the suggestion must be based on what is on screen
+      const r = await api(what === "refine" ? `/api/projects/${id}/refine` : `/api/projects/${id}/ai/copy`, { body: what === "refine" ? { request: refine, preview: true } : { preview: true } });
+      if (r.ai) setAi(r.ai);
+      if (!r.proposal) { setRefineMsg(`${r.explanation}${r.note ? ` ${r.note}` : ""}`); return; }
+      setIdea({ id: r.proposal.id, engine: r.engine, explanation: r.explanation, note: r.note }); setView("after");
+    } catch (e) { toast((e as Error).message, "err"); }
+    finally { setBusy(""); }
+  };
+  const decide = async (keep: boolean) => {
+    if (!idea) return;
+    setBusy("decide");
+    try {
+      if (keep) { const r = await api(`/api/projects/${id}/proposal/${idea.id}/keep`, { body: {} }); replaceFromServer(r.doc, r.revision); setRefine(""); toast("Change kept. You can still undo it."); }
+      else await api(`/api/projects/${id}/proposal/${idea.id}`, { method: "DELETE" });
+      setIdea(null);
+    } catch (e) { toast((e as Error).message, "err"); if (["conflict", "not_found"].includes((e as { code?: string }).code ?? "")) setIdea(null); }
+    setBusy("");
+  };
+  const left = ai ? Math.max(0, ai.limit - ai.used) : null;
   const hasAi = doc.pages.some((p: any) => p.sections.some((s: any) => s.aiSuggested));
 
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
       <div className="editor">
-        <aside aria-label="Pages and sections">
+        <aside aria-label="Pages and sections" inert={!!idea}>
           <div className="panel">
             <div className="row between"><Link to="/dashboard" className="small">← Sites</Link><span className="tiny muted" aria-live="polite">{status === "saving" ? "Saving…" : status === "dirty" ? "Unsaved" : status === "error" ? "Save failed" : "Saved"}</span></div>
             <h2 style={{ fontSize: "1.1rem", margin: ".6rem 0 0" }}>{proj.project.name}</h2>
@@ -157,7 +186,7 @@ export default function Editor() {
         </aside>
 
         <section className="canvas" aria-label="Live preview">
-          <div className="canvas-bar">
+          <div className="canvas-bar" inert={!!idea}>
             <div className="row" style={{ gap: ".35rem" }}>
               <button className="btn btn-sm btn-ghost" onClick={undo} disabled={!past.length} aria-label="Undo" title="Undo (Ctrl+Z)">↶</button>
               <button className="btn btn-sm btn-ghost" onClick={redo} disabled={!future.length} aria-label="Redo" title="Redo (Ctrl+Shift+Z)">↷</button>
@@ -172,6 +201,19 @@ export default function Editor() {
               <Link className="btn btn-sm btn-primary" to={`/projects/${id}/publish`} onClick={() => persist()}>{Icon.rocket && <span style={{ width: 16, display: "inline-flex" }}>{Icon.rocket}</span>} Publish</Link>
             </div>
           </div>
+          {idea && (
+            <div className="compare" role="region" aria-label="Compare the suggestion with your site">
+              <div className="seg" role="group" aria-label="Which version to look at">
+                <button aria-pressed={view === "before"} onClick={() => setView("before")}>Before</button>
+                <button aria-pressed={view === "after"} onClick={() => setView("after")}>After</button>
+              </div>
+              <span className="small" aria-live="polite">{idea.engine === "ai" ? "AI suggestion: " : "Suggestion: "}{idea.explanation}{idea.note ? ` ${idea.note}` : ""}</span>
+              <span className="row" style={{ gap: ".35rem" }}>
+                <button className="btn btn-sm" disabled={!!busy} onClick={() => decide(false)}>Discard</button>
+                <button className="btn btn-sm btn-primary" disabled={!!busy} onClick={() => decide(true)}>{busy === "decide" ? <Spinner /> : "Keep this"}</button>
+              </span>
+            </div>
+          )}
           {hasAi && <div className="alert info small" style={{ margin: ".5rem .75rem 0", borderRadius: 10 }}>Sections marked <b>AI</b> contain suggested wording. Please check them for accuracy before publishing.</div>}
           <div className="canvas-frame" ref={stage}>
             {(() => {
@@ -188,24 +230,20 @@ export default function Editor() {
           </div>
         </section>
 
-        <aside className="right" aria-label="Inspector">
+        <aside className="right" aria-label="Inspector" inert={!!idea}>
           <div className="panel">
             <div className="ai-box stack-sm">
               <strong className="small">Refine the design</strong>
-              <form className="stack-sm" onSubmit={async (e) => {
-                e.preventDefault(); if (refine.trim().length < 2) return; setBusy("refine"); setRefineMsg("");
-                await persist();
-                try { const r = await api(`/api/projects/${id}/refine`, { body: { request: refine } }); replaceFromServer(r.doc, r.revision); setRefineMsg(`${r.engine === "ai" ? "AI" : "Rule-based designer"}: ${r.explanation}${r.note ? ` (${r.note})` : ""}`); setRefine(""); }
-                catch (er) { toast((er as Error).message, "err"); }
-                setBusy("");
-              }}>
+              <form className="stack-sm" onSubmit={(e) => { e.preventDefault(); if (refine.trim().length >= 2 && !busy) suggest("refine"); }}>
                 <textarea className="input" rows={2} style={{ minHeight: 60 }} placeholder="e.g. more elegant, use more space, smaller headings, dark mode, green" value={refine} onChange={(e) => setRefine(e.target.value)} aria-label="Describe a design change" maxLength={400} />
-                <div className="row between"><span className="tiny muted">{config?.ai.available ? "AI-powered, with a rule-based fallback" : "Rule-based (AI not enabled)"} · undo anytime</span><button className="btn btn-primary btn-sm" disabled={busy === "refine"}>{busy === "refine" ? <Spinner /> : "Apply"}</button></div>
+                <div className="row between"><span className="tiny muted">You'll see it before and after, then decide.</span><button className="btn btn-primary btn-sm" disabled={!!busy || refine.trim().length < 2}>{busy === "refine" ? <Spinner /> : "Show me"}</button></div>
               </form>
               {refineMsg && <p className="tiny" style={{ margin: 0 }}>{refineMsg}</p>}
-              {config?.ai.available && <button className="btn btn-sm" disabled={!!busy} onClick={async () => { setBusy("copy"); await persist(); try { const r = await api(`/api/projects/${id}/ai/copy`, { body: {} }); replaceFromServer(r.doc, r.revision); toast("AI wording suggestions applied. Review the sections marked AI."); } catch (e) { toast((e as Error).message, "err"); } setBusy(""); }}>{busy === "copy" ? <Spinner /> : "Polish wording with AI"}</button>}
+              {config?.ai.available && <button className="btn btn-sm" disabled={!!busy || left === 0} onClick={() => suggest("copy")}>{busy === "copy" ? <Spinner /> : "Polish wording with AI"}</button>}
+              {config?.ai.available && left !== null && <p className="tiny muted" aria-live="polite" style={{ margin: 0 }}><b>{left} of {ai!.limit}</b> AI suggestions left for this site. {left ? "Each one you're shown uses one, kept or not. If AI can't help, nothing is used." : "Our built-in designer still handles design requests, and you can edit everything yourself."}</p>}
             </div>
           </div>
+          <div className="panel"><SiteNotes doc={doc} onOpen={(n) => { setPageId(n.pageId!); setSel(n.sectionId ? { kind: "section", pageId: n.pageId!, sectionId: n.sectionId } : { kind: "page", pageId: n.pageId! }); }} /></div>
           <div className="panel">
             {sel.kind === "theme" && <><h3>Theme</h3><Fields specs={THEME_SPECS} value={doc} onChange={(v) => change(v.theme.mode !== doc.theme.mode ? switchMode({ ...v, theme: { ...v.theme, mode: doc.theme.mode } }, v.theme.mode) : v)} projectId={id!} /></>}
             {sel.kind === "site" && <><h3>Site settings</h3><Fields specs={SITE_SPECS} value={{ ...doc, contact: { ...doc.contact, whatsappFloat: whatsappFloatOn(doc.type, doc.contact) } }} onChange={(v) => change(v)} projectId={id!} /></>}

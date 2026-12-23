@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-15ufx82",
+          "id": "hero-159cb8q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-15v897x",
+          "id": "services-15aj62",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Chicago",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-15w8vdc",
+          "id": "about-15bey3u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-15x5lrg",
+          "id": "cta-15c8d30",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Good Plate Foods",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-15y92j0",
+          "id": "about-15de2by",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Good Plate Foods",
             "body": "Good Plate makes plant-based food in its own kitchens.",
             "image": {
               "stock": "home-kitchen",
               "alt": "Our kitchen",
               "caption": ""
             },
-            "highlights": [
-              "Made in our own kitchens",
-              "No artificial colours",
-              "Sold in 400 stores"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-15zilva",
+          "id": "faq-15ehvk2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-160d6l6",
+          "id": "services-15f7maz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Chicago",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Plant-based burgers",
               "For restaurants",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-162686x",
+          "id": "gallery-15h6lr2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1637k0k",
+          "id": "contact-15icsp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Good Plate Foods",
             "intro": "",
             "showForm": true,
             "showMap": false

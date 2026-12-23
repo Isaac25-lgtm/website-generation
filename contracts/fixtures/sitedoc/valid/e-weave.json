@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-9wjhvw",
+          "id": "hero-a6d69y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-9x7qi",
+          "id": "collections-a7d8p7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-9ya1au",
+          "id": "products-a81gvn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-9zhwr1",
+          "id": "about-a9dwpv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Loom Hall",
-            "body": "Loom Hall works with weaving cooperatives in New Mexico and Peru. We pay weavers before work starts and print each weaver's name on the label.\n\nOur studio in Santa Fe is open for visits.",
+            "body": "Loom Hall works with weaving cooperatives in New Mexico and Peru. We pay weavers before work starts and print each weaver's name on the label.",
             "image": {
               "stock": "home-grey-sofa",
               "alt": "A sofa with cushions",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-a0a1rz",
+          "id": "products-aafhjv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-a187v9",
+          "id": "about-ab44eo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Loom Hall",
             "body": "Loom Hall works with weaving cooperatives in New Mexico and Peru. We pay weavers before work starts and print each weaver's name on the label.\n\nOur studio in Santa Fe is open for visits.",
             "image": {
               "stock": "home-coffee-table",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-a26fyj",
+          "id": "faq-ac5gvr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-a3dyvk",
+          "id": "contact-ad9iz1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Loom Hall",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-a4a8v1",
+          "id": "hours-ael4xf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-14gg29i",
+          "id": "hero-13vb3jq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-14hc10t",
+          "id": "services-13we1t1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Belgrade",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-14ilc02",
+          "id": "about-13x2nkc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-14jd1ks",
+          "id": "cta-13y10ka",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Copperline",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-14ke9nh",
+          "id": "about-13z1jhh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Copperline",
             "body": "A studio of fifteen developers and designers.",
             "image": {
               "stock": "stay-lobby",
               "alt": "Copperline work",
               "caption": ""
             },
-            "highlights": [
-              "Senior team on every project",
-              "Fixed proposals",
-              "Hand-over files you own"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-14l65zn",
+          "id": "faq-140i02j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-14mhddx",
+          "id": "services-1411ref",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Belgrade",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
               "Brand identity",
               "Websites",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-14oey7c",
+          "id": "gallery-143fc25",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-14pepcs",
+          "id": "contact-1449yu3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Copperline",
             "intro": "",
             "showForm": true,
             "showMap": false

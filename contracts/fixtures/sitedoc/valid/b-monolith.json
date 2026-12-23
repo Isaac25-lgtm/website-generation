@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-kpfr1g",
+          "id": "hero-k86mqc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-kqftck",
+          "id": "services-k9g00c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Oslo",
             "intro": "",
             "items": [
               {
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-krft04",
+          "id": "about-ka3t07",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -120,43 +120,18 @@
           }
         },
         {
-          "id": "cta-ksee8u",
+          "id": "cta-kbdnto",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Forma",
             "body": "",
             "cta": {
               "label": "Email us",
               "href": "mailto:studio@example.com"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-ktcnmh",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Forma is eight architects and designers. We work on houses, small public buildings and a range of furniture.",
-            "image": {
-              "stock": "home-white-room",
-              "alt": "Interior",
-              "caption": ""
-            },
-            "highlights": []
           }
         }
       ]
@@ -168,13 +143,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-kuirnu",
+          "id": "services-kcc2u2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Oslo",
             "intro": "",
             "items": [
               {
@@ -202,8 +177,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include the site, the size of the work and when you'd like to start.",
             "services": [
               "Architecture",
               "Interiors",
@@ -220,7 +195,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-kwap41",
+          "id": "gallery-ke9lix",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -256,13 +231,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-kxd5fa",
+          "id": "contact-kfab10",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Forma",
             "intro": "",
             "showForm": true,
             "showMap": false

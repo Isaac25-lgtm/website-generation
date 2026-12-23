@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ou452y",
+          "id": "hero-o9i6db",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-ovfdxf",
+          "id": "about-oa51uk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Lukas Brunner",
             "body": "Brand and interface designer working with software and design studios. I care about grids, type and small details.",
             "highlights": []
           }
@@ -144,14 +144,14 @@
           }
         },
         {
-          "id": "cta-oxlfe",
+          "id": "cta-oc70wu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Lukas Brunner",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -167,7 +167,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-oyauxr",
+          "id": "experience-od9stn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +193,7 @@
           }
         },
         {
-          "id": "skills-oz24j3",
+          "id": "skills-oejwyb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +223,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-p01qyq",
+          "id": "contact-ofilcw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

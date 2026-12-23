@@ -4,11 +4,11 @@
   "templateId": "p-lens",
   "brand": {
     "name": "Amina Yusuf",
-    "tagline": "Light, people and the places between."
+    "tagline": "Portraits and long stories from people who work on the water."
   },
   "seo": {
-    "title": "Amina Yusuf — Light, people and the places between.",
-    "description": "Light, people and the places between.",
+    "title": "Amina Yusuf — Portraits and long stories from people who work on the w",
+    "description": "Portraits and long stories from people who work on the water.",
     "lang": "en"
   },
   "theme": {
@@ -55,15 +55,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-u4cbh",
+          "id": "hero-t5fnb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Documentary & portrait photographer · Lisbon, Portugal",
-            "heading": "Light, people and the places between.",
-            "subheading": "Amina Yusuf, Documentary & portrait photographer",
+            "eyebrow": "Documentary and portrait photographer · Lisbon, Portugal",
+            "heading": "Portraits and long stories from people who work on the water.",
+            "subheading": "Amina Yusuf, Documentary and portrait photographer",
             "primaryCta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -80,14 +80,14 @@
           }
         },
         {
-          "id": "about-vjqu3",
+          "id": "about-ubdej",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
-            "body": "I photograph people where they live and work, and the landscapes that shape them. For six years I've worked with newspapers, NGOs and families across Europe and beyond.\n\nAvailable for editorial, documentary and portrait commissions.",
+            "heading": "About Amina Yusuf",
+            "body": "I photograph people whose day is set by the water: fishing crews, boat builders, and the market sellers who wait for them at first light. I spend weeks with the same families before I choose a single picture.\n\nMost of my work is commissioned as a series of eight to twenty photographs, with captions and permission from everyone in them. I also make portraits, on location, in natural light.\n\nI travel from Lisbon and usually need two weeks' notice.",
             "highlights": []
           }
         },
@@ -102,13 +102,13 @@
             "intro": "",
             "items": [
               {
-                "title": "Lake communities",
-                "description": "A year-long documentary series following fishing families on the lake: early mornings, long days and the markets that depend on them.",
-                "role": "Photographer",
+                "title": "First light",
+                "description": "A year beside one lake, following three fishing families from the four o'clock launch to the last sale of the morning. Shown as eighteen photographs, in the order of a single day.",
+                "role": "Photographs and captions",
                 "period": "2025",
                 "tags": [
                   "Documentary",
-                  "Editorial"
+                  "Series"
                 ],
                 "images": [
                   {
@@ -129,12 +129,13 @@
                 ]
               },
               {
-                "title": "Makers",
-                "description": "Portraits of artists and craftspeople, made where they work.",
-                "role": "Photographer",
+                "title": "Hands at work",
+                "description": "Portraits of people who make things, each taken where they work and with the tools they use every day. No studio, no flash, one hour each.",
+                "role": "Portraits",
                 "period": "2024",
                 "tags": [
-                  "Portraits"
+                  "Portraits",
+                  "Natural light"
                 ],
                 "images": [
                   {
@@ -153,23 +154,87 @@
                     "caption": ""
                   }
                 ]
+              },
+              {
+                "title": "Still water",
+                "description": "Lakes and coast photographed before sunrise, when there is no wind and no one else about. Available as prints, signed and numbered.",
+                "role": "Landscapes",
+                "period": "2023",
+                "tags": [
+                  "Landscape",
+                  "Prints"
+                ],
+                "images": [
+                  {
+                    "stock": "photo-teal-lake",
+                    "alt": "A teal mountain lake seen from above",
+                    "caption": ""
+                  },
+                  {
+                    "stock": "photo-kayak",
+                    "alt": "View from a kayak on a calm lake",
+                    "caption": ""
+                  },
+                  {
+                    "stock": "photo-misty-mountains",
+                    "alt": "Mist over forested mountains",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-xcy5u",
+          "id": "cta-wgjja",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Amina Yusuf",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
             }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "slug": "experience",
+      "title": "Experience",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "skills-x51cs",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "skills",
+          "data": {
+            "heading": "Skills",
+            "groups": [
+              {
+                "name": "What I photograph",
+                "items": [
+                  "Working lives",
+                  "Portraits",
+                  "Coast and lakes"
+                ]
+              },
+              {
+                "name": "What you receive",
+                "items": [
+                  "Edited photographs",
+                  "Captions",
+                  "Signed permissions",
+                  "Print files"
+                ]
+              }
+            ]
           }
         }
       ]
@@ -181,7 +246,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-y6w22",
+          "id": "gallery-yj9g9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -247,7 +312,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-zipll",
+          "id": "contact-z8khf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-nogsi8",
+          "id": "hero-n3esz5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-np5eyd",
+          "id": "about-n458qy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Chidi Nwosu",
             "body": "Backend engineer with nine years in payments.",
             "image": {
               "stock": "pro-blazer-laptop-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-nr2e5f",
+          "id": "cta-n68qqw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Chidi Nwosu",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ns2w86",
+          "id": "experience-n7ura",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-nt6dvw",
+          "id": "skills-n8a913",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-nub49n",
+          "id": "contact-n97poq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1emfujy",
+          "id": "hero-1e1bndu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1en9kpb",
+          "id": "collections-1e2f83o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1eo74dr",
+          "id": "products-1e3hn36",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1epxf8",
+          "id": "about-1e490fo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1eq1qyk",
+          "id": "products-1e57a5d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1er2v0t",
+          "id": "about-1e6fm31",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Green Stone Tea",
             "body": "Green Stone imports green tea from two family farms.",
             "image": {
               "stock": "beauty-dropper-tan",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1es6hlr",
+          "id": "faq-1e7b6n1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1et305h",
+          "id": "contact-1e8fxb4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Green Stone Tea",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1eu6e7t",
+          "id": "hours-1e9c30u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

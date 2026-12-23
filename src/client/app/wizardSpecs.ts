@@ -23,6 +23,12 @@ const contactCore: FieldSpec[] = [
   { k: "whatsappFloat", label: "Add a floating WhatsApp button", t: "toggle", help: "A “WhatsApp” button stays in the corner of every page so visitors can message you directly. Needs the number above." },
 ];
 
+/** Asked first, for every kind of site: the answer becomes the main button. */
+const firstAction = (k: "primaryCta" | "primaryGoal", options: [string, string][]): FieldSpec[] => [
+  { k, label: "What should a visitor do first?", t: "select", options, help: "This becomes the main button on your site." },
+  { k: "bookingUrl", label: "Your booking link", t: "url", max: 600, ph: "https://…", when: (a) => a?.[k] === "booking" },
+];
+
 export const STEPS: Record<string, Step[]> = {
   personal: [
     { id: "basics", title: "About you", intro: "The essentials visitors see first.", fields: [
@@ -31,6 +37,7 @@ export const STEPS: Record<string, Step[]> = {
       { k: "tagline", label: "Tagline (optional)", t: "text", ph: "A short line that captures what you do", max: 160 },
       { k: "location", label: "Location", t: "text", ph: "e.g. Lisbon, Portugal", max: 80 },
       { k: "bio", label: "Your bio", t: "textarea", rows: 7, max: 4000, help: "A few short paragraphs about you, your work and what you're looking for." },
+      ...firstAction("primaryCta", [["contact", "Contact me"], ["projects", "See my work"], ["whatsapp", "Message me on WhatsApp"], ["call", "Call me"], ["cv", "Read my CV"], ["booking", "Book a call"]]),
     ] },
     { id: "contact", title: "Contact & links", fields: [...contactCore, socials] },
     { id: "experience", title: "Experience & education", intro: "Add as much or as little as you like. Empty sections are hidden.", fields: [
@@ -56,8 +63,6 @@ export const STEPS: Record<string, Step[]> = {
       { k: "video.url", label: "YouTube or Vimeo video link (optional)", t: "url", max: 300 },
     ] },
     { id: "goals", title: "Goals & SEO", fields: [
-      { k: "primaryCta", label: "Main action you want visitors to take", t: "select", options: [["contact", "Contact me"], ["projects", "See my work"], ["cv", "Download my CV"], ["booking", "Book a call (external link)"]] },
-      { k: "bookingUrl", label: "Booking link (if using “Book a call”)", t: "url", max: 600 },
       ...seo,
     ] },
     { id: "style", title: "Design & inspiration", special: "style" },
@@ -68,13 +73,14 @@ export const STEPS: Record<string, Step[]> = {
       { k: "businessName", label: "Business / trading name", t: "text", max: 80 },
       { k: "tagline", label: "Tagline", t: "text", max: 160, ph: "e.g. Fast, honest home repairs" },
       { k: "industry", label: "Industry", t: "text", max: 60, ph: "e.g. Plumbing, Restaurant, Consulting" },
-      { k: "description", label: "Short description (1–2 sentences)", t: "textarea", rows: 3, max: 400 },
+      { k: "description", label: "Short description (1–2 sentences)", t: "textarea", rows: 3, max: 400, ph: "What you do, for whom and where. e.g. Leak repairs and new bathrooms for homes in Austin." },
+      ...firstAction("primaryGoal", [["form", "Send us a message"], ["call", "Call us"], ["whatsapp", "Message us on WhatsApp"], ["quote", "Ask for a quote"], ["booking", "Book online"], ["work", "See our work"], ["visit", "Visit us"], ["email", "Email us"]]),
       { k: "logo", label: "Logo (optional)", t: "image", help: "PNG, JPG or WebP. A transparent PNG looks best. It appears at the top of every page and as the icon in the browser tab." },
       { k: "logoOnly", label: "Show only the logo in the header", t: "toggle", help: "Tick this if your logo already includes your name, so it isn’t shown twice." },
     ] },
     { id: "about", title: "About & benefits", fields: [
       { k: "about", label: "About your business / history", t: "textarea", rows: 6, max: 4000 },
-      { k: "servicesHeading", label: "Heading for your services (optional)", t: "text", max: 80, ph: "What we do · Rooms · Practice areas · Classes" },
+      { k: "servicesHeading", label: "Heading for your services (optional)", t: "text", max: 80, ph: "Rooms · Practice areas · Classes" },
       { k: "benefits", label: "Why customers choose you (one per line)", t: "textarea", rows: 4, max: 1000, ph: "Licensed technicians\nSame-day visits\nFixed, upfront prices" },
       { k: "targetCustomers", label: "Who you serve", t: "text", max: 200, ph: "Homes and offices across the city" },
     ] },
@@ -99,8 +105,6 @@ export const STEPS: Record<string, Step[]> = {
       socials,
     ] },
     { id: "goals", title: "Goals, FAQ & reviews", fields: [
-      { k: "primaryGoal", label: "Main action you want visitors to take", t: "select", options: [["form", "Send a message"], ["call", "Call us"], ["whatsapp", "WhatsApp us"], ["email", "Email us"], ["quote", "Request a quote"], ["booking", "Book online (external link)"], ["visit", "Visit us"]] },
-      { k: "bookingUrl", label: "Booking link (if booking)", t: "url", max: 600 },
       faqs, testimonials, ...seo,
     ] },
     { id: "style", title: "Design & inspiration", special: "style" },
@@ -111,7 +115,8 @@ export const STEPS: Record<string, Step[]> = {
       { k: "storeName", label: "Store name", t: "text", max: 80 },
       { k: "tagline", label: "Tagline", t: "text", max: 160 },
       { k: "industry", label: "What you sell (industry)", t: "text", max: 60, ph: "Fashion, Electronics, Groceries…" },
-      { k: "description", label: "Short description", t: "textarea", rows: 3, max: 400 },
+      { k: "description", label: "Short description", t: "textarea", rows: 3, max: 400, ph: "What you sell, for whom and where. e.g. I sell birthday cakes in Jinja." },
+      ...firstAction("primaryGoal", [["shop", "Browse the shop"], ["whatsapp", "Order on WhatsApp"], ["quote", "Ask about a custom order"], ["call", "Call us"], ["visit", "Visit our shop"]]),
       { k: "logo", label: "Logo (optional)", t: "image", help: "PNG, JPG or WebP. A transparent PNG looks best. It appears at the top of every page and as the icon in the browser tab." },
       { k: "logoOnly", label: "Show only the logo in the header", t: "toggle", help: "Tick this if your logo already includes your name, so it isn’t shown twice." },
       { k: "heroImage", label: "Main banner image", t: "image" },

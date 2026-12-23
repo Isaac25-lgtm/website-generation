@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-lqh3vl",
+          "id": "hero-l561o1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-lrgz7n",
+          "id": "about-l62xoy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Femi Adewale",
             "body": "I art-direct campaigns and album artwork, and I keep my CV one click away.",
             "image": {
               "stock": "pro-young-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-ltgkaf",
+          "id": "cta-l88qim",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Femi Adewale",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-lu6f50",
+          "id": "experience-l9idps",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-lvbpwi",
+          "id": "skills-la9zgp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-lwtga",
+          "id": "contact-lb98jk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

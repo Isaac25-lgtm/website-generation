@@ -6,7 +6,7 @@ import { generateSiteDoc } from "../shared/generate";
 import { TEMPLATES } from "../shared/templates";
 import { slugify } from "../shared/util";
 
-const SEED_VERSION = "demo-v6";
+const SEED_VERSION = "demo-v7";
 let seededInIsolate = false;
 let registrySyncedInIsolate = false;
 

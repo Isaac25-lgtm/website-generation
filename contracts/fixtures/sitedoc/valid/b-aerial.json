@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-yciii7",
+          "id": "hero-xr2hzu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-yd67sq",
+          "id": "services-xse3yw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Houston",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-yeihh",
+          "id": "about-xt8mad",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-yfgv84",
+          "id": "cta-xub9d4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Greenfield Materials",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-yg3jkh",
+          "id": "about-xviwds",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Greenfield Materials",
             "body": "We turn plant sugars into everyday chemicals in our own plant.",
             "image": {
               "stock": "make-apron",
               "alt": "An engineer at work",
               "caption": ""
             },
-            "highlights": [
-              "Own test facility",
-              "Certified engineers",
-              "Support in the field"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-yh1jju",
+          "id": "faq-xwe80q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-yibvrr",
+          "id": "services-xxkbmq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Houston",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about the job",
+            "intro": "Include the kind of place, its size and how often it needs cleaning.",
             "services": [
               "Engineering",
               "Manufacturing",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-yk40he",
+          "id": "gallery-xz4jr4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -319,13 +315,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-yl2qa2",
+          "id": "contact-y0bdvn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Greenfield Materials",
             "intro": "",
             "showForm": true,
             "showMap": false

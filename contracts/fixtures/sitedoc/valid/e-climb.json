@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1rv7u28",
+          "id": "hero-1raj8ns",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1rw60iq",
+          "id": "collections-1rbxzg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1rxqg2",
+          "id": "products-1rcivhr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1ryajy8",
+          "id": "about-1rdl9z8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1rzg5ox",
+          "id": "products-1re7ieh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1s08n2v",
+          "id": "about-1rfj94o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Switchback Cycling",
             "body": "Switchback designs cycling kit in Melbourne for riders who go out early and come back late.",
             "image": {
               "stock": "sport-handlebar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1s1f5sy",
+          "id": "faq-1rga9xo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1s24pzb",
+          "id": "contact-1rh9hf6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Switchback Cycling",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1s3879p",
+          "id": "hours-1ri6t0l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

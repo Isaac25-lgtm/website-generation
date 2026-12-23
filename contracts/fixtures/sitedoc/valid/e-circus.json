@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1w4h6ze",
+          "id": "hero-1vjhyob",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1w5j11w",
+          "id": "collections-1vkhe7l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1w69tul",
+          "id": "products-1vlfrly",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1w78eio",
+          "id": "about-1vm75iu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1w8jbps",
+          "id": "products-1vnh21d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1w99ibg",
+          "id": "about-1vodb9x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Big Top Toys",
             "body": "Big Top designs wooden toys and nursery things with Swiss toymakers.",
             "image": {
               "stock": "kids-bassinet",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1wal9my",
+          "id": "faq-1vpr9p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1wb2wwj",
+          "id": "contact-1vq94pb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Big Top Toys",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1wc2ikt",
+          "id": "hours-1vrhylx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-fl7r7i",
+          "id": "hero-fcg2th",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-fmdoel",
+          "id": "about-fd97rq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Dr. Samuel Mwangi",
             "body": "Researcher and speaker on mobile money, social media and artificial intelligence in emerging markets. I advise boards and give around twenty talks a year.",
             "image": {
               "stock": "pro-older-man",
@@ -133,17 +133,17 @@
           }
         },
         {
-          "id": "cta-fo40bz",
+          "id": "cta-ffakvu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Book with Dr. Samuel Mwangi",
+            "body": "",
             "cta": {
-              "label": "Get in touch",
-              "href": "/contact"
+              "label": "Book a call",
+              "href": "https://example.com/book"
             }
           }
         }
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "achievements-fpg8au",
+          "id": "achievements-fg7hoe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -191,7 +191,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fqcdzg",
+          "id": "contact-fh5bme",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

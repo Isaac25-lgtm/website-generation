@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ubd9z4",
+          "id": "hero-tqhh66",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ucjje6",
+          "id": "about-trcj94",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Aisyah Rahim",
             "body": "Product designer for banking and e-commerce.",
             "image": {
               "stock": "pro-reader-woman",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-uejhu5",
+          "id": "cta-ttaba3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Aisyah Rahim",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ufktpm",
+          "id": "experience-tuhmn3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-uggwik",
+          "id": "skills-tv92qr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-uhk2fx",
+          "id": "contact-twa2jy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

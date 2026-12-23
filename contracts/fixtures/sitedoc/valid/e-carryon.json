@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-19vftat",
+          "id": "hero-19a9wqp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-19wcpmo",
+          "id": "collections-19b7pv2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-19x3m4f",
+          "id": "products-19cclec",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-19yeg7r",
+          "id": "about-19d3bcu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-19zag5a",
+          "id": "products-19eexb6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1a08myz",
+          "id": "about-19f3qcf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Gateway Travel Co.",
             "body": "Gateway designs suitcases, packs and travel pouches for frequent flyers.",
             "image": {
               "stock": "bag-yellow-backpack",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1a1azi3",
+          "id": "faq-19g933v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1a2e22u",
+          "id": "contact-19h1zp2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Gateway Travel Co.",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1a3ijz9",
+          "id": "hours-19i5nh7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

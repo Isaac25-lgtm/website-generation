@@ -4,6 +4,8 @@ import { api, fmtDate, hostingPrice, useApp, useAsync, usd } from "../lib";
 import { Icon, LoadingPage, Logo, Modal, SiteThumb, Spinner, ThemeToggle } from "../components/ui";
 import { PLANS } from "../../shared/pricing";
 import { OrdersManager, ProductsManager } from "./Store";
+import { SiteNotes } from "../components/SiteNotes";
+import { analyseShot, keepShot, keptShot, LikesPicker, readShot, shotFile, type Shot } from "../components/inspiration";
 import { TemplateGallery } from "../pages/Marketing";
 import { ownAddressNote } from "../../shared/pricing";
 import { AddressCard, ServiceHistory, SubscriptionCard, useServices } from "./Services";
@@ -116,6 +118,11 @@ export function NewProject() {
   const [picking, setPicking] = useState(false);
   const [loveUrl, setLoveUrl] = useState<string>((fromPrompt && intent?.url) || "");
   const loveRef = useRef<HTMLInputElement>(null);
+  // An example picture chosen on the home page, or added here. It is uploaded (privately) once the site exists.
+  const [shot, setShot] = useState<Shot | null>(() => (fromPrompt ? keptShot() : null));
+  const [likes, setLikes] = useState<string[]>([]);
+  const shotRef = useRef<HTMLInputElement>(null);
+  const addShot = async (f?: File) => { if (!f) return; setErr(""); try { setShot(await readShot(f)); } catch (e) { setErr((e as Error).message); } };
   useEffect(() => { if (params.get("start") === "inspiration") loveRef.current?.focus(); }, [params]);
   useEffect(() => {
     if (!templateId) { setTemplateName(""); return; }
@@ -124,7 +131,7 @@ export function NewProject() {
       if (t && t.type === type) setTemplateName(t.name); else { setTemplateId(""); setTemplateName(""); } // a template only fits its own site type
     }).catch(() => undefined);
   }, [templateId, type]);
-  const { config } = useApp();
+  const { config, toast } = useApp();
   const hp = hostingPrice(config, type);
   const prompt: string = fromPrompt ? intent?.prompt || "" : "";
   const checkSeq = useRef(0);
@@ -151,13 +158,20 @@ export function NewProject() {
     }
     if (type === "personal") answers.name = name; else if (type === "business") answers.businessName = name; else answers.storeName = name;
     const love = loveUrl.trim();
-    if (love) answers.inspiration = { url: /^https?:\/\//i.test(love) ? love : `https://${love}`, notes: "" };
+    if (love || likes.length) answers.inspiration = { ...(love ? { url: /^https?:\/\//i.test(love) ? love : `https://${love}` } : {}), notes: "", likes };
     if (!slugState.available) { setErr("Choose an available web address first."); setBusy(false); return; }
     try {
       // Send exactly the address shown; the server refuses it (rather than inventing another) if it was just taken.
       if (templateId) answers.templateChosen = true;
       const r = await api("/api/projects", { body: { type, name, slug, templateId: templateId || undefined, answers } });
-      sessionStorage.removeItem("is_intent");
+      sessionStorage.removeItem("is_intent"); keepShot(null);
+      if (shot) {
+        // The site already exists, so a failed picture must not stop it: it can be added again in the Style step.
+        try {
+          const seen = await analyseShot(r.id, shotFile(shot), { colors: shot.colors, likes });
+          await api(`/api/projects/${r.id}/intake`, { method: "PUT", body: { step: 0, answers: { ...answers, inspiration: { ...(answers.inspiration as object | undefined), likes, notes: "", brief: seen.brief, shotUrl: seen.url } } } });
+        } catch (e) { toast(`Your site is ready to set up, but the screenshot wasn't added: ${(e as Error).message}`, "err"); }
+      }
       nav(`/projects/${r.id}/setup`);
     } catch (er) { setErr((er as Error).message); setBusy(false); }
   };
@@ -188,13 +202,17 @@ export function NewProject() {
                 {templateId && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTemplateId("")}>Clear</button>}
               </div>
             </div>
-            <div className={`start-card${loveUrl.trim() ? " on" : ""}`}>
+            <div className={`start-card${loveUrl.trim() || shot ? " on" : ""}`}>
               <strong>2. Share a website you love</strong>
               <p className="muted small">Paste its link and we'll match its style: colours, fonts and layout. We never copy its words, photos or logo.</p>
               <input ref={loveRef} type="url" inputMode="url" aria-label="Link to a website you love" placeholder="e.g. www.example.com" maxLength={300} value={loveUrl} onChange={(e) => setLoveUrl(e.target.value)} />
+              <input ref={shotRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Screenshot of a website you love" onChange={(e) => { addShot(e.target.files?.[0]); e.target.value = ""; }} />
+              {shot ? <span className="shot-chip small"><img src={shot.dataUrl} alt="The example you added" /> Screenshot added <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShot(null)}>Remove</button></span>
+                : <button type="button" className="btn btn-sm" style={{ justifySelf: "start" }} onClick={() => shotRef.current?.click()}>Or upload a screenshot</button>}
+              {(loveUrl.trim() || shot) && <LikesPicker value={likes} onChange={setLikes} />}
             </div>
           </div>
-          {!templateId && !loveUrl.trim() && <p className="help">Not sure yet? Continue, and we'll recommend templates from your answers.</p>}
+          {!templateId && !loveUrl.trim() && !shot && <p className="help">Not sure yet? Continue, and we'll recommend templates from your answers.</p>}
         </fieldset>
         {picking && (
           <Modal title={`Choose a ${type === "ecommerce" ? "store" : type} template`} wide onClose={() => setPicking(false)}>
@@ -214,7 +232,7 @@ export function NewProject() {
           </span>
           <span className="help">{ownAddressNote(config?.domains)}</span>
         </div>
-        <p className="muted small" style={{ margin: 0 }}>Free to build and preview. When you publish: a one-time {usd(PLANS[type as keyof typeof PLANS].priceCents)} build fee{config?.hosting.status === "active" ? `, with your first 3 months of hosting included. After that, ${hp.label} a ${hp.interval}.` : `, then ${hp.label} per ${hp.interval} for hosting & maintenance.`}</p>
+        <p className="muted small" style={{ margin: 0 }}>Free to build and preview. When you publish: a one-time {usd(PLANS[type as keyof typeof PLANS].priceCents)} build fee{config?.hosting.status === "active" ? `, with your first 3 months of hosting included. After that, ${hp.label} a ${hp.interval}.` : `, then ${hp.label} per ${hp.interval}, hosting included.`}</p>
         {err && <div className="alert err">{err}</div>}
         <button className="btn btn-primary btn-lg" disabled={busy || !name.trim() || !slugState.available || slugState.checking}>{busy && <Spinner />} Continue</button>
       </form>
@@ -268,6 +286,7 @@ export function Publish() {
                 <span className="tiny muted">To see it first, open the editor or create a private preview link below.</span>
               </div>
             )}
+            {data.doc && <SiteNotes doc={data.doc} title="Worth improving before you publish" />}
             {!p.contentRightsAck && <label className="check"><input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} /> I own or have permission to use all content and images on this site.</label>}
             {hasAi && <label className="check"><input type="checkbox" checked={aiAck} onChange={(e) => setAiAck(e.target.checked)} /> I've reviewed the AI-suggested text and confirm it's accurate.</label>}
             {problems.length > 0 && <div className="alert warn"><b>Before publishing:</b><ul style={{ margin: ".4rem 0 0" }}>{problems.map((x) => <li key={x}>{x}</li>)}</ul></div>}

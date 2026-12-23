@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-zghis",
+          "id": "hero-yvdd7e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-zh542l",
+          "id": "services-yw2mlz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Liverpool",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-zi1g7f",
+          "id": "about-yxix9i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-zjk4zw",
+          "id": "cta-yy6wqv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Harbourline Health",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-zk8yuj",
+          "id": "about-yzfz5z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Harbourline Health",
             "body": "Harbourline is a not-for-profit network of community clinics.",
             "image": {
               "stock": "home-white-room",
               "alt": "A clinic room",
               "caption": ""
             },
-            "highlights": [
-              "Same-week appointments",
-              "Care in five languages",
-              "Fees on a sliding scale"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-zleoc9",
+          "id": "faq-z0i1h6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-zmbvl7",
+          "id": "services-z1fe9m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Liverpool",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your appointment",
+            "intro": "Include the service you'd like and the days that suit you.",
             "services": [
               "Primary care",
               "Mental health",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-zo835d",
+          "id": "gallery-z368l8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-zpdcnf",
+          "id": "contact-z46mzg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Harbourline Health",
             "intro": "",
             "showForm": true,
             "showMap": false

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1hvemnj",
+          "id": "hero-1haacw3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1hwbb8d",
+          "id": "collections-1hbb4nw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1hx1hkf",
+          "id": "products-1hccs8n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1hyeqdk",
+          "id": "about-1hdevl9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1hzb7ds",
+          "id": "products-1hehv8u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1i0ewa8",
+          "id": "about-1hf95i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Dock Street",
             "body": "Dock Street makes chore jackets, overshirts and trousers in heavy cotton, built to be repaired.",
             "image": {
               "stock": "men-tweed-buttons",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1i17e24",
+          "id": "faq-1hg21p6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1i2iz6",
+          "id": "contact-1hhilrr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Dock Street",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1i3aobg",
+          "id": "hours-1hich44",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-xshbvd",
+          "id": "hero-x77a10",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-xt8uvb",
+          "id": "services-x8f0hz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Chamonix",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-xu5aoz",
+          "id": "about-x958hw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-xvbc5j",
+          "id": "cta-xa7125",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Valmont Residences",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-xw2ois",
+          "id": "about-xb5ok8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Valmont Residences",
             "body": "Valmont is a small development of forty homes built to passive-house standards.",
             "image": {
               "stock": "home-loft",
               "alt": "Residence interior",
               "caption": ""
             },
-            "highlights": [
-              "Built to passive-house standard",
-              "Managed by an on-site team",
-              "Ten minutes from the lifts"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-xx65k6",
+          "id": "faq-xc7cr1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-xydskt",
+          "id": "services-xd48ri",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Chamonix",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your stay",
+            "intro": "Include your dates and the number of guests.",
             "services": [
               "Mountain residences",
               "Hotel suites",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-y01brl",
+          "id": "gallery-xf1v2s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-y14zlx",
+          "id": "contact-xgh6zk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Valmont Residences",
             "intro": "",
             "showForm": true,
             "showMap": false

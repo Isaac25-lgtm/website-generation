@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-17dijge",
+          "id": "hero-16s27k2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-17e7fk8",
+          "id": "collections-16tbvr4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-17fcevw",
+          "id": "products-16u5v4x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-17g956z",
+          "id": "about-16v2bmf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-17hl2hj",
+          "id": "products-16wdify",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-17ic1ma",
+          "id": "about-16x83zh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Maison Rouge",
             "body": "Maison Rouge makes lipstick, blush and powder in a Paris laboratory.",
             "image": {
               "stock": "beauty-face-cream",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-17jkd4k",
+          "id": "faq-16y68y7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-17k1ppd",
+          "id": "contact-16z6ow2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Maison Rouge",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-17l4i58",
+          "id": "hours-1701jxy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

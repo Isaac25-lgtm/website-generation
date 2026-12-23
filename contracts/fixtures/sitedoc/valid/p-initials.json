@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-o2hhw5",
+          "id": "hero-nhbnhn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-o3ip79",
+          "id": "about-nil19",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Daniel Ho",
             "body": "Senior designer working across Hong Kong and London.",
             "highlights": []
           }
@@ -144,14 +144,14 @@
           }
         },
         {
-          "id": "cta-o5535m",
+          "id": "cta-nk39n7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Daniel Ho",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -167,7 +167,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-o6811",
+          "id": "experience-nldkkt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +193,7 @@
           }
         },
         {
-          "id": "skills-o73yl7",
+          "id": "skills-nmjk82",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +223,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-o8f8dd",
+          "id": "contact-nnbeoy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

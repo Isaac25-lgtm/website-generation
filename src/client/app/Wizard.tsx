@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { api, compressImage, money, priceError, sampleColors, toMajor, toMinor, useApp } from "../lib";
+import { api, money, priceError, toMajor, toMinor, useApp } from "../lib";
 import { Fields, type FieldSpec } from "../components/forms";
+import { analyseShot, LikesPicker } from "../components/inspiration";
 import { LoadingPage, Spinner } from "../components/ui";
 import { TemplateGallery } from "../pages/Marketing";
 import { STARTER_POLICIES, STEPS, type Step } from "./wizardSpecs";
 import { ProductsManager } from "./Store";
+import { mainAction } from "../../shared/facts";
+import { cleanLikes, likedTokens } from "../../shared/taste";
+import type { SiteType } from "../../shared/pricing";
 import { TEMPLATE_MAP } from "../../shared/templates";
 
 const rid = () => Math.random().toString(36).slice(2, 10);
@@ -99,6 +103,7 @@ export default function Wizard() {
           <h2 id="step-title" style={{ fontSize: "1.5rem" }}>{cur.title}</h2>
           {cur.intro && <p className="muted">{cur.intro}</p>}
           {cur.fields && <Fields specs={cur.fields} value={answers} onChange={update} projectId={id!} />}
+          {step === 0 && <ActionHint type={type} answers={answers} />}
           {cur.special === "style" && <StyleStep projectId={id!} type={type} answers={answers} onChange={update} templateId={templateId} setTemplateId={(t) => { setTemplateId(t); latest.current.templateId = t; save().catch(() => {}); }} />}
           {cur.special === "products" && <ProductsManager projectId={id!} currency={answers.currency || "USD"} />}
           {cur.special === "store-payments" && <PaymentsStep answers={answers} onChange={update} />}
@@ -122,6 +127,12 @@ export default function Wizard() {
   );
 }
 
+/** Says plainly when the chosen first action still needs something before its button can work. */
+function ActionHint({ type, answers }: { type: string; answers: any }) {
+  const action = mainAction(type as SiteType, answers);
+  return action.missing ? <div className="alert info small" role="status" style={{ marginTop: "1rem" }}>That button needs {action.missing}. You can add it in the next steps. Until then the button says “{action.label}”.</div> : null;
+}
+
 const STYLE_FIELDS: FieldSpec[] = [
   { k: "style.mode", label: "Colour mode", t: "select", options: [["", "Template default"], ["light", "Light"], ["dark", "Dark"]] },
   { k: "style.primary", label: "Main brand colour", t: "color", help: "Leave empty to use the template's colour." },
@@ -138,7 +149,11 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
   const [url, setUrl] = useState<string>(answers.inspiration?.url || "");
   const [busy, setBusy] = useState(false);
   const [brief, setBrief] = useState<any>(answers.inspiration?.brief || null);
-  const [shot, setShot] = useState<string | null>(null);
+  const [shot, setShot] = useState<string | null>(answers.inspiration?.shotUrl || null);
+  const [phone, setPhone] = useState<string | null>(null);
+  const likes = cleanLikes(answers.inspiration?.likes);
+  /** Newest answers: an analysis takes seconds, and the customer may keep typing or ticking meanwhile. */
+  const now = useRef(answers); now.current = answers;
   const [err, setErr] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const autoRan = useRef(false);
@@ -152,10 +167,10 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
   const analyze = async () => {
     setBusy(true); setErr("");
     try {
-      const r = await api(`/api/projects/${projectId}/inspiration`, { body: { url, notes: answers.inspiration?.notes || "" } });
-      setBrief(r.brief); setShot(r.screenshotUrl);
+      const r = await api(`/api/projects/${projectId}/inspiration`, { body: { url, notes: answers.inspiration?.notes || "", likes } });
+      setBrief(r.brief); setShot(r.screenshotUrl); setPhone(r.phoneUrl);
       // Keep the result with the project so revisiting this step doesn't analyse the same site again.
-      onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), url, brief: r.brief } });
+      onChange({ ...now.current, inspiration: { ...(now.current.inspiration || {}), url, brief: r.brief, shotUrl: r.screenshotUrl ?? undefined } });
     }
     catch (e) { setErr((e as Error).message); }
     setBusy(false);
@@ -163,17 +178,17 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
   const fromScreenshot = async (f: File) => {
     setBusy(true); setErr("");
     try {
-      const colors = await sampleColors(f);
-      const fd = new FormData(); fd.append("file", await compressImage(f), f.name); fd.append("purpose", "inspiration");
-      const up = await api(`/api/projects/${projectId}/assets`, { form: fd });
-      const r = await api(`/api/projects/${projectId}/inspiration/screenshot`, { body: { colors, notes: answers.inspiration?.notes || "", assetId: up.asset.id } });
-      setBrief(r.brief); setShot(up.asset.url);
+      const r = await analyseShot(projectId, f, { notes: answers.inspiration?.notes || "", likes });
+      setBrief(r.brief); setShot(r.url); setPhone(null);
+      onChange({ ...now.current, inspiration: { ...(now.current.inspiration || {}), brief: r.brief, shotUrl: r.url } });
     } catch (e) { setErr((e as Error).message); }
     setBusy(false);
   };
+  // Changing what they like about an example that is already in use updates the site's style straight away.
+  const setLikes = (next: string[]) => onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), likes: next, ...(applied ? { tokens: likedTokens(brief.suggested, cleanLikes(next)) } : {}) } });
   const pick = (tid: string) => { setTemplateId(tid); onChange({ ...answers, templateChosen: true }); };
   const apply = () => {
-    onChange({ ...answers, inspiration: { sourceHost: brief.sourceHost, notes: answers.inspiration?.notes || "", url, brief, tokens: brief.suggested } });
+    onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), sourceHost: brief.sourceHost, notes: answers.inspiration?.notes || "", url, brief, likes, tokens: likedTokens(brief.suggested, likes) } });
     // A template the customer chose stays chosen: only its colours, fonts and shapes follow the website.
     if (!answers.templateChosen && brief.recommendedTemplates?.[0]) setTemplateId(brief.recommendedTemplates[0]);
     toast(answers.templateChosen ? "Style applied to the template you chose." : "Inspiration applied. Your design will use this style.");
@@ -184,15 +199,20 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
         <div><div className="row" style={{ gap: ".5rem" }}><strong>Paste a website you love</strong><span className="reco-pill">Recommended</span></div><p className="muted small" style={{ margin: ".35rem 0 0" }}>The quickest way to a site that looks the way you want. We read its style (colours, fonts, spacing, shapes) and design an original site for you in that spirit. We never copy its words, images or logo.</p></div>
         <div className="row"><input className="input" style={{ flex: 1, minWidth: 220 }} placeholder="https://www.example.com" value={url} onChange={(e) => setUrl(e.target.value)} aria-label="Inspiration website address" /><button className="btn btn-primary" disabled={busy || url.length < 4} onClick={analyze}>{busy ? <Spinner /> : "Analyse style"}</button></div>
         <div className="row small"><span className="muted">Site blocks automated visits?</span><button className="btn btn-sm" onClick={() => fileRef.current?.click()} disabled={busy}>Upload a screenshot instead</button><input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => e.target.files?.[0] && fromScreenshot(e.target.files[0])} /></div>
+        <LikesPicker value={likes} onChange={setLikes} />
         <label className="field"><span>Describe the style you want (optional)</span><input value={answers.inspiration?.notes || ""} maxLength={600} placeholder="e.g. minimal and elegant, lots of white space, bold photos" onChange={(e) => onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), notes: e.target.value } })} /></label>
         {busy && <div className="alert info small" role="status"><Spinner /> Reading the website's style. This usually takes 5 to 30 seconds.</div>}
         {err && <div className="alert err" role="alert">{err}</div>}
         {brief && (
           <div className="card stack-sm">
-            <div className="row between"><strong>Design brief: {brief.sourceHost}</strong><span className="badge blue">{brief.method === "browser" ? "Rendered with Browser Run" : brief.method === "screenshot" ? "From screenshot" : "From HTML/CSS"}</span></div>
-            {shot && <img src={shot} alt={`Captured reference of ${brief.sourceHost}`} style={{ borderRadius: 10, border: "1px solid var(--line)", maxHeight: 260, objectFit: "cover", objectPosition: "top" }} />}
+            <div className="row between"><strong>Design brief: {brief.sourceHost}</strong><span className="badge blue">{brief.method === "browser" ? phone || brief.phone ? "Viewed on a computer and a phone" : "Viewed in a browser" : brief.method === "screenshot" ? "From your screenshot" : "Read from the page's code"}</span></div>
+            {(shot || phone) && <div className="shots">
+              {shot && <img src={shot} alt={`Your example: ${brief.sourceHost}`} />}
+              {phone && <img className="phone" src={phone} alt={`${brief.sourceHost} at phone size`} />}
+            </div>}
             <div className="row">{brief.palette.slice(0, 8).map((p: any) => <span key={p.hex} title={p.hex} style={{ width: 32, height: 32, borderRadius: 8, background: p.hex, border: "1px solid var(--line)" }} />)}</div>
             <span className="small">Feel: <b>{brief.mood.join(", ")}</b> · <b>{brief.mode === "dark" ? "Dark" : "Light"}</b> background · Fonts: <b>{brief.typography.feel}</b></span>
+            {brief.phone && <span className="small">On a phone: {[brief.phone.pictureFirst ? "a picture comes first" : "words come first", brief.phone.stickyHeader ? "the top bar stays in view" : "", brief.phone.menuButton ? "the menu opens from a button" : "", brief.phone.fitsScreen ? "" : "it doesn't quite fit the screen; yours will"].filter(Boolean).join(", ")}.</span>}
             <div className="stack-sm"><span className="small"><b>Templates that match this style</b> (tap one to use it)</span>
               <div className="row">{brief.recommendedTemplates.map((tid: string, i: number) => TEMPLATE_MAP[tid] && <button key={tid} type="button" className={`btn btn-sm ${templateId === tid ? "btn-primary" : ""}`} onClick={() => pick(tid)}>{TEMPLATE_MAP[tid].name}{i === 0 ? " · best match" : ""}{templateId === tid ? " ✓" : ""}</button>)}</div>
             </div>
@@ -200,7 +220,7 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
             {applied
               ? <span className="badge green" style={{ justifySelf: "start" }}>✓ Your site will use this style</span>
               : <button className="btn btn-primary" style={{ justifySelf: "start" }} onClick={apply}>Use this style for my site</button>}
-            <span className="tiny muted">{answers.templateChosen ? "This applies its colours, fonts and shapes to the template you chose." : "This applies its colours, fonts and shapes and picks the best-matching template."} You can change anything later in the editor.</span>
+            <span className="tiny muted">{likes.length ? "This applies only what you ticked above" : "This applies its colours, fonts and shapes"}{answers.templateChosen ? " to the template you chose." : " and picks the best-matching template."} You can change anything later in the editor.</span>
           </div>
         )}
         {answers.inspiration?.sourceHost && !brief && <span className="badge green">Using style from {answers.inspiration.sourceHost}</span>}
@@ -287,6 +307,8 @@ function ReviewStep({ proj, answers, steps, goTo, onGenerate, aiAvailable }: { p
     : type === "business"
       ? [["Business name", !!answers.businessName, 0], ["Description", !!answers.description, 0], ["At least one service", !!answers.services?.length, 2], ["Phone, WhatsApp or email", !!(answers.phone || answers.whatsapp || answers.email), 4]]
       : [["Store name", !!answers.storeName, 0], ["Payment method", !!answers.store?.paymentMethods?.length, 2], ["Delivery or pickup option", !!answers.store?.fulfillment?.length, 3], ["Returns & shipping policies", !!(answers.store?.returnsPolicy && answers.store?.shippingPolicy), 4], ["Prohibited goods confirmation", !!answers.store?.prohibitedAck, 4]];
+  const action = mainAction(type as SiteType, answers);
+  if (action.missing) checks.push([`Your main button needs ${action.missing}`, false, 0]);
   return (
     <div className="stack">
       <p className="muted">We'll build <b>{name || "your site"}</b> from your answers. Sections without information are left out. Nothing is invented.</p>

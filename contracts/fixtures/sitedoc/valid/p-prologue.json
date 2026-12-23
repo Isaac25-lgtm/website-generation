@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-glcsqd",
+          "id": "hero-gc51nl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-gm6rp0",
+          "id": "about-gdbch8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Adaeze Okafor",
             "body": "I design identities for companies in fashion, food and finance across West Africa and Europe.",
             "image": {
               "stock": "men-tweed-cloth",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-go4vi8",
+          "id": "cta-gf6i50",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Adaeze Okafor",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-gp5myo",
+          "id": "experience-gg9byc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-gq3049",
+          "id": "contact-gh8ism",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

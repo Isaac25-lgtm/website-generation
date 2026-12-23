@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1tmatum",
+          "id": "hero-1t1huq2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1tniy31",
+          "id": "collections-1t25v0h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1toggel",
+          "id": "products-1t38c46",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1tpl1ql",
+          "id": "about-1t4ehop",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1tq4w9x",
+          "id": "products-1t5e1vb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1trjr7e",
+          "id": "about-1t6l8mz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Still Life Objects",
             "body": "Still Life designs candles, vases and small objects, made by craftspeople around Lisbon.",
             "image": {
               "stock": "home-glass-jar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1tscfci",
+          "id": "faq-1t71vn0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -188,20 +188,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ttd6jq",
+          "id": "contact-1t88xtp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Still Life Objects",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1tu3xl4",
+          "id": "hours-1t9dper",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

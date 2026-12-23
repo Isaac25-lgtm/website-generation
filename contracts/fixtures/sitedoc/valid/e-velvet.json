@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-5ih84z",
+          "id": "banner-5s247x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-5jkp94",
+          "id": "hero-5t4oaw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,7 +78,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-5k51z9",
+          "id": "collections-5ukl93",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-5lb0vj",
+          "id": "products-5vbttw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-5mixnu",
+          "id": "about-5w1vd5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Rosamund",
-            "body": "Rosamund makes eveningwear in rich fabrics: velvet, satin and lace. Each style is made in limited numbers in London.\n\nPersonal appointments are available in our Marylebone salon.",
+            "body": "Rosamund makes eveningwear in rich fabrics: velvet, satin and lace. Each style is made in limited numbers in London.",
             "image": {
               "stock": "fashion-floral-dress",
               "alt": "A printed wrap dress",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-5n58y",
+          "id": "products-5xcai0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,13 +161,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-5o5lnc",
+          "id": "about-5yj2nk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Rosamund",
             "body": "Rosamund makes eveningwear in rich fabrics: velvet, satin and lace. Each style is made in limited numbers in London.\n\nPersonal appointments are available in our Marylebone salon.",
             "image": {
               "stock": "fashion-atelier",
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "faq-5p3qcp",
+          "id": "faq-5zaehl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,20 +210,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-5qjhhi",
+          "id": "contact-6017ci",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Rosamund",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-5r9nps",
+          "id": "hours-619221",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

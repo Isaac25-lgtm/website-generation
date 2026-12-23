@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-grgvde",
+          "id": "hero-gi5x1x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -66,30 +66,15 @@
           }
         },
         {
-          "id": "about-gshdb1",
+          "id": "about-gj8dh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Siobhán Grady",
             "body": "Chief of staff to three founders over ten years, in software, retail and healthcare.",
             "highlights": []
-          }
-        },
-        {
-          "id": "cta-gtg0du",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "",
-          "kind": "cta",
-          "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
-            "cta": {
-              "label": "Get in touch",
-              "href": "/contact"
-            }
           }
         }
       ]
@@ -101,7 +86,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-gu36qb",
+          "id": "experience-gk3m26",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -142,7 +127,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-gv3b7c",
+          "id": "contact-gl644e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

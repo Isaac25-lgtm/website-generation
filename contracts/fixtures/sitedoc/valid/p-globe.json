@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-m4jxjg",
+          "id": "hero-lj7xz3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-m5t4j",
+          "id": "about-lkffu8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Rafael Duarte",
             "body": "I help companies grow in new markets with clear brands and simple products.",
             "image": {
               "stock": "pro-consultant-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-m7flpe",
+          "id": "cta-lmk15n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Rafael Duarte",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-m8ahnt",
+          "id": "experience-lnj6fu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-m9hu1e",
+          "id": "skills-lok5vd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-mal1hg",
+          "id": "contact-lpiws1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

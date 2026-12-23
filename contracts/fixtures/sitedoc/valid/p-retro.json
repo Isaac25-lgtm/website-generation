@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-lxjpro",
+          "id": "hero-lchfq9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-lybn9f",
+          "id": "about-ld6d58",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Marta Novak",
             "body": "Developer building small, useful tools for other developers.",
             "image": {
               "stock": "pro-glasses-woman",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-m06gdc",
+          "id": "cta-lfdgk2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Marta Novak",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-m1f7xk",
+          "id": "experience-lgl26f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-m217b6",
+          "id": "skills-lh4i0z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-m3a7v0",
+          "id": "contact-li5qta",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

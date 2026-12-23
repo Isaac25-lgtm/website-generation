@@ -59,7 +59,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-b8kdgt",
+          "id": "hero-b6ipde",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -84,13 +84,13 @@
           }
         },
         {
-          "id": "about-b9d32j",
+          "id": "about-b7f6ct",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Kenji Watanabe",
             "body": "Backend and data engineer with ten years of experience in payments and logistics. I care about clear schemas, small services and dashboards that people trust.",
             "image": {
               "stock": "pro-laptop-man",
@@ -136,14 +136,14 @@
           }
         },
         {
-          "id": "cta-bb1zmc",
+          "id": "cta-b9fv1m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Kenji Watanabe",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -159,7 +159,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-bcd38b",
+          "id": "experience-bazx3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -185,7 +185,7 @@
           }
         },
         {
-          "id": "education-bd2jlg",
+          "id": "education-bbba87",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-be79l8",
+          "id": "skills-bc5kwi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
           }
         },
         {
-          "id": "achievements-bf2sd7",
+          "id": "achievements-bdi7z6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -258,7 +258,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-bg9k0m",
+          "id": "contact-bedlj0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

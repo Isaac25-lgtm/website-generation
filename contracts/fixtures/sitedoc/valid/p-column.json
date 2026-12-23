@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-sy1zcg",
+          "id": "hero-sd2nxr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-sz3wm8",
+          "id": "about-se7i70",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Saruul Bat",
             "body": "Product designer working on health and education products.",
             "image": {
               "stock": "pro-desk-woman",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-t11wxq",
+          "id": "cta-sgdrdy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Saruul Bat",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-t2d0bb",
+          "id": "experience-sh3dbo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-t33239",
+          "id": "skills-si4m5a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-t4j24q",
+          "id": "contact-sjijc5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-22xfd0i",
+          "id": "hero-22ccuav",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-22y90zf",
+          "id": "collections-22d3wvn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-22z16u7",
+          "id": "products-22eaaqu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-230f40j",
+          "id": "about-22f8nqs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-231dz77",
+          "id": "products-22g2ub1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-2329teu",
+          "id": "about-22h8e29",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Maison Arlo",
             "body": "Maison Arlo designs womenswear in small runs, cut and sewn in a family workshop near Milan.",
             "image": {
               "stock": "fashion-olive-jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-23395lx",
+          "id": "faq-22iffpc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-234alug",
+          "id": "contact-22jkuyp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Maison Arlo",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-235eqfx",
+          "id": "hours-22kbrb4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

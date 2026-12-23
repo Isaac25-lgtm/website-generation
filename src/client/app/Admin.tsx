@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Navigate } from "react-router";
 import { api, fmtDate, money, useApp, useAsync, usd } from "../lib";
 import { LoadingPage, Spinner } from "../components/ui";
+import AdminStep from "./AdminStep";
 
 const TABS = ["overview", "projects", "users", "tickets", "payments", "services", "orders", "settings", "audit"] as const;
 
@@ -9,6 +10,7 @@ export default function Admin() {
   const { me } = useApp();
   const [tab, setTab] = useState<(typeof TABS)[number]>("overview");
   if (!me?.isAdmin) return <Navigate to="/dashboard" replace />;
+  if (!me.adminUnlocked) return <AdminStep />;
   return (
     <div className="container app-main" style={{ width: "min(100% - 2rem, 1400px)" }}>
       <div className="page-title"><h1>Admin</h1><span className="badge red">Restricted · all actions are audited</span></div>
@@ -38,6 +40,7 @@ function Overview() {
         {stat("Live customer sites", data.liveSites)}
         {stat("Real store orders", data.realOrders)}
         {stat("Generation jobs (30d)", `${gen.n} · ${gen.tin + gen.tout} tokens`)}
+        {stat(`AI spending, ${data.aiSpend.month}`, `$${data.aiSpend.usd.toFixed(2)} of $${data.aiSpend.limitUsd}`)}
         {stat("Media stored", data.media.map((m: any) => `${(m.b / 1048576).toFixed(1)} MB in ${m.storage}`).join(", ") || "0")}
         {stat("Failed inspirations (30d)", data.failedInspirations30)}
       </div>
@@ -148,6 +151,7 @@ function Settings() {
     hosting_fee_status: "Hosting fee status (not_set / announced / active)", hosting_fee_amount: "Hosting fee amount (approved figure only)", hosting_fee_amount_personal: "Hosting fee: personal sites (approved figure only)", hosting_fee_amount_business: "Hosting fee: business sites (approved figure only)", hosting_fee_amount_ecommerce: "Hosting fee: online stores (approved figure only)", hosting_fee_currency: "Hosting fee currency", hosting_fee_interval: "Hosting fee interval (e.g. month)",
     assistant_daily_token_budget: "Daily help assistant token budget (0 pauses the assistant)",
     domain_margin_cents: "Your margin on each domain name, in US cents (150 = $1.50)", ugx_per_usd: "Shillings per dollar for Mobile Money (empty = dollars only)",
+    ai_monthly_budget_usd: "Most to spend on AI each month, in US dollars (0 pauses AI)",
     ai_daily_call_budget: "AI suggestions allowed per day across all customers (0 pauses AI)",
     ai_generations_per_project: "AI suggestions allowed per site", free_previews_per_day: "Free previews per day", operator_display_name: "Operator name (internal, not shown publicly)", operator_status_note: "Operator status note (internal, not shown publicly)", support_email: "Public support email (leave empty if none)",
   };

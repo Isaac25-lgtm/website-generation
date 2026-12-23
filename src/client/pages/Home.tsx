@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { hostingLine, hostingPrice, useApp, usd } from "../lib";
 import { Icon } from "../components/ui";
+import { keepShot, readShot, type Shot } from "../components/inspiration";
 import { TemplateGallery } from "./Marketing";
 import { ownAddressNote, PLANS } from "../../shared/pricing";
 
@@ -89,12 +90,16 @@ export default function Home() {
   useEffect(() => { const m = window.matchMedia("(max-width: 640px)"); const f = () => setNarrow(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
   const [url, setUrl] = useState("");
   const [showUrl, setShowUrl] = useState(false);
+  const [shot, setShot] = useState<Shot | null>(null);
+  const [shotErr, setShotErr] = useState("");
+  const shotRef = useRef<HTMLInputElement>(null);
+  const addShot = async (f?: File) => { if (!f) return; setShotErr(""); try { setShot(await readShot(f)); } catch (e) { setShotErr((e as Error).message); } };
 
   const next = "/dashboard/new?from=prompt";
   const hp = hostingPrice(config);
   const hosting = hp.range;
-  const go = (e?: React.FormEvent) => { e?.preventDefault(); startIntent(type, prompt, url); nav(me ? next : `/signup?next=${encodeURIComponent(next)}`); };
-  const startPlan = (t: string) => { startIntent(t, "", ""); nav(me ? `/dashboard/new?type=${t}` : `/signup?next=${encodeURIComponent(`/dashboard/new?type=${t}`)}`); };
+  const go = (e?: React.FormEvent) => { e?.preventDefault(); startIntent(type, prompt, url); keepShot(shot); nav(me ? next : `/signup?next=${encodeURIComponent(next)}`); };
+  const startPlan = (t: string) => { startIntent(t, "", ""); keepShot(null); nav(me ? `/dashboard/new?type=${t}` : `/signup?next=${encodeURIComponent(`/dashboard/new?type=${t}`)}`); };
 
   return (
     <main id="main">
@@ -117,7 +122,12 @@ export default function Home() {
                 <input id="insp-url" autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://a-site-you-love.com" inputMode="url" />
               </span>
             )}
+            <input ref={shotRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Screenshot of a website you love" onChange={(e) => { addShot(e.target.files?.[0]); e.target.value = ""; }} />
+            {!shot ? showUrl && <button type="button" className="link" onClick={() => shotRef.current?.click()}>or upload a screenshot</button> : (
+              <span className="hero-shot"><img src={shot.dataUrl} alt="The example you added" /> Screenshot added <button type="button" className="link" onClick={() => setShot(null)}>Remove</button></span>
+            )}
           </div>
+          {shotErr && <p role="alert" className="hero-shot-err">{shotErr}</p>}
           <ul className="hero-checks">
             <li>{CheckCircle} Free preview before you pay</li>
             <li>{CheckCircle} Build, publish and host it all from your phone</li>
@@ -156,10 +166,10 @@ export default function Home() {
           <ol className="steps-row">
             {[
               ["Tell us about it", "Answer a few guided questions and add your photos. Everything saves as you go."],
-              ["Choose a look", "Pick a template, or paste a site you admire and we'll take its style, never its content."],
+              ["Choose a look", "Pick a template, or share a site you admire as a link or a screenshot. We'll take its style, never its content."],
               ["Preview and adjust", "See the real site on phone, tablet and desktop. Change anything, or just ask for it."],
               ["Pick your web address", "Choose a name like /s/your-business. We set it up automatically with secure https."],
-              ["Publish", `Pay the one-time build fee and you're live. Hosting and maintenance are then ${hosting} per site per ${hp.interval}, depending on the site type.`],
+              ["Publish", `Pay the one-time build fee and you're live. The subscription, with hosting included, is then ${hosting} per site per ${hp.interval}, depending on the site type.`],
             ].map(([h, d], k) => (
               <li key={h} className="step"><span className="num">{String(k + 1).padStart(2, "0")}</span><h3>{h}</h3><p className="muted">{d}</p></li>
             ))}
@@ -217,7 +227,7 @@ export default function Home() {
         <div className="narrow">
           <div className="section-head"><h2 id="faq">Common questions</h2></div>
           <div className="faq">
-            <details><summary>What does it cost?</summary><p>A one-time build fee when you publish: $20 for a personal site, $25 for a business site or $100 for an online store. After that, hosting and maintenance are {hp.byType.personal} a month for a personal site, {hp.byType.business} for a business site or {hp.byType.ecommerce} for an online store, covering your web address, secure hosting, backups and platform updates. You'll be asked to agree to the monthly plan before any monthly charge, and you can cancel it at any time.</p></details>
+            <details><summary>What does it cost?</summary><p>A one-time build fee when you publish: $20 for a personal site, $25 for a business site or $100 for an online store. After that, a subscription with hosting included is {hp.byType.personal} a month for a personal site, {hp.byType.business} for a business site or {hp.byType.ecommerce} for an online store, covering your web address, secure hosting, backups and platform updates. You'll be asked to agree to the monthly plan before any monthly charge, and you can cancel it at any time.</p></details>
             <details><summary>Can I try it before paying?</summary><p>Yes. Create an account, fill in your details, generate the site and look at it on every screen size for free. You only pay when you decide to publish.</p></details>
             <details><summary>Can I change my site after it's live?</summary><p>Any time. Edit, preview privately, then publish the update. Earlier versions are kept if you want to go back.</p></details>
             <details><summary>How do my customers pay in the shop?</summary><p>Right now: pay on delivery, pay on pickup, bank transfer, or arranging it on WhatsApp. Orders and stock are tracked properly. Card payments need your own payment account and will come as an option; the money always goes to you, not through us.</p></details>

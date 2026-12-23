@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-do6nx0",
+          "id": "hero-dgjqjh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-dpbhgs",
+          "id": "services-dh5g8b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-dqfy8c",
+          "id": "about-di1l3e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-dr6d4t",
+          "id": "cta-dj9nk1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Casa Olmo",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-dshptb",
+          "id": "about-dkbt2o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Casa Olmo",
             "body": "Casa Olmo is a restored hacienda with twelve rooms. Breakfast is served by the pool, and dinner is cooked from what grows in the garden.",
             "image": {
               "stock": "stay-white-bed",
               "alt": "A white bed by a window",
               "caption": ""
             },
-            "highlights": [
-              "Twelve rooms only",
-              "Breakfast and dinner from the garden",
-              "A short walk to the beach"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-dt4l5r",
+          "id": "faq-dlajna",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-du4ruc",
+          "id": "services-dmj8j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your stay",
+            "intro": "Include your dates and the number of guests.",
             "services": [
               "Garden rooms",
               "Sea-view rooms",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-dwkevh",
+          "id": "gallery-do76gq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -319,13 +315,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-dx82zx",
+          "id": "contact-dphoc0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Casa Olmo",
             "intro": "",
             "showForm": true,
             "showMap": false

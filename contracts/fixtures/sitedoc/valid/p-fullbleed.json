@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-tq1oqh",
+          "id": "hero-t5e9tx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-tr340z",
+          "id": "about-t6femn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Tamás Kiss",
             "body": "I design and build products.",
             "image": {
               "stock": "pro-older-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-ttjdyq",
+          "id": "cta-t8d7o6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Tamás Kiss",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-tubkm1",
+          "id": "experience-t9erz5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-tvbfj5",
+          "id": "skills-tac3bv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-twgbwr",
+          "id": "contact-tbaruv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

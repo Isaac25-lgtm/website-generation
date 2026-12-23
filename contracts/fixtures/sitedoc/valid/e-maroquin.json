@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1a4his9",
+          "id": "hero-19ja6e7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1a5cyni",
+          "id": "collections-19k5iu4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1a6hdm5",
+          "id": "products-19l4o1e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1a793uc",
+          "id": "about-19mhd9r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1a8icu1",
+          "id": "products-19n1eqw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1a93lq5",
+          "id": "about-19o95qr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Maison Lune",
             "body": "Maison Lune makes small-batch leather bags in a family workshop near Ubrique.",
             "image": {
               "stock": "bag-yellow-backpack",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1aa3odl",
+          "id": "faq-19p7oje",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ab8tn3",
+          "id": "contact-19qfyz4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Maison Lune",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1ac9p9b",
+          "id": "hours-19rb31v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

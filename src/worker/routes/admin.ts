@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { addMonths, ugxRate } from "../../shared/hosting";
+import { aiSpend } from "../lib/ai-budget";
 import { emailConfigured } from "../lib/email";
 import { applyOrder, closeOrder, grantMonths } from "../lib/orders";
 import { serviceProvider } from "../lib/services";
@@ -32,11 +33,12 @@ admin.get("/overview", async (c) => {
     q("SELECT COUNT(*) AS n FROM inspiration_references WHERE status = 'failed' AND created_at > ?", d30),
     q("SELECT id, route, message, created_at FROM error_events ORDER BY created_at DESC LIMIT 20"),
   ]);
+  const ai = await aiSpend(c.env);
   const first = (i: number) => (r[i].results[0] as any)?.n ?? 0;
   return c.json({
     users: first(0), usersLast30: first(1), projects: r[2].results, liveSites: first(3), generation: r[4].results, media: r[5].results,
     payments: r[6].results, tickets: r[7].results, realOrders: first(8), webhooks: r[9].results, publishing: r[10].results,
-    failedInspirations30: first(11), recentErrors: r[12].results,
+    failedInspirations30: first(11), aiSpend: ai, recentErrors: r[12].results,
   });
 });
 
@@ -145,7 +147,7 @@ admin.get("/orders", async (c) => {
   return c.json({ orders: r.results });
 });
 
-const SETTING_KEYS = ["hosting_fee_status", "hosting_fee_amount", "hosting_fee_amount_personal", "hosting_fee_amount_business", "hosting_fee_amount_ecommerce", "hosting_fee_currency", "hosting_fee_interval", "ai_generations_per_project", "free_previews_per_day", "operator_display_name", "operator_status_note", "support_email", "assistant_daily_token_budget", "ai_daily_call_budget", "domain_margin_cents", "ugx_per_usd"] as const;
+const SETTING_KEYS = ["hosting_fee_status", "hosting_fee_amount", "hosting_fee_amount_personal", "hosting_fee_amount_business", "hosting_fee_amount_ecommerce", "hosting_fee_currency", "hosting_fee_interval", "ai_generations_per_project", "free_previews_per_day", "operator_display_name", "operator_status_note", "support_email", "assistant_daily_token_budget", "ai_daily_call_budget", "ai_monthly_budget_usd", "domain_margin_cents", "ugx_per_usd"] as const;
 
 // ───── Subscriptions and domains: only what needs a person ─────
 admin.get("/services", async (c) => {
@@ -210,6 +212,7 @@ admin.put("/settings", async (c) => {
     if (k === "hosting_fee_status" && !["not_set", "announced", "active"].includes(v)) throw new HttpError(400, "hosting_fee_status must be not_set, announced or active");
     if (k.startsWith("hosting_fee_amount") && !/^\d{1,4}(\.\d{1,2})?$/.test(v.trim())) throw new HttpError(400, "Hosting amounts must be a number such as 4 or 4.50");
     if (k === "ai_daily_call_budget" && !/^\d{1,6}$/.test(v.trim())) throw new HttpError(400, "The daily AI limit must be a whole number (0 pauses AI)");
+    if (k === "ai_monthly_budget_usd" && !/^\d{1,5}(\.\d{1,2})?$/.test(v.trim())) throw new HttpError(400, "The monthly AI limit must be an amount in US dollars, such as 25 (0 pauses AI)");
     if (k === "hosting_fee_status" && v === "active") {
       // Never start a clock customers can't pay or hear about.
       if (!serviceProvider(c.env)) throw new HttpError(400, "Connect the subscription payment provider before switching charging on.");

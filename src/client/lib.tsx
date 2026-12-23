@@ -24,7 +24,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
 }
 
 // ── Auth + config ──
-export interface Me { id: string; email: string; name: string; isAdmin: boolean; emailVerified: boolean; hasPassword: boolean; google: boolean }
+export interface Me { id: string; email: string; name: string; isAdmin: boolean; adminUnlocked: boolean; emailVerified: boolean; hasPassword: boolean; google: boolean }
 export interface Config {
   appName: string;
   prices: { type: string; name: string; priceCents: number }[];
@@ -135,7 +135,7 @@ export function hostingPrice(config: Config | null, type?: string): { label: str
 /** One place for the price line, so every page says the same thing. */
 export function hostingLine(config: Config | null, type: string): string {
   const h = hostingPrice(config, type);
-  return config?.hosting.status === "active" ? `First 3 months included, then ${h.label} / ${h.interval}, hosting included` : `+ ${h.label} / ${h.interval} hosting & maintenance`;
+  return config?.hosting.status === "active" ? `First 3 months included, then ${h.label} / ${h.interval}, hosting included` : `+ ${h.label} / ${h.interval}, hosting included`;
 }
 
 export function money(minor: number, currency: string) {

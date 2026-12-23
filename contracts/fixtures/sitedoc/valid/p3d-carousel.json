@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ywd3l8",
+          "id": "hero-1yb3f5v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1yx8omy",
+          "id": "about-1yc3ti0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Inés Calvete",
             "body": "I photograph people where they live and work, for magazines, brands and my own long projects.",
             "image": {
               "stock": "pro-portrait-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-1yzjbtz",
+          "id": "cta-1yedk99",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Inés Calvete",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1z048ik",
+          "id": "experience-1yf800m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -195,7 +195,7 @@
           }
         },
         {
-          "id": "skills-1z15cld",
+          "id": "skills-1ygdqjp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -225,7 +225,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-1z22jmc",
+          "id": "gallery-1yh6l2j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -276,7 +276,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1z3f5rg",
+          "id": "contact-1yikgce",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

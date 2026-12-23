@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-28cxlc",
+          "id": "hero-264qzu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "services-29f9r7",
+          "id": "services-27j85q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Singapore",
             "intro": "",
             "items": [
               {
@@ -98,7 +98,7 @@
           }
         },
         {
-          "id": "about-2a6vkp",
+          "id": "about-28fwkq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -110,38 +110,18 @@
           }
         },
         {
-          "id": "cta-2bkjsw",
+          "id": "cta-29ffew",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Tell us what you need",
-            "body": "",
+            "heading": "Tell us about your project",
+            "body": "Include what you need, your deadline and any examples you like.",
             "cta": {
               "label": "Request a quote",
               "href": "/services#quote"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-2cia3p",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "A senior team of designers and engineers delivering in small, predictable sprints.",
-            "highlights": []
           }
         }
       ]
@@ -153,13 +133,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-2dblqc",
+          "id": "services-2al5uh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Singapore",
             "intro": "",
             "items": [
               {
@@ -187,8 +167,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
               "Product design",
               "Web & mobile apps",
@@ -205,13 +185,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-2fzkl",
+          "id": "contact-2c4j3x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Nimbus Digital",
             "intro": "",
             "showForm": true,
             "showMap": false

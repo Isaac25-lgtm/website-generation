@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-2x23oc",
+          "id": "hero-2uhn7h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,13 +64,13 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             }
           }
         },
         {
-          "id": "collections-2yjzej",
+          "id": "collections-2vl77x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +81,7 @@
           }
         },
         {
-          "id": "products-2z1ce",
+          "id": "products-2w1bg0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,14 +95,14 @@
           }
         },
         {
-          "id": "about-3056nv",
+          "id": "about-2x6pf8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Voltline",
-            "body": "Voltline tests every product for a month before it goes on sale, and stocks only what passes. Every item carries a two-year warranty, handled by our own support team in San Francisco.",
+            "body": "Voltline tests every product for a month before it goes on sale, and stocks only what passes.",
             "highlights": []
           }
         }
@@ -115,7 +115,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-314abs",
+          "id": "products-2yivn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,19 +137,19 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-32jj8l",
+          "id": "about-2zg3ud",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Voltline",
             "body": "Voltline tests every product for a month before it goes on sale, and stocks only what passes. Every item carries a two-year warranty, handled by our own support team in San Francisco.",
             "highlights": []
           }
         },
         {
-          "id": "faq-338jpe",
+          "id": "faq-303xpt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,14 +177,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-347ca2",
+          "id": "contact-31305d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Voltline",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }

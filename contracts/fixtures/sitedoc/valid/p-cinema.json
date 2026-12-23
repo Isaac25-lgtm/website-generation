@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-h2jmnw",
+          "id": "hero-gsbqds",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-h3a8d1",
+          "id": "about-gtjg0c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Elias Brandt",
             "body": "I lead design for brands that work outdoors: travel companies, outdoor clothing and documentary film.",
             "image": {
               "stock": "photo-misty-mountains",
@@ -161,14 +161,14 @@
           }
         },
         {
-          "id": "cta-h5hkmi",
+          "id": "cta-gv6aeh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Elias Brandt",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -184,7 +184,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-h684tb",
+          "id": "experience-gw37dw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -218,7 +218,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-h77omr",
+          "id": "contact-gxbmbq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

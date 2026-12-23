@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-bw7h4c",
+          "id": "hero-btg7ol",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-bx3f2d",
+          "id": "about-bub57o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Rafael Moreno",
             "body": "I lead a practice of twenty architects designing libraries, schools and social housing in Spain and Latin America. Our buildings are known for daylight, local materials and low running costs.",
             "image": {
               "stock": "pro-suit-window",
@@ -121,14 +121,14 @@
           }
         },
         {
-          "id": "cta-bzl51p",
+          "id": "cta-bw7r9h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Rafael Moreno",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -144,7 +144,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-c0kaxh",
+          "id": "experience-bxe5cc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -163,7 +163,7 @@
           }
         },
         {
-          "id": "achievements-c11fqw",
+          "id": "achievements-bygwlt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -198,7 +198,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-c2fijb",
+          "id": "contact-bz6c7b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

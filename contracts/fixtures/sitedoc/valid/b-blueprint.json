@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-vu46pw",
+          "id": "hero-v9b8yv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-vvec8m",
+          "id": "services-va34vn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Toronto",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-vw7nax",
+          "id": "about-vb8ewk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-vxk00z",
+          "id": "cta-vc58tr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Ledger Line Trust",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-vyf155",
+          "id": "about-vd3uh4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Ledger Line Trust",
             "body": "We lend to public infrastructure projects and stay with them for decades.",
             "image": {
               "stock": "biz-review",
               "alt": "Reviewing figures",
               "caption": ""
             },
-            "highlights": [
-              "Independent and family-owned",
-              "Ten-year holding periods",
-              "No outside funds"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-vzdj3t",
+          "id": "faq-vefps6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-w0b7rq",
+          "id": "services-vfgdw8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Toronto",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your question",
+            "intro": "Include what you need help with and when you need it done.",
             "services": [
               "Long-term investment",
               "Property",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-w2c7na",
+          "id": "gallery-vhfl56",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-w3jfqc",
+          "id": "contact-viah88",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Ledger Line Trust",
             "intro": "",
             "showForm": true,
             "showMap": false

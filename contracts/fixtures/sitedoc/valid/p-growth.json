@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-f3hjn2",
+          "id": "hero-eubly",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-f4hs5t",
+          "id": "about-ev8sgx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Daniel Okoye",
             "body": "I plan retail and email campaigns for consumer brands and report every result against revenue.",
             "image": {
               "stock": "pro-blazer-laptop-man",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-f6jekj",
+          "id": "cta-exbk4c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Daniel Okoye",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-f71b1d",
+          "id": "experience-ey1bao",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -183,7 +183,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-f87sor",
+          "id": "contact-ezv13",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

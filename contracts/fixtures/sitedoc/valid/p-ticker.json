@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-o9igqi",
+          "id": "hero-noh2qe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-oarfb",
+          "id": "about-np3p7o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Owen Pryce",
             "body": "Strategist, speaker and podcast host.",
             "image": {
               "stock": "pro-red-sweater-man",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-ocb407",
+          "id": "cta-nr1pxy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Owen Pryce",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-odj95i",
+          "id": "experience-nsbfk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-oe5sr9",
+          "id": "skills-nt2xus",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ofic92",
+          "id": "contact-nue9hv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

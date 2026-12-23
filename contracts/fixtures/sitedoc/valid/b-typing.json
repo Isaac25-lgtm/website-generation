@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-zqffuc",
+          "id": "hero-z52l8w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-zrhztf",
+          "id": "services-z66b8b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Kraków",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-zs9ydr",
+          "id": "about-z7hlxg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-ztf2pa",
+          "id": "cta-z8dl5u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Two Rivers Studio",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-zubmmm",
+          "id": "about-z9fiil",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Two Rivers Studio",
             "body": "A studio of nine designers and developers.",
             "image": {
               "stock": "obj-journal",
               "alt": "Two Rivers Studio work",
               "caption": ""
             },
-            "highlights": [
-              "Senior team on every project",
-              "Fixed proposals",
-              "Hand-over files you own"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-zvaak8",
+          "id": "faq-za8z5i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-zwgitg",
+          "id": "services-zbcspb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Kraków",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
               "Brand identity",
               "Websites",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-zy8teh",
+          "id": "gallery-zdkqz6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-zz1cyj",
+          "id": "contact-ze5w08",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Two Rivers Studio",
             "intro": "",
             "showForm": true,
             "showMap": false

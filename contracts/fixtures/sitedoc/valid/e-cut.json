@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-6kkz17",
+          "id": "hero-6udqqm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-6l5sy0",
+          "id": "collections-6v9e04",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-6m5ek4",
+          "id": "products-6w9z8h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-6n1mro",
+          "id": "about-6xgawz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Hale Tailoring",
-            "body": "Hale Tailoring makes slim, modern suits and evening jackets in a Manhattan workroom. We fit every customer in person or by video call.\n\nAlterations are free for the life of the garment.",
+            "body": "Hale Tailoring makes slim, modern suits and evening jackets in a Manhattan workroom. We fit every customer in person or by video call.",
             "image": {
               "stock": "men-white-jacket",
               "alt": "An ivory dinner jacket",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-6oe07q",
+          "id": "products-6ynqa",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-6p9k8m",
+          "id": "about-6zkil9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Hale Tailoring",
             "body": "Hale Tailoring makes slim, modern suits and evening jackets in a Manhattan workroom. We fit every customer in person or by video call.\n\nAlterations are free for the life of the garment.",
             "image": {
               "stock": "men-jacket-buttons",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-6qgepg",
+          "id": "faq-70eajl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-6raw6j",
+          "id": "contact-7166u0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Hale Tailoring",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-6sk46b",
+          "id": "hours-721ba3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

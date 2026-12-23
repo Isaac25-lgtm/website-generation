@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zcbz6",
+          "id": "hero-1yd9tq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "services-20myx",
+          "id": "services-1z6pka",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Copenhagen",
             "intro": "",
             "items": [
               {
@@ -98,7 +98,7 @@
           }
         },
         {
-          "id": "about-21dq75",
+          "id": "about-202b8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -115,43 +115,18 @@
           }
         },
         {
-          "id": "cta-227m65",
+          "id": "cta-21l4o6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Form Studio",
             "body": "",
             "cta": {
               "label": "Email us",
               "href": "mailto:studio@example.com"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-23h59a",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Form Studio is a small practice working on homes, studios and workplaces.",
-            "image": {
-              "art": "atl-g-1",
-              "alt": "",
-              "caption": ""
-            },
-            "highlights": []
           }
         }
       ]
@@ -163,13 +138,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-24h089",
+          "id": "services-228ucc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Copenhagen",
             "intro": "",
             "items": [
               {
@@ -197,8 +172,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include the site, the size of the work and when you'd like to start.",
             "services": [
               "Residential architecture",
               "Interior design",
@@ -215,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-267q3b",
+          "id": "gallery-244dug",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -266,13 +241,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-27la70",
+          "id": "contact-25k7o6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Form Studio",
             "intro": "",
             "showForm": true,
             "showMap": false

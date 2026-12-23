@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ov3guk",
+          "id": "hero-1oahfn8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1owdvvc",
+          "id": "collections-1ob6sqv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1ox8v96",
+          "id": "products-1oc3xnl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1oy56ej",
+          "id": "about-1odkmxr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1oz9uo5",
+          "id": "products-1oe13lo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1p0267y",
+          "id": "about-1of1yz4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Pâtisserie Brume",
             "body": "Brume bakes French pastries and seasonal cakes, delivered across Manhattan every morning.",
             "image": {
               "stock": "food-pasta-jar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1p1dkbh",
+          "id": "faq-1ogdk2h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1p2b9pm",
+          "id": "contact-1oh5l6v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Pâtisserie Brume",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1p37sof",
+          "id": "hours-1oi62e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

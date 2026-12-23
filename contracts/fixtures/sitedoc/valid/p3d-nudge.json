@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-20qimbs",
+          "id": "hero-205ceo4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-20r34y0",
+          "id": "about-206ib5p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Arjun Mehra",
             "body": "I build interactive websites, small games and installations for studios and brands.",
             "image": {
               "stock": "pro-blazer-laptop-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-20t2rsy",
+          "id": "cta-208czlp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Arjun Mehra",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-20ugavf",
+          "id": "experience-2096amm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-20vdyk8",
+          "id": "skills-20ak99e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-20wcsyp",
+          "id": "contact-20bang0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

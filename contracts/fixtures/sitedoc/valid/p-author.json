@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-g95z5",
+          "id": "hero-g0jrqn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ga7kci",
+          "id": "about-g13h8l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Margaret Lowe",
             "body": "A short, practical book about getting your finances in order in a weekend: budgets, debts, savings and the papers to keep. Written for people who would rather do anything else.",
             "image": {
               "stock": "obj-book-pages",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-gchif1",
+          "id": "cta-g3ifnw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Margaret Lowe",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-gdunw",
+          "id": "experience-g4bwmo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-gei832",
+          "id": "contact-g55elt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

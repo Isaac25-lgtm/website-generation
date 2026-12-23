@@ -27,6 +27,7 @@ export const ImageRef = z.object({
   stock: z.string().regex(/^[a-z0-9-]{1,48}$/).optional(), // platform-hosted CC0 photo at /stock/<name>.webp (demos & previews)
   alt: t(300),
   caption: t(200),
+  focus: z.enum(["top", "bottom", "left", "right"]).optional(), // which part stays in view when a layout crops the photo
 });
 export type ImageRef = z.infer<typeof ImageRef>;
 

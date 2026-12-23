@@ -1,7 +1,7 @@
 import type { SiteType } from "./pricing";
 import { FONT_KEYS, parseSiteDoc, type FontKey, type ImageRef, type Page, type Section, type SiteDoc, type StoreSettings, type Theme } from "./schema";
 import { getTemplate } from "./templates";
-import { whatsappLink } from "./util";
+import { chosenGoal, enquiryFor, heroWords, homeAbout, mainAction, teaser, type MainAction } from "./facts";
 
 // ────────────────────────────────────────────────────────────────────────────
 // Deterministic site generator. Uses ONLY facts supplied by the customer:
@@ -39,7 +39,7 @@ export interface PersonalAnswers extends CommonAnswers {
   projects?: { title: string; description?: string; role?: string; period?: string; tags?: string; link?: string; images?: ImageRef[] }[];
   headshot?: ImageRef;
   cvAssetId?: string; cvAllowDownload?: boolean;
-  primaryCta?: "contact" | "projects" | "cv" | "booking"; bookingUrl?: string;
+  primaryCta?: "contact" | "projects" | "cv" | "booking" | "whatsapp" | "call"; bookingUrl?: string;
 }
 
 export interface BusinessAnswers extends CommonAnswers {
@@ -48,7 +48,7 @@ export interface BusinessAnswers extends CommonAnswers {
   services?: { title: string; description?: string; price?: string; image?: ImageRef }[];
   team?: { name: string; role?: string; bio?: string; image?: ImageRef }[];
   hours?: { days: string; hours: string }[]; hoursNote?: string;
-  primaryGoal?: "call" | "whatsapp" | "email" | "form" | "quote" | "booking" | "visit"; bookingUrl?: string;
+  primaryGoal?: "call" | "whatsapp" | "email" | "form" | "quote" | "booking" | "visit" | "work" | "shop"; bookingUrl?: string;
   quoteForm?: boolean;
 }
 
@@ -57,6 +57,7 @@ export interface EcommerceAnswers extends CommonAnswers {
   currency?: string; productType?: "physical" | "digital" | "both";
   promoBanner?: string; featuredHeading?: string;
   hours?: { days: string; hours: string }[];
+  primaryGoal?: BusinessAnswers["primaryGoal"];
   store?: Partial<StoreSettings>;
 }
 
@@ -100,7 +101,7 @@ export function applyStyle(theme: Theme, st?: StyleAnswers): Theme {
 
 function img(ref: ImageRef | undefined, alt = ""): ImageRef | undefined {
   if (!ref || (!ref.assetId && !ref.art && !ref.stock)) return undefined;
-  return { assetId: ref.assetId, art: ref.art, stock: ref.stock, alt: ref.alt || alt, caption: ref.caption || "" };
+  return { assetId: ref.assetId, art: ref.art, stock: ref.stock, alt: ref.alt || alt, caption: ref.caption || "", ...(ref.focus ? { focus: ref.focus } : {}) };
 }
 
 function parseVideo(v?: { provider?: string; url?: string }): { provider: "youtube" | "vimeo"; videoId: string } | null {
@@ -125,9 +126,34 @@ function contactBlock(a: CommonAnswers) {
   };
 }
 
-function commonTail(a: CommonAnswers, home: Section[]) {
+/** Whether the About page needs the text itself: only when it says more than the home page already does, or opens the page's questions. */
+function aboutPageText(about: unknown, team: number, faqs: number): boolean {
+  const text = s(about, 4000);
+  return !!text && (teaser(text) !== text || (faqs > 0 && team === 0));
+}
+
+function commonTail(a: CommonAnswers, home: Section[], brandName: string) {
   const t = (a.testimonials ?? []).filter((x) => s(x.quote) && s(x.name));
-  if (t.length) home.push(sec("testimonials", { heading: "Kind words", items: t.map((x) => ({ quote: s(x.quote, 800), name: s(x.name, 80), role: s(x.role, 100) })) }));
+  if (t.length) home.push(sec("testimonials", { heading: `What people say about ${brandName}`.slice(0, 120), items: t.map((x) => ({ quote: s(x.quote, 800), name: s(x.name, 80), role: s(x.role, 100) })) }));
+}
+
+/**
+ * The closing prompt names the business and the confirmed way to reach it. A short home page doesn't get one:
+ * its main button is still in view, and a second copy would only be filler.
+ */
+function closing(home: Section[], action: MainAction, brandName: string, a: AnyAnswers): void {
+  if (home.filter((x) => x.kind !== "banner").length < 3) return;
+  const open = (a.hours ?? []).find((h) => s(h.days) && s(h.hours));
+  const facts = [s(a.serviceAreas) ? `Serving ${s(a.serviceAreas, 300)}.` : "", open ? `Open ${s(open.days, 60)}, ${s(open.hours, 60)}.` : ""].filter(Boolean).join(" ");
+  const ask = enquiryFor(...(a.services ?? []).map((x) => x.title), a.industry, a.description);
+  const [heading, body] =
+    action.goal === "quote" ? [ask.heading, ask.intro]
+    : action.goal === "whatsapp" ? [`Message ${brandName} on WhatsApp`, facts]
+    : action.goal === "call" ? [`Call ${brandName}`, facts]
+    : action.goal === "booking" ? [`Book with ${brandName}`, facts]
+    : action.goal === "visit" ? [s(a.address) ? `Visit us at ${s(a.address, 120)}` : `Visit ${brandName}`, facts]
+    : [`Contact ${brandName}`, facts];
+  home.push(sec("cta", { heading: heading.slice(0, 160), body: body.slice(0, 500), cta: { label: action.label.slice(0, 60), href: action.href } }));
 }
 
 function page(id: string, slug: string, title: string, sections: Section[], inNav = true): Page {
@@ -149,20 +175,16 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     brandName = s(a.name, 80) || "Your Name";
     tagline = s(a.tagline, 160) || s(a.title, 160);
     const home: Section[] = [];
-    const cta = a.primaryCta ?? "contact";
-    const primary =
-      cta === "booking" && s(a.bookingUrl) ? { label: "Book a call", href: s(a.bookingUrl, 600) }
-      : cta === "cv" && a.cvAssetId && a.cvAllowDownload !== false ? { label: "View my CV", href: "/experience" }
-      : cta === "projects" && a.projects?.length ? { label: "See my work", href: "/#work" }
-      : { label: "Get in touch", href: "/contact" };
-    const secondary = cta !== "projects" && a.projects?.length ? { label: "See my work", href: "/#work" } : cta !== "contact" ? { label: "Contact me", href: "/contact" } : undefined;
+    const primary = mainAction("personal", a);
+    const hasWork = !!a.projects?.some((p) => s(p.title));
+    const secondary = primary.goal !== "projects" && hasWork ? { label: "See my work", href: "/#work" } : primary.href !== "/contact" ? { label: "Contact me", href: "/contact" } : undefined;
     home.push(sec("hero", {
       eyebrow: [s(a.title, 60), s(a.location, 60)].filter(Boolean).join(" · "),
       heading: s(a.tagline, 160) ? s(a.tagline, 160) : brandName,
       subheading: s(a.tagline, 160) ? `${brandName}${s(a.title) ? `, ${s(a.title, 100)}` : ""}` : s(a.title, 300),
-      primaryCta: primary, secondaryCta: secondary, image: img(a.headshot ?? a.heroImage, brandName),
+      primaryCta: { label: primary.label, href: primary.href }, secondaryCta: secondary, image: img(a.headshot ?? a.heroImage, brandName),
     }));
-    if (s(a.bio)) home.push(sec("about", { heading: "About me", body: s(a.bio, 4000), image: img(a.headshot, brandName), highlights: [] }));
+    if (s(a.bio)) home.push(sec("about", { heading: `About ${brandName}`.slice(0, 120), body: s(a.bio, 4000), image: img(a.headshot, brandName), highlights: [] }));
     const projects = (a.projects ?? []).filter((p) => s(p.title));
     if (projects.length) {
       const ps = sec("projects", {
@@ -176,8 +198,10 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
       ps.id = "work";
       home.push(ps);
     }
-    commonTail(a, home);
-    home.push(sec("cta", { heading: "Let's work together", body: s(a.email) ? "I'd love to hear about your project." : "", cta: { label: "Get in touch", href: "/contact" } }));
+    commonTail(a, home, brandName);
+    // "See my work" and "View my CV" point at this very site, so the closing prompt is always a way to make contact.
+    const reach = ["projects", "cv"].includes(primary.goal) ? mainAction("personal", { ...a, primaryCta: "contact" }) : primary;
+    closing(home, reach, brandName, a);
     pages.push(page("home", "", "Home", home));
 
     const xp: Section[] = [];
@@ -208,42 +232,40 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     brandName = s(a.businessName, 80) || "Your Business";
     tagline = s(a.tagline, 160);
     const services = (a.services ?? []).filter((x) => s(x.title));
-    const goal = a.primaryGoal ?? "form";
-    const wa = whatsappLink(a.whatsapp);
-    const primary =
-      goal === "call" && s(a.phone) ? { label: `Call ${s(a.phone, 40)}`, href: `tel:${s(a.phone).replace(/[^+0-9]/g, "")}` }
-      : goal === "whatsapp" && wa ? { label: "Chat on WhatsApp", href: wa }
-      : goal === "email" && s(a.email) ? { label: "Email us", href: `mailto:${s(a.email, 200)}` }
-      : goal === "quote" ? { label: "Request a quote", href: "/services#quote" }
-      : goal === "booking" && s(a.bookingUrl) ? { label: "Book now", href: s(a.bookingUrl, 600) }
-      : goal === "visit" ? { label: "Find us", href: "/contact" }
-      : { label: "Contact us", href: "/contact" };
+    const primary = mainAction("business", a);
+    const wantsQuote = chosenGoal("business", a) === "quote";
+    const words = heroWords(a, brandName);
     const home: Section[] = [];
     home.push(sec("hero", {
       eyebrow: [s(a.industry, 60), s(a.city, 60)].filter(Boolean).join(" · "),
-      heading: tagline || brandName, subheading: s(a.description, 400),
-      primaryCta: primary, secondaryCta: services.length ? { label: "Our services", href: "/services" } : undefined,
+      ...words,
+      primaryCta: { label: primary.label.slice(0, 60), href: primary.href }, secondaryCta: services.length && primary.href !== "/services" ? { label: "Our services", href: "/services" } : undefined,
       image: img(a.heroImage, brandName),
     }));
-    if (services.length) home.push(sec("services", { heading: s(a.servicesHeading, 80) || "What we do", intro: s(a.targetCustomers) ? `For ${s(a.targetCustomers, 200)}` : "", items: services.slice(0, 6).map((x) => ({ title: s(x.title, 100), description: s(x.description, 600), price: s(x.price, 60), image: img(x.image, s(x.title)) })) }));
+    const priced = services.length > 0 && services.every((x) => s(x.price));
+    const servicesHeading = s(a.servicesHeading, 80) || `${priced ? "Services and prices" : "Services"}${s(a.city) ? ` in ${s(a.city, 60)}` : ""}`;
+    if (services.length) home.push(sec("services", { heading: servicesHeading, intro: s(a.targetCustomers) ? `For ${s(a.targetCustomers, 200)}` : "", items: services.slice(0, 6).map((x) => ({ title: s(x.title, 100), description: s(x.description, 600), price: s(x.price, 60), image: img(x.image, s(x.title)) })) }));
     const benefits = lines(a.benefits).slice(0, 8);
-    if (s(a.about) || benefits.length) home.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: img(a.gallery?.[0]), highlights: benefits }));
-    commonTail(a, home);
-    home.push(sec("cta", { heading: goal === "quote" ? "Tell us what you need" : "Ready when you are", body: s(a.serviceAreas) ? `Serving ${s(a.serviceAreas, 300)}.` : "", cta: primary }));
+    const onAboutPage = aboutPageText(a.about, (a.team ?? []).filter((x) => s(x.name)).length, (a.faqs ?? []).filter((x) => s(x.q) && s(x.a)).length);
+    const homeText = onAboutPage ? homeAbout(s(a.about, 4000)) : s(a.about, 4000);
+    if (s(a.about) || benefits.length) home.push(sec("about", { heading: s(a.about) ? `About ${brandName}` : `Why choose ${brandName}`, body: homeText, image: img(a.gallery?.[0]), highlights: benefits }));
+    commonTail(a, home, brandName);
+    closing(home, primary, brandName, a);
     pages.push(page("home", "", "Home", home));
 
     const about: Section[] = [];
-    if (s(a.about)) about.push(sec("about", { heading: "Our story", body: s(a.about, 4000), image: img(a.gallery?.[1] ?? a.gallery?.[0]), highlights: benefits }, { variant: "split" }));
     const team = (a.team ?? []).filter((x) => s(x.name));
-    if (team.length) about.push(sec("team", { heading: "Our team", members: team.map((m) => ({ name: s(m.name, 80), role: s(m.role, 80), bio: s(m.bio, 400), image: img(m.image, s(m.name)) })) }));
     const faqs = (a.faqs ?? []).filter((x) => s(x.q) && s(x.a));
+    if (onAboutPage) about.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: img(a.gallery?.[1] ?? a.gallery?.[0]), highlights: [] }, { variant: "split" }));
+    if (team.length) about.push(sec("team", { heading: "Our team", members: team.map((m) => ({ name: s(m.name, 80), role: s(m.role, 80), bio: s(m.bio, 400), image: img(m.image, s(m.name)) })) }));
     if (faqs.length) about.push(sec("faq", { heading: "Frequently asked questions", items: faqs.map((x) => ({ q: s(x.q, 200), a: s(x.a, 1200) })) }));
     if (about.length) pages.push(page("about", "about", "About", about));
 
-    if (services.length || a.quoteForm) {
+    // A site whose main button asks for a quote always has the form that button leads to.
+    if (services.length || a.quoteForm || wantsQuote) {
       const sv: Section[] = [];
-      if (services.length) sv.push(sec("services", { heading: s(a.servicesHeading, 80) || "Services", intro: "", items: services.map((x) => ({ title: s(x.title, 100), description: s(x.description, 600), price: s(x.price, 60), image: img(x.image, s(x.title)) })) }));
-      if (a.quoteForm !== false) { const q = sec("quote", { heading: "Request a quote", intro: "Tell us about your needs and we'll get back to you.", services: services.map((x) => s(x.title, 80)) }); q.id = "quote"; sv.push(q); }
+      if (services.length) sv.push(sec("services", { heading: servicesHeading, intro: "", items: services.map((x) => ({ title: s(x.title, 100), description: s(x.description, 600), price: s(x.price, 60), image: img(x.image, s(x.title)) })) }));
+      if (a.quoteForm !== false || wantsQuote) { const q = sec("quote", { ...enquiryFor(...services.map((x) => x.title), a.industry, a.description), services: services.map((x) => s(x.title, 80)) }); q.id = "quote"; sv.push(q); }
       pages.push(page("services", "services", "Services", sv));
     }
     const gal = (a.gallery ?? []).map((i) => img(i)).filter(Boolean) as ImageRef[];
@@ -254,7 +276,7 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
       if (vid) g.push(sec("video", { heading: "Watch", ...vid, caption: "" }));
       pages.push(page("gallery", "gallery", "Gallery", g));
     }
-    const contact: Section[] = [sec("contact", { heading: "Contact us", intro: s(a.serviceAreas) ? `We serve ${s(a.serviceAreas, 300)}.` : "", showForm: true, showMap: !!(s(a.mapQuery) || s(a.address)) })];
+    const contact: Section[] = [sec("contact", { heading: `Contact ${brandName}`.slice(0, 120), intro: s(a.serviceAreas) ? `We serve ${s(a.serviceAreas, 300)}.` : "", showForm: true, showMap: !!(s(a.mapQuery) || s(a.address)) })];
     const hours = (a.hours ?? []).filter((h) => s(h.days) && s(h.hours));
     if (hours.length) contact.push(sec("hours", { heading: "Opening hours", rows: hours.map((h) => ({ days: s(h.days, 60), hours: s(h.hours, 60) })), note: s(a.hoursNote, 300) }));
     pages.push(page("contact", "contact", "Contact", contact));
@@ -266,25 +288,35 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     tagline = s(a.tagline, 160);
     const home: Section[] = [];
     if (s(a.promoBanner)) home.push(sec("banner", { text: s(a.promoBanner, 200), link: { label: "Shop now", href: "/shop" } }));
-    home.push(sec("hero", { eyebrow: s(a.industry, 60), heading: tagline || brandName, subheading: s(a.description, 400), primaryCta: { label: "Shop now", href: "/shop" }, secondaryCta: s(a.about) ? { label: "Our story", href: "/about" } : undefined, image: img(a.heroImage, brandName) }));
+    const primary = mainAction("ecommerce", a);
+    const aboutFaqs = (a.faqs ?? []).some((x) => s(x.q) && s(x.a));
+    const hasAboutPage = aboutFaqs || aboutPageText(a.about, 0, 0);
+    home.push(sec("hero", {
+      eyebrow: s(a.industry, 60), ...heroWords(a, brandName), primaryCta: { label: primary.label.slice(0, 60), href: primary.href },
+      secondaryCta: primary.href !== "/shop" ? { label: "Shop now", href: "/shop" } : hasAboutPage && s(a.about) ? { label: "About us", href: "/about" } : undefined,
+      image: img(a.heroImage, brandName),
+    }));
     home.push(sec("collections", { heading: "Shop by category", intro: "" }));
     home.push(sec("products", { heading: s(a.featuredHeading, 120) || "Featured products", intro: "", mode: "featured", collectionHandle: "", limit: 8 }));
-    if (s(a.about)) home.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: img(a.gallery?.[0]), highlights: [] }));
-    commonTail(a, home);
+    const homeText = aboutPageText(a.about, 0, aboutFaqs ? 1 : 0) ? homeAbout(s(a.about, 4000)) : s(a.about, 4000);
+    if (s(a.about)) home.push(sec("about", { heading: `About ${brandName}`, body: homeText, image: img(a.gallery?.[0]), highlights: [] }));
+    commonTail(a, home, brandName);
     pages.push(page("home", "", "Home", home));
     pages.push(page("shop", "shop", "Shop", [sec("products", { heading: "", intro: "", mode: "all", collectionHandle: "", limit: 48 })]));
     const about: Section[] = [];
-    if (s(a.about)) about.push(sec("about", { heading: "Our story", body: s(a.about, 4000), image: img(a.gallery?.[1] ?? a.gallery?.[0]), highlights: [] }));
+    if (aboutPageText(a.about, 0, aboutFaqs ? 1 : 0)) about.push(sec("about", { heading: `About ${brandName}`, body: s(a.about, 4000), image: img(a.gallery?.[1] ?? a.gallery?.[0]), highlights: [] }));
     const faqs = (a.faqs ?? []).filter((x) => s(x.q) && s(x.a));
     if (faqs.length) about.push(sec("faq", { heading: "Frequently asked questions", items: faqs.map((x) => ({ q: s(x.q, 200), a: s(x.a, 1200) })) }));
     if (about.length) pages.push(page("about", "about", "About", about));
-    const contact: Section[] = [sec("contact", { heading: "Contact us", intro: "Questions about an order or a product? Get in touch.", showForm: true, showMap: !!(s(a.mapQuery) || s(a.address)) })];
+    const contact: Section[] = [sec("contact", { ...(primary.goal === "quote" ? enquiryFor(a.industry, a.description, a.tagline) : { heading: `Contact ${brandName}`.slice(0, 120), intro: "Ask about an order or a product." }), showForm: true, showMap: !!(s(a.mapQuery) || s(a.address)) })];
     const hours = (a.hours ?? []).filter((h) => s(h.days) && s(h.hours));
     if (hours.length) contact.push(sec("hours", { heading: "Opening hours", rows: hours.map((h) => ({ days: s(h.days, 60), hours: s(h.hours, 60) })), note: "" }));
     pages.push(page("contact", "contact", "Contact", contact));
     seoDesc = s(a.seoDescription, 170) || s(a.description, 160) || tagline;
   }
 
+  const words = type === "personal" ? "" : heroWords(a, brandName).heading;
+  const offer = words === brandName ? "" : words;
   const st = a.store ?? {};
   const store: StoreSettings | undefined = type === "ecommerce" ? {
     currency: /^[A-Z]{3}$/.test(s(a.currency)) ? s(a.currency) : "USD",
@@ -303,7 +335,7 @@ export function generateSiteDoc(type: SiteType, templateId: string | undefined, 
     type,
     templateId: tpl.id,
     brand: { name: brandName, tagline, logo: img(a.logo, brandName), ...(a.logoOnly && a.logo?.assetId ? { logoOnly: true } : {}) },
-    seo: { title: s(a.seoTitle, 70) || (tagline ? `${brandName} — ${tagline}`.slice(0, 70) : brandName), description: seoDesc.slice(0, 170), lang: /^[a-z]{2}(-[A-Z]{2})?$/.test(s(a.lang)) ? s(a.lang) : "en" },
+    seo: { title: s(a.seoTitle, 70) || (tagline ? `${brandName} — ${tagline}`.slice(0, 70) : offer ? `${brandName}: ${offer}`.slice(0, 70) : brandName), description: seoDesc.slice(0, 170), lang: /^[a-z]{2}(-[A-Z]{2})?$/.test(s(a.lang)) ? s(a.lang) : "en" },
     theme,
     contact: contactBlock(a),
     pages,

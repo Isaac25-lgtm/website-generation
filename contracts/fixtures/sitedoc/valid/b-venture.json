@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-12shv2s",
+          "id": "hero-1275gqc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-12t8z59",
+          "id": "services-12855jx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in San Francisco",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-12u9ioa",
+          "id": "about-129en41",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-12v345q",
+          "id": "cta-12ai2du",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Lantern Ventures",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-12wcssi",
+          "id": "about-12b5xwz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Lantern Ventures",
             "body": "Lantern invests at the first round and stays for the long run.",
             "image": {
               "stock": "biz-review",
               "alt": "Reviewing figures",
               "caption": ""
             },
-            "highlights": [
-              "Independent and family-owned",
-              "Ten-year holding periods",
-              "No outside funds"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-12x4h1k",
+          "id": "faq-12c4cnl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-12yc6fa",
+          "id": "services-12dl6ms",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in San Francisco",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Long-term investment",
               "Property",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-1308cuz",
+          "id": "gallery-12fcli2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-131kpd8",
+          "id": "contact-12ga0rk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Lantern Ventures",
             "intro": "",
             "showForm": true,
             "showMap": false

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-r64n8l",
+          "id": "hero-qld42d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-r7bydb",
+          "id": "about-qme6nv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Jonas Keller",
             "body": "Growth designer for subscription products.",
             "image": {
               "stock": "fashion-street",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-r97lb8",
+          "id": "cta-qo1ma5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Jonas Keller",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ra67iq",
+          "id": "experience-qpad5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-rbja0b",
+          "id": "skills-qqflmx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-rcjwfc",
+          "id": "contact-qr64zs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

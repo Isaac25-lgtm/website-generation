@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1m4334d",
+          "id": "hero-1lj6d9q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1m52wpe",
+          "id": "collections-1lk3oci",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1m69m5j",
+          "id": "products-1ll3wa4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1m74upx",
+          "id": "about-1lmbs6l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1m81nha",
+          "id": "products-1lnczgi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1m9ehtn",
+          "id": "about-1lojpls",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About SHORT BLACK",
             "body": "SHORT BLACK roasts espresso blends that taste good with milk, and nothing else.",
             "image": {
               "stock": "coffee-cortado",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1mac108",
+          "id": "faq-1lp6kcn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1mbbkzt",
+          "id": "contact-1lqitwc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact SHORT BLACK",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1mcdd5j",
+          "id": "hours-1lrfvrz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

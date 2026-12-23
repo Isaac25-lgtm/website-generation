@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zijwpn",
+          "id": "hero-1yxckks",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1zj3mjz",
+          "id": "about-1yydy3u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Noor Saleh",
             "body": "I lead creative teams on campaigns for fashion and hospitality brands across the Gulf.",
             "image": {
               "stock": "pro-speaker-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-1zlj0gc",
+          "id": "cta-1z058j4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Noor Saleh",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1zmb8q3",
+          "id": "experience-1z15xzm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-1znct42",
+          "id": "skills-1z2il3b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1zoepii",
+          "id": "contact-1z3l2dl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

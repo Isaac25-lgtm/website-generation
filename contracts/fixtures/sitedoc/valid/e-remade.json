@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1qvglsg",
+          "id": "hero-1qa605f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1qwrxa",
+          "id": "collections-1qb37r1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1qx2vqu",
+          "id": "products-1qcayll",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1qy1p7j",
+          "id": "about-1qdh8y2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1qz761l",
+          "id": "products-1qefi5o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1r0i14l",
+          "id": "about-1qfjc25",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Second Life Audio",
             "body": "Second Life Audio presses its speaker cases from household plastic waste, each one marbled differently.",
             "image": {
               "stock": "tech-speaker-ceramic",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1r168fb",
+          "id": "faq-1qg8ygg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1r2jvtb",
+          "id": "contact-1qh2tdx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Second Life Audio",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1r3ej7n",
+          "id": "hours-1qibqpf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

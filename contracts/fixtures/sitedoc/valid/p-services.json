@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-uiit69",
+          "id": "hero-txekle",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-ujfex8",
+          "id": "about-tydkws",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Greta Vogel",
             "body": "Visual designer for brands and campaigns.",
             "highlights": []
           }
@@ -144,14 +144,14 @@
           }
         },
         {
-          "id": "cta-ul8d97",
+          "id": "cta-u0k5z3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Greta Vogel",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -167,7 +167,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-uma1bp",
+          "id": "experience-u14cna",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +193,7 @@
           }
         },
         {
-          "id": "skills-unj5zq",
+          "id": "skills-u2n2a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +223,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-uooch",
+          "id": "contact-u3izy4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

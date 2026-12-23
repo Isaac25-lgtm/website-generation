@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1fmdu0a",
+          "id": "hero-1f1ccv5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1fnkod2",
+          "id": "collections-1f21ylg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1fo8yug",
+          "id": "products-1f3cl0j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1fpbbb0",
+          "id": "about-1f4knjy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1fqkv97",
+          "id": "products-1f5cjx3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1frbl3g",
+          "id": "about-1f6gae5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Common Ground",
             "body": "Common Ground makes a small range of utility clothing in natural, undyed fibres.",
             "image": {
               "stock": "men-tweed-buttons",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1fsblkn",
+          "id": "faq-1f749d4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ftj1sv",
+          "id": "contact-1f8ku6f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Common Ground",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1fui3zh",
+          "id": "hours-1f9dwjy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

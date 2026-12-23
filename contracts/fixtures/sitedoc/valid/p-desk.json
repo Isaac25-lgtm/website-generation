@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-qzk57o",
+          "id": "hero-qe7itn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-r0ja2t",
+          "id": "about-qfd681",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Moussa Diallo",
             "body": "Full-stack engineer working with small teams.",
             "image": {
               "stock": "obj-journal",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-r2bvyr",
+          "id": "cta-qhcysn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Moussa Diallo",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-r3a2lo",
+          "id": "experience-qi4vgf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-r4dfag",
+          "id": "skills-qjkqmd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-r5txy",
+          "id": "contact-qk4lto",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

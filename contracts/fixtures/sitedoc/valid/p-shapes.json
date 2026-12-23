@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-fximlr",
+          "id": "hero-foip1u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-fygvm2",
+          "id": "about-fpag06",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Leila Haddad",
             "body": "I advise founders on positioning, naming and launches, usually in the year before a big retail deal or a new market.",
             "highlights": []
           }
@@ -137,14 +137,14 @@
           }
         },
         {
-          "id": "cta-g0eu1l",
+          "id": "cta-frcxuv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Leila Haddad",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -160,7 +160,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-g19gqr",
+          "id": "experience-fs6b36",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -194,7 +194,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-g2au82",
+          "id": "contact-ft91et",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-21lh1u0",
+          "id": "hero-21023qc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-21mte9",
+          "id": "services-211eeea",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Queenstown",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-21n9ff1",
+          "id": "about-2123lh1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-21ok5zd",
+          "id": "cta-2139ma9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Lake Hollow Lodge",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-21p2huj",
+          "id": "about-214cj03",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Lake Hollow Lodge",
             "body": "Lake Hollow is a family-run lodge on the shore of a mountain lake, with twelve rooms and a small restaurant.",
             "image": {
               "stock": "photo-teal-lake",
               "alt": "The lake",
               "caption": ""
             },
-            "highlights": [
-              "Lakeside sauna",
-              "Guided walks every morning",
-              "Twenty minutes from town"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-21qeh47",
+          "id": "faq-215fy3n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-21rdmw9",
+          "id": "services-2165vsd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Queenstown",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your stay",
+            "intro": "Include your dates and the number of guests.",
             "services": [
               "Rooms and suites",
               "Dining",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-21thfhw",
+          "id": "gallery-218a8ba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-21ufv8e",
+          "id": "contact-219bz1q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Lake Hollow Lodge",
             "intro": "",
             "showForm": true,
             "showMap": false

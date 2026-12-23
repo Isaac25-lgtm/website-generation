@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1qdapgx",
+          "id": "hero-1psb7ju",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1qegxm9",
+          "id": "collections-1ptif7f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1qff2m6",
+          "id": "products-1pueeyu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1qg7z5h",
+          "id": "about-1pvg8mi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1qhis8e",
+          "id": "products-1pwd01a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1qiznx",
+          "id": "about-1pxd87m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Carry Instruments",
             "body": "We design synthesisers, speakers and recorders with plain controls and long lives.",
             "image": {
               "stock": "tech-speaker-ceramic",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1qjh7s",
+          "id": "faq-1py2qee",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1qkjxn",
+          "id": "contact-1pz2nsd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Carry Instruments",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1ql7me4",
+          "id": "hours-1q06vq4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

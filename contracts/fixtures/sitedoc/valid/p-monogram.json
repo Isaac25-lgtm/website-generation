@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-pmf4o8",
+          "id": "hero-p1afzh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-pnh9un",
+          "id": "about-p2kqeq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Kelechi Eze",
             "body": "Designer working on identities for hotels, restaurants and labels.",
             "highlights": []
           }
@@ -144,14 +144,14 @@
           }
         },
         {
-          "id": "cta-ppiz3l",
+          "id": "cta-p4crga",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Kelechi Eze",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -167,7 +167,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-pq69vm",
+          "id": "experience-p5c1qn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +193,7 @@
           }
         },
         {
-          "id": "skills-prdqwb",
+          "id": "skills-p6292c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +223,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ps6czr",
+          "id": "contact-p76sw9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

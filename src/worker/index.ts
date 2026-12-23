@@ -119,6 +119,8 @@ export default {
       env.DB.prepare("DELETE FROM assistant_reservations WHERE day < date('now', '-1 day')"),
       env.DB.prepare("DELETE FROM rate_limits WHERE window_start < ?").bind(Math.floor(t / 1000) - 2 * 86400),
       env.DB.prepare("DELETE FROM password_resets WHERE expires_at < ?").bind(t - 7 * 86400_000),
+      env.DB.prepare("DELETE FROM design_proposals WHERE created_at < ?").bind(t - 86400_000),
+      env.DB.prepare("DELETE FROM ai_spend WHERE created_at < ?").bind(t - 400 * 86400_000),
       env.DB.prepare("DELETE FROM error_events WHERE created_at < ?").bind(t - 30 * 86400_000),
       // An AI call that never reported back is a failure; it already stopped holding a suggestion.
       env.DB.prepare("UPDATE generation_jobs SET status = 'failed', error = 'interrupted', finished_at = ? WHERE status = 'running' AND created_at < ?").bind(t, t - 3600_000),

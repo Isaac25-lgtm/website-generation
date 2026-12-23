@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-p1j0k",
+          "id": "hero-og3avn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-p226dw",
+          "id": "about-ohdn8k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Elif Aydın",
             "body": "Design engineer working between Figma and code.",
             "image": {
               "stock": "pro-coast-woman",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-p4av6a",
+          "id": "cta-oj6r6f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Elif Aydın",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-p54hwt",
+          "id": "experience-ok92v8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-p6bx25",
+          "id": "skills-olhcwe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-p7950v",
+          "id": "contact-oma31r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-8nbqqe",
+          "id": "hero-8xanfy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-8of9ck",
+          "id": "collections-8y6hld",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-8pd8zy",
+          "id": "products-8zl75z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-8qkxuj",
+          "id": "about-902rmp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Olive & Stone",
-            "body": "Olive & Stone makes outdoor furniture in Barcelona from steel, teak and woven cord, built to stay outside all year.\n\nEvery piece is tested on our own terrace first.",
+            "body": "Olive & Stone makes outdoor furniture in Barcelona from steel, teak and woven cord, built to stay outside all year.",
             "image": {
               "stock": "home-bistro-chairs",
               "alt": "Orange bistro chairs on a terrace",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-8r9stv",
+          "id": "products-91fty9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-8sdrut",
+          "id": "about-9292ay",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Olive & Stone",
             "body": "Olive & Stone makes outdoor furniture in Barcelona from steel, teak and woven cord, built to stay outside all year.\n\nEvery piece is tested on our own terrace first.",
             "image": {
               "stock": "home-red-chair",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-8tbddl",
+          "id": "faq-9325r7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-8uf8xn",
+          "id": "contact-941loi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Olive & Stone",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-8vickd",
+          "id": "hours-953hxj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

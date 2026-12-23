@@ -69,6 +69,8 @@ export function imageSrc(s: SCtx, ref: ImageRef | undefined): string {
   return "";
 }
 
+const FOCUS = { top: "50% 0%", bottom: "50% 100%", left: "0% 50%", right: "100% 50%" } as const;
+
 export function img(s: SCtx, ref: ImageRef | undefined, opts: { w?: number; h?: number; cls?: string; eager?: boolean; fallbackSeed?: string; alt?: string } = {}): string {
   const { w = 1200, h = 800 } = opts;
   let src: string | null = null;
@@ -84,7 +86,7 @@ export function img(s: SCtx, ref: ImageRef | undefined, opts: { w?: number; h?: 
     alt = ref?.alt || "";
   }
   if (!src) return "";
-  return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}"${opts.cls ? ` class="${opts.cls}"` : ""} ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}"${opts.cls ? ` class="${opts.cls}"` : ""}${ref?.focus ? ` style="object-position:${FOCUS[ref.focus]}"` : ""} ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function btn(s: SCtx, l: Link | undefined, cls: string): string {

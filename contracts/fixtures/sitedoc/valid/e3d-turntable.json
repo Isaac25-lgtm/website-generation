@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-23fajwe",
+          "id": "hero-22u1hjd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-23g96hy",
+          "id": "collections-22vbbuu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-23hdr6t",
+          "id": "products-22w9i8l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-23iaeyv",
+          "id": "about-22xc9vd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-23jkhp7",
+          "id": "products-22y3u9q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-23kpfb",
+          "id": "about-22zevxd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Cassia Gold",
             "body": "Cassia Gold makes rings, chains and earrings in recycled gold, finished by hand in a small workshop.",
             "image": {
               "stock": "jewel-pink-diamond",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-23ljlhm",
+          "id": "faq-230h6xn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-23m6qzl",
+          "id": "contact-231dny5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Cassia Gold",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-23nezlt",
+          "id": "hours-232aui",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

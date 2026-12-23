@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-g3fr9p",
+          "id": "hero-ful8pl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-g46xyz",
+          "id": "about-fvdxkt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Ola Berg",
             "body": "Fifteen years designing digital products, mostly in travel and public services.",
             "image": {
               "stock": "pro-laptop-man",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-g6bscb",
+          "id": "cta-fxc8z9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Ola Berg",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-g7apjs",
+          "id": "experience-fy4p22",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-g814xl",
+          "id": "contact-fz2dbu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1mmc6ql",
+          "id": "hero-1m1c41",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1mnixyh",
+          "id": "collections-1m2ig6r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1mobdwq",
+          "id": "products-1m39wfm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1mp8ggn",
+          "id": "about-1m42r7l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1mq41l8",
+          "id": "products-1m5b1or",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1mr1h1g",
+          "id": "about-1m6f7d4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Prairie Fizz",
             "body": "Prairie Fizz makes sparkling drinks with real lime, inspired by long afternoons in West Texas.",
             "image": {
               "stock": "drink-spritz",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1msde4o",
+          "id": "faq-1m7b7hs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1mtjh1",
+          "id": "contact-1m8c997",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Prairie Fizz",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1mugjdc",
+          "id": "hours-1m9cppm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

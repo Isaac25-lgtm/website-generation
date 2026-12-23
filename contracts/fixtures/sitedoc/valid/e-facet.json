@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-7le33d",
+          "id": "banner-7v1tba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-7mcvdb",
+          "id": "hero-7w7hfb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,7 +78,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-7n62i1",
+          "id": "collections-7xh0mj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-7o7sd4",
+          "id": "products-7yf7yj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-7p6jsn",
+          "id": "about-7zhsbo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Ada Rose Studio",
-            "body": "Ada Rose Studio makes everyday jewellery in gold vermeil and gold-filled wire. Pieces are designed to be layered and worn every day.\n\nEvery order is gift-wrapped in recycled card.",
+            "body": "Ada Rose Studio makes everyday jewellery in gold vermeil and gold-filled wire. Pieces are designed to be layered and worn every day.",
             "image": {
               "stock": "jewel-layered",
               "alt": "Layered gold necklaces",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-7qe75t",
+          "id": "products-80499q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,13 +161,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-7rji6k",
+          "id": "about-81akyg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Ada Rose Studio",
             "body": "Ada Rose Studio makes everyday jewellery in gold vermeil and gold-filled wire. Pieces are designed to be layered and worn every day.\n\nEvery order is gift-wrapped in recycled card.",
             "image": {
               "stock": "jewel-bracelets",
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "faq-7s7ti9",
+          "id": "faq-82eumg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,20 +210,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-7thaqw",
+          "id": "contact-83fa0h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Ada Rose Studio",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-7u9nxs",
+          "id": "hours-848som",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

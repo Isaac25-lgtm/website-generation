@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-h8575a",
+          "id": "hero-gyfecz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-h918zy",
+          "id": "about-gzcall",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Giulia Ferrante",
             "body": "Giulia Ferrante has designed magazines, newspapers and books for twelve years. Her new studio works with publishers and cultural institutions on print and digital editions, from type choices to the last page.",
             "image": {
               "stock": "pro-fence-woman",
@@ -129,14 +129,14 @@
           }
         },
         {
-          "id": "cta-hbco84",
+          "id": "cta-h1d7m6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Giulia Ferrante",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -152,7 +152,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-hcafax",
+          "id": "experience-h29h20",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -186,7 +186,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-hd3354",
+          "id": "contact-h3b39u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

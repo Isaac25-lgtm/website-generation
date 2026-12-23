@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-w442g4",
+          "id": "hero-vjhdao",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-w5doat",
+          "id": "services-vkaxuq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Copenhagen",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-w6ekes",
+          "id": "about-vl3fvn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-w74g1v",
+          "id": "cta-vmjs16",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Halden Works",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-w8fs2e",
+          "id": "about-vnikdk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Halden Works",
             "body": "Halden Works is a small collective of independent designers sharing one studio.",
             "image": {
               "stock": "work-pattern",
               "alt": "Halden Works work",
               "caption": ""
             },
-            "highlights": [
-              "Senior team on every project",
-              "Fixed proposals",
-              "Hand-over files you own"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-w9kz06",
+          "id": "faq-voola",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-waj5j9",
+          "id": "services-vpiwsi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Copenhagen",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
               "Brand identity",
               "Websites",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-wc7p9",
+          "id": "gallery-vr5575",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-wd4v1d",
+          "id": "contact-vs6znx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Halden Works",
             "intro": "",
             "showForm": true,
             "showMap": false

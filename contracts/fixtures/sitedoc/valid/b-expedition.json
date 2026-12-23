@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-jg6ypb",
+          "id": "hero-j4i8rz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-jhebdn",
+          "id": "services-j59qnz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-ji7335",
+          "id": "about-j6cpa2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,47 +139,18 @@
           }
         },
         {
-          "id": "cta-jjeke5",
+          "id": "cta-j75nnf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Polar Line Expeditions",
             "body": "",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-jkcw8k",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "We started flying guests south in 2009. Every season we take fewer people, stay longer and leave less behind.",
-            "image": {
-              "stock": "safari-camp",
-              "alt": "Camp at night",
-              "caption": ""
-            },
-            "highlights": [
-              "Groups of twelve",
-              "Expert polar guides",
-              "Fully supported camps"
-            ]
           }
         }
       ]
@@ -191,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-jloyu",
+          "id": "services-j826h1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -240,8 +211,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "The Interior",
               "Emperor Colony",
@@ -258,7 +229,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-jnbmiq",
+          "id": "gallery-ja4cyw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -294,13 +265,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-joic4i",
+          "id": "contact-jb1ttz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Polar Line Expeditions",
             "intro": "",
             "showForm": true,
             "showMap": false

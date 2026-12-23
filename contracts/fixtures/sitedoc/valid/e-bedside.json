@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1udc5j0",
+          "id": "hero-1ts1619",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ue40vk",
+          "id": "collections-1tt5qo7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1uf4b6x",
+          "id": "products-1tu3nb5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1ug20kz",
+          "id": "about-1tva41y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1uh55qq",
+          "id": "products-1tw7hnz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1ui5dir",
+          "id": "about-1tx6w32",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Night Owl Rest",
             "body": "Night Owl Rest makes things for the hour before bed: eye pillows, teas and oils.",
             "image": {
               "stock": "beauty-dropper-tan",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1uj6uzc",
+          "id": "faq-1tydj9z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ukde3v",
+          "id": "contact-1tzg6fs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Night Owl Rest",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1uliz7j",
+          "id": "hours-1u04gtn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

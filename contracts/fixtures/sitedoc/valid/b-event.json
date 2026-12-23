@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-15ae8m3",
+          "id": "hero-14p4uqe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-15bdhy8",
+          "id": "services-14qb5xh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Detroit",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-15cei6u",
+          "id": "about-14r5s2a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-15datvk",
+          "id": "cta-14smck",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Assembly Days",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-15e1l8f",
+          "id": "about-14tc3om",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Assembly Days",
             "body": "Assembly Days brings together builders, artists and founders every May.",
             "image": {
               "stock": "biz-team",
               "alt": "Guests",
               "caption": ""
             },
-            "highlights": [
-              "Two days, 3,000 guests",
-              "Sixty sessions",
-              "Held in a former factory"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-15f8j34",
+          "id": "faq-14ul13e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-15gkilb",
+          "id": "services-14vgt15",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Detroit",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Main stage",
               "Workshops",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-15i5p7k",
+          "id": "gallery-14xd0co",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-15j3ixb",
+          "id": "contact-14y452x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Assembly Days",
             "intro": "",
             "showForm": true,
             "showMap": false

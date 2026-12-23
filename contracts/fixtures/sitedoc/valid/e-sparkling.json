@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1xmin29",
+          "id": "hero-1x1l24y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1xn71cw",
+          "id": "collections-1x2dwa7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1xo9o09",
+          "id": "products-1x39ml7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1xp52jo",
+          "id": "about-1x4hree",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1xqcn8q",
+          "id": "products-1x5d6yt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1xrftmb",
+          "id": "about-1x6k39g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Fizzwell",
             "body": "Fizzwell makes lightly sparkling drinks with fruit from Portuguese orchards.",
             "image": {
               "stock": "drink-spritz",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1xs3sek",
+          "id": "faq-1x7h2ta",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1xtaza6",
+          "id": "contact-1x83ynk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Fizzwell",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1xubfa3",
+          "id": "hours-1x9jztj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

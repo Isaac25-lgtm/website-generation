@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1gdim60",
+          "id": "hero-1fsd3tp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1gei2x3",
+          "id": "collections-1ftdox4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1gfknci",
+          "id": "products-1fu723k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1ggd316",
+          "id": "about-1fv4oga",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1gh93x2",
+          "id": "products-1fwjlf6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1gi4n55",
+          "id": "about-1fxg364",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Studio Nil",
             "body": "Studio Nil makes garments without visible branding. Each piece carries a number stitched by hand inside the collar.",
             "image": {
               "stock": "fashion-olive-jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1gjj931",
+          "id": "faq-1fy59ic",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1gkh12g",
+          "id": "contact-1fz9yrd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Studio Nil",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1glby75",
+          "id": "hours-1g0izgv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

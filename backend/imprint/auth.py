@@ -31,7 +31,7 @@ class SessionUser:
     status: str
     google_sub: str | None
     has_password: bool
-    is_admin: bool
+    admin_role: bool  # the account only: admin access also needs the Worker's second step, which this service does not grant
     is_authenticated: bool = True
 
 
@@ -50,7 +50,7 @@ def load_user(token: str | None) -> SessionUser | None:
     return SessionUser(
         id=u.id, email=u.email, name=u.name, role=u.role, email_verified=u.email_verified, status=u.status,
         google_sub=u.google_sub, has_password=u.password_hash is not None,
-        is_admin=u.role == "admin" or is_admin_email(u.email, u.email_verified),
+        admin_role=u.role == "admin" or is_admin_email(u.email, u.email_verified),
     )
 
 

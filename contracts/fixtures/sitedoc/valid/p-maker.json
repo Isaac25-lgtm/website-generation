@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-rdhwgs",
+          "id": "hero-qs3a95",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-re4u42",
+          "id": "about-qtj4zd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Simran Gill",
             "body": "Maker and product consultant.",
             "image": {
               "stock": "make-bench",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-rgg6b4",
+          "id": "cta-qviyp8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Simran Gill",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-rhacas",
+          "id": "experience-qwduxf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-ricynq",
+          "id": "skills-qx3gee",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-rjeh4m",
+          "id": "contact-qyd78y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

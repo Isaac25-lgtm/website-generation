@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-7c8fhf",
+          "id": "hero-7mgz2n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-7da9gz",
+          "id": "collections-7ndve9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-7e1t0p",
+          "id": "products-7ojmks",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-7f55nz",
+          "id": "about-7pftel",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Verel",
-            "body": "Verel makes a small number of high-jewellery pieces each year in its Geneva workshop. Each design is drawn, modelled and set by the same three craftspeople.\n\nThe salon is open by appointment.",
+            "body": "Verel makes a small number of high-jewellery pieces each year in its Geneva workshop.",
             "image": {
               "stock": "jewel-sketching",
               "alt": "Design drawings",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-7gdauj",
+          "id": "products-7qagz5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-7h1db7",
+          "id": "about-7r355e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Verel",
             "body": "Verel makes a small number of high-jewellery pieces each year in its Geneva workshop. Each design is drawn, modelled and set by the same three craftspeople.\n\nThe salon is open by appointment.",
             "image": {
               "stock": "jewel-solitaire-band",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-7id6sh",
+          "id": "faq-7sl1rv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-7jdovq",
+          "id": "contact-7t32ik",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Verel",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-7k6k46",
+          "id": "hours-7ue5cc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

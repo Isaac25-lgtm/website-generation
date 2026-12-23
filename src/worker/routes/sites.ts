@@ -1,3 +1,4 @@
+import { templateGoals } from "../../shared/taste";
 import { Hono } from "hono";
 import type { Ctx, HonoEnv } from "../env";
 import { HttpError, baseUrl } from "../env";
@@ -108,7 +109,12 @@ async function servePreview(c: Ctx) {
   const u = c.get("user");
   const allowed = !!p && ((u && (u.id === p.owner_id || u.isAdmin)) || (await verifyPreviewToken(c.env, pid, url.searchParams.get("t") ?? undefined)));
   if (!p || !allowed) return c.html(`<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Preview unavailable</title><body style="font-family:system-ui;padding:3rem"><h1>Preview unavailable</h1><p>This preview link is invalid or has expired, or you need to sign in.</p></body>`, 404);
-  const doc = draftDoc(p);
+  // The suggested version, for the before/after comparison. Only for people signed in to this site, never through a share link.
+  const prop = url.searchParams.get("proposal");
+  if (prop && !(u && (u.id === p.owner_id || u.isAdmin))) return c.notFound();
+  const suggested = prop ? await c.env.DB.prepare("SELECT doc_json FROM design_proposals WHERE id = ? AND project_id = ?").bind(prop, p.id).first<{ doc_json: string }>() : null;
+  if (prop && !suggested) return c.notFound();
+  const doc = draftDoc(suggested ? { ...p, draft_json: suggested.doc_json } : p);
   if (!doc) return c.html(`<!doctype html><meta charset="utf-8"><title>Not generated yet</title><body style="font-family:system-ui;padding:3rem;color:#444"><h1>Your site hasn't been generated yet</h1><p>Finish the setup steps and press “Generate my website”.</p></body>`, 200);
   const nonce = randomToken(16);
   const token = url.searchParams.get("t");
@@ -130,7 +136,7 @@ sites.get("/api/templates", (c) => {
     templates: TEMPLATES.map((t) => ({
       id: t.id, name: t.name, type: t.type, tier: t.tier, styles: t.styles, industries: t.industries, description: t.description,
       colors: t.theme.colors, mode: t.theme.mode, fontHeading: t.theme.fontHeading, locked: t.tier === "member" && !signedIn,
-      category: t.category ?? null, rank: t.rank ?? "standard", layout: t.layout ?? null,
+      category: t.category ?? null, goals: templateGoals(t), rank: t.rank ?? "standard", layout: t.layout ?? null,
     })),
     categories: STORE_CATEGORIES,
   });

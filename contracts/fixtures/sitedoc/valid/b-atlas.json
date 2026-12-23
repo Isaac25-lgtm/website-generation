@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-jpcktf",
+          "id": "hero-jc147v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-jq9lfr",
+          "id": "services-jdjv6u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Lisbon",
             "intro": "",
             "items": [
               {
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-jr7rka",
+          "id": "about-je16l1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -120,43 +120,18 @@
           }
         },
         {
-          "id": "cta-jskvkm",
+          "id": "cta-jf9lax",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact lumen atlas",
             "body": "",
             "cta": {
               "label": "Email us",
               "href": "mailto:studio@example.com"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-jte3wc",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Lumen Atlas is two photographers working with architects across Europe. We photograph buildings in daylight and at dusk, and deliver within a week.",
-            "image": {
-              "stock": "biz-towers",
-              "alt": "Towers",
-              "caption": ""
-            },
-            "highlights": []
           }
         }
       ]
@@ -168,13 +143,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-juj23b",
+          "id": "services-jg83yq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Lisbon",
             "intro": "",
             "items": [
               {
@@ -202,8 +177,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include the site, the size of the work and when you'd like to start.",
             "services": [
               "Architecture",
               "Interiors",
@@ -220,7 +195,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-jweio",
+          "id": "gallery-ji9x5d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -271,13 +246,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-jxjt3a",
+          "id": "contact-jj6hkj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact lumen atlas",
             "intro": "",
             "showForm": true,
             "showMap": false

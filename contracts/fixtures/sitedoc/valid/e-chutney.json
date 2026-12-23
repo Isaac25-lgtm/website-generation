@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ndhz5",
+          "id": "hero-1msk0fw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ne2f7l",
+          "id": "collections-1mtjiv4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1nfcq6s",
+          "id": "products-1mu9ij9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1ng1f4j",
+          "id": "about-1mv3cke",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1nhae82",
+          "id": "products-1mw3eug",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1nihx4k",
+          "id": "about-1mx403m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Spice Route Pantry",
             "body": "Spice Route makes chutneys, pickles and chilli crisp from family recipes.",
             "image": {
               "stock": "food-pasta-jar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1njfm6c",
+          "id": "faq-1myk3yz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1nkk1s7",
+          "id": "contact-1mzk80h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Spice Route Pantry",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1nlbvhh",
+          "id": "hours-1n0hxp7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

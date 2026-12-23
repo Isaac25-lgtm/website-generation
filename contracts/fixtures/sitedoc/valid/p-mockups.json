@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-rrgpz1",
+          "id": "hero-r66ywj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-rsk2b2",
+          "id": "about-r7g3ox",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Pranav Iyer",
             "body": "Mobile engineer building iOS and Android apps.",
             "highlights": []
           }
@@ -145,14 +145,14 @@
           }
         },
         {
-          "id": "cta-rukxac",
+          "id": "cta-r9fchq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Pranav Iyer",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -168,7 +168,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-rv96t1",
+          "id": "experience-ral0q4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -194,7 +194,7 @@
           }
         },
         {
-          "id": "skills-rw4rnr",
+          "id": "skills-rbagzp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -224,7 +224,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-rxl9ok",
+          "id": "contact-rce9yg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -8,14 +8,15 @@ import { newId } from "../lib/crypto";
 import { startHosting } from "../lib/hosting";
 import { activeEntitlement, draftDoc, loadAssetMeta, loadStore, ownedProject, previewToken, RESERVED_SLUGS, saveDraft, uniqueSlug, type ProjectRow } from "../lib/site";
 import { aiAvailable, aiJson, CopySuggestion, COPY_JSON_SCHEMA, COPY_SYSTEM, REFINE_JSON_SCHEMA, refineSystem } from "../lib/ai";
-import { reserveSuggestion, settleSuggestion, SLOT_MESSAGE } from "../lib/ai-quota";
+import { releaseSuggestion, reserveSuggestion, settleSuggestion, SLOT_MESSAGE, suggestionUsage } from "../lib/ai-quota";
 import { dodoConfigured, paymentsMode } from "../lib/dodo";
 import { generateSiteDoc, switchTemplate, type AnyAnswers } from "../../shared/generate";
 import { FONT_KEYS, parseSiteDoc, type SiteDoc } from "../../shared/schema";
 import { PLANS, isSiteType } from "../../shared/pricing";
 import { getTemplate, TEMPLATE_MAP } from "../../shared/templates";
 import { copySlop } from "../../shared/quality";
-import { applyPatch, RefinePatch, ruleRefine } from "../../shared/refine";
+import { homeAbout, unsupportedClaim } from "../../shared/facts";
+import { applyPatch, RefinePatch, ruleRefine, tasteful } from "../../shared/refine";
 import { slugify } from "../../shared/util";
 import { renderSite } from "../../shared/render";
 import { buildZip } from "../lib/zip";
@@ -204,31 +205,34 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, f
   if (!aiAvailable(c.env)) return { doc, ai: { used: false, error: "AI is not enabled on this platform yet." } };
   const home = doc.pages.find((pg) => pg.slug === "")!;
   const hero = home.sections.find((s) => s.kind === "hero");
-  const about = doc.pages.flatMap((pg) => pg.sections).find((s) => s.kind === "about");
+  // The home page shows the opening of the About text; the fullest version is what gets polished.
+  const about = doc.pages.flatMap((pg) => pg.sections).filter((s) => s.kind === "about").sort((x, y) => y.data.body.length - x.data.body.length)[0];
   const services = doc.pages.flatMap((pg) => pg.sections).find((s) => s.kind === "services" || s.kind === "projects");
   const items: { title: string; description: string }[] = services?.kind === "services" ? services.data.items : services?.kind === "projects" ? services.data.items : [];
   const input = {
     siteType: doc.type, name: doc.brand.name, tagline: doc.brand.tagline,
     heroHeading: hero?.kind === "hero" ? hero.data.heading : "", heroSubheading: hero?.kind === "hero" ? hero.data.subheading : "",
-    about: about?.kind === "about" ? about.data.body : "",
+    about: about?.data.body ?? "",
     services: items.map((i) => ({ title: i.title, description: i.description })),
   };
   const slot = await reserveSuggestion(c.env, { projectId: p.id, userId, kind: "ai_copy", firstBuild });
   if (!slot.ok) return { doc, ai: { used: false, error: SLOT_MESSAGE[slot.reason] } };
   const r = await aiJson(c.env, { system: COPY_SYSTEM, user: JSON.stringify(input), jsonSchema: COPY_JSON_SCHEMA, schema: CopySuggestion, maxTokens: 1400 });
+  if (!r.ok && r.budget) { await releaseSuggestion(c.env, slot.id); return { doc, ai: { used: false, error: SLOT_MESSAGE.budget } }; }
   if (!r.ok) {
     await settleSuggestion(c.env, slot.id, "failed", { model: r.model, error: r.error });
     return { doc, ai: { used: false, error: "The AI service didn't return a valid result, so your original text was kept." } };
   }
   const usage = { model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens };
-  // No-AI-slop rule: any suggested field with cliché phrasing or emoji is dropped, keeping the customer's own words.
-  const clean = (x: string) => (copySlop(x) ? "" : x);
+  // Any suggested field with cliché phrasing, emoji or a claim the customer never made is dropped, keeping their own words.
+  const facts = JSON.stringify(input);
+  const clean = (x: string) => (copySlop(x) || unsupportedClaim(x, facts) ? "" : x);
   const d = { ...r.data, heroHeading: clean(r.data.heroHeading), heroSubheading: clean(r.data.heroSubheading), about: clean(r.data.about), seoDescription: clean(r.data.seoDescription), serviceDescriptions: r.data.serviceDescriptions.map(clean) };
   const pages = doc.pages.map((pg) => ({
     ...pg,
     sections: pg.sections.map((s) => {
       if (s.kind === "hero" && pg.slug === "" && input.heroHeading && d.heroHeading) return { ...s, aiSuggested: true, data: { ...s.data, heading: d.heroHeading, subheading: input.heroSubheading ? d.heroSubheading || s.data.subheading : s.data.subheading } };
-      if (s.kind === "about" && input.about && d.about) return { ...s, aiSuggested: true, data: { ...s.data, body: d.about } };
+      if (s.kind === "about" && input.about && d.about && s.data.body) return { ...s, aiSuggested: true, data: { ...s.data, body: s.data.body === input.about ? d.about : homeAbout(d.about) } };
       if ((s.kind === "services") && d.serviceDescriptions.length === s.data.items.length) return { ...s, aiSuggested: true, data: { ...s.data, items: s.data.items.map((it, i) => ({ ...it, description: it.description ? d.serviceDescriptions[i] || it.description : it.description })) } };
       if ((s.kind === "projects") && d.serviceDescriptions.length === s.data.items.length) return { ...s, aiSuggested: true, data: { ...s.data, items: s.data.items.map((it, i) => ({ ...it, description: it.description ? d.serviceDescriptions[i] || it.description : it.description })) } };
       return s;
@@ -282,6 +286,41 @@ projects.post("/:id/generate", async (c) => {
   return c.json({ doc, revision: rev, ai });
 });
 
+/** Store a suggested version beside the draft. The customer compares the two and keeps or discards it; nothing changes meanwhile. */
+async function propose(c: Ctx, p: ProjectRow, kind: "design" | "copy", doc: SiteDoc, note: string): Promise<{ id: string }> {
+  const id = newId("prop"), clean = stripOwnerPhotos(doc);
+  await c.env.DB.prepare(`INSERT INTO design_proposals (project_id, id, kind, base_revision, doc_json, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(project_id) DO UPDATE SET id = excluded.id, kind = excluded.kind, base_revision = excluded.base_revision, doc_json = excluded.doc_json, note = excluded.note, created_at = excluded.created_at`)
+    .bind(p.id, id, kind, p.draft_revision, JSON.stringify(clean), note, now()).run();
+  return { id };
+}
+
+projects.post("/:id/proposal/:prop/keep", async (c) => {
+  const u = requireUser(c);
+  const p = await ownedProject(c, u, c.req.param("id"));
+  const r = await c.env.DB.prepare("SELECT kind, base_revision, doc_json, note FROM design_proposals WHERE id = ? AND project_id = ?").bind(c.req.param("prop"), p.id).first<{ kind: string; base_revision: number; doc_json: string; note: string }>();
+  if (!r) throw new HttpError(404, "That suggestion is no longer available. Ask for it again.", "not_found");
+  if (r.base_revision !== p.draft_revision) throw new HttpError(409, "Your site changed after this suggestion was made, so it can't be used any more. Ask for it again to include your changes.", "conflict");
+  const parsed = parseSiteDoc(JSON.parse(r.doc_json));
+  if (!parsed.ok) throw new HttpError(422, "That change couldn't be applied safely.");
+  const rev = p.draft_revision + 1;
+  await saveDraft(c.env, p.id, parsed.doc, rev, u.id, r.note, true);
+  await c.env.DB.batch([
+    c.env.DB.prepare("DELETE FROM design_proposals WHERE project_id = ?").bind(p.id),
+    c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ? AND ? = 'copy'").bind(p.id, r.kind),
+  ]);
+  return c.json({ doc: parsed.doc, revision: rev });
+});
+
+projects.delete("/:id/proposal/:prop", async (c) => {
+  const u = requireUser(c);
+  const p = await ownedProject(c, u, c.req.param("id"));
+  await c.env.DB.prepare("DELETE FROM design_proposals WHERE id = ? AND project_id = ?").bind(c.req.param("prop"), p.id).run();
+  return c.json({ ok: true });
+});
+
+const wantsProposal = z.object({ preview: z.boolean().default(false) });
+
 projects.post("/:id/ai/copy", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
@@ -290,6 +329,11 @@ projects.post("/:id/ai/copy", async (c) => {
   await enforceRate(c.env, `ai:${u.id}`, 30, 3600);
   const r = await polishCopy(c, p, u.id, doc);
   if (!r.ai.used) throw new HttpError(503, r.ai.error || "AI unavailable", "ai_unavailable");
+  if (wantsProposal.catch({ preview: false }).parse(await c.req.json().catch(() => ({}))).preview) {
+    let proposal = { id: "" };
+    await deliver(r.pending, async () => { proposal = await propose(c, p, "copy", r.doc, "AI copy suggestions"); });
+    return c.json({ proposal, engine: "ai", explanation: "Suggested wording, using only the facts you gave.", note: "", ai: await suggestionUsage(c.env, p.id) });
+  }
   const rev = p.draft_revision + 1;
   await deliver(r.pending, () => saveDraft(c.env, p.id, r.doc, rev, u.id, "AI copy suggestions", true));
   await c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ?").bind(p.id).run();
@@ -301,7 +345,7 @@ projects.post("/:id/refine", async (c) => {
   const p = await ownedProject(c, u, c.req.param("id"));
   const doc = draftDoc(p);
   if (!doc) throw new HttpError(400, "Generate your site first.");
-  const body = z.object({ request: z.string().trim().min(2).max(400), preferAi: z.boolean().default(true) }).safeParse(await c.req.json().catch(() => ({})));
+  const body = z.object({ request: z.string().trim().min(2).max(400), preferAi: z.boolean().default(true), preview: z.boolean().default(false) }).safeParse(await c.req.json().catch(() => ({})));
   if (!body.success) throw new HttpError(400, "Describe the change you want.");
   await enforceRate(c.env, `refine:${u.id}`, 60, 3600);
   let patch: RefinePatch | null = null;
@@ -314,10 +358,14 @@ projects.post("/:id/refine", async (c) => {
     const state = { mode: doc.theme.mode, colors: doc.theme.colors, fontHeading: doc.theme.fontHeading, fontBody: doc.theme.fontBody, radius: doc.theme.radius, density: doc.theme.density, headingScale: doc.theme.headingScale, animation: doc.theme.animation, headerStyle: doc.theme.headerStyle, cardStyle: doc.theme.cardStyle, ornament: doc.theme.ornament, inspiration: doc.inspiration ?? null };
     const r = await aiJson(c.env, { system: refineSystem(FONT_KEYS), user: `Current design: ${JSON.stringify(state)}\nRequest: ${body.data.request}`, jsonSchema: REFINE_JSON_SCHEMA, schema: RefinePatch, maxTokens: 500 });
     const usage = { model: r.model, inputTokens: r.ok ? r.inputTokens : undefined, outputTokens: r.ok ? r.outputTokens : undefined };
-    const tried = r.ok ? parseSiteDoc(applyPatch(doc, r.data)) : null;
-    if (r.ok && tried?.ok && textOf(tried.doc) !== textOf(doc)) {
-      patch = r.data; engine = "ai";
+    const wanted = r.ok ? tasteful(r.data, body.data.request) : null;
+    const tried = wanted ? parseSiteDoc(applyPatch(doc, wanted)) : null;
+    if (wanted && tried?.ok && textOf(tried.doc) !== textOf(doc)) {
+      patch = wanted; engine = "ai";
       pending = { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) };
+    } else if (!r.ok && r.budget) {
+      await releaseSuggestion(c.env, slot.id);
+      note = `${SLOT_MESSAGE.budget} The built-in designer handled this request instead.`;
     } else {
       await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: !r.ok ? r.error : tried?.ok ? "no change" : "rejected by validation" });
       note = "AI couldn't make this change, so the built-in designer handled it. This didn't use a suggestion.";
@@ -327,6 +375,13 @@ projects.post("/:id/refine", async (c) => {
   const next = applyPatch(doc, patch);
   const parsed = parseSiteDoc(next);
   if (!parsed.ok) throw new HttpError(422, "That change couldn't be applied safely.");
+  if (body.data.preview) {
+    // Nothing recognised means there is nothing to compare.
+    if (textOf(parsed.doc) === textOf(doc)) return c.json({ proposal: null, engine, explanation: patch.explanation, note, ai: await suggestionUsage(c.env, p.id) });
+    let proposal = { id: "" };
+    await deliver(pending, async () => { proposal = await propose(c, p, "design", parsed.doc, `Refine: ${body.data.request.slice(0, 120)}`); });
+    return c.json({ proposal, engine, explanation: patch.explanation, note, ai: await suggestionUsage(c.env, p.id) });
+  }
   const rev = p.draft_revision + 1;
   await deliver(pending, () => saveDraft(c.env, p.id, parsed.doc, rev, u.id, `Refine: ${body.data.request.slice(0, 120)}`, true));
   return c.json({ doc: parsed.doc, revision: rev, engine, explanation: patch.explanation, note });

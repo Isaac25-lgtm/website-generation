@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1cdg2l0",
+          "id": "hero-1bsgwxw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ceeowo",
+          "id": "collections-1bt64ze",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1cf8a8s",
+          "id": "products-1bu2v05",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1cgg4eu",
+          "id": "about-1bv984g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1chfkey",
+          "id": "products-1bwcl2w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1ciqh5",
+          "id": "about-1bxzsx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Cobbler's Bench",
             "body": "We make every pair by hand and resole them when they wear out.",
             "image": {
               "stock": "shoe-green-hightops",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1cj7tgx",
+          "id": "faq-1by43y2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ckg8x",
+          "id": "contact-1bzf9hy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Cobbler's Bench",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1cl3zdw",
+          "id": "hours-1c0az9m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

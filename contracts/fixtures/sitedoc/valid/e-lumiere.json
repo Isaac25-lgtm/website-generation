@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-3e2rfh",
+          "id": "hero-3bitdb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,13 +64,13 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             }
           }
         },
         {
-          "id": "collections-3f4762",
+          "id": "collections-3c8zxj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +81,7 @@
           }
         },
         {
-          "id": "products-3gdb2k",
+          "id": "products-3dbagf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,14 +95,14 @@
           }
         },
         {
-          "id": "about-3hsqz",
+          "id": "about-3eawat",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Lumière Botanics",
-            "body": "Lumière Botanics makes face and body care in small batches in Sydney. Every formula uses cold-pressed plant oils, and every batch is dated so you know how fresh it is.",
+            "body": "Lumière Botanics makes face and body care in small batches in Sydney.",
             "highlights": []
           }
         }
@@ -115,7 +115,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3i2dcm",
+          "id": "products-3f4yw4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,19 +137,19 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3ji16l",
+          "id": "about-3gaf9g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Lumière Botanics",
             "body": "Lumière Botanics makes face and body care in small batches in Sydney. Every formula uses cold-pressed plant oils, and every batch is dated so you know how fresh it is.",
             "highlights": []
           }
         },
         {
-          "id": "faq-3k2qtw",
+          "id": "faq-3hii9f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,14 +177,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3lc63v",
+          "id": "contact-3iav34",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Lumière Botanics",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }

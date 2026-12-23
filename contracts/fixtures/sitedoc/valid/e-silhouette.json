@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1hdl693",
+          "id": "hero-1gsatct",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1he1l4r",
+          "id": "collections-1gt2cdc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1hfcq2t",
+          "id": "products-1guinby",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1hg7xa4",
+          "id": "about-1gv8zlw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1hhrhk",
+          "id": "products-1gw60na",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1hi1geb",
+          "id": "about-1gxbsny",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Form Atelier",
             "body": "Form Atelier drapes every pattern on the stand before it's drafted, and makes each style in small numbers.",
             "image": {
               "stock": "fashion-olive-jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1hjjb0b",
+          "id": "faq-1gy4u8v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1hk27w3",
+          "id": "contact-1gzj8fl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Form Atelier",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1hl6hdv",
+          "id": "hours-1h0ckm4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

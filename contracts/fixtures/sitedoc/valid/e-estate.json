@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-95464b",
+          "id": "hero-9ffr36",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-96jz1u",
+          "id": "collections-9g5bbd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-97b16",
+          "id": "products-9hcwn6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-982sdb",
+          "id": "about-9ikqla",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Wren House",
-            "body": "Wren House began as a market stall in Bath selling ceramics from local potters. Today we stock the work of twenty makers from across Britain.\n\nOur shop is in a Georgian townhouse on Walcot Street.",
+            "body": "Wren House began as a market stall in Bath selling ceramics from local potters. Today we stock the work of twenty makers from across Britain.",
             "image": {
               "stock": "home-dining",
               "alt": "A dining room with a chandelier",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-99kwhi",
+          "id": "products-9jc3jm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-9af213",
+          "id": "about-9keajv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Wren House",
             "body": "Wren House began as a market stall in Bath selling ceramics from local potters. Today we stock the work of twenty makers from across Britain.\n\nOur shop is in a Georgian townhouse on Walcot Street.",
             "image": {
               "stock": "home-leather-armchair",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-9b5i6n",
+          "id": "faq-9leufw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-9c7rr",
+          "id": "contact-9mk9my",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Wren House",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-9dgqxi",
+          "id": "hours-9n1wjv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

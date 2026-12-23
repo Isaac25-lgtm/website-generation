@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-rykixn",
+          "id": "hero-rd9l2i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-rz96c4",
+          "id": "about-re5lfx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Wen Jiahui",
             "body": "Writer and artist.",
             "highlights": []
           }
@@ -143,14 +143,14 @@
           }
         },
         {
-          "id": "cta-s17yfb",
+          "id": "cta-rg90fd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Wen Jiahui",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -166,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-s24ehj",
+          "id": "experience-rha8p6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
           }
         },
         {
-          "id": "skills-s3c889",
+          "id": "skills-ri72zd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -222,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-s4kyme",
+          "id": "contact-rj1hr8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

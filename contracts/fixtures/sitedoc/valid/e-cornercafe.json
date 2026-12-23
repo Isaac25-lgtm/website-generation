@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1u4e8e9",
+          "id": "hero-1tjel0a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1u5ify1",
+          "id": "collections-1tkhhci",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1u6f7dz",
+          "id": "products-1tl68a4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1u78wq",
+          "id": "about-1tm3xg7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1u83l5d",
+          "id": "products-1tn5fy7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1u967hz",
+          "id": "about-1to3av6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Little Corner",
             "body": "Little Corner is a café on a quiet street, roasting its own beans in the back room since 2016.",
             "image": {
               "stock": "coffee-cortado",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1uacm9x",
+          "id": "faq-1tpfu82",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ub4eo6",
+          "id": "contact-1tqgxog",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Little Corner",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1uc59m4",
+          "id": "hours-1trea9h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

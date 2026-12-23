@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-frk5s6",
+          "id": "hero-fibw7d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-fs7yd0",
+          "id": "about-fjjwwi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Victor Hale",
             "body": "I'm Victor. I have a full-time job and two children, and I built a readership of thirty thousand by writing for 45 minutes before work. I share exactly how, every Sunday.",
             "image": {
               "stock": "pro-advisor-man",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-fuj48z",
+          "id": "cta-fl9r8n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Victor Hale",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-fv3pkb",
+          "id": "experience-fmcvok",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fwdlv0",
+          "id": "contact-fn8jjl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

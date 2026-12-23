@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1sdgolk",
+          "id": "hero-1rs748i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1seka77",
+          "id": "collections-1rtd2mz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1sfbioj",
+          "id": "products-1ruf5u8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1sgg842",
+          "id": "about-1rva1ma",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1shj9lf",
+          "id": "products-1rw2rls",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1si5184",
+          "id": "about-1rxgdn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Bunker Club",
             "body": "Bunker Club makes golf clothes and gear for people who'd rather laugh than keep score.",
             "image": {
               "stock": "sport-golf-bag",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1sj6jq9",
+          "id": "faq-1ryd55n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1skfu0u",
+          "id": "contact-1rz9p56",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Bunker Club",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1slcc4i",
+          "id": "hours-1s0l5wa",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

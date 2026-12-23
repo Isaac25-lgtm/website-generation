@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-oghcy6",
+          "id": "hero-nvkw9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-ohgkby",
+          "id": "about-nw1vag",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Joost Verbeek",
             "body": "Independent web developer building fast, accessible sites.",
             "highlights": []
           }
@@ -145,14 +145,14 @@
           }
         },
         {
-          "id": "cta-ojaups",
+          "id": "cta-nylet1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Joost Verbeek",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -168,7 +168,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-okfh01",
+          "id": "experience-nzers7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -194,7 +194,7 @@
           }
         },
         {
-          "id": "skills-oljx0x",
+          "id": "skills-o01nte",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -224,7 +224,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-omj7vb",
+          "id": "contact-o187jt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

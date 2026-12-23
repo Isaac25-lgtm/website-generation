@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-35cwdl",
+          "id": "banner-32k7y0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-364ol8",
+          "id": "hero-332nds",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,13 +78,13 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             }
           }
         },
         {
-          "id": "collections-378wdq",
+          "id": "collections-341uxl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,7 +95,7 @@
           }
         },
         {
-          "id": "products-38gvep",
+          "id": "products-35ez8h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,14 +109,14 @@
           }
         },
         {
-          "id": "about-39443b",
+          "id": "about-36eysu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Field & Basket",
-            "body": "Field & Basket buys directly from twelve independent farms within 80 miles of London. We pack orders the morning they are delivered, so produce is usually picked the day before.",
+            "body": "Field & Basket buys directly from twelve independent farms within 80 miles of London.",
             "highlights": []
           }
         }
@@ -129,7 +129,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3a7nrg",
+          "id": "products-374sjx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -151,19 +151,19 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3bkshb",
+          "id": "about-38cwof",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Field & Basket",
             "body": "Field & Basket buys directly from twelve independent farms within 80 miles of London. We pack orders the morning they are delivered, so produce is usually picked the day before.",
             "highlights": []
           }
         },
         {
-          "id": "faq-3c9eqk",
+          "id": "faq-3951pe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -191,14 +191,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3di7xn",
+          "id": "contact-3aay1f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Field & Basket",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }

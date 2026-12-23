@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-848o3a",
+          "id": "hero-8ejmod",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-859iuh",
+          "id": "collections-8fkslt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-86jf5i",
+          "id": "products-8g2jp5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-876maf",
+          "id": "about-8hjbxj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Gray Oak Works",
-            "body": "Gray Oak Works is a furniture workshop in a former shipyard in Rotterdam. We build tables, chairs and storage in solid oak and blackened steel, and make most pieces to order.\n\nVisit the workshop showroom on Saturdays.",
+            "body": "Gray Oak Works is a furniture workshop in a former shipyard in Rotterdam.",
             "image": {
               "stock": "home-coffee-table",
               "alt": "A reclaimed-wood coffee table",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-88386m",
+          "id": "products-8ikr32",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-89iask",
+          "id": "about-8je7yc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Gray Oak Works",
             "body": "Gray Oak Works is a furniture workshop in a former shipyard in Rotterdam. We build tables, chairs and storage in solid oak and blackened steel, and make most pieces to order.\n\nVisit the workshop showroom on Saturdays.",
             "image": {
               "stock": "home-white-room",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-8acki2",
+          "id": "faq-8kjt0d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-8b88t0",
+          "id": "contact-8l8gq9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Gray Oak Works",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-8cj5nm",
+          "id": "hours-8mej7m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

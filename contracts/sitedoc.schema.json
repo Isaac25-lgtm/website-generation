@@ -56,6 +56,15 @@
               "default": "",
               "type": "string",
               "maxLength": 200
+            },
+            "focus": {
+              "type": "string",
+              "enum": [
+                "top",
+                "bottom",
+                "left",
+                "right"
+              ]
             }
           },
           "required": [
@@ -518,6 +527,15 @@
                               "default": "",
                               "type": "string",
                               "maxLength": 200
+                            },
+                            "focus": {
+                              "type": "string",
+                              "enum": [
+                                "top",
+                                "bottom",
+                                "left",
+                                "right"
+                              ]
                             }
                           },
                           "required": [
@@ -606,6 +624,15 @@
                               "default": "",
                               "type": "string",
                               "maxLength": 200
+                            },
+                            "focus": {
+                              "type": "string",
+                              "enum": [
+                                "top",
+                                "bottom",
+                                "left",
+                                "right"
+                              ]
                             }
                           },
                           "required": [
@@ -781,6 +808,15 @@
                                     "default": "",
                                     "type": "string",
                                     "maxLength": 200
+                                  },
+                                  "focus": {
+                                    "type": "string",
+                                    "enum": [
+                                      "top",
+                                      "bottom",
+                                      "left",
+                                      "right"
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -923,6 +959,15 @@
                                       "default": "",
                                       "type": "string",
                                       "maxLength": 200
+                                    },
+                                    "focus": {
+                                      "type": "string",
+                                      "enum": [
+                                        "top",
+                                        "bottom",
+                                        "left",
+                                        "right"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -1373,6 +1418,15 @@
                                 "default": "",
                                 "type": "string",
                                 "maxLength": 200
+                              },
+                              "focus": {
+                                "type": "string",
+                                "enum": [
+                                  "top",
+                                  "bottom",
+                                  "left",
+                                  "right"
+                                ]
                               }
                             },
                             "required": [
@@ -1560,6 +1614,15 @@
                                     "default": "",
                                     "type": "string",
                                     "maxLength": 200
+                                  },
+                                  "focus": {
+                                    "type": "string",
+                                    "enum": [
+                                      "top",
+                                      "bottom",
+                                      "left",
+                                      "right"
+                                    ]
                                   }
                                 },
                                 "required": [

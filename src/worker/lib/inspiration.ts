@@ -1,5 +1,6 @@
 import type { AppEnv } from "../env";
-import { featuresFromNotes, recommendTemplates, SERIF_FONTS } from "../../shared/match";
+import { featuresFromLikes, featuresFromNotes, NO_RECENT, recommendTemplates, SERIF_FONTS, type Recent } from "../../shared/match";
+import type { Like } from "../../shared/taste";
 import { HttpError } from "../env";
 import { FONT_KEYS, type FontKey } from "../../shared/schema";
 import type { SiteType } from "../../shared/pricing";
@@ -24,6 +25,9 @@ export interface InspirationBrief {
   typography: { headingFamilies: string[]; bodyFamilies: string[]; feel: string };
   shape: { radius: string; glass: boolean; shadows: boolean };
   layout: { navLinks: number; sections: number; images: number; imageHeavy: boolean; hasVideo: boolean; uppercaseHeadings: boolean };
+  /** How the same page is arranged at phone size (390 px). Only when it could be opened in a real browser. */
+  phone?: { headingPx: number; stickyHeader: boolean; menuButton: boolean; pictureFirst: boolean; fitsScreen: boolean };
+  motion: boolean;
   mood: string[];
   recommendedTemplates: string[];
   uncertainties: string[];
@@ -80,11 +84,12 @@ interface RawSignals {
   sections: number;
   images: number;
   hasVideo: boolean;
+  motion: number;
   themeColor?: string;
 }
 
 function emptySignals(): RawSignals {
-  return { colors: new Map(), bgColors: new Map(), fontFamilies: [], headingFamilies: [], radii: [], glass: false, shadows: 0, uppercase: 0, navLinks: 0, sections: 0, images: 0, hasVideo: false };
+  return { colors: new Map(), bgColors: new Map(), fontFamilies: [], headingFamilies: [], radii: [], glass: false, shadows: 0, uppercase: 0, navLinks: 0, sections: 0, images: 0, hasVideo: false, motion: 0 };
 }
 
 function scanCss(css: string, sig: RawSignals) {
@@ -98,6 +103,7 @@ function scanCss(css: string, sig: RawSignals) {
   for (const m of text.matchAll(/font-family\s*:\s*([^;}{]{2,120})/g)) sig.fontFamilies.push(m[1].split(",")[0].trim());
   for (const m of text.matchAll(/h1[^{]{0,40}\{[^}]*font-family\s*:\s*([^;}]+)/g)) sig.headingFamilies.push(m[1].split(",")[0].trim());
   for (const m of text.matchAll(/border-radius\s*:\s*(\d+(?:\.\d+)?)(px|rem)/g)) sig.radii.push(m[2] === "rem" ? Number(m[1]) * 16 : Number(m[1]));
+  sig.motion += (text.match(/@keyframes\b|animation(?:-name)?\s*:\s*(?!none|inherit|initial)/g) || []).length;
   if (/backdrop-filter\s*:\s*blur/.test(text)) sig.glass = true;
   sig.shadows += (text.match(/box-shadow\s*:/g) || []).length;
   sig.uppercase += (text.match(/text-transform\s*:\s*uppercase/g) || []).length;
@@ -126,7 +132,11 @@ async function scanHtml(html: string, sig: RawSignals, baseUrl: URL): Promise<st
   return stylesheets;
 }
 
-function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSignals, type: SiteType, seed: string, notes: string, computed?: { bg?: string; text?: string; buttons?: string[]; h1Font?: string; bodyFont?: string }): InspirationBrief {
+/** What the customer told us about their taste, plus how often each design was used lately by similar sites. */
+export interface Taste { notes: string; likes: readonly Like[]; recent: Recent }
+export const NO_TASTE: Taste = { notes: "", likes: [], recent: NO_RECENT };
+
+function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSignals, type: SiteType, seed: string, taste: Taste, computed?: { bg?: string; text?: string; buttons?: string[]; h1Font?: string; bodyFont?: string; h1Px?: number; phone?: InspirationBrief["phone"] }): InspirationBrief {
   const uncertainties: string[] = [];
   const all = [...sig.colors.entries()].sort((a, b) => b[1] - a[1]);
   const bgCandidates = [...sig.bgColors.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
@@ -168,26 +178,59 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
   if (!mood.length) mood.push("clean");
 
   // The customer's own words about the style they want are read before templates are ranked.
-  const features = featuresFromNotes({ mode, serif, mono, radius: String(radius), glass: sig.glass, imageHeavy, bold: mood.includes("bold"), minimal: mood.includes("minimal") }, notes);
-  const recommendedTemplates = recommendTemplates(type, features, seed);
+  const features = featuresFromLikes(featuresFromNotes({ mode, serif, mono, radius: String(radius), glass: sig.glass, imageHeavy, bold: mood.includes("bold"), minimal: mood.includes("minimal") }, taste.notes), taste.likes);
+  const recommendedTemplates = recommendTemplates(type, features, seed, 3, taste.recent);
 
+  const h1Px = computed?.h1Px ?? 0;
+  const headingScale: StyleAnswers["headingScale"] | undefined = h1Px >= 88 ? "xl" : h1Px >= 56 ? "lg" : h1Px >= 36 ? "md" : h1Px > 0 ? "sm" : undefined;
+  const motion = sig.motion > 0 || sig.hasVideo;
   const palette = all.slice(0, 8).map(([hex, n]) => ({ hex, weight: n }));
   if (method === "html") uncertainties.push("Analysed from the page's HTML and CSS without rendering; colours from scripts or images may be missed.");
   return {
     sourceHost: host, method, palette, mode,
     suggested: {
       mode, ...(primary ? { primary } : {}), ...(accent ? { accent } : {}),
-      fontHeading, fontBody, radius: radius as StyleAnswers["radius"], density,
-      animation: sig.glass ? "lively" : "subtle",
+      fontHeading, fontBody, radius: radius as StyleAnswers["radius"], density, ...(headingScale ? { headingScale } : {}),
+      animation: "subtle", // livelier only when the customer says they like the movement (likedTokens)
     },
     typography: { headingFamilies: [...new Set(headingFams)].slice(0, 3), bodyFamilies: [...new Set(bodyFams)].slice(0, 3), feel: serif ? "serif / editorial" : mono ? "monospace / technical" : "sans-serif / modern" },
     shape: { radius, glass: sig.glass, shadows: sig.shadows > 4 },
     layout: { navLinks: sig.navLinks, sections: sig.sections, images: sig.images, imageHeavy, hasVideo: sig.hasVideo, uppercaseHeadings: sig.uppercase > 6 },
+    motion, ...(computed?.phone ? { phone: computed.phone } : {}),
     mood, recommendedTemplates, uncertainties,
   };
 }
 
-export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, seed: string, notes = ""): Promise<{ brief: InspirationBrief; screenshot?: Uint8Array }> {
+export const PHONE = { width: 390, height: 844 } as const;
+
+/** The same page at phone size. Most visitors arrive on a phone, so the example is judged there too. Never blocks the result. */
+async function phoneView(page: any): Promise<{ phone?: InspirationBrief["phone"]; phoneShot?: Uint8Array }> {
+  try {
+    await page.setViewport({ ...PHONE, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    await new Promise((r) => setTimeout(r, 900)); // let the page rearrange itself
+    const phone = await page.evaluate(() => {
+      const shown = (el: any) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
+      const h1 = Array.from(document.querySelectorAll("h1, h2") as any[]).find(shown);
+      const header = document.querySelector("header");
+      const top = h1 ? h1.getBoundingClientRect().top : 0;
+      const picture = Array.from(document.querySelectorAll("img, video, picture") as any[]).find((el) => { const b = el.getBoundingClientRect(); return shown(el) && b.width >= 200 && b.height >= 150; });
+      return {
+        headingPx: h1 ? Math.round(parseFloat(getComputedStyle(h1).fontSize)) || 0 : 0,
+        stickyHeader: !!header && ["fixed", "sticky"].includes(getComputedStyle(header).position),
+        menuButton: Array.from(document.querySelectorAll("header button, nav button, [aria-label*=menu i]") as any[]).some(shown),
+        pictureFirst: !!picture && picture.getBoundingClientRect().top < top,
+        fitsScreen: document.documentElement.scrollWidth <= 395,
+      };
+    });
+    const phoneShot = (await page.screenshot({ type: "jpeg", quality: 60 })) as Uint8Array;
+    return { phone, phoneShot };
+  } catch (e) {
+    console.log("phone view skipped:", (e as Error)?.message?.slice(0, 200));
+    return {};
+  }
+}
+
+export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, seed: string, taste: Taste = NO_TASTE): Promise<{ brief: InspirationBrief; screenshot?: Uint8Array; phoneShot?: Uint8Array }> {
   const url = await validatePublicUrl(rawUrl);
   if (!(await robotsAllowed(url))) throw new HttpError(422, "This website asks automated tools not to visit this page (robots.txt). Upload a screenshot instead, or describe the style you like.", "robots_disallowed");
 
@@ -213,18 +256,20 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, se
           .map((b) => getComputedStyle(b).backgroundColor).filter((c) => c && c !== "rgba(0, 0, 0, 0)");
         return {
           bg, text: body?.color || "", buttons,
+          h1Px: parseFloat(h1?.fontSize || "0") || 0,
           h1Font: h1?.fontFamily?.split(",")[0] || "", bodyFont: body?.fontFamily?.split(",")[0] || "",
           html: document.documentElement.outerHTML.slice(0, 600000),
         };
       });
       const shot = (await page.screenshot({ type: "jpeg", quality: 60 })) as Uint8Array;
+      const { phone, phoneShot } = await phoneView(page);
       const sig = emptySignals();
       await scanHtml(computed.html, sig, finalUrl);
-      const brief = buildBrief(finalUrl.hostname, "browser", sig, type, seed, notes, {
+      const brief = buildBrief(finalUrl.hostname, "browser", sig, type, seed, taste, {
         bg: normColor(computed.bg) ?? undefined, text: normColor(computed.text) ?? undefined,
-        buttons: computed.buttons, h1Font: computed.h1Font, bodyFont: computed.bodyFont,
+        buttons: computed.buttons, h1Font: computed.h1Font, bodyFont: computed.bodyFont, h1Px: computed.h1Px, phone,
       });
-      return { brief, screenshot: shot };
+      return { brief, screenshot: shot, phoneShot };
     } catch (e) {
       console.log("browser-run fallback:", (e as Error)?.message?.slice(0, 200));
     } finally {
@@ -245,21 +290,21 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, se
       if (css.status < 400) scanCss(new TextDecoder().decode(css.bytes), sig);
     } catch { /* stylesheet unavailable */ }
   }
-  const brief = buildBrief(page.url.hostname, "html", sig, type, seed, notes);
+  const brief = buildBrief(page.url.hostname, "html", sig, type, seed, taste);
   if (sig.colors.size === 0 && sig.fontFamilies.length === 0) brief.uncertainties.push("This site builds its design with JavaScript, so little could be read. A screenshot will give better results.");
   return { brief };
 }
 
 /** Brief from colours sampled client-side from an uploaded screenshot (canvas pixel analysis). */
-export function briefFromSampledColors(colors: string[], type: SiteType, notes: string, seed: string): InspirationBrief {
+export function briefFromSampledColors(colors: string[], type: SiteType, taste: Taste, seed: string): InspirationBrief {
   const sig = emptySignals();
   colors.slice(0, 16).forEach((c, i) => {
     const n = normColor(c); if (!n) return;
     sig.colors.set(n, 16 - i);
     if (i < 2) sig.bgColors.set(n, 16 - i);
   });
-  const brief = buildBrief("uploaded screenshot", "screenshot", sig, type, seed, notes);
+  const brief = buildBrief("uploaded screenshot", "screenshot", sig, type, seed, taste);
   brief.uncertainties.push("Typography and layout can't be read from a screenshot; choose fonts in the next step.");
-  if (notes) brief.mood.push(...notes.toLowerCase().match(/\b(minimal|bold|elegant|dark|playful|modern|warm|luxury|clean)\b/g) ?? []);
+  if (taste.notes) brief.mood.push(...taste.notes.toLowerCase().match(/\b(minimal|bold|elegant|dark|playful|modern|warm|luxury|clean)\b/g) ?? []);
   return brief;
 }

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-p8azfy",
+          "id": "hero-onjejn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-p9iuuf",
+          "id": "about-oob6d7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Adjoa Frimpong",
             "body": "Design director building teams across Africa and Europe.",
             "image": {
               "stock": "pro-portrait-woman-head",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-pbb6a2",
+          "id": "cta-oqdnby",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Adjoa Frimpong",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-pcfj64",
+          "id": "experience-oranfw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-pd28pu",
+          "id": "skills-os1wcr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-pel2hj",
+          "id": "contact-ot3p3v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

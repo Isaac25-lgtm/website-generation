@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1o46yvr",
+          "id": "hero-1njetl3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1o5zr5",
+          "id": "collections-1nk8qjv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1o66us9",
+          "id": "products-1nlf8be",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1o7i5lh",
+          "id": "about-1nmkxmx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1o892m9",
+          "id": "products-1nnkqtj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1o940qy",
+          "id": "about-1noav8f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Spoonful Coffee",
             "body": "Spoonful makes an ultra-concentrated coffee. One spoon makes a cup, hot or iced.",
             "image": {
               "stock": "coffee-cortado",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1oaiy2e",
+          "id": "faq-1np9sgg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ob9mlh",
+          "id": "contact-1nqclbv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Spoonful Coffee",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1oc8rej",
+          "id": "hours-1nrjee1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

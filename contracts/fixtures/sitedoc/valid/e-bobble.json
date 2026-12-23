@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1vmjs72",
+          "id": "hero-1v1hljj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1vnkza1",
+          "id": "collections-1v24bkp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1vo7acx",
+          "id": "products-1v3ech",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1vp46a0",
+          "id": "about-1v44o63",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1vqeehe",
+          "id": "products-1v5knge",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1vrc6mz",
+          "id": "about-1v6dloi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Pom Pom Knits",
             "body": "Pom Pom Knits makes hats and mittens in soft wool, knitted by a cooperative in the north of Iceland.",
             "image": {
               "stock": "kids-bassinet",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1vsk4om",
+          "id": "faq-1v75jdb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1vtdvs",
+          "id": "contact-1v83svh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Pom Pom Knits",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1vuelvn",
+          "id": "hours-1v99s3e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

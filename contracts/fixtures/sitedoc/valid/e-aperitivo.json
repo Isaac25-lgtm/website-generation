@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1nm4h7h",
+          "id": "hero-1n1x4q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1nna7fc",
+          "id": "collections-1n2jhnz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1nods43",
+          "id": "products-1n352q6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1npbam0",
+          "id": "about-1n4kov1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1nqjzhc",
+          "id": "products-1n56yzg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1nrfw9d",
+          "id": "about-1n6hmpq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Ora d'Oro",
             "body": "Ora d'Oro makes bitter aperitifs and spritzes in a small Turin distillery.",
             "image": {
               "stock": "drink-spritz",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ns7f0d",
+          "id": "faq-1n7fcts",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1nt8d2j",
+          "id": "contact-1n880my",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Ora d'Oro",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1nu9h8p",
+          "id": "hours-1n9gv3c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

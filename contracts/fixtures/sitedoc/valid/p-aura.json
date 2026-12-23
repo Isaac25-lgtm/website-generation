@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-104jxl",
+          "id": "hero-10fen0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-112hsb",
+          "id": "about-116m23",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Grace Njeri",
             "body": "I help professionals navigate career changes with clarity and confidence through 1:1 coaching, workshops and talks.",
             "highlights": []
           }
@@ -123,17 +123,17 @@
           }
         },
         {
-          "id": "cta-13ekeo",
+          "id": "cta-135sa7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Book with Grace Njeri",
+            "body": "",
             "cta": {
-              "label": "Get in touch",
-              "href": "/contact"
+              "label": "Book a call",
+              "href": "https://example.com/book"
             }
           }
         }
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-143cz",
+          "id": "contact-1473ch",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

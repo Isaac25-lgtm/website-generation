@@ -59,7 +59,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-8jy5k",
+          "id": "hero-8l6yh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -79,13 +79,13 @@
           }
         },
         {
-          "id": "about-965xn",
+          "id": "about-9caui",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Tunde Adebayo",
             "body": "Full-stack engineer focused on TypeScript, edge computing and data-heavy dashboards. I care about performance budgets, accessible interfaces and boring, dependable infrastructure.",
             "highlights": []
           }
@@ -157,14 +157,14 @@
           }
         },
         {
-          "id": "cta-bk4tx",
+          "id": "cta-b7flk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Tunde Adebayo",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -180,7 +180,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-c9zx5",
+          "id": "experience-chtw7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -199,7 +199,7 @@
           }
         },
         {
-          "id": "education-dko4h",
+          "id": "education-d536h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,7 +217,7 @@
           }
         },
         {
-          "id": "skills-eigzn",
+          "id": "skills-eamoq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -255,7 +255,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fg01b",
+          "id": "contact-f7j1p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

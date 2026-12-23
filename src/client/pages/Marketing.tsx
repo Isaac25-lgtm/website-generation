@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useNavigationType, useSearchParams } from "react-router";
 import { api, hostingLine, hostingPrice, useApp, usd } from "../lib";
 import { Field, Icon, Modal, SiteThumb, Spinner } from "../components/ui";
 import { ownAddressNote, PLANS, TEMPLATE_COUNT } from "../../shared/pricing";
+import { GOALS, type GoalKey } from "../../shared/taste";
 import { startIntent } from "./Home";
 
 export function Pricing() {
@@ -12,7 +13,7 @@ export function Pricing() {
   return (
     <main id="main" className="section">
       <div className="container">
-        <div className="section-head"><span className="eyebrow">Pricing</span><h1 style={{ fontSize: "clamp(2.2rem,4.5vw,3.4rem)" }}>Simple pricing</h1><p>A one-time fee to build and publish your website, then {hp.range} per site per {hp.interval} for hosting and maintenance, depending on the site type. Preview everything free before you pay.</p></div>
+        <div className="section-head"><span className="eyebrow">Pricing</span><h1 style={{ fontSize: "clamp(2.2rem,4.5vw,3.4rem)" }}>Simple pricing</h1><p>A one-time fee to build and publish your website, then {hp.range} per site per {hp.interval} with hosting included, depending on the site type. Preview everything free before you pay.</p></div>
         <div className="grid-3" style={{ alignItems: "stretch" }}>
           {Object.values(PLANS).map((p) => (
             <article key={p.type} className={`card plan ${p.type === "business" ? "featured" : ""}`}>
@@ -45,7 +46,7 @@ export function Pricing() {
   );
 }
 
-type Tpl = { id: string; name: string; type: string; tier: string; styles: string[]; industries: string[]; description: string; colors: Record<string, string>; locked: boolean; fontHeading: string; category: string | null; rank: "signature" | "premium" | "standard"; layout: string | null };
+type Tpl = { id: string; name: string; type: string; tier: string; styles: string[]; industries: string[]; description: string; colors: Record<string, string>; locked: boolean; fontHeading: string; category: string | null; goals: GoalKey[]; rank: "signature" | "premium" | "standard"; layout: string | null };
 type Cat = { key: string; label: string };
 
 const RANK_ORDER = { signature: 0, premium: 1, standard: 2 } as const;
@@ -57,27 +58,48 @@ const FIRST = 12;
 const TYPE_ORDER: Record<string, number> = { ecommerce: 0, business: 1, personal: 2 };
 
 export function TemplateGallery({ embedded, onPick, type: fixedType, selected, initialType, showcase, featured }: { embedded?: boolean; onPick?: (id: string) => void; type?: string; selected?: string; initialType?: string; showcase?: number; featured?: Record<string, string[]> }) {
+  // The gallery remembers its filters, how far it was opened and where the visitor was, for as long as the tab is open.
+  // Coming back (Back button, or reopening it inside the builder) continues from there; a fresh visit starts at the top.
+  const memory = showcase ? null : `is_gallery:${fixedType ?? "all"}`;
+  const back = useNavigationType() === "POP";
+  const [kept] = useState<{ type?: string; cat?: string; style?: string; goal?: string; limit?: number; y?: number } | null>(() => { try { return memory && (embedded || back) ? JSON.parse(sessionStorage.getItem(memory) || "null") : null; } catch { return null; } });
   const [list, setList] = useState<Tpl[]>([]);
   const [cats, setCats] = useState<Cat[]>([]);
   const [signedIn, setSignedIn] = useState(false);
-  const [type, setType] = useState(fixedType ?? initialType ?? "all");
-  const [cat, setCat] = useState("all");
-  const [style, setStyle] = useState("all");
-  const [limit, setLimit] = useState(showcase ?? FIRST);
+  const [type, setType] = useState(fixedType ?? kept?.type ?? initialType ?? "all");
+  const [cat, setCat] = useState(kept?.cat ?? "all");
+  const [style, setStyle] = useState(kept?.style ?? "all");
+  const [goal, setGoal] = useState(kept?.goal ?? "all");
+  const [limit, setLimit] = useState(showcase ?? kept?.limit ?? FIRST);
   const [open, setOpen] = useState<Tpl | null>(null);
   useEffect(() => { api("/api/templates").then((r) => { setList(r.templates); setCats(r.categories ?? []); setSignedIn(r.signedIn); }).catch(() => {}); }, []);
-  useEffect(() => { setLimit(showcase ?? FIRST); }, [type, cat, style, showcase]);
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } setLimit(showcase ?? FIRST); }, [type, cat, style, goal, showcase]);
+  const remember = useRef(() => {});
+  remember.current = () => { if (memory) try { sessionStorage.setItem(memory, JSON.stringify({ type, cat, style, goal, limit, y: embedded ? 0 : lastY.current })); } catch { /* storage off */ } };
+  const lastY = useRef(kept?.y ?? 0);
+  useEffect(() => {
+    if (!memory || embedded) return;
+    let queued = 0;
+    const onScroll = () => { if (!queued) queued = window.setTimeout(() => { queued = 0; lastY.current = window.scrollY; remember.current(); }, 150); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(queued); };
+  }, [memory, embedded]);
+  useEffect(() => { if (list.length) remember.current(); }, [type, cat, style, goal, limit, list.length]);
+  // Once the cards are back on the page, return to the same place.
+  useLayoutEffect(() => { if (list.length && kept?.y && !embedded) window.scrollTo(0, kept.y); }, [list.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const ofType = useMemo(() => list.filter((t) => type === "all" || t.type === type), [list, type]);
   const store = type === "ecommerce";
   const usedCats = useMemo(() => cats.filter((c) => ofType.some((t) => t.category === c.key)), [cats, ofType]);
   // "3d" always gets a filter button, first after "Any style" (owner, 28 Nov 2026).
   // Shops filter by category; their only style choice is 3D, which combines with the category.
+  const goals = GOALS.filter((g) => ofType.some((t) => t.goals?.includes(g.key)));
   const styles = useMemo(() => {
     const all = [...new Set(ofType.flatMap((t) => t.styles))];
     return store ? ["all", ...all.filter((x) => x === "3d")] : ["all", ...all.filter((x) => x === "3d"), ...all.filter((x) => x !== "3d")].slice(0, 12);
   }, [ofType, store]);
   const sorted = ofType
-    .filter((t) => (!store || cat === "all" || t.category === cat) && (style === "all" || t.styles.includes(style)))
+    .filter((t) => (!store || cat === "all" || t.category === cat) && (style === "all" || t.styles.includes(style)) && (goal === "all" || t.goals?.includes(goal as GoalKey)))
     .map((t, i) => ({ t, i }))
     .sort((a, b) => RANK_ORDER[a.t.rank] - RANK_ORDER[b.t.rank] || (TYPE_ORDER[a.t.type] ?? 9) - (TYPE_ORDER[b.t.type] ?? 9) || is3d(b.t) - is3d(a.t) || a.i - b.i)
     .map((x) => x.t);
@@ -93,7 +115,13 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
     <>
       {!fixedType && (
         <div className="filters" role="group" aria-label="Filter by site type">
-          {(showcase ? [["ecommerce", "Online store"], ["business", "Business"], ["personal", "Personal"]] : [["all", "All"], ["ecommerce", "Online store"], ["business", "Business"], ["personal", "Personal"]]).map(([k, l]) => <button key={k} aria-pressed={type === k} onClick={() => { setType(k); setCat("all"); setStyle("all"); }}>{l}</button>)}
+          {(showcase ? [["ecommerce", "Online store"], ["business", "Business"], ["personal", "Personal"]] : [["all", "All"], ["ecommerce", "Online store"], ["business", "Business"], ["personal", "Personal"]]).map(([k, l]) => <button key={k} aria-pressed={type === k} onClick={() => { setType(k); setCat("all"); setStyle("all"); setGoal("all"); }}>{l}</button>)}
+        </div>
+      )}
+      {!showcase && goals.length > 1 && (
+        <div className="filters" role="group" aria-label="Filter by what your site should do" style={{ marginTop: fixedType ? 0 : "-1rem" }}>
+          <button aria-pressed={goal === "all"} onClick={() => setGoal("all")}>Any goal</button>
+          {goals.map((g) => <button key={g.key} aria-pressed={goal === g.key} onClick={() => setGoal(g.key)}>{g.label}</button>)}
         </div>
       )}
       {store && !showcase && usedCats.length > 1 && (
@@ -131,6 +159,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
         ))}
       </div>
       <div className="center" style={{ marginTop: "2rem" }}>
+        {!!list.length && !sorted.length && <p>No template matches all of those. <button className="btn btn-sm" onClick={() => { setCat("all"); setStyle("all"); setGoal("all"); }}>Clear filters</button></p>}
         <p className="muted small" aria-live="polite">Showing {shown.length} of {sorted.length} templates</p>
         {showcase ? <Link className="btn btn-primary" to={`/templates`}>See all {list.length} templates</Link>
           : hidden > 0 && <button className="btn" onClick={() => setLimit((n) => n + FIRST)}>See more templates ({hidden} more)</button>}
@@ -170,7 +199,7 @@ export function HowItWorks() {
             ["4. Generate & preview", "Your site is built from your answers using our template engine. Optional AI can polish your wording, but it never adds facts. You review everything. Preview it privately on desktop, tablet and mobile."],
             ["5. Edit and refine", "Change text, images, colours, fonts and layout, reorder sections, add pages, or type requests like “use more space” or “make it more elegant”. Every change can be undone, and checkpoints are kept."],
             ["6. Pick your web address", "Choose the name for your site's address, for example /s/your-business. We check that it's free and set it up automatically with a secure https connection when you publish, so there's nothing to configure. " + ownAddressNote(config?.domains)],
-            ["7. Publish", `Pay the one-time build fee and your site goes live instantly. ${config?.hosting.status === "active" ? `Your first 3 months of hosting are included. After that the subscription is ${hostingPrice(config).range} a month depending on the site type, and you can stop any time.` : `Hosting and maintenance are then ${hostingPrice(config).range} per site per month depending on the site type, billed monthly once you agree to the plan, and you can cancel any time.`} Publishing is unlocked only by a confirmed payment.`],
+            ["7. Publish", `Pay the one-time build fee and your site goes live instantly. ${config?.hosting.status === "active" ? `Your first 3 months of hosting are included. After that the subscription is ${hostingPrice(config).range} a month depending on the site type, and you can stop any time.` : `The subscription, with hosting included, is then ${hostingPrice(config).range} per site per month depending on the site type, billed monthly once you agree to the plan, and you can cancel any time.`} Publishing is unlocked only by a confirmed payment.`],
             ["8. Manage", "Leads, quote requests and store orders arrive in your dashboard. Update your site at any time; earlier versions can be restored. Export your site whenever you like."],
           ].map(([h, d]) => <article className="card" key={h}><h2 style={{ fontSize: "1.25rem" }}>{h}</h2><p className="muted" style={{ margin: 0 }}>{d}</p></article>)}
         </div>

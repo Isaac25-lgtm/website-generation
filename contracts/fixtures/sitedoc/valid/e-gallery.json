@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-48d8za",
+          "id": "hero-4iap71",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-496h57",
+          "id": "collections-4j4ucp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-4aaqck",
+          "id": "products-4kcbkr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-4bdt3t",
+          "id": "about-4l65nb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Ines & Sloane",
-            "body": "Ines & Sloane is two designers and one cutting table in Brooklyn. We make fewer things, better: each style stays in the range until it stops being useful.\n\nWe repair anything we have made, for life.",
+            "body": "Ines & Sloane is two designers and one cutting table in Brooklyn.",
             "image": {
               "stock": "fashion-boutique-rails",
               "alt": "The studio rail",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-4cb4lm",
+          "id": "products-4m3bnd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-4de21e",
+          "id": "about-4n6gtf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Ines & Sloane",
             "body": "Ines & Sloane is two designers and one cutting table in Brooklyn. We make fewer things, better: each style stays in the range until it stops being useful.\n\nWe repair anything we have made, for life.",
             "image": {
               "stock": "fashion-wooden-hangers",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-4e5p3i",
+          "id": "faq-4ojk08",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-4fhh2o",
+          "id": "contact-4pastv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Ines & Sloane",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-4gpyn",
+          "id": "hours-4qj4gk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

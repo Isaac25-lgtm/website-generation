@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-txl240",
+          "id": "hero-tc16ez",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-tyen0y",
+          "id": "about-tdcees",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Can Demir",
             "body": "I run discovery and delivery for software teams.",
             "highlights": []
           }
@@ -143,14 +143,14 @@
           }
         },
         {
-          "id": "cta-u064us",
+          "id": "cta-tf9ly5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Can Demir",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -166,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-u1becs",
+          "id": "experience-tgcqy3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
           }
         },
         {
-          "id": "skills-u28oan",
+          "id": "skills-th5no6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -222,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-u32iv5",
+          "id": "contact-ti1u7d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

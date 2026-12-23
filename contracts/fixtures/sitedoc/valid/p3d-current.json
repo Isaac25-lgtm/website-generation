@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-20x3gyu",
+          "id": "hero-20c3jdb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-20yajwl",
+          "id": "about-20der88",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Lina Haddad",
             "body": "I research how language models reason and fail, and I publish open tools for testing them.",
             "image": {
               "stock": "pro-desk-woman",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-210gv5e",
+          "id": "cta-20fiv34",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Lina Haddad",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-211kf33",
+          "id": "experience-20ga5ou",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-212d84c",
+          "id": "skills-20hhxvg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-213265z",
+          "id": "contact-20i8h82",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

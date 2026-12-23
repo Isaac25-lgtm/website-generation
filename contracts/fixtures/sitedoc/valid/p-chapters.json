@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ek1a1w",
+          "id": "hero-ebe3wo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-el6osg",
+          "id": "about-ec7my1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Edmund Hale",
             "body": "I build small, careful tools: a colour library, a text-animation engine and a drawing app for children. I write about how they were made.",
             "image": {
               "stock": "pro-elder-bw",
@@ -129,14 +129,14 @@
           }
         },
         {
-          "id": "cta-enfd7v",
+          "id": "cta-ee97jc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Edmund Hale",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -152,7 +152,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-eo5ead",
+          "id": "experience-efhvu9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -186,7 +186,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ephdj9",
+          "id": "contact-egd5o5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

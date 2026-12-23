@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-4hl31d",
+          "id": "banner-4rc22h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-4i67qm",
+          "id": "hero-4sh8rs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,7 +78,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-4j6b3m",
+          "id": "collections-4t3axj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-4k5i29",
+          "id": "products-4u3bzo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-4lke6g",
+          "id": "about-4vepux",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Belle Saison",
-            "body": "Belle Saison dresses weddings, galas and long summer evenings. Book a fitting in the salon and we will adjust your dress by hand before you collect it.\n\nOur fabrics are deadstock silks and cottons from French mills.",
+            "body": "Belle Saison dresses weddings, galas and long summer evenings.",
             "image": {
               "stock": "fashion-floral-dress",
               "alt": "A floral dress in the salon",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-4mdeza",
+          "id": "products-4w1xjx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,13 +161,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-4nadef",
+          "id": "about-4x1hxp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Belle Saison",
             "body": "Belle Saison dresses weddings, galas and long summer evenings. Book a fitting in the salon and we will adjust your dress by hand before you collect it.\n\nOur fabrics are deadstock silks and cottons from French mills.",
             "image": {
               "stock": "fashion-atelier",
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "faq-4obbon",
+          "id": "faq-4ych9x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,20 +210,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-4phppk",
+          "id": "contact-4zcbb8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Belle Saison",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-4q4ly7",
+          "id": "hours-503kpe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

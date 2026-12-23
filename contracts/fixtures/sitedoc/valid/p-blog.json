@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-up7fwh",
+          "id": "hero-u4kktw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-uq366c",
+          "id": "about-u5kq4y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Walter Simms",
             "body": "Writer, designer and editor.",
             "highlights": []
           }
@@ -143,14 +143,14 @@
           }
         },
         {
-          "id": "cta-uskhax",
+          "id": "cta-u7k9v3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Walter Simms",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -166,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-utcah3",
+          "id": "experience-u841de",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
           }
         },
         {
-          "id": "skills-uugqxf",
+          "id": "skills-u980w3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -222,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-uvh5li",
+          "id": "contact-ua1923",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

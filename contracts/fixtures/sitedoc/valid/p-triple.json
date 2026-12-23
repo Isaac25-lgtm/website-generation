@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-rkiht4",
+          "id": "hero-qzfv44",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-rl3oiz",
+          "id": "about-r0ijxm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Erik Sand",
             "body": "Maker and tester of hardware and software.",
             "image": {
               "stock": "pro-coffee-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-rn9e4k",
+          "id": "cta-r27jr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Erik Sand",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-rodalo",
+          "id": "experience-r3vlg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-rpbeoc",
+          "id": "skills-r4dqic",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-rqa4pn",
+          "id": "contact-r5hx4l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

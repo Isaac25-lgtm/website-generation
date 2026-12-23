@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1km4m31",
+          "id": "hero-1k1frvu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1kn5chk",
+          "id": "collections-1k2i3ax",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1koifcj",
+          "id": "products-1k3b25z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1kpcid2",
+          "id": "about-1k46zjr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1kq1yo3",
+          "id": "products-1k5dp48",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1krd7dw",
+          "id": "about-1k6eiay",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Paint Pot",
             "body": "Paint Pot makes a short list of carefully mixed colours and sends peel-and-stick swatches first.",
             "image": {
               "stock": "home-white-jug",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ks5h0t",
+          "id": "faq-1k7dg3v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1kt4fyw",
+          "id": "contact-1k8k3m4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Paint Pot",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1kudtu4",
+          "id": "hours-1k92rml",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -30,6 +30,11 @@ export async function createSession(c: Ctx, userId: string): Promise<void> {
   });
 }
 
+/** The stored id of the session making this request. */
+export async function sessionId(c: Ctx): Promise<string> {
+  return sha256Hex(getCookie(c, SESSION_COOKIE) ?? "");
+}
+
 export async function destroySession(c: Ctx): Promise<void> {
   const token = getCookie(c, SESSION_COOKIE);
   if (token) await c.env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(await sha256Hex(token)).run();
@@ -42,12 +47,13 @@ export async function loadUser(c: Ctx): Promise<SessionUser | null> {
   const id = await sha256Hex(token);
   const row = await c.env.DB.prepare(
     `SELECT u.id, u.email, u.name, u.role, u.email_verified, u.status, u.google_sub,
-            (u.password_hash IS NOT NULL) AS has_password, s.expires_at
+            (u.password_hash IS NOT NULL) AS has_password, s.expires_at, s.admin_until
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?`,
-  ).bind(id).first<SessionUser & { expires_at: number }>();
+  ).bind(id).first<SessionUser & { expires_at: number; admin_until: number | null }>();
   if (!row || row.expires_at < now() || row.status !== "active") return null;
-  const { expires_at: _e, ...user } = row;
-  return { ...user, isAdmin: user.role === "admin" || isAdminEmail(c.env, user.email, user.email_verified) };
+  const { expires_at: _e, admin_until, ...user } = row;
+  const adminRole = user.role === "admin" || isAdminEmail(c.env, user.email, user.email_verified);
+  return { ...user, adminRole, isAdmin: adminRole && (admin_until ?? 0) > now() };
 }
 
 /** Attaches the session user (or null) to every request. */
@@ -85,6 +91,7 @@ export function requireUser(c: Ctx): SessionUser {
 
 export function requireAdmin(c: Ctx): SessionUser {
   const u = requireUser(c);
+  if (u.adminRole && !u.isAdmin) throw new HttpError(403, "Enter the code from your authenticator app to continue.", "admin_step");
   if (!u.isAdmin) throw new HttpError(403, "Administrator access required.", "forbidden");
   return u;
 }

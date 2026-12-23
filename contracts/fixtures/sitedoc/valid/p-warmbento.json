@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-exjhwp",
+          "id": "hero-eo91cm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ey3afi",
+          "id": "about-epbfha",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Clara Ruiz",
             "body": "Clara Ruiz is an independent designer working with companies in their first two years: naming, identity, websites and pitch decks.",
             "image": {
               "stock": "pro-smile-woman",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-f0b9it",
+          "id": "cta-ereuw5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Clara Ruiz",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-f14w83",
+          "id": "skills-es4q12",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -186,7 +186,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-f2gc55",
+          "id": "contact-etaxgy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

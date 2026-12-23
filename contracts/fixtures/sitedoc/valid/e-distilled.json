@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1mv2p75",
+          "id": "hero-1maa4tq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1mwdo3y",
+          "id": "collections-1mbcaiz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1mxifsq",
+          "id": "products-1mcddvm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1my5j28",
+          "id": "about-1md714q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1mz6u6f",
+          "id": "products-1me3bor",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1n05kg7",
+          "id": "about-1mf8rk6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Fallow & Field",
             "body": "Fallow & Field distils botanicals one by one, then blends them into spirits without alcohol.",
             "image": {
               "stock": "drink-spritz",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1n19pto",
+          "id": "faq-1mg3vjv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1n2ebrj",
+          "id": "contact-1mh7f3x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Fallow & Field",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1n3cye6",
+          "id": "hours-1mi7m6g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

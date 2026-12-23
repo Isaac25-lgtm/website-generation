@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-10a80bv",
+          "id": "hero-zp3vzf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-10blbg",
+          "id": "services-zqawj5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Auckland",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-10cizl",
+          "id": "about-zrpff",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-10de0ly",
+          "id": "cta-zs4di6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Brightwater Digital",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-10e4en2",
+          "id": "about-ztb0hq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Brightwater Digital",
             "body": "A team of eleven designers and developers.",
             "image": {
               "stock": "obj-book-pages",
               "alt": "Brightwater Digital work",
               "caption": ""
             },
-            "highlights": [
-              "Senior team on every project",
-              "Fixed proposals",
-              "Hand-over files you own"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-10fe4xd",
+          "id": "faq-zua973",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-10g91kb",
+          "id": "services-zvc4qg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Auckland",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
               "Brand identity",
               "Websites",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-10i89gy",
+          "id": "gallery-zxkhlk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-10jibws",
+          "id": "contact-zyayzk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Brightwater Digital",
             "intro": "",
             "showForm": true,
             "showMap": false

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-e71kk2",
+          "id": "hero-dy6clv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-e85ql4",
+          "id": "about-dzck5i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Ines Moreau",
             "body": "I started Northlight in 2017 after ten years in agency design. We are eleven people working with restaurants, hotels and food companies across Europe.\n\nI lead every project's first workshop myself.",
             "image": {
               "stock": "pro-window-woman",
@@ -147,14 +147,14 @@
           }
         },
         {
-          "id": "cta-ea7edc",
+          "id": "cta-e17zv0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Ines Moreau",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -170,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ebacbg",
+          "id": "experience-e2ct0b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-eckhab",
+          "id": "contact-e34jmg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

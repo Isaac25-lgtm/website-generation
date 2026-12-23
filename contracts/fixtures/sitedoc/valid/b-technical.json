@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-z6jtmd",
+          "id": "hero-ylgm31",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-z7g0p4",
+          "id": "services-ym8ixh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Seattle",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-z8e5fv",
+          "id": "about-yn75wv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-z9cd40",
+          "id": "cta-yobzbo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Fluxion Power",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-zae6cx",
+          "id": "about-yphms6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Fluxion Power",
             "body": "Fluxion designs and builds compact power units.",
             "image": {
               "stock": "make-apron",
               "alt": "An engineer at work",
               "caption": ""
             },
-            "highlights": [
-              "Own test facility",
-              "Certified engineers",
-              "Support in the field"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-zb3z2h",
+          "id": "faq-yq3n5j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-zc27w9",
+          "id": "services-yr2c0y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Seattle",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your appointment",
+            "intro": "Include the service you'd like and the days that suit you.",
             "services": [
               "Engineering",
               "Manufacturing",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-zeienu",
+          "id": "gallery-ytk7t6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -319,13 +315,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-zfbldn",
+          "id": "contact-yu9d5s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Fluxion Power",
             "intro": "",
             "showForm": true,
             "showMap": false

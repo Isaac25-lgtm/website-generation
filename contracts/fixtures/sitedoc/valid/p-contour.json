@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ffl1p7",
+          "id": "hero-f62nr2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-fgd1pj",
+          "id": "about-f7av36",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Kwame Asante",
             "body": "Product engineer and co-founder of a small studio. Most of my work is payments, checkout and the back offices behind online shops.",
             "image": {
               "stock": "pro-young-man",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-fiahxp",
+          "id": "cta-f9xpy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Kwame Asante",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-fjhpzg",
+          "id": "experience-faawiv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fkjxxe",
+          "id": "contact-fb4maz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ypc8ny",
+          "id": "hero-1y4kroi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1yqg2au",
+          "id": "about-1y59e9q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Kenji Arakawa",
             "body": "I build forecasting models and clear dashboards for teams who need to act on their data.",
             "image": {
               "stock": "pro-laptop-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-1ys455o",
+          "id": "cta-1y73k8g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Kenji Arakawa",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1ytemx9",
+          "id": "experience-1y8kbhd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-1yu276z",
+          "id": "skills-1y99i08",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1yv1u85",
+          "id": "contact-1yaaej3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

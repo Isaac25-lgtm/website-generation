@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-3m731j",
+          "id": "hero-3jhkzr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,13 +64,13 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             }
           }
         },
         {
-          "id": "collections-3n735j",
+          "id": "collections-3kcurc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +81,7 @@
           }
         },
         {
-          "id": "products-3o5k0f",
+          "id": "products-3l5ta1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,14 +95,14 @@
           }
         },
         {
-          "id": "about-3pfn90",
+          "id": "about-3m9awx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Hearth & Hand",
-            "body": "Every piece is made by hand by a cooperative member.",
+            "body": "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one makes cloth. The maker's name is on the label of every piece.",
             "highlights": []
           }
         }
@@ -115,7 +115,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3qgurz",
+          "id": "products-3nihmc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,15 +137,35 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3r4ryj",
+          "id": "about-3o7364",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
-            "body": "Every piece is made by hand by a cooperative member.",
+            "heading": "About Hearth & Hand",
+            "body": "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one makes cloth. The maker's name is on the label of every piece.\n\nWe order in the quantities a workshop can make in a month, pay when the order is placed, and don't ask for discounts. When something sells out, the next batch is usually four to six weeks away.",
             "highlights": []
+          }
+        },
+        {
+          "id": "faq-3p7wy1",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "faq",
+          "data": {
+            "heading": "Frequently asked questions",
+            "items": [
+              {
+                "q": "Can I wash the ceramics in a dishwasher?",
+                "a": "Yes. The glazes are food safe and dishwasher safe. Avoid sudden changes of temperature."
+              },
+              {
+                "q": "Why does my basket look different from the photo?",
+                "a": "Each one is woven by hand, so the pattern and tone vary a little."
+              }
+            ]
           }
         }
       ]
@@ -157,14 +177,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3siput",
+          "id": "contact-3q7spl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Hearth & Hand",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }

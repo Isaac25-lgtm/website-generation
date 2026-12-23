@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1y4b29b",
+          "id": "hero-23cc04g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-1y5e1en",
+          "id": "services-23dimgq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in London",
             "intro": "",
             "items": [
               {
@@ -118,14 +118,14 @@
           }
         },
         {
-          "id": "about-1y62ba9",
+          "id": "about-23ecxv4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Kijani Trails",
-            "body": "Kijani Trails runs small-group trips that put local guides and communities first. Groups stay small, between two and eight travellers, so every trip feels personal and every sighting is yours to enjoy.",
+            "body": "Kijani Trails runs small-group trips that put local guides and communities first.",
             "image": {
               "stock": "safari-giraffe",
               "alt": "A giraffe browsing beside an acacia tree",
@@ -139,14 +139,14 @@
           }
         },
         {
-          "id": "cta-1y775a6",
+          "id": "cta-23f5fdm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Tell us what you need",
-            "body": "",
+            "heading": "Tell us about your trip",
+            "body": "Include your dates, how many people are travelling and what you'd like to see.",
             "cta": {
               "label": "Request a quote",
               "href": "/services#quote"
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1y864ji",
+          "id": "about-23g6f0k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Kijani Trails",
             "body": "Kijani Trails runs small-group trips that put local guides and communities first. Groups stay small, between two and eight travellers, so every trip feels personal and every sighting is yours to enjoy.",
             "image": {
               "stock": "safari-lion",
               "alt": "A male lion resting",
               "caption": ""
             },
-            "highlights": [
-              "Local, licensed guides",
-              "Groups of 2–8 travellers",
-              "Tailor-made itineraries"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-1y9e40x",
+          "id": "faq-23hfel9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -215,13 +211,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1yakpgs",
+          "id": "services-23ikj6x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in London",
             "intro": "",
             "items": [
               {
@@ -264,8 +260,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your trip",
+            "intro": "Include your dates, how many people are travelling and what you'd like to see.",
             "services": [
               "Classic safari",
               "Mountain treks",
@@ -282,7 +278,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-1yc8l3y",
+          "id": "gallery-23k2t4s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -333,13 +329,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1yd2cm1",
+          "id": "contact-23l8qeu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Kijani Trails",
             "intro": "",
             "showForm": true,
             "showMap": false

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-jy951v",
+          "id": "hero-jkhy12",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "services-jzwz8",
+          "id": "services-jlj2gx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -98,7 +98,7 @@
           }
         },
         {
-          "id": "about-k0g5ns",
+          "id": "about-jm6o1g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -115,43 +115,18 @@
           }
         },
         {
-          "id": "cta-k14umk",
+          "id": "cta-jnhk0w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Northfield",
             "body": "",
             "cta": {
               "label": "Email us",
               "href": "mailto:hello@example.com"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-k21vvw",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Northfield is twenty designers and developers. We design brands, websites and digital products for property, hospitality and retail companies.",
-            "image": {
-              "stock": "stay-lobby",
-              "alt": "Hotel lobby",
-              "caption": ""
-            },
-            "highlights": []
           }
         }
       ]
@@ -163,7 +138,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-k3eoet",
+          "id": "services-johili",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -197,8 +172,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
               "Brand identity",
               "Websites",
@@ -215,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-k5k3a1",
+          "id": "gallery-jqd66w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -251,13 +226,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-k6c2s0",
+          "id": "contact-jrdrsj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Northfield",
             "intro": "",
             "showForm": true,
             "showMap": false

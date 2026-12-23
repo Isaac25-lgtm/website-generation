@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1v47mv0",
+          "id": "hero-1ujd0a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1v5gtt3",
+          "id": "collections-1uk4uwp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1v6jd29",
+          "id": "products-1ulfdij",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1v7duk",
+          "id": "about-1um27tj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1v86kx1",
+          "id": "products-1un1hmo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1v9g9zs",
+          "id": "about-1uo3xsb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Slow Morning Co.",
             "body": "Slow Morning makes teas, oils and bath bars for a calmer start to the day.",
             "image": {
               "stock": "beauty-dropper-tan",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1vai8xm",
+          "id": "faq-1upbnj6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1vb5orw",
+          "id": "contact-1uq6obb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Slow Morning Co.",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1vc9x6d",
+          "id": "hours-1ur8z9n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

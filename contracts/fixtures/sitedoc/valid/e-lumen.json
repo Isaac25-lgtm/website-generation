@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-9n72dl",
+          "id": "hero-9xan43",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-9oafll",
+          "id": "collections-9y33b1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-9p20bf",
+          "id": "products-9z46ad",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-9qjmw0",
+          "id": "about-a0h5vq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Lampwright",
-            "body": "Lampwright designs lighting for the hours after sunset. Every light takes a warm dimmable bulb, and every shade is made from natural materials.\n\nOur Amsterdam showroom is lit only by our own lamps.",
+            "body": "Lampwright designs lighting for the hours after sunset. Every light takes a warm dimmable bulb, and every shade is made from natural materials.",
             "image": {
               "stock": "home-brass-pendants",
               "alt": "Brass pendants glowing",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-9rh6h0",
+          "id": "products-a12g45",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-9sgslu",
+          "id": "about-a28ic2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Lampwright",
             "body": "Lampwright designs lighting for the hours after sunset. Every light takes a warm dimmable bulb, and every shade is made from natural materials.\n\nOur Amsterdam showroom is lit only by our own lamps.",
             "image": {
               "stock": "home-wall-light",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-9tcft4",
+          "id": "faq-a37p7i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-9u2hvv",
+          "id": "contact-a4848z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Lampwright",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-9vegbh",
+          "id": "hours-a577hc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

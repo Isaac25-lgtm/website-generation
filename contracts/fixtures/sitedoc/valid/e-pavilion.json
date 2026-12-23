@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-8wlb3o",
+          "id": "hero-96973y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-8x7jl5",
+          "id": "collections-977cop",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-8yfrog",
+          "id": "products-98hcuc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-8z5bgs",
+          "id": "about-99gzjn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Halden",
-            "body": "Halden represents eight independent furniture designers from Denmark and Sweden. We show every piece in our Copenhagen gallery and ship across Europe.\n\nDimensions and materials are listed for every piece.",
+            "body": "Halden represents eight independent furniture designers from Denmark and Sweden. We show every piece in our Copenhagen gallery and ship across Europe.",
             "image": {
               "stock": "home-white-room",
               "alt": "A white gallery room",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-908qqy",
+          "id": "products-9a3mdf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-91bet",
+          "id": "about-9ba3n5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Halden",
             "body": "Halden represents eight independent furniture designers from Denmark and Sweden. We show every piece in our Copenhagen gallery and ship across Europe.\n\nDimensions and materials are listed for every piece.",
             "image": {
               "stock": "home-tulip-table",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-92dgfa",
+          "id": "faq-9cb0st",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-93d3r1",
+          "id": "contact-9d7818",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Halden",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-947zx1",
+          "id": "hours-9eay2v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

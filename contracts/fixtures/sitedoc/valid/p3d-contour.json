@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zb9xz5",
+          "id": "hero-1yq58v4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1zc2d0",
+          "id": "about-1yr4f4q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Sunniva Bergli",
             "body": "I write about remote places and the people who live there, for magazines and in two books.",
             "image": {
               "stock": "pro-writer-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-1ze37e7",
+          "id": "cta-1yta1mq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Sunniva Bergli",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1zf3tfd",
+          "id": "experience-1yucrew",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-1zgf4db",
+          "id": "skills-1yv5fm3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1zhd2z8",
+          "id": "contact-1ywfjpk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

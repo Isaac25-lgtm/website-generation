@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-hqlc2v",
+          "id": "hero-hgavn3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-hr4kkr",
+          "id": "about-hh5ijt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Teo Alcázar",
             "body": "I draw posters, book covers and brand illustrations in a bold, geometric style.",
             "highlights": []
           }
@@ -123,14 +123,14 @@
           }
         },
         {
-          "id": "cta-htal8r",
+          "id": "cta-hj5bbc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Teo Alcázar",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-hu1oma",
+          "id": "gallery-hkox3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -182,7 +182,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-hvj3m1",
+          "id": "contact-hlk7pi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

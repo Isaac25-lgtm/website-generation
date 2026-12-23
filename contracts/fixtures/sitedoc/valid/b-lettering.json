@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-k7ixd9",
+          "id": "hero-jsjp3c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "services-k8bdua",
+          "id": "services-jt4toc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Toronto",
             "intro": "",
             "items": [
               {
@@ -98,7 +98,7 @@
           }
         },
         {
-          "id": "about-k9a1em",
+          "id": "about-jub240",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -115,43 +115,18 @@
           }
         },
         {
-          "id": "cta-ka9jty",
+          "id": "cta-jv695i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Hart & Vale",
             "body": "",
             "cta": {
               "label": "Email us",
               "href": "mailto:studio@example.com"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-kb46dq",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Hart & Vale is a two-person studio drawing custom lettering and logos by hand, then finishing them digitally.",
-            "image": {
-              "stock": "work-drawing",
-              "alt": "Drawing",
-              "caption": ""
-            },
-            "highlights": []
           }
         }
       ]
@@ -163,13 +138,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-kcjdab",
+          "id": "services-jwibq0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Toronto",
             "intro": "",
             "items": [
               {
@@ -197,8 +172,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Logos and lettering",
               "Identity systems",
@@ -215,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-kece6v",
+          "id": "gallery-jy6pst",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -251,13 +226,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-kfgx7z",
+          "id": "contact-jz18ji",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Hart & Vale",
             "intro": "",
             "showForm": true,
             "showMap": false

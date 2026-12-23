@@ -84,8 +84,8 @@ export const PERSONAS: Record<string, Persona> = {
     gallery: gal("pop-g", 6),
   } },
   "p-lens": { answers: {
-    name: "Amina Yusuf", title: "Documentary & portrait photographer", tagline: "Light, people and the places between.", location: "Lisbon, Portugal",
-    bio: "I photograph people where they live and work, and the landscapes that shape them. For six years I've worked with newspapers, NGOs and families across Europe and beyond.\n\nAvailable for editorial, documentary and portrait commissions.",
+    name: "Amina Yusuf", title: "Documentary and portrait photographer", tagline: "Portraits and long stories from people who work on the water.", location: "Lisbon, Portugal",
+    bio: "I photograph people whose day is set by the water: fishing crews, boat builders, and the market sellers who wait for them at first light. I spend weeks with the same families before I choose a single picture.\n\nMost of my work is commissioned as a series of eight to twenty photographs, with captions and permission from everyone in them. I also make portraits, on location, in natural light.\n\nI travel from Lisbon and usually need two weeks' notice.",
     email: "photo@example.com", heroImage: st("photo-hero", "A small boat on a misty lake at sunrise"),
     gallery: [
       st("photo-portrait-smile", "Portrait of a young woman laughing"), st("photo-fisherman-gold", "A fisherman walking ashore at golden hour"),
@@ -95,9 +95,11 @@ export const PERSONAS: Record<string, Persona> = {
       st("photo-boat", "A lone boat on a still horizon"),
     ],
     projects: [
-      { title: "Lake communities", period: "2025", role: "Photographer", description: "A year-long documentary series following fishing families on the lake: early mornings, long days and the markets that depend on them.", tags: "Documentary, Editorial", images: [st("photo-fisherman-bw", "Fisherman steering a boat"), st("photo-fisherman-gold", "Fisherman at golden hour"), st("photo-boat", "Boat on the horizon")] },
-      { title: "Makers", period: "2024", role: "Photographer", description: "Portraits of artists and craftspeople, made where they work.", tags: "Portraits", images: [st("photo-street-artist", "Street artist at work"), st("photo-portrait-smile", "Portrait of a young woman"), st("photo-elder", "Portrait of an elderly man")] },
+      { title: "First light", period: "2025", role: "Photographs and captions", description: "A year beside one lake, following three fishing families from the four o'clock launch to the last sale of the morning. Shown as eighteen photographs, in the order of a single day.", tags: "Documentary, Series", images: [st("photo-fisherman-bw", "Fisherman steering a boat"), st("photo-fisherman-gold", "Fisherman at golden hour"), st("photo-boat", "Boat on the horizon")] },
+      { title: "Hands at work", period: "2024", role: "Portraits", description: "Portraits of people who make things, each taken where they work and with the tools they use every day. No studio, no flash, one hour each.", tags: "Portraits, Natural light", images: [st("photo-street-artist", "Street artist at work"), st("photo-portrait-smile", "Portrait of a young woman"), st("photo-elder", "Portrait of an elderly man")] },
+      { title: "Still water", period: "2023", role: "Landscapes", description: "Lakes and coast photographed before sunrise, when there is no wind and no one else about. Available as prints, signed and numbered.", tags: "Landscape, Prints", images: [st("photo-teal-lake", "A teal mountain lake seen from above"), st("photo-kayak", "View from a kayak on a calm lake"), st("photo-misty-mountains", "Mist over forested mountains")] },
     ],
+    skillGroups: [{ name: "What I photograph", items: "Working lives, Portraits, Coast and lakes" }, { name: "What you receive", items: "Edited photographs, Captions, Signed permissions, Print files" }],
     socials: [{ network: "Instagram", url: "https://www.instagram.com/" }],
   } },
   "p-aura": { answers: {
@@ -108,22 +110,23 @@ export const PERSONAS: Record<string, Persona> = {
   } },
   // ─── business ───
   "b-meridian": { answers: {
-    businessName: "Kingsway Advisory", tagline: "Clear advice for growing businesses.", industry: "Business consulting", city: "London", country: "United Kingdom",
-    description: "Financial, tax and strategy advisory for small and medium-sized businesses across the UK and Europe.",
-    about: "We work alongside owners and finance teams to build sound systems, plan for growth and stay compliant. Every engagement is led by a senior advisor.",
-    benefits: "Senior advisors on every project\nFixed-fee engagements\nPractical, plain-language reports",
+    businessName: "Kingsway Advisory", tagline: "Finance, tax and planning for owner-run companies.", industry: "Business advisors", city: "London", country: "United Kingdom",
+    description: "We tidy the numbers, file on time and plan the next twelve months with you. For companies of five to eighty people in the UK and Europe.",
+    about: "Kingsway works with owners who have outgrown the spreadsheet they started with. We usually begin with the cash: what comes in, what goes out, and the month where the two don't meet.\n\nFrom there we build a forecast you can update yourself, agree a tax calendar, and meet once a month to compare the plan with what really happened.\n\nThe advisor who takes your first call does the work and writes the report. You are never handed to a junior.",
+    benefits: "The advisor you meet is the advisor who does the work\nA fixed fee, agreed in writing before we start\nReports of two pages, in plain language",
+    targetCustomers: "companies of five to eighty people", serviceAreas: "the UK and Europe, in person or online",
     heroImage: st("biz-hero", "An advisor meeting a client by a window overlooking the city"),
     gallery: [
       st("biz-team", "The advisory team in a planning meeting"), st("biz-review", "Advisors reviewing a client's figures together"),
       st("biz-office", "Glass-walled meeting rooms in the office"), st("biz-handshake", "A handshake across a meeting table"),
     ],
     services: [
-      { title: "Financial planning", description: "Budgets, forecasts and cash-flow models you can actually use.", price: "From £1,500", image: st("biz-analytics", "A laptop showing financial charts") },
-      { title: "Tax advisory", description: "Planning and compliance support for growing companies.", price: "From £900", image: st("biz-papers", "Working through tax papers at a desk") },
-      { title: "Business strategy", description: "Market entry, pricing and growth planning workshops.", price: "From £2,400", image: st("biz-workshop", "A strategy workshop with a client team") },
+      { title: "Cash-flow forecast", description: "A twelve-month forecast built from your own bank and sales records, with the three decisions that change it most.", price: "From £1,500", image: st("biz-analytics", "A laptop showing financial charts") },
+      { title: "Tax calendar and filing", description: "Every deadline for the year in one calendar, returns prepared and filed, and a call before each payment is due.", price: "From £900", image: st("biz-papers", "Working through tax papers at a desk") },
+      { title: "Growth planning days", description: "Two working days with your team on pricing, hiring or a new market. You leave with a costed plan and named owners.", price: "From £2,400", image: st("biz-workshop", "A strategy workshop with a client team") },
     ],
     faqs: [{ q: "How do engagements start?", a: "With a free 30-minute call to understand your goals, then a fixed-fee proposal." }, { q: "Do you work with businesses outside London?", a: "Yes. We work with clients across the UK and Europe, in person or online." }, { q: "How are fees agreed?", a: "Every engagement has a fixed fee agreed in writing before work begins." }],
-    phone: "+44 20 7946 0123", email: "info@example.com", address: "1 Sample Street, Canary Wharf", mapQuery: "Canary Wharf, London", primaryGoal: "form", quoteForm: true,
+    phone: "+44 20 7946 0123", email: "info@example.com", address: "1 Sample Street, Canary Wharf", mapQuery: "Canary Wharf, London", primaryGoal: "quote", quoteForm: true,
     hours: [{ days: "Monday – Friday", hours: "8:30 – 17:30" }],
   } },
   "b-localpro": { answers: {
@@ -176,7 +179,7 @@ export const PERSONAS: Record<string, Persona> = {
   } },
   // ─── e-commerce ───
   "e-maison": {
-    answers: { storeName: "Maison Nia", tagline: "Considered clothing, made in Paris.", industry: "Fashion", description: "Small-batch womenswear and accessories in natural fabrics.", about: "Maison Nia is a small atelier making timeless pieces in limited runs. Every garment is cut and finished by hand in our Paris studio.", currency: "EUR", country: "France", city: "Paris", whatsapp: "+33199000001", email: "shop@example.com", heroImage: st("fashion-hero", "Two women in floral dresses holding a hydrangea"), gallery: [st("fashion-atelier", "Inside the atelier, among rails of clothing")], promoBanner: "Free studio pickup in Paris", store: STORE_BASE("EUR", "Tracked delivery", 600, "Studio pickup") },
+    answers: { storeName: "Maison Nia", tagline: "Dresses and separates, cut and sewn in our Paris studio.", industry: "Womenswear", description: "Natural fabrics, small runs and free alterations for thirty days after you buy.", about: "Maison Nia is a studio of four people above a courtyard in Paris. We draw, cut and sew every garment in the same room, in runs of thirty or fewer.\n\nWe buy the ends of natural fabric rolls that larger houses no longer need. That is why some colours appear once and don't come back.\n\nIf a seam, a hem or a strap isn't right, bring it in or send it back within thirty days. We'll alter it without charge.", faqs: [{ q: "How do I choose a size?", a: "Each product page gives the garment's measurements. If you're between sizes, take the larger one and we'll alter it free within thirty days." }, { q: "Will a sold-out piece be made again?", a: "Only if we find the same fabric. Message us and we'll tell you honestly whether it's likely." }, { q: "Can I try things on first?", a: "Yes. Choose studio pickup, try everything on when you collect, and leave whatever doesn't suit you." }], currency: "EUR", country: "France", city: "Paris", whatsapp: "+33199000001", email: "shop@example.com", heroImage: st("fashion-hero", "Two women in floral dresses holding a hydrangea"), gallery: [st("fashion-atelier", "Inside the atelier, among rails of clothing")], promoBanner: "Free studio pickup in Paris", store: STORE_BASE("EUR", "Tracked delivery", 600, "Studio pickup") },
     collections: ["Dresses", "Tops & jackets", "Accessories"],
     products: [
       { title: "Floral wrap dress", price: 68, description: "A relaxed wrap dress in printed cotton with a tie waist and flutter sleeves.", collection: "Dresses", option1: { name: "Size", values: ["S", "M", "L"] }, option2: { name: "Colour", values: ["Navy", "Blush"] }, stock: 4, featured: true, image: "fashion-floral-dress" },
@@ -218,7 +221,7 @@ export const PERSONAS: Record<string, Persona> = {
       { title: "Baobab cleansing balm", price: 24, description: "Melts away make-up and SPF.", collection: "Face", stock: 7, featured: true },
     ] },
   "e-craft": {
-    answers: { storeName: "Hearth & Hand", tagline: "Handmade by artisans, made to last.", industry: "Handmade goods", description: "Baskets, ceramics and textiles from artisan cooperatives.", about: "Every piece is made by hand by a cooperative member.", currency: "USD", country: "Canada", city: "Vancouver", store: STORE_BASE("USD", "Courier delivery", 800, "Workshop pickup") },
+    answers: { storeName: "Hearth & Hand", tagline: "Handmade by artisans, made to last.", industry: "Handmade goods", description: "Baskets, ceramics and textiles from artisan cooperatives.", about: "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one makes cloth. The maker's name is on the label of every piece.\n\nWe order in the quantities a workshop can make in a month, pay when the order is placed, and don't ask for discounts. When something sells out, the next batch is usually four to six weeks away.", faqs: [{ q: "Can I wash the ceramics in a dishwasher?", a: "Yes. The glazes are food safe and dishwasher safe. Avoid sudden changes of temperature." }, { q: "Why does my basket look different from the photo?", a: "Each one is woven by hand, so the pattern and tone vary a little." }], currency: "USD", country: "Canada", city: "Vancouver", store: STORE_BASE("USD", "Courier delivery", 800, "Workshop pickup") },
     collections: ["Baskets", "Ceramics", "Textiles"],
     products: [
       { title: "Sisal market basket", price: 35, description: "Hand-woven sisal basket with leather straps.", collection: "Baskets", stock: 6, featured: true },

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1md4p42",
+          "id": "hero-1ls5i70",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1me271x",
+          "id": "collections-1lt4wch",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1mfjfbq",
+          "id": "products-1lucc3f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1mgdzp",
+          "id": "about-1lv3s7q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1mhan37",
+          "id": "products-1lwgaq5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1mif6k8",
+          "id": "about-1lx2cpb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Nord Roast",
             "body": "Nord Roast buys from twelve farms and roasts light to show where each coffee comes from.",
             "image": {
               "stock": "coffee-cortado",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1mjlvc",
+          "id": "faq-1ly7i74",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1mk3u1y",
+          "id": "contact-1lzbrs0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Nord Roast",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1mla8mv",
+          "id": "hours-1m0e60o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

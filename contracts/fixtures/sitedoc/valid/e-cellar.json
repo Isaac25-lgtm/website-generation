@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1xv9zc",
+          "id": "hero-1xa2vot",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1xwf700",
+          "id": "collections-1xbadtp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1xxdhvn",
+          "id": "products-1xckc0a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1xy4grg",
+          "id": "about-1xddg02",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1xzcddw",
+          "id": "products-1xefyuw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1y0ai66",
+          "id": "about-1xf61kw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Low Cellar",
             "body": "Low Cellar is a small wine shop that sells low-intervention wine from growers it has visited.",
             "image": {
               "stock": "drink-wine-glasses",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1y1gg6x",
+          "id": "faq-1xgdsux",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1y2iymm",
+          "id": "contact-1xh2i4z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Low Cellar",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1y33xdc",
+          "id": "hours-1xifkdm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

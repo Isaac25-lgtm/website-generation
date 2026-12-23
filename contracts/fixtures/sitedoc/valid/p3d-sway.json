@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-20icezl",
+          "id": "hero-1zxhk77",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-20jax55",
+          "id": "about-1zyejiv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Mei Tanaka-Ross",
             "body": "I shoot editorials, campaigns and portraits, mostly on location and in daylight.",
             "image": {
               "stock": "pro-city-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-20lbh35",
+          "id": "cta-200isym",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Mei Tanaka-Ross",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-20meotn",
+          "id": "experience-2017erk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -195,7 +195,7 @@
           }
         },
         {
-          "id": "skills-20n6rgw",
+          "id": "skills-20253i9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -225,7 +225,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-20of90z",
+          "id": "gallery-2032evb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -276,7 +276,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-20pd1p5",
+          "id": "contact-204fzhs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

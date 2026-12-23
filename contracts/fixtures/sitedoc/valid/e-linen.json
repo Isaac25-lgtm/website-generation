@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-50fsnj",
+          "id": "hero-5ag1nw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-51ayaq",
+          "id": "collections-5bir7n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-523qsy",
+          "id": "products-5cdd1u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-53bp8o",
+          "id": "about-5d22et",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Field Linen Co.",
-            "body": "Field Linen Co. makes a small range of linen clothing from flax grown and woven in northern Portugal. Every piece is garment-washed so it is soft from the first wear.\n\nWe ship in recycled paper.",
+            "body": "Field Linen Co. makes a small range of linen clothing from flax grown and woven in northern Portugal.",
             "image": {
               "stock": "fashion-wooden-hangers",
               "alt": "Wooden hangers",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-54cva8",
+          "id": "products-5eggnd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-5543wz",
+          "id": "about-5f4gzk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Field Linen Co.",
             "body": "Field Linen Co. makes a small range of linen clothing from flax grown and woven in northern Portugal. Every piece is garment-washed so it is soft from the first wear.\n\nWe ship in recycled paper.",
             "image": {
               "stock": "fashion-linen-robes",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-56hs5n",
+          "id": "faq-5genpe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-5791uy",
+          "id": "contact-5hhzki",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Field Linen Co.",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-583ja6",
+          "id": "hours-5izzo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

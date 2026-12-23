@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1evclnp",
+          "id": "hero-1ead9w5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ewkdk0",
+          "id": "collections-1ebgy1t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1excrwo",
+          "id": "products-1ec8uvj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1eyawdy",
+          "id": "about-1ed29k5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1ezid92",
+          "id": "products-1eeh66p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1f08nor",
+          "id": "about-1ef84h2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About SIGNAL/NOISE",
             "body": "SIGNAL/NOISE makes heavyweight hoodies and tees in small runs.",
             "image": {
               "stock": "shoe-green-hightops",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1f1fugs",
+          "id": "faq-1eg5wbn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1f2hvgr",
+          "id": "contact-1eh4byb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact SIGNAL/NOISE",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1f33sgr",
+          "id": "hours-1ei7i5h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

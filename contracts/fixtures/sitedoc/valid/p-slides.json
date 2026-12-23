@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-hwape6",
+          "id": "hero-hm2jlo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-hxiazt",
+          "id": "about-hniqxb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Odette Marchal",
             "body": "I work on identities, spaces and campaigns for hotels, galleries and fashion houses.",
             "highlights": []
           }
@@ -151,14 +151,14 @@
           }
         },
         {
-          "id": "cta-hz8mm4",
+          "id": "cta-hpi0mj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Odette Marchal",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -174,7 +174,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-i0kmwa",
+          "id": "experience-hq5ziy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -201,7 +201,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-i1ecpx",
+          "id": "contact-hr4xk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

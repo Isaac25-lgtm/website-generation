@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-2g1op",
+          "id": "hero-2d4d6k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-2h8zd1",
+          "id": "services-2eedzo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services and prices in Melbourne",
             "intro": "",
             "items": [
               {
@@ -108,7 +108,7 @@
           }
         },
         {
-          "id": "about-2ii26o",
+          "id": "about-2fclch",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -120,38 +120,18 @@
           }
         },
         {
-          "id": "cta-2jl3cw",
+          "id": "cta-2gcjqi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
-            "body": "",
+            "heading": "Call Mama Rosa's Kitchen",
+            "body": "Open Mon – Fri, 11:00 – 21:00.",
             "cta": {
               "label": "Call +61 3 5550 1234",
               "href": "tel:+61355501234"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-2k92mk",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "A family kitchen serving the dishes we grew up with.",
-            "highlights": []
           }
         }
       ]
@@ -163,13 +143,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-2lcfbm",
+          "id": "services-2h3h0r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in Melbourne",
             "intro": "",
             "items": [
               {
@@ -202,8 +182,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your event",
+            "intro": "Include the date, the place and how many guests you expect.",
             "services": [
               "Hand-made pappardelle",
               "Wood-fired margherita",
@@ -221,20 +201,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-2nbf9q",
+          "id": "contact-2j8y7k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Mama Rosa's Kitchen",
             "intro": "",
             "showForm": true,
             "showMap": true
           }
         },
         {
-          "id": "hours-2ob6ys",
+          "id": "hours-2k1r8l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

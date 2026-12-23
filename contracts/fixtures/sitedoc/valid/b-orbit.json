@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-y29q0s",
+          "id": "hero-xh73p4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-y3765q",
+          "id": "services-xi8dkh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Toulouse",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-y4b9cc",
+          "id": "about-xj9p25",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-y58bqw",
+          "id": "cta-xkh216",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Meridian Orbital",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-y66d0b",
+          "id": "about-xl6yn5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Meridian Orbital",
             "body": "We build small imaging satellites and sell the data to researchers and farmers.",
             "image": {
               "stock": "make-apron",
               "alt": "An engineer at work",
               "caption": ""
             },
-            "highlights": [
-              "Own test facility",
-              "Certified engineers",
-              "Support in the field"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-y7lbvc",
+          "id": "faq-xmbo1z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-y8404y",
+          "id": "services-xn2evd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Toulouse",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Engineering",
               "Manufacturing",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-yabmo",
+          "id": "gallery-xpb3re",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -319,13 +315,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-yb5iqn",
+          "id": "contact-xqj3d6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Meridian Orbital",
             "intro": "",
             "showForm": true,
             "showMap": false

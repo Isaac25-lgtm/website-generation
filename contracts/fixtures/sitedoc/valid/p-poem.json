@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-gwjty1",
+          "id": "hero-gmiqqx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-gx3yh5",
+          "id": "about-gn35j1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Mei Lin",
             "body": "Creative technologist working on installations, interactive books and exhibitions.",
             "image": {
               "stock": "flower-dahlias",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-gz7llh",
+          "id": "cta-gpwkd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Mei Lin",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-h058ti",
+          "id": "experience-gqg9vm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-h17b9m",
+          "id": "contact-grcj5q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

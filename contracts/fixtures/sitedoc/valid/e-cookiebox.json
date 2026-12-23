@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1p42dul",
+          "id": "hero-1ojldsw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1p5i5vq",
+          "id": "collections-1okg79a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1p677mk",
+          "id": "products-1oli9p9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1p7l8si",
+          "id": "about-1om848q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1p8f96l",
+          "id": "products-1on5e5v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1p9951x",
+          "id": "about-1ooenba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Midnight Bakehouse",
             "body": "Midnight Bakehouse bakes thick cookies every night and ships them in the morning.",
             "image": {
               "stock": "food-pasta-jar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1pa1i8j",
+          "id": "faq-1op5edy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1pb3owi",
+          "id": "contact-1oq1bgq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Midnight Bakehouse",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1pcazt2",
+          "id": "hours-1oretll",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

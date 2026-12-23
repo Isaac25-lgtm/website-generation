@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-av74p1",
+          "id": "hero-atauqv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-aw1qh0",
+          "id": "about-auggdn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Jonah Reyes",
             "body": "I design names, logos, signage and menus for hospitality businesses, usually from the first sketch to the day the doors open. I work alone, with a small group of trusted printers and sign makers.",
             "image": {
               "stock": "pro-consultant-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-ayanun",
+          "id": "cta-awkd3f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Jonah Reyes",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-az4qz4",
+          "id": "experience-ax4w92",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -197,7 +197,7 @@
           }
         },
         {
-          "id": "skills-b03jh7",
+          "id": "skills-aycidw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -227,7 +227,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-b19dhb",
+          "id": "contact-azdtea",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

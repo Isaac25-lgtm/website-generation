@@ -1,4 +1,5 @@
 import type { SiteType } from "./pricing";
+import type { Like } from "./taste";
 import { TEMPLATES } from "./templates";
 
 // Choosing templates that suit a reference website's style. Many templates score the same, so ties are varied
@@ -39,20 +40,26 @@ function hash(text: string): number {
   return v >>> 0;
 }
 
-export function shortlist(rows: readonly Candidate[], seed: string, count = 3): Candidate[] {
+/** How often each template and each opening layout was used lately by similar sites. Counts only: no names, no content. */
+export interface Recent { templates: Record<string, number>; heroes: Record<string, number> }
+export const NO_RECENT: Recent = { templates: {}, heroes: {} };
+
+/** `recent` only reorders templates that fit equally well, so sites in one trade don't all look alike. It never outranks a better fit. */
+export function shortlist(rows: readonly Candidate[], seed: string, count = 3, recent: Recent = NO_RECENT): Candidate[] {
+  const worn = (r: Candidate) => (recent.templates[r.id] ?? 0) * 2 + (recent.heroes[r.hero] ?? 0);
   const sorted = [...rows].sort((a, b) => b.score - a.score);
   const picks: Candidate[] = [], used = new Set<string>(), heroes = new Set<string>();
   for (const { score } of sorted.slice(0, count)) {
     const [choice] = sorted.filter((r) => r.score === score && !used.has(r.id)).sort((a, b) =>
-      Number(heroes.has(a.hero)) - Number(heroes.has(b.hero)) || hash(`${seed}|${a.id}`) - hash(`${seed}|${b.id}`) || (a.id < b.id ? -1 : 1));
+      Number(heroes.has(a.hero)) - Number(heroes.has(b.hero)) || worn(a) - worn(b) || hash(`${seed}|${a.id}`) - hash(`${seed}|${b.id}`) || (a.id < b.id ? -1 : 1));
     picks.push(choice); used.add(choice.id); heroes.add(choice.hero);
   }
   return picks;
 }
 
-export function recommendTemplates(type: SiteType, f: StyleFeatures, seed: string, count = 3): string[] {
+export function recommendTemplates(type: SiteType, f: StyleFeatures, seed: string, count = 3, recent: Recent = NO_RECENT): string[] {
   const rows = TEMPLATES.filter((t) => t.type === type).map((t) => ({ id: t.id, score: scoreTemplate(t, f), hero: t.variants.hero ?? "" }));
-  return shortlist(rows, `${seed}|${JSON.stringify(f)}`, count).map((r) => r.id);
+  return shortlist(rows, `${seed}|${JSON.stringify(f)}`, count, recent).map((r) => r.id);
 }
 
 /** What the customer wrote about the style they want outranks what a colour sample suggests. */
@@ -68,4 +75,9 @@ export function featuresFromNotes(f: StyleFeatures, notes: string): StyleFeature
   if (has(/\bphoto\w*|\bpictures?\b|\bimages?\b/)) out.imageHeavy = true;
   if (has(/\bplayful\b|\bfriendly\b|\brounded\b|\bsoft\b/)) out.radius = "lg";
   return out;
+}
+
+/** What the customer liked decides which features matter when templates are ranked. */
+export function featuresFromLikes(f: StyleFeatures, likes: readonly Like[]): StyleFeatures {
+  return likes.includes("pictures") ? { ...f, imageHeavy: true, minimal: false } : f;
 }

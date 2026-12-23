@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1r41h6d",
+          "id": "hero-1qj39bs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1r5hjuh",
+          "id": "collections-1qkdcip",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1r620w1",
+          "id": "products-1qllen4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1r7ao74",
+          "id": "about-1qme3u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1r883jj",
+          "id": "products-1qn9m0w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1r97mzn",
+          "id": "about-1qo63m7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Touchpoint",
             "body": "Touchpoint makes haptic controllers and headphones for producers and sound designers.",
             "image": {
               "stock": "tech-speaker-ceramic",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ra7w1l",
+          "id": "faq-1qpl1lk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1rbcl09",
+          "id": "contact-1qqauif",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Touchpoint",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1rch6tl",
+          "id": "hours-1qrd1jj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

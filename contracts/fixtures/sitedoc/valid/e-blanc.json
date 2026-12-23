@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-64ithx",
+          "id": "hero-62749y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-65ia83",
+          "id": "collections-63kown",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-66fjzv",
+          "id": "products-64kavj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-67hqfd",
+          "id": "about-65jqif",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About STUDIO NEUF",
-            "body": "Studio Neuf is a small concept store in Berlin-Mitte. We buy from independent designers we have met in person, and show their work like a gallery.\n\nThe shop changes every season.",
+            "body": "Studio Neuf is a small concept store in Berlin-Mitte. We buy from independent designers we have met in person, and show their work like a gallery.",
             "image": {
               "stock": "fashion-wooden-hangers",
               "alt": "Hangers on a rail",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-683yrl",
+          "id": "products-66a76q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-69frel",
+          "id": "about-675y1b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About STUDIO NEUF",
             "body": "Studio Neuf is a small concept store in Berlin-Mitte. We buy from independent designers we have met in person, and show their work like a gallery.\n\nThe shop changes every season.",
             "image": {
               "stock": "fashion-boutique-rails",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-6a8qyb",
+          "id": "faq-68zup",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-6b84zf",
+          "id": "contact-698w43",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact STUDIO NEUF",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-6ciq79",
+          "id": "hours-6akuel",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

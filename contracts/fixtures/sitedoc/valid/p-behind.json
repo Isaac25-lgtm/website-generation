@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-mieg3s",
+          "id": "hero-lx6mh9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-mjbwkz",
+          "id": "about-lyiakb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Leah Bouchard",
             "body": "I make short films about food and the people who make it.",
             "image": {
               "stock": "pro-smile-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-mlj73b",
+          "id": "cta-m0if2l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Leah Bouchard",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-mm3a8r",
+          "id": "experience-m12p6y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-mnntk",
+          "id": "skills-m2i9gz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-moj0jm",
+          "id": "contact-m3euif",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

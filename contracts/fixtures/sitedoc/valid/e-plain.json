@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-619s1e",
+          "id": "hero-6b7dfm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-629lus",
+          "id": "collections-6cfak0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-63k998",
+          "id": "products-6d96u3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-64iy97",
+          "id": "about-6e7w77",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Plain Goods",
-            "body": "Plain Goods makes the clothes most men wear every day, properly. No logos, no seasons: the range changes only when we can make something better.\n\nEverything is made in Portugal and Japan.",
+            "body": "Plain Goods makes the clothes most men wear every day, properly. No logos, no seasons: the range changes only when we can make something better.",
             "image": {
               "stock": "men-tweed-cloth",
               "alt": "Tweed cloth up close",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-65dxus",
+          "id": "products-6fkwv4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-66kkam",
+          "id": "about-6gd5qe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Plain Goods",
             "body": "Plain Goods makes the clothes most men wear every day, properly. No logos, no seasons: the range changes only when we can make something better.\n\nEverything is made in Portugal and Japan.",
             "image": {
               "stock": "men-shop",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-67a8ut",
+          "id": "faq-6h5v40",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-6863iv",
+          "id": "contact-6i7r5a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Plain Goods",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-69k7zh",
+          "id": "hours-6j3g55",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1id1ca6",
+          "id": "hero-1hs9e5t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ie6teg",
+          "id": "collections-1htaynr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1ifihl9",
+          "id": "products-1hu96wl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1igggm7",
+          "id": "about-1hv51yt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1ihcoo4",
+          "id": "products-1hwhugg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1iikgwz",
+          "id": "about-1hx16mk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Mineral Studio",
             "body": "Mineral Studio makes minimal fine jewellery in recycled gold, with prices shown by gram.",
             "image": {
               "stock": "jewel-pink-diamond",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ijct1v",
+          "id": "faq-1hy7x39",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ikgsl1",
+          "id": "contact-1hzhrbb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Mineral Studio",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1il1tt4",
+          "id": "hours-1i0eton",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

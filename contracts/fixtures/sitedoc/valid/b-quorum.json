@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-cxgbny",
+          "id": "hero-crjqwx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-cy89dp",
+          "id": "services-csbxbw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Edinburgh",
             "intro": "",
             "items": [
               {
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-czjeqp",
+          "id": "about-ct91rr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -124,47 +124,18 @@
           }
         },
         {
-          "id": "cta-d0c5q",
+          "id": "cta-cudv7o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Fernhill Partners",
             "body": "",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-d19spf",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Fernhill Partners advises around ninety families. Fees are fixed and published, and we meet every client at least twice a year.",
-            "image": {
-              "stock": "pro-advisor-man",
-              "alt": "An adviser",
-              "caption": ""
-            },
-            "highlights": [
-              "Fixed, published fees",
-              "Two reviews a year as standard",
-              "Advice for every generation"
-            ]
           }
         }
       ]
@@ -176,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-d26plg",
+          "id": "services-cv2n9s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Edinburgh",
             "intro": "",
             "items": [
               {
@@ -212,7 +183,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-d3gj7w",
+          "id": "gallery-cwktxr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -243,13 +214,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-d4gtnx",
+          "id": "contact-cx7psb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Fernhill Partners",
             "intro": "",
             "showForm": true,
             "showMap": false

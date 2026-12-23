@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1vvfc8c",
+          "id": "hero-1vacjs3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1vw4jul",
+          "id": "collections-1vbsc3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1vxgg43",
+          "id": "products-1vcecn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1vygv79",
+          "id": "about-1vdl6h0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1vz2i38",
+          "id": "products-1veb8i1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1w0jmkq",
+          "id": "about-1vffbdv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Piccola Isola",
             "body": "Piccola Isola makes clothes and shoes for babies and small children in workshops around Florence.",
             "image": {
               "stock": "kids-bassinet",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1w1yp",
+          "id": "faq-1vga7nt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1w2cyvx",
+          "id": "contact-1vh6yyc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Piccola Isola",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1w3al3a",
+          "id": "hours-1vilcpf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

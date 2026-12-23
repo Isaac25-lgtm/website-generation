@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-i2l5i0",
+          "id": "hero-hsjrop",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-i3gtdg",
+          "id": "about-htf9wi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Kwesi Boateng",
             "body": "I am a designer, engineer and writer. I run a small product studio and photograph cities on weekends.",
             "highlights": []
           }
@@ -123,14 +123,14 @@
           }
         },
         {
-          "id": "cta-i5hckc",
+          "id": "cta-hv5nj5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Kwesi Boateng",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-i6dpd0",
+          "id": "skills-hwkyfy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -179,7 +179,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-i74jsw",
+          "id": "contact-hx10gd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

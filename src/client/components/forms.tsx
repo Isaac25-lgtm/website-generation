@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { api, compressImage, useApp } from "../lib";
 import { Icon, Modal, Spinner } from "./ui";
 
-export type FieldSpec =
+/** `when`: show the field only while this is true for the current answers. */
+export type FieldSpec = { when?: (answers: any) => boolean } & (
   | { k: string; label: string; t: "text" | "textarea" | "email" | "tel" | "url" | "number"; help?: string; ph?: string; max?: number; rows?: number }
   | { k: string; label: string; t: "select"; options: [string, string][]; help?: string }
   | { k: string; label: string; t: "toggle"; help?: string }
@@ -12,7 +13,7 @@ export type FieldSpec =
   | { k: string; label: string; t: "doc"; help?: string }
   | { k: string; label: string; t: "link"; help?: string }
   | { k: string; label: string; t: "strings"; help?: string; ph?: string }
-  | { k: string; label: string; t: "list"; item: string; fields: FieldSpec[]; help?: string; max?: number };
+  | { k: string; label: string; t: "list"; item: string; fields: FieldSpec[]; help?: string; max?: number });
 
 export function getPath(obj: any, path: string): any {
   return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
@@ -33,7 +34,7 @@ export interface Asset { id: string; kind: string; mime: string; url: string; al
 export function Fields({ specs, value, onChange, projectId }: { specs: FieldSpec[]; value: any; onChange: (v: any) => void; projectId: string }) {
   return (
     <div className="stack">
-      {specs.map((s) => <FieldInput key={s.k} spec={s} value={getPath(value, s.k)} onChange={(v) => onChange(setPath(value, s.k, v))} projectId={projectId} />)}
+      {specs.filter((s) => !s.when || s.when(value)).map((s) => <FieldInput key={s.k} spec={s} value={getPath(value, s.k)} onChange={(v) => onChange(setPath(value, s.k, v))} projectId={projectId} />)}
     </div>
   );
 }
@@ -100,6 +101,7 @@ function ImageField({ label, help, value, onChange, projectId }: { label: string
         {value?.assetId && <button type="button" className="btn btn-sm btn-ghost" onClick={() => onChange(undefined)}>Remove</button>}
       </div>
       {value?.assetId && <input aria-label={`${label} description (alt text)`} placeholder="Describe the image for screen readers" value={value.alt ?? ""} maxLength={300} onChange={(e) => onChange({ ...value, alt: e.target.value })} />}
+      {value?.assetId && <label className="row small" style={{ gap: ".5rem" }}><span className="muted">When it's cropped, keep in view:</span><select aria-label={`${label}: part to keep in view`} value={value.focus ?? ""} onChange={(e) => onChange({ ...value, focus: e.target.value || undefined })} style={{ width: "auto" }}>{[["", "The middle"], ["top", "The top"], ["bottom", "The bottom"], ["left", "The left side"], ["right", "The right side"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>}
       {help && <span className="help">{help}</span>}
       {open && <MediaLibrary projectId={projectId} onClose={() => setOpen(false)} onPick={(a) => { onChange({ assetId: a[0].id, alt: a[0].alt || "" }); setOpen(false); }} />}
     </div>

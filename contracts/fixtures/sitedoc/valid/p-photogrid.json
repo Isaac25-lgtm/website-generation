@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-scanms",
+          "id": "hero-rr5pkh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-sdgbgy",
+          "id": "about-rs2cw8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Ruth Okonkwo",
             "body": "Portrait photographer.",
             "highlights": []
           }
@@ -143,14 +143,14 @@
           }
         },
         {
-          "id": "cta-sf8nk5",
+          "id": "cta-rukubb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Ruth Okonkwo",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -166,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-sg7di7",
+          "id": "experience-rv5xyt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -185,7 +185,7 @@
           }
         },
         {
-          "id": "skills-shkkf9",
+          "id": "skills-rw8kcz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -215,7 +215,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-sif56s",
+          "id": "gallery-rxbxvz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -266,7 +266,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-sjfn0w",
+          "id": "contact-ry222m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

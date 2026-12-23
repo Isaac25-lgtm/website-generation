@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1lm4ytf",
+          "id": "hero-1l1dno9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ln2vjq",
+          "id": "collections-1l215g0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1loa9sr",
+          "id": "products-1l31kmt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1lp348g",
+          "id": "about-1l4e3w2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1lqel59",
+          "id": "products-1l5goom",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1lr5mpj",
+          "id": "about-1l658xd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Kettle & Cone Coffee",
             "body": "Kettle & Cone roasts light coffee for pour-over and makes ceramic drippers with a potter in Gifu.",
             "image": {
               "stock": "coffee-cortado",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ls2zj0",
+          "id": "faq-1l72z3v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1lt1u55",
+          "id": "contact-1l8kbm8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Kettle & Cone Coffee",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1lu71rc",
+          "id": "hours-1l9eeo8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

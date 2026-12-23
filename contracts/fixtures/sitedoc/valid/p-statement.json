@@ -55,7 +55,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ahdy5y",
+          "id": "hero-af1jzq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -80,13 +80,13 @@
           }
         },
         {
-          "id": "about-aihtyi",
+          "id": "about-aghhzc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Helena Varga",
             "body": "For twelve years I ran strategy at two software companies, from thirty people to six hundred. Now I work with a small number of founders each year, usually in the months after a funding round, when the list of possible projects is longest.\n\nMost engagements last a quarter. We meet every week, and I write a short decision memo after every session.",
             "image": {
               "stock": "pro-portrait-woman-head",
@@ -141,14 +141,14 @@
           }
         },
         {
-          "id": "cta-ak85du",
+          "id": "cta-aiacl7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Helena Varga",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -164,7 +164,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-alp7a",
+          "id": "experience-ajhw4p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
           }
         },
         {
-          "id": "achievements-amgc4t",
+          "id": "achievements-akdcl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -215,7 +215,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-anbijh",
+          "id": "contact-alcet6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

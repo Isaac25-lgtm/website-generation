@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1qmkvbd",
+          "id": "hero-1q13akd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1qn5tb2",
+          "id": "collections-1q2j764",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1qol9pv",
+          "id": "products-1q3bdp6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1qpj9wf",
+          "id": "about-1q4l9gc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1qqh3z9",
+          "id": "products-1q5flao",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1qrk50w",
+          "id": "about-1q6fl0m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Far Field Instruments",
             "body": "Far Field makes analogue synthesisers in small batches in a workshop by the sea.",
             "image": {
               "stock": "tech-speaker-ceramic",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1qs1lyp",
+          "id": "faq-1q7eujh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1qtcgpa",
+          "id": "contact-1q83yu8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Far Field Instruments",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1qubmfy",
+          "id": "hours-1q9g6mu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

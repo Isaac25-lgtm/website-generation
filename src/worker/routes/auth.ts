@@ -3,8 +3,9 @@ import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import { z } from "zod";
 import type { HonoEnv } from "../env";
 import { HttpError, baseUrl, now } from "../env";
-import { audit, createSession, destroySession, enforceRate, ipHash, requireUser } from "../lib/auth";
+import { audit, createSession, destroySession, enforceRate, ipHash, requireUser, sessionId } from "../lib/auth";
 import { b64url, hashPassword, newId, randomToken, sha256Hex, verifyPassword } from "../lib/crypto";
+import { adminStepState, beginSetup, passStep } from "../lib/admin-step";
 import { googleAccountAction } from "../lib/google-link";
 import { emailConfigured, sendEmail } from "../lib/email";
 
@@ -14,8 +15,8 @@ const Email = z.string().trim().toLowerCase().email().max(200);
 const Password = z.string().min(10, "Use at least 10 characters.").max(200);
 const TERMS_VERSION = "2026-11-20";
 
-function publicUser(u: { id: string; email: string; name: string; isAdmin: boolean; email_verified: number; has_password: number; google_sub: string | null }) {
-  return { id: u.id, email: u.email, name: u.name, isAdmin: u.isAdmin, emailVerified: !!u.email_verified, hasPassword: !!u.has_password, google: !!u.google_sub };
+function publicUser(u: { id: string; email: string; name: string; adminRole: boolean; isAdmin: boolean; email_verified: number; has_password: number; google_sub: string | null }) {
+  return { id: u.id, email: u.email, name: u.name, isAdmin: u.adminRole, adminUnlocked: u.isAdmin, emailVerified: !!u.email_verified, hasPassword: !!u.has_password, google: !!u.google_sub };
 }
 
 auth.get("/me", (c) => {
@@ -52,6 +53,43 @@ auth.post("/login", async (c) => {
   if (!u || !ok) throw new HttpError(401, u && !u.password_hash ? "This account uses Google sign-in. Use “Continue with Google”." : "Incorrect email or password.", "bad_credentials");
   if (u.status !== "active") throw new HttpError(403, "This account is not active. Contact support.");
   await createSession(c, u.id);
+  return c.json({ ok: true });
+});
+
+// ───── Administrator second step ─────
+function requireAdminRole(c: Parameters<typeof requireUser>[0]) {
+  const u = requireUser(c);
+  if (!u.adminRole) throw new HttpError(403, "Administrator access required.", "forbidden");
+  return u;
+}
+
+auth.get("/admin-step", async (c) => {
+  const u = requireAdminRole(c);
+  return c.json({ unlocked: u.isAdmin, state: await adminStepState(c.env, u.id) });
+});
+
+auth.post("/admin-step/setup", async (c) => {
+  const u = requireAdminRole(c);
+  await enforceRate(c.env, `adminsetup:${u.id}`, 5, 900, "Too many attempts. Please wait 15 minutes.");
+  const body = z.object({ setupCode: z.string().trim().min(8).max(60) }).safeParse(await c.req.json().catch(() => ({})));
+  if (!body.success) throw new HttpError(400, "Enter the setup code shown by the make-admin script.");
+  const r = await beginSetup(c.env, u, body.data.setupCode);
+  await audit(c.env, u.id, "admin.second_step_started", "user", u.id);
+  c.header("cache-control", "no-store");
+  return c.json(r);
+});
+
+auth.post("/admin-step/verify", async (c) => {
+  const u = requireAdminRole(c);
+  await enforceRate(c.env, `adminstep:${u.id}`, 6, 900, "Too many wrong codes. Please wait 15 minutes.");
+  await enforceRate(c.env, `adminstep-day:${u.id}`, 40, 86400, "Too many codes today. Please try again tomorrow.");
+  const body = z.object({ code: z.string().transform((x) => x.replace(/\s/g, "")).pipe(z.string().regex(/^\d{6}$/)) }).safeParse(await c.req.json().catch(() => ({})));
+  if (!body.success) throw new HttpError(400, "Enter the six-digit code from your authenticator app.");
+  if (!(await passStep(c.env, u.id, await sessionId(c), body.data.code))) {
+    await audit(c.env, u.id, "admin.second_step_failed", "user", u.id);
+    throw new HttpError(400, "That code didn't work. Wait for the next one and try again.", "bad_code");
+  }
+  await audit(c.env, u.id, "admin.second_step_passed", "user", u.id);
   return c.json({ ok: true });
 });
 

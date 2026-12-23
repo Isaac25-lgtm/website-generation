@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-9ejlbl",
+          "id": "hero-9o929z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-9f8yg4",
+          "id": "collections-9p8mvu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-9gkmn6",
+          "id": "products-9q7ghd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-9hfo0i",
+          "id": "about-9r8l6x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Fenwick Joinery",
-            "body": "Fenwick Joinery designs and builds kitchens in solid wood. Our shop sells the ceramics, lighting and tools we use in our own kitchens.\n\nBook a design consultation in the showroom.",
+            "body": "Fenwick Joinery designs and builds kitchens in solid wood. Our shop sells the ceramics, lighting and tools we use in our own kitchens.",
             "image": {
               "stock": "home-pendant-shelves",
               "alt": "Shelves lit by pendant lamps",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-9i8kqr",
+          "id": "products-9skki4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-9j9kuf",
+          "id": "about-9txnf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Fenwick Joinery",
             "body": "Fenwick Joinery designs and builds kitchens in solid wood. Our shop sells the ceramics, lighting and tools we use in our own kitchens.\n\nBook a design consultation in the showroom.",
             "image": {
               "stock": "home-dining",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-9kiomk",
+          "id": "faq-9u53m4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-9lfkab",
+          "id": "contact-9v3cie",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Fenwick Joinery",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-9mb1pm",
+          "id": "hours-9w3vy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-qlb8qd",
+          "id": "hero-q0aeat",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-qm9uh8",
+          "id": "about-q1jlzj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Arvind Rao",
             "body": "Fifteen years building websites and web apps for clients in Asia and Europe.",
             "image": {
               "stock": "pro-laptop-man",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-qocsqd",
+          "id": "cta-q31wvl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Arvind Rao",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-qp3evp",
+          "id": "experience-q47em6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-qqrol",
+          "id": "skills-q54yvz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-qr9si7",
+          "id": "contact-q6aaqm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

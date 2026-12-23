@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-lhes84",
+          "id": "hero-kx10h2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-li8p9n",
+          "id": "services-kygw10",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Houston",
             "intro": "",
             "items": [
               {
@@ -138,7 +138,7 @@
           }
         },
         {
-          "id": "about-lj2kls",
+          "id": "about-kzdpp0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -159,47 +159,18 @@
           }
         },
         {
-          "id": "cta-lk952b",
+          "id": "cta-l0h25k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Call Ridgeline Engineering",
             "body": "",
             "cta": {
               "label": "Call +1 713 555 0148",
               "href": "tel:+17135550148"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-ll3598",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Ridgeline Engineering builds and installs the structures and equipment that industrial sites depend on, from foundations to commissioning.",
-            "image": {
-              "stock": "owner-ats-process",
-              "alt": "Process plant",
-              "caption": ""
-            },
-            "highlights": [
-              "Own workshop and lifting equipment",
-              "Certified welders",
-              "Safety-first sites"
-            ]
           }
         }
       ]
@@ -211,13 +182,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-lm9vcp",
+          "id": "services-l1dllh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Houston",
             "intro": "",
             "items": [
               {
@@ -280,8 +251,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Civil works",
               "Mechanical and plant installation",
@@ -300,7 +271,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-loh2ev",
+          "id": "gallery-l3i15b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -341,13 +312,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-lp67xv",
+          "id": "contact-l455b1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Ridgeline Engineering",
             "intro": "",
             "showForm": true,
             "showMap": false

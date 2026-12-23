@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-dy5nsd",
+          "id": "hero-dqeztv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-dz4hkk",
+          "id": "services-drd0h1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-e0dzk4",
+          "id": "about-dsa0hw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,47 +139,18 @@
           }
         },
         {
-          "id": "cta-e17qmq",
+          "id": "cta-dtey0j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Blue Harbour Resort",
             "body": "",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-e2k5lr",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Blue Harbour opened in 2016 on a bay with no other hotels. Every villa has its own pool, and the reef is a short swim from the beach.",
-            "image": {
-              "stock": "stay-rooftop",
-              "alt": "A villa pool",
-              "caption": ""
-            },
-            "highlights": [
-              "Private pool in every villa",
-              "Dive centre on the beach",
-              "Airport transfers included"
-            ]
           }
         }
       ]
@@ -191,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-e31320",
+          "id": "services-duc6pe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -240,8 +211,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your stay",
+            "intro": "Include your dates and the number of guests.",
             "services": [
               "Garden villa",
               "Pool villa",
@@ -258,7 +229,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-e59vza",
+          "id": "gallery-dwgs3r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -294,13 +265,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-e63i33",
+          "id": "contact-dxjlfv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Blue Harbour Resort",
             "intro": "",
             "showForm": true,
             "showMap": false

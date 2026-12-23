@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1xdjo1s",
+          "id": "hero-1wsbnsb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1xebkcp",
+          "id": "collections-1wtfb9v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1xfec18",
+          "id": "products-1wu2q3x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1xgg74o",
+          "id": "about-1wvb6n3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1xhdhku",
+          "id": "products-1wwdc9t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1xi1lvk",
+          "id": "about-1wx17d0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Rude Post",
             "body": "Rude Post makes greetings cards with honest messages, printed in Manchester.",
             "image": {
               "stock": "paper-travel-journal",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1xj1kjn",
+          "id": "faq-1wy75bw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1xk71qk",
+          "id": "contact-1wza6dx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Rude Post",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1xlkr77",
+          "id": "hours-1x0kgjs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

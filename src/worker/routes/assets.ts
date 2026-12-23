@@ -7,7 +7,10 @@ import { newId, sha256Hex } from "../lib/crypto";
 import { ownedProject } from "../lib/site";
 import { deleteBlob, imageSize, MAX_DOC_BYTES, MAX_IMAGE_BYTES, putBlob, sniffMime, storageBackend } from "../lib/storage";
 import { safeFetch } from "../lib/ssrf";
-import { analyzeUrl, briefFromSampledColors } from "../lib/inspiration";
+import type { Recent } from "../../shared/match";
+import { cleanLikes } from "../../shared/taste";
+import { TEMPLATE_MAP } from "../../shared/templates";
+import { analyzeUrl, briefFromSampledColors, type Taste } from "../lib/inspiration";
 
 export const assets = new Hono<HonoEnv>();
 
@@ -143,23 +146,44 @@ assets.post("/projects/:id/assets/import", async (c) => {
 });
 
 // ───── Inspiration ─────
+/** Designs used in the last 90 days by other sites in the same line of work. Returns counts only; no site can be identified from them. */
+async function recentDesigns(c: Ctx, p: { id: string; site_type: string }): Promise<Recent> {
+  const rows = await c.env.DB.prepare(
+    `SELECT p.template_id AS t, COUNT(*) AS n FROM projects p JOIN project_intake i ON i.project_id = p.id
+      WHERE p.site_type = ?1 AND p.id != ?2 AND p.is_demo = 0 AND p.deleted_at IS NULL AND p.draft_json IS NOT NULL AND p.created_at > ?3
+        AND (SELECT lower(trim(COALESCE(json_extract(data_json, '$.industry'), json_extract(data_json, '$.title'), ''))) FROM project_intake WHERE project_id = ?2)
+          IN ('', lower(trim(COALESCE(json_extract(i.data_json, '$.industry'), json_extract(i.data_json, '$.title'), ''))))
+      GROUP BY p.template_id`,
+  ).bind(p.site_type, p.id, now() - 90 * 86400_000).all<{ t: string; n: number }>();
+  const out: Recent = { templates: {}, heroes: {} };
+  for (const { t, n } of rows.results) { out.templates[t] = n; const hero = TEMPLATE_MAP[t]?.variants.hero ?? ""; out.heroes[hero] = (out.heroes[hero] ?? 0) + n; }
+  return out;
+}
+
+const Liked = z.array(z.string().max(20)).max(10).default([]);
+
 assets.post("/projects/:id/inspiration", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
-  const body = z.object({ url: z.string().trim().min(4).max(2000), notes: z.string().max(600).default("") }).safeParse(await c.req.json().catch(() => ({})));
+  const body = z.object({ url: z.string().trim().min(4).max(2000), notes: z.string().max(600).default(""), likes: Liked }).safeParse(await c.req.json().catch(() => ({})));
   if (!body.success) throw new HttpError(400, "Paste a website address.");
   await enforceRate(c.env, `insp:${u.id}`, 15, 3600, "You've analysed many websites this hour. Please wait a little.");
   const id = newId("ins");
   try {
-    const { brief, screenshot } = await analyzeUrl(c.env, body.data.url, p.site_type, p.id, body.data.notes);
-    let shotId: string | null = null;
+    const taste: Taste = { notes: body.data.notes, likes: cleanLikes(body.data.likes), recent: await recentDesigns(c, p) };
+    const { brief, screenshot, phoneShot } = await analyzeUrl(c.env, body.data.url, p.site_type, p.id, taste);
+    let shotId: string | null = null, phoneId: string | null = null;
+    if (phoneShot) {
+      const row = await storeAsset(c, p.id, u.id, phoneShot, `inspiration-phone-${brief.sourceHost}.jpg`, { ...INSPIRATION, source: "browser_capture", alt: `${brief.sourceHost} at phone size (private reference)`, sourceUrl: body.data.url });
+      phoneId = (row as any).id;
+    }
     if (screenshot) {
       const row = await storeAsset(c, p.id, u.id, screenshot, `inspiration-${brief.sourceHost}.jpg`, { kind: "screenshot", source: "browser_capture", alt: `Screenshot of ${brief.sourceHost} (private reference)`, visibility: "private", sourceUrl: body.data.url });
       shotId = (row as any).id;
     }
     await c.env.DB.prepare("INSERT INTO inspiration_references (id, project_id, user_id, url, method, status, brief_json, screenshot_asset_id, created_at) VALUES (?, ?, ?, ?, ?, 'ok', ?, ?, ?)")
       .bind(id, p.id, u.id, body.data.url.slice(0, 2000), brief.method, JSON.stringify(brief), shotId, now()).run();
-    return c.json({ id, brief, screenshotUrl: shotId ? `/media/${shotId}` : null });
+    return c.json({ id, brief, screenshotUrl: shotId ? `/media/${shotId}` : null, phoneUrl: phoneId ? `/media/${phoneId}` : null });
   } catch (e) {
     const msg = e instanceof HttpError ? e.message : "We couldn't analyse that website.";
     await c.env.DB.prepare("INSERT INTO inspiration_references (id, project_id, user_id, url, method, status, error, created_at) VALUES (?, ?, ?, ?, 'html', 'failed', ?, ?)").bind(id, p.id, u.id, body.data.url.slice(0, 2000), msg.slice(0, 300), now()).run();
@@ -171,9 +195,9 @@ assets.post("/projects/:id/inspiration", async (c) => {
 assets.post("/projects/:id/inspiration/screenshot", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
-  const body = z.object({ colors: z.array(z.string().max(30)).min(1).max(16), notes: z.string().max(600).default(""), assetId: z.string().max(40).optional() }).safeParse(await c.req.json().catch(() => ({})));
+  const body = z.object({ colors: z.array(z.string().max(30)).min(1).max(16), notes: z.string().max(600).default(""), likes: Liked, assetId: z.string().max(40).optional() }).safeParse(await c.req.json().catch(() => ({})));
   if (!body.success) throw new HttpError(400, "Upload a screenshot first.");
-  const brief = briefFromSampledColors(body.data.colors, p.site_type, body.data.notes, p.id);
+  const brief = briefFromSampledColors(body.data.colors, p.site_type, { notes: body.data.notes, likes: cleanLikes(body.data.likes), recent: await recentDesigns(c, p) }, p.id);
   const id = newId("ins");
   if (body.data.assetId) {
     const r = await c.env.DB.prepare("UPDATE site_assets SET kind = ?, visibility = ? WHERE id = ? AND project_id = ? AND deleted_at IS NULL").bind(INSPIRATION.kind, INSPIRATION.visibility, body.data.assetId, p.id).run();

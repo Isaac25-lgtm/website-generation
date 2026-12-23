@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-n36qmz",
+          "id": "hero-mi2whq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-n4cuag",
+          "id": "about-mjga2u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Noor Haddad",
             "body": "Mobile designer for banking, travel and health apps.",
             "image": {
               "stock": "pro-pinkhair-woman",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-n6kns5",
+          "id": "cta-ml9stb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Noor Haddad",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-n77568",
+          "id": "experience-mm41pl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-n8f7j1",
+          "id": "skills-mn6ls0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-n9ehc4",
+          "id": "contact-moajd5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

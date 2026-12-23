@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-u42i92",
+          "id": "hero-tj5ht9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-u5i4zq",
+          "id": "about-tk9qwc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Tom Ashby",
             "body": "Product manager for operations software.",
             "image": {
               "stock": "photo-teal-lake",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-u71tkb",
+          "id": "cta-tml8yi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Tom Ashby",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-u8hkey",
+          "id": "experience-tn9r3e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-u9jixx",
+          "id": "skills-to4bkb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-uajwq7",
+          "id": "contact-tpbhva",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

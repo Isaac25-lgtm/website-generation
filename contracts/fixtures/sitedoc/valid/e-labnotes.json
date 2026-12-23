@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1uv3o0c",
+          "id": "hero-1uafkl2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1uw696f",
+          "id": "collections-1ub7px6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1ux3kzm",
+          "id": "products-1ucbmo3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1uykyit",
+          "id": "about-1udlmd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1uz3sc8",
+          "id": "products-1uefafe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1v0kv46",
+          "id": "about-1uflca0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Formula Nine",
             "body": "Formula Nine makes supplements with clinically studied doses, tested by an independent laboratory.",
             "image": {
               "stock": "beauty-dropper-tan",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1v19a7z",
+          "id": "faq-1ugi5u2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1v2dpcx",
+          "id": "contact-1uhd5av",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Formula Nine",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1v3wbe",
+          "id": "hours-1ui6c6h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

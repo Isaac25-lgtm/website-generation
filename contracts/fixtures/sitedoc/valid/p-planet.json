@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-mb4i8t",
+          "id": "hero-lqasl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-mcbaet",
+          "id": "about-lr1xk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Astrid Holm",
             "body": "Builder and writer working on tools for people who write.",
             "image": {
               "stock": "pro-coast-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-meb56e",
+          "id": "cta-lt75ye",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Astrid Holm",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-mfboa6",
+          "id": "experience-lufpo4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-mg8j38",
+          "id": "skills-lvdy63",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-mhidn5",
+          "id": "contact-lwjvn1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

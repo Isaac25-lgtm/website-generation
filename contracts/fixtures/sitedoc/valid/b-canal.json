@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-kyfkbn",
+          "id": "hero-kg529l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -60,7 +60,7 @@
             "heading": "Five hundred years of the harbour",
             "subheading": "Exhibitions, harbour walks and school programmes about the port and its people.",
             "primaryCta": {
-              "label": "Find us",
+              "label": "Contact us",
               "href": "/contact"
             },
             "secondaryCta": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-kzjbty",
+          "id": "services-khawiz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-l0j12a",
+          "id": "about-kieqjv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -120,43 +120,18 @@
           }
         },
         {
-          "id": "cta-l1hy7x",
+          "id": "cta-kjfwb4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
-            "body": "",
+            "heading": "Contact Harbour House Museum",
+            "body": "Open Daily, 10:00 – 17:00.",
             "cta": {
-              "label": "Find us",
+              "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-l2k3sq",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Harbour House tells the story of the port through ship models, cargo records and the dock workers who ran it. Guided walks leave from the museum every day.",
-            "image": {
-              "stock": "photo-kayak",
-              "alt": "From a boat",
-              "caption": ""
-            },
-            "highlights": []
           }
         }
       ]
@@ -168,7 +143,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-l3jvsa",
+          "id": "services-kk7ax5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,8 +177,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "The permanent exhibition",
               "Harbour walk",
@@ -220,7 +195,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-l5csrp",
+          "id": "gallery-km5nht",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -256,20 +231,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-l6fyi0",
+          "id": "contact-knb2uu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Harbour House Museum",
             "intro": "",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-l79hqu",
+          "id": "hours-ko5br3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

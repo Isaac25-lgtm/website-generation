@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1t4905c",
+          "id": "hero-1sjiws9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1t57vix",
+          "id": "collections-1sk2u8d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1t69l58",
+          "id": "products-1sl5exp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1t72ahg",
+          "id": "about-1sm9iln",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1t84f26",
+          "id": "products-1sn147p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1t9cxo5",
+          "id": "about-1so7zbc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Bloom & Bramble",
             "body": "Bloom & Bramble buys from local growers and delivers bouquets across the city by bicycle.",
             "image": {
               "stock": "make-tulips-wood",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1tageov",
+          "id": "faq-1spaotc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1tb53wf",
+          "id": "contact-1sqfus1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Bloom & Bramble",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1tcfki6",
+          "id": "hours-1sr1m44",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

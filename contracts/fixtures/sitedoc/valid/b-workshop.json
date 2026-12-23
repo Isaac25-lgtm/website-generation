@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-d53vq7",
+          "id": "hero-cy34j9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-d6gzqq",
+          "id": "services-cz8pgl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Bristol",
             "intro": "",
             "items": [
               {
@@ -118,14 +118,14 @@
           }
         },
         {
-          "id": "about-d7bw66",
+          "id": "about-d0b89e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Hollis & Grain",
-            "body": "Hollis & Grain is a workshop of six makers. We design every piece with the client, build it by hand and fit it ourselves.\n\nMost commissions take eight to twelve weeks.",
+            "body": "Hollis & Grain is a workshop of six makers. We design every piece with the client, build it by hand and fit it ourselves.",
             "image": {
               "stock": "make-apron",
               "alt": "A craftsman in a leather apron",
@@ -139,14 +139,14 @@
           }
         },
         {
-          "id": "cta-d8bzog",
+          "id": "cta-d19qi2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Tell us what you need",
-            "body": "",
+            "heading": "Tell us about your piece",
+            "body": "Include what you'd like made, the size and the finish.",
             "cta": {
               "label": "Request a quote",
               "href": "/services#quote"
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-d9kdwn",
+          "id": "about-d21l6u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Hollis & Grain",
             "body": "Hollis & Grain is a workshop of six makers. We design every piece with the client, build it by hand and fit it ourselves.\n\nMost commissions take eight to twelve weeks.",
             "image": {
               "stock": "make-tools",
               "alt": "Hand tools on the workshop wall",
               "caption": ""
             },
-            "highlights": [
-              "Designed with you",
-              "Built by hand in Bristol",
-              "Fitted by the makers"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-da64td",
+          "id": "faq-d3cdrt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-db4w9",
+          "id": "services-d4c44f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Bristol",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your piece",
+            "intro": "Include what you'd like made, the size and the finish.",
             "services": [
               "Kitchens",
               "Tables",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-ddd7zu",
+          "id": "gallery-d68ikc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -319,13 +315,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-de2eip",
+          "id": "contact-d7jr3p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Hollis & Grain",
             "intro": "",
             "showForm": true,
             "showMap": false

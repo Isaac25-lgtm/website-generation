@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-20bjdoc",
+          "id": "hero-1zqd1j0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-20ci7qa",
+          "id": "about-1zrdw7m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Hugo Laurent-Dias",
             "body": "I have written three novels and a book of essays, and I teach a small writing workshop every spring.",
             "image": {
               "stock": "pro-older-man",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-20e62q6",
+          "id": "cta-1zt9yz8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Hugo Laurent-Dias",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-20f9o6w",
+          "id": "experience-1zueemi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-20gcxsd",
+          "id": "skills-1zvcotc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-20hilzn",
+          "id": "contact-1zwiu4o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

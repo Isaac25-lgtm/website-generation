@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1q4lccd",
+          "id": "hero-1pjo42",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1q5gs8p",
+          "id": "collections-1pk5785",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1q61nui",
+          "id": "products-1pl29gx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1q77ab1",
+          "id": "about-1pm9qbe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1q8b4o6",
+          "id": "products-1pniakz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1q9ksar",
+          "id": "about-1po149a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Restmark Health",
             "body": "Restmark Health makes a titanium watch that tracks sleep, recovery and heart rate.",
             "image": {
               "stock": "tech-tablet-glasses",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1qa7wgg",
+          "id": "faq-1ppld0i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1qbd0to",
+          "id": "contact-1pq7r8d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Restmark Health",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1qceppv",
+          "id": "hours-1pr5bwy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1g3ggt",
+          "id": "hero-1g2top",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "services-1hfam5",
+          "id": "services-1h4sg0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Austin",
             "intro": "",
             "items": [
               {
@@ -98,7 +98,7 @@
           }
         },
         {
-          "id": "about-1i7lo8",
+          "id": "about-1il8m2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -110,38 +110,18 @@
           }
         },
         {
-          "id": "cta-1jbess",
+          "id": "cta-1jj89z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
-            "body": "Serving Austin and Round Rock.",
+            "heading": "Message Bright Plumbing & Repairs on WhatsApp",
+            "body": "Serving Austin and Round Rock. Open Mon – Sat, 7:00 – 19:00.",
             "cta": {
               "label": "Chat on WhatsApp",
               "href": "https://wa.me/15125550142"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-1k6x4b",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "A small team of qualified technicians handling leaks, installations and repairs for homes and offices.",
-            "highlights": []
           }
         }
       ]
@@ -153,13 +133,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1lg7qt",
+          "id": "services-1kht9y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Austin",
             "intro": "",
             "items": [
               {
@@ -187,8 +167,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about the job",
+            "intro": "Include what needs fixing, where it is and when you'd like a visit.",
             "services": [
               "Leak repairs",
               "Installations",
@@ -205,20 +185,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1nh8x6",
+          "id": "contact-1mdeuc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Bright Plumbing & Repairs",
             "intro": "We serve Austin and Round Rock.",
             "showForm": true,
             "showMap": true
           }
         },
         {
-          "id": "hours-1o5j2z",
+          "id": "hours-1naaa2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

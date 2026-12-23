@@ -55,7 +55,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1aupd",
+          "id": "hero-1809g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-22960",
+          "id": "about-2670f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Wanjiru Kamau",
             "body": "I help founders and teams find the words for what they do. For eight years I've written brand stories, product launches and long-form features for clients across Europe and North America.\n\nMy process is simple: listen closely, write clearly, and edit until every sentence earns its place.",
             "highlights": []
           }
@@ -150,14 +150,14 @@
           }
         },
         {
-          "id": "cta-4dh8e",
+          "id": "cta-4cqvb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Wanjiru Kamau",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -173,7 +173,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-5cs8o",
+          "id": "experience-51zvh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -199,7 +199,7 @@
           }
         },
         {
-          "id": "skills-6fl8r",
+          "id": "skills-6b9c5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -229,7 +229,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-75we2",
+          "id": "contact-78l6n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

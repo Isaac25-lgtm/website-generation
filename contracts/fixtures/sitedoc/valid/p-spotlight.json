@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-b2ceja",
+          "id": "hero-b0hopt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-b3l9i6",
+          "id": "about-b13tye",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Amara Okafor",
             "body": "I spent fifteen years leading operations teams in banking before I started coaching. Today I speak at conferences and run workshops for leadership teams on difficult conversations, feedback and change.\n\nTalks are 30 to 60 minutes; workshops run for half a day or a full day.",
             "image": {
               "stock": "pro-speaker-woman",
@@ -153,17 +153,17 @@
           }
         },
         {
-          "id": "cta-b5x7u",
+          "id": "cta-b3h66z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Book with Amara Okafor",
+            "body": "",
             "cta": {
-              "label": "Get in touch",
-              "href": "/contact"
+              "label": "Book a call",
+              "href": "https://example.com/book"
             }
           }
         }
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-b6l6v6",
+          "id": "experience-b4cex",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,7 +210,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-b77rn",
+          "id": "contact-b57ug3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-22f9ogj",
+          "id": "hero-21ua10c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-22g96i6",
+          "id": "collections-21vawv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-22h171t",
+          "id": "products-21w90zr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-22i4xn6",
+          "id": "about-21x2725",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-22j4pcl",
+          "id": "products-21y1a2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-22k34u1",
+          "id": "about-21z40fg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Lowtide Audio",
             "body": "Lowtide designs speakers and headphones with repairable parts and a ten-year warranty.",
             "image": {
               "stock": "tech-speaker-ceramic",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-22l66wj",
+          "id": "faq-220dvl9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-22m2yfx",
+          "id": "contact-221iqlh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Lowtide Audio",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-22nj6iy",
+          "id": "hours-222ajyr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

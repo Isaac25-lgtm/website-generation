@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1j4c3lp",
+          "id": "hero-1ij1log",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1j5hepn",
+          "id": "collections-1ikdobt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1j6f6r3",
+          "id": "products-1ilk1ij",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1j7khvk",
+          "id": "about-1im4a8w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1j89sc0",
+          "id": "products-1in19ly",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1j9a2gp",
+          "id": "about-1iohek5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Lucky Thirteen",
             "body": "Lucky Thirteen makes gold-plated charms that clip on and off our chains.",
             "image": {
               "stock": "jewel-pink-diamond",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ja7dh6",
+          "id": "faq-1ip8o7x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1jbe4ct",
+          "id": "contact-1iq2gl0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Lucky Thirteen",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1jc5ex2",
+          "id": "hours-1irhl9q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

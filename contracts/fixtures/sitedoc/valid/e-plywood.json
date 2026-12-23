@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1jm8sgg",
+          "id": "hero-1j1gh90",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1jnc3uw",
+          "id": "collections-1j2jy9u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1jo291",
+          "id": "products-1j3emu9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1jp6aul",
+          "id": "about-1j44n81",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1jq4ib7",
+          "id": "products-1j559qo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1jrb4sw",
+          "id": "about-1j6l6vw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About SAME DAY",
             "body": "SAME DAY designs plywood furniture and cuts each piece to order on a CNC router in Los Angeles.",
             "image": {
               "stock": "home-butterfly-chair",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1jsgt37",
+          "id": "faq-1j7c1u5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1jta5mx",
+          "id": "contact-1j8jg5l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact SAME DAY",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1jufusx",
+          "id": "hours-1j9lpf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

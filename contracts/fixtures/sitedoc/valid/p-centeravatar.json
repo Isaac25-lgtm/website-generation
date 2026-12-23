@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-qsa2v5",
+          "id": "hero-q7c7xh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-qt463u",
+          "id": "about-q8e020",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Tobi Adeyinka",
             "body": "I join startups early and design the first versions of their products.",
             "image": {
               "stock": "pro-advisor-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-qvj661",
+          "id": "cta-qa5jvt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Tobi Adeyinka",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-qw8keo",
+          "id": "experience-qbg1sm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-qx6r06",
+          "id": "skills-qci5w5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-qyhpmi",
+          "id": "contact-qdjyr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

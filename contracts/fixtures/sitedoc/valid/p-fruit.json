@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-nhedz2",
+          "id": "hero-mw3oaz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ni20fe",
+          "id": "about-mx6loj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Ben Carver",
             "body": "Designer and illustrator for food and drink brands.",
             "image": {
               "stock": "pro-coffee-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-nkblls",
+          "id": "cta-mz8lm1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Ben Carver",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-nlah2g",
+          "id": "experience-n0b69g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-nmcemj",
+          "id": "skills-n1ihpm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-nngw1l",
+          "id": "contact-n2fm2r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

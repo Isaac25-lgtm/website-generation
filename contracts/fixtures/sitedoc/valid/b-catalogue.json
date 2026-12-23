@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-kgk2fe",
+          "id": "hero-k0i2uu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-khkiei",
+          "id": "services-k1a47n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Porto",
             "intro": "",
             "items": [
               {
@@ -128,7 +128,7 @@
           }
         },
         {
-          "id": "about-kii7xm",
+          "id": "about-k2ehvb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -149,47 +149,18 @@
           }
         },
         {
-          "id": "cta-kjev7v",
+          "id": "cta-k3bw2j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Tell us what you need",
-            "body": "",
+            "heading": "Tell us about your piece",
+            "body": "Include what you'd like made, the size and the finish.",
             "cta": {
               "label": "Request a quote",
               "href": "/services#quote"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-kkc9en",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Oaken & Lime is a family workshop of thirty people. We supply architects, shops and homeowners, and make every piece to order.",
-            "image": {
-              "stock": "home-pendant-shelves",
-              "alt": "Shelves",
-              "caption": ""
-            },
-            "highlights": [
-              "Made to order",
-              "Solid wood and stone",
-              "Delivered across Europe"
-            ]
           }
         }
       ]
@@ -201,13 +172,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-klhhhq",
+          "id": "services-k44cup",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Porto",
             "intro": "",
             "items": [
               {
@@ -260,8 +231,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your piece",
+            "intro": "Include what you'd like made, the size and the finish.",
             "services": [
               "Kitchens",
               "Bathrooms",
@@ -279,7 +250,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-knhuky",
+          "id": "gallery-k66xmo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -315,13 +286,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-kofpul",
+          "id": "contact-k7ggyj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Oaken & Lime",
             "intro": "",
             "showForm": true,
             "showMap": false

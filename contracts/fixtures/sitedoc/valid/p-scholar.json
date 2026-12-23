@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-g3xv3",
+          "id": "hero-g4lt4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -71,13 +71,13 @@
           }
         },
         {
-          "id": "about-hek4a",
+          "id": "about-hj419",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Dr. Naledi Mokoena",
             "body": "I study how community health programmes can reach more people at lower cost. My work combines field trials, survey methods and health economics.",
             "image": {
               "art": "scholar-head",
@@ -85,21 +85,6 @@
               "caption": ""
             },
             "highlights": []
-          }
-        },
-        {
-          "id": "cta-ikfui",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "",
-          "kind": "cta",
-          "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
-            "cta": {
-              "label": "Get in touch",
-              "href": "/contact"
-            }
           }
         }
       ]
@@ -111,7 +96,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-jazq2",
+          "id": "experience-i57xv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,7 +122,7 @@
           }
         },
         {
-          "id": "education-k6r1p",
+          "id": "education-j1oll",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,7 +146,7 @@
           }
         },
         {
-          "id": "skills-lekmk",
+          "id": "skills-kbtvv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -183,7 +168,7 @@
           }
         },
         {
-          "id": "achievements-maa4d",
+          "id": "achievements-l5shw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -213,7 +198,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-n45q8",
+          "id": "contact-mdjju",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

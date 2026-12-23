@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1od6tiu",
+          "id": "hero-1ns6m04",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1oe65ll",
+          "id": "collections-1nt6mdr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1of80nw",
+          "id": "products-1nu1xe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1ogk0ce",
+          "id": "about-1nvdayq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1ohkjj3",
+          "id": "products-1nw67x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1oidwnx",
+          "id": "about-1nxetav",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Hot Pot Co.",
             "body": "Hot Pot makes chilli oils and crisps, including our coffee chilli crunch.",
             "image": {
               "stock": "food-pasta-jar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1oj2wta",
+          "id": "faq-1nybr94",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1okjpfw",
+          "id": "contact-1nzhq63",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Hot Pot Co.",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1ollq7",
+          "id": "hours-1o08eaf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

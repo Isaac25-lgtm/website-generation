@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-8df1lt",
+          "id": "banner-8n1zox",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-8ekthq",
+          "id": "hero-8o3fak",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,7 +78,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-8f7dxr",
+          "id": "collections-8pjoty",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-8g42cw",
+          "id": "products-8qccxr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-8h2n3o",
+          "id": "about-8r2v5i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Unit Nine",
-            "body": "Unit Nine designs furniture for everyday homes: comfortable, durable and easy to move. Covers are removable and washable, and spare parts are sold for every piece.\n\nWe deliver free to the room of your choice.",
+            "body": "Unit Nine designs furniture for everyday homes: comfortable, durable and easy to move.",
             "image": {
               "stock": "home-minimal-living",
               "alt": "A minimal living room",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-8iar0d",
+          "id": "products-8scxlu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,13 +161,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-8jd4ex",
+          "id": "about-8t79hx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Unit Nine",
             "body": "Unit Nine designs furniture for everyday homes: comfortable, durable and easy to move. Covers are removable and washable, and spare parts are sold for every piece.\n\nWe deliver free to the room of your choice.",
             "image": {
               "stock": "home-butterfly-chair",
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "faq-8k2vgc",
+          "id": "faq-8u5v1k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,20 +210,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-8ljifw",
+          "id": "contact-8vi7li",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Unit Nine",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-8mj6ar",
+          "id": "hours-8wi1e8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

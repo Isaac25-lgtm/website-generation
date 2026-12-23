@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1sv9nh6",
+          "id": "hero-1sa4m3x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1swjnic",
+          "id": "collections-1sbca1s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1sxhneo",
+          "id": "products-1scl9su",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1sycwh8",
+          "id": "about-1sd2336",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1szcnco",
+          "id": "products-1sebcp0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1t03gu5",
+          "id": "about-1sf8no1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Hollow Earth Pottery",
             "body": "Hollow Earth is a two-person pottery in the Blue Ridge Mountains, making tableware for daily use.",
             "image": {
               "stock": "home-white-jug",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1t1b9ug",
+          "id": "faq-1sg74ba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1t2k2mm",
+          "id": "contact-1sh7ymr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Hollow Earth Pottery",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1t37cm4",
+          "id": "hours-1sippf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

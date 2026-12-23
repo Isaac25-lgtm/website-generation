@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-i86gtx",
+          "id": "hero-hycdu2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-i98vmi",
+          "id": "about-hzuh2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Harriet Lane",
             "body": "I build communities, write about shared economies and teach people to make things together.",
             "image": {
               "stock": "pro-reader-woman",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-ib2iub",
+          "id": "cta-i1hze7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Harriet Lane",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ic4uz8",
+          "id": "experience-i2dvph",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-idbw53",
+          "id": "contact-i35pe5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

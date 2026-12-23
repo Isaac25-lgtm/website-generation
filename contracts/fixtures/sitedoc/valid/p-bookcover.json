@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-j21j00",
+          "id": "hero-ir5i9p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-j3hbmy",
+          "id": "about-is6kta",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Rahim Chowdhury",
             "body": "Essays on keeping software small, readable and alive. A new chapter most months.",
             "highlights": []
           }
@@ -119,14 +119,14 @@
           }
         },
         {
-          "id": "cta-j529g9",
+          "id": "cta-iu9qhb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Rahim Chowdhury",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -142,7 +142,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-j6h5aj",
+          "id": "experience-iv70ip",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-j7aje9",
+          "id": "contact-iw6kv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

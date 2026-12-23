@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { featuresFromNotes, PHOTO_HEROES, recommendTemplates, scoreTemplate, shortlist, type StyleFeatures } from "../../src/shared/match";
 import { TEMPLATES } from "../../src/shared/templates";
-import { briefFromSampledColors } from "../../src/worker/lib/inspiration";
+import { briefFromSampledColors, NO_TASTE } from "../../src/worker/lib/inspiration";
 
 const TYPES = ["personal", "business", "ecommerce"] as const;
 const profiles: StyleFeatures[] = [];
@@ -41,7 +41,7 @@ describe("matching templates to a website's style", () => {
     const f: StyleFeatures = { mode: "light", serif: false, mono: false, radius: "md", glass: false, imageHeavy: false, bold: false, minimal: false };
     expect(featuresFromNotes(f, "Dark and elegant, big photos")).toMatchObject({ mode: "dark", serif: true, imageHeavy: true });
     expect(featuresFromNotes(f, "not dark, simple")).toMatchObject({ mode: "light", minimal: true });
-    const dark = briefFromSampledColors(["#ffffff", "#eeeeee", "#c0392b"], "business", "dark and bold", "prj_a").recommendedTemplates;
+    const dark = briefFromSampledColors(["#ffffff", "#eeeeee", "#c0392b"], "business", { ...NO_TASTE, notes: "dark and bold" }, "prj_a").recommendedTemplates;
     expect(dark.every((id) => TEMPLATES.find((t) => t.id === id)!.theme.mode === "dark")).toBe(true);
   });
 });

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-q74146",
+          "id": "hero-pm373o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-q88dwp",
+          "id": "about-pn9dln",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Efua Mensah",
             "body": "I help small businesses plan their marketing and stick to it.",
             "image": {
               "stock": "pro-smile-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-qabn4k",
+          "id": "cta-pp7iv6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Efua Mensah",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-qbda8o",
+          "id": "experience-pqac2m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-qc2xfb",
+          "id": "skills-pr9g3i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-qdksof",
+          "id": "contact-psba1t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

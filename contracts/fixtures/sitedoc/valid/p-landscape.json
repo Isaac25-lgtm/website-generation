@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ikg5uy",
+          "id": "hero-ia8tyc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-il83k3",
+          "id": "about-ibgtzy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Owen Gray",
             "body": "Poet and author of four collections. I give readings and run writing retreats by the sea.",
             "image": {
               "stock": "photo-teal-lake",
@@ -121,14 +121,14 @@
           }
         },
         {
-          "id": "cta-indijp",
+          "id": "cta-idfsdn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Owen Gray",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -144,7 +144,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-io4zih",
+          "id": "experience-ieg256",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -171,7 +171,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ipfb06",
+          "id": "contact-ifbx38",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

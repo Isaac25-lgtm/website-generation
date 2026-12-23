@@ -53,7 +53,13 @@ export async function settleSuggestion(env: AppEnv, id: string, status: "succeed
     .bind(status, x.model ?? null, x.inputTokens ?? null, x.outputTokens ?? null, x.error?.slice(0, 500) ?? null, now(), id).run();
 }
 
-export const SLOT_MESSAGE: Record<"limit" | "attempts" | "daily", string> = {
+/** Hand a slot back entirely: no call was made, so it is neither a suggestion nor an attempt. */
+export async function releaseSuggestion(env: AppEnv, id: string): Promise<void> {
+  await env.DB.prepare("DELETE FROM generation_jobs WHERE id = ? AND status = 'running'").bind(id).run();
+}
+
+export const SLOT_MESSAGE: Record<"limit" | "attempts" | "daily" | "budget", string> = {
+  budget: "AI suggestions are paused for the rest of this month. You can still edit everything yourself.",
   limit: "You've used all the AI suggestions included with this site. You can still edit everything yourself.",
   attempts: "AI has been tried many times on this site, so it's paused here. You can still edit everything yourself.",
   daily: "AI is very busy today. You can still edit everything yourself, and try AI again tomorrow.",

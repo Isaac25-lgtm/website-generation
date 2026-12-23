@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-mp8bux",
+          "id": "hero-m4aa61",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-mqadzu",
+          "id": "about-m541jw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Carla Benedetti",
             "body": "Costume designer with twenty productions across Europe.",
             "image": {
               "stock": "pro-city-woman",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-msk3p9",
+          "id": "cta-m7g59i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Carla Benedetti",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-mtldnw",
+          "id": "experience-m8ijvm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-mubnir",
+          "id": "skills-m958ba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-mv47y3",
+          "id": "contact-maho1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

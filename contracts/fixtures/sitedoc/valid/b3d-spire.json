@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-21bj9mr",
+          "id": "hero-20qj90o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-21c25tk",
+          "id": "services-20rcyzw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Rotterdam",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-21d2kka",
+          "id": "about-20s256u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-21edx80",
+          "id": "cta-20t4xkz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Northquay Developments",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-21fa6fz",
+          "id": "about-20u757n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Northquay Developments",
             "body": "Northquay builds a few carefully designed residential buildings at a time, and keeps managing them after handover.",
             "image": {
               "stock": "home-white-room",
               "alt": "A finished apartment",
               "caption": ""
             },
-            "highlights": [
-              "Energy label A++",
-              "Shared roof garden",
-              "Ten-year build guarantee"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-21g5yc8",
+          "id": "faq-20v8ebz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-21h4kxi",
+          "id": "services-20w6j9f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Rotterdam",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your project",
+            "intro": "Include the site, the size of the work and when you'd like to start.",
             "services": [
               "Residences",
               "Penthouses",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-21j6z52",
+          "id": "gallery-20yl5w9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-21k60d",
+          "id": "contact-20z70u6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Northquay Developments",
             "intro": "",
             "showForm": true,
             "showMap": false

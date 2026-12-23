@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1smfdp5",
+          "id": "hero-1s1cuo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1sn9qwf",
+          "id": "collections-1s27eta",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1sopap",
+          "id": "products-1s34ua8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1spfsk0",
+          "id": "about-1s4e3d6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1sq6gzt",
+          "id": "products-1s54vqv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1sra3hy",
+          "id": "about-1s695oe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Slow Lane Bicycles",
             "body": "Slow Lane makes lightweight steel bikes for short city rides, sold and serviced from our shop.",
             "image": {
               "stock": "sport-bikes-beach",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ss6iin",
+          "id": "faq-1s73w75",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1st2wuv",
+          "id": "contact-1s8sn7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Slow Lane Bicycles",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1suhgsb",
+          "id": "hours-1s96ia2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

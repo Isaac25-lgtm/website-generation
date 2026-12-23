@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1yi67de",
+          "id": "hero-1xxg10s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1yj8kp3",
+          "id": "about-1xyhyd7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Abena Kyerewaa",
             "body": "I design control systems and build the robots that use them, mostly for farms and workshops.",
             "image": {
               "stock": "pro-glasses-woman",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-1yl26pr",
+          "id": "cta-1y0jtbs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Abena Kyerewaa",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1ymj7lt",
+          "id": "experience-1y1b7pe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-1ynjxg0",
+          "id": "skills-1y2gccr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1yoj1f2",
+          "id": "contact-1y39b5h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-4rjjfz",
+          "id": "hero-51jbxx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-4s3xnd",
+          "id": "collections-52gd87",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-4t7ctp",
+          "id": "products-53c39y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-4u9tfk",
+          "id": "about-546osk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Whitlow & Hart",
-            "body": "Whitlow & Hart was founded by two tailors who were tired of altering men's patterns for women. Every jacket is cut on our own blocks and finished by hand in our London workroom.\n\nWe offer free sleeve and hem adjustments.",
+            "body": "Whitlow & Hart was founded by two tailors who were tired of altering men's patterns for women.",
             "image": {
               "stock": "fashion-wooden-hangers",
               "alt": "Wooden hangers in the workroom",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-4v4cmd",
+          "id": "products-55hf66",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-4w31ep",
+          "id": "about-56d6q9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Whitlow & Hart",
             "body": "Whitlow & Hart was founded by two tailors who were tired of altering men's patterns for women. Every jacket is cut on our own blocks and finished by hand in our London workroom.\n\nWe offer free sleeve and hem adjustments.",
             "image": {
               "stock": "fashion-atelier",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-4xk9rq",
+          "id": "faq-572oop",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-4ybhca",
+          "id": "contact-589xk9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Whitlow & Hart",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-4zeqi",
+          "id": "hours-59f59n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

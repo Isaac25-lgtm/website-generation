@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-203flzw",
+          "id": "hero-1ziiywv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-2048k5v",
+          "id": "about-1zjfsr3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Zanele Mokoena",
             "body": "I photograph communities along the coast for magazines and long personal projects.",
             "image": {
               "stock": "pro-smile-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-206fhwq",
+          "id": "cta-1zljsrq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Zanele Mokoena",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-2077heu",
+          "id": "experience-1zmevz3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -195,7 +195,7 @@
           }
         },
         {
-          "id": "skills-208l49k",
+          "id": "skills-1zn1on4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -225,7 +225,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-209htit",
+          "id": "gallery-1zomj9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -276,7 +276,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-20a2zv6",
+          "id": "contact-1zpbyiy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

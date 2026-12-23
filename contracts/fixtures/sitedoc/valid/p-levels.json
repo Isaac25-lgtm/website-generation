@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-naeuqr",
+          "id": "hero-mpglv2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-nbeqcr",
+          "id": "about-mqd0lv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Andrés Molina",
             "body": "Product and game designer.",
             "image": {
               "stock": "pro-young-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-ndkm46",
+          "id": "cta-msi5vd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Andrés Molina",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-nehgdx",
+          "id": "experience-mthq1w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-nfak82",
+          "id": "skills-mu6ddi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ng1wrz",
+          "id": "contact-mvipk9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

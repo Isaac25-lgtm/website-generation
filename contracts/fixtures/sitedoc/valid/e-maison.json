@@ -4,11 +4,11 @@
   "templateId": "e-maison",
   "brand": {
     "name": "Maison Nia",
-    "tagline": "Considered clothing, made in Paris."
+    "tagline": "Dresses and separates, cut and sewn in our Paris studio."
   },
   "seo": {
-    "title": "Maison Nia — Considered clothing, made in Paris.",
-    "description": "Small-batch womenswear and accessories in natural fabrics.",
+    "title": "Maison Nia — Dresses and separates, cut and sewn in our Paris studio.",
+    "description": "Natural fabrics, small runs and free alterations for thirty days after you buy.",
     "lang": "en"
   },
   "theme": {
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-2pijlh",
+          "id": "banner-2lch96",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,21 +64,21 @@
           }
         },
         {
-          "id": "hero-2qkwor",
+          "id": "hero-2m3gxj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Fashion",
-            "heading": "Considered clothing, made in Paris.",
-            "subheading": "Small-batch womenswear and accessories in natural fabrics.",
+            "eyebrow": "Womenswear",
+            "heading": "Dresses and separates, cut and sewn in our Paris studio.",
+            "subheading": "Natural fabrics, small runs and free alterations for thirty days after you buy.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-2rfv30",
+          "id": "collections-2n8m6j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-2scinp",
+          "id": "products-2okm0e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-2tbg0r",
+          "id": "about-2p5grs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Maison Nia",
-            "body": "Maison Nia is a small atelier making timeless pieces in limited runs. Every garment is cut and finished by hand in our Paris studio.",
+            "body": "Maison Nia is a studio of four people above a courtyard in Paris. We draw, cut and sew every garment in the same room, in runs of thirty or fewer.",
             "image": {
               "stock": "fashion-atelier",
               "alt": "Inside the atelier, among rails of clothing",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-2uh79l",
+          "id": "products-2q34vt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,20 +161,44 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-2v8z4l",
+          "id": "about-2rhfyx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
-            "body": "Maison Nia is a small atelier making timeless pieces in limited runs. Every garment is cut and finished by hand in our Paris studio.",
+            "heading": "About Maison Nia",
+            "body": "Maison Nia is a studio of four people above a courtyard in Paris. We draw, cut and sew every garment in the same room, in runs of thirty or fewer.\n\nWe buy the ends of natural fabric rolls that larger houses no longer need. That is why some colours appear once and don't come back.\n\nIf a seam, a hem or a strap isn't right, bring it in or send it back within thirty days. We'll alter it without charge.",
             "image": {
               "stock": "fashion-atelier",
               "alt": "Inside the atelier, among rails of clothing",
               "caption": ""
             },
             "highlights": []
+          }
+        },
+        {
+          "id": "faq-2s3p0",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "faq",
+          "data": {
+            "heading": "Frequently asked questions",
+            "items": [
+              {
+                "q": "How do I choose a size?",
+                "a": "Each product page gives the garment's measurements. If you're between sizes, take the larger one and we'll alter it free within thirty days."
+              },
+              {
+                "q": "Will a sold-out piece be made again?",
+                "a": "Only if we find the same fabric. Message us and we'll tell you honestly whether it's likely."
+              },
+              {
+                "q": "Can I try things on first?",
+                "a": "Yes. Choose studio pickup, try everything on when you collect, and leave whatever doesn't suit you."
+              }
+            ]
           }
         }
       ]
@@ -186,14 +210,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-2wj5rq",
+          "id": "contact-2tisll",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Maison Nia",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }

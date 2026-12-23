@@ -4,11 +4,11 @@
   "templateId": "b-meridian",
   "brand": {
     "name": "Kingsway Advisory",
-    "tagline": "Clear advice for growing businesses."
+    "tagline": "Finance, tax and planning for owner-run companies."
   },
   "seo": {
-    "title": "Kingsway Advisory — Clear advice for growing businesses.",
-    "description": "Financial, tax and strategy advisory for small and medium-sized businesses across the UK and Europe.",
+    "title": "Kingsway Advisory — Finance, tax and planning for owner-run companies.",
+    "description": "We tidy the numbers, file on time and plan the next twelve months with you. For companies of five to eighty people in the UK and Europe.",
     "lang": "en"
   },
   "theme": {
@@ -50,18 +50,18 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-158hti",
+          "id": "hero-15j2vj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Business consulting · London",
-            "heading": "Clear advice for growing businesses.",
-            "subheading": "Financial, tax and strategy advisory for small and medium-sized businesses across the UK and Europe.",
+            "eyebrow": "Business advisors · London",
+            "heading": "Finance, tax and planning for owner-run companies.",
+            "subheading": "We tidy the numbers, file on time and plan the next twelve months with you. For companies of five to eighty people in the UK and Europe.",
             "primaryCta": {
-              "label": "Contact us",
-              "href": "/contact"
+              "label": "Request a quote",
+              "href": "/services#quote"
             },
             "secondaryCta": {
               "label": "Our services",
@@ -75,18 +75,18 @@
           }
         },
         {
-          "id": "services-16f93c",
+          "id": "services-163wpp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
-            "intro": "",
+            "heading": "Services and prices in London",
+            "intro": "For companies of five to eighty people",
             "items": [
               {
-                "title": "Financial planning",
-                "description": "Budgets, forecasts and cash-flow models you can actually use.",
+                "title": "Cash-flow forecast",
+                "description": "A twelve-month forecast built from your own bank and sales records, with the three decisions that change it most.",
                 "price": "From £1,500",
                 "image": {
                   "stock": "biz-analytics",
@@ -95,8 +95,8 @@
                 }
               },
               {
-                "title": "Tax advisory",
-                "description": "Planning and compliance support for growing companies.",
+                "title": "Tax calendar and filing",
+                "description": "Every deadline for the year in one calendar, returns prepared and filed, and a call before each payment is due.",
                 "price": "From £900",
                 "image": {
                   "stock": "biz-papers",
@@ -105,8 +105,8 @@
                 }
               },
               {
-                "title": "Business strategy",
-                "description": "Market entry, pricing and growth planning workshops.",
+                "title": "Growth planning days",
+                "description": "Two working days with your team on pricing, hiring or a new market. You leave with a costed plan and named owners.",
                 "price": "From £2,400",
                 "image": {
                   "stock": "biz-workshop",
@@ -118,38 +118,38 @@
           }
         },
         {
-          "id": "about-17hzks",
+          "id": "about-1780y0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Kingsway Advisory",
-            "body": "We work alongside owners and finance teams to build sound systems, plan for growth and stay compliant. Every engagement is led by a senior advisor.",
+            "body": "Kingsway works with owners who have outgrown the spreadsheet they started with. We usually begin with the cash: what comes in, what goes out, and the month where the two don't meet.",
             "image": {
               "stock": "biz-team",
               "alt": "The advisory team in a planning meeting",
               "caption": ""
             },
             "highlights": [
-              "Senior advisors on every project",
-              "Fixed-fee engagements",
-              "Practical, plain-language reports"
+              "The advisor you meet is the advisor who does the work",
+              "A fixed fee, agreed in writing before we start",
+              "Reports of two pages, in plain language"
             ]
           }
         },
         {
-          "id": "cta-18kmae",
+          "id": "cta-18cdj6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
-            "body": "",
+            "heading": "Tell us about your question",
+            "body": "Include what you need help with and when you need it done.",
             "cta": {
-              "label": "Contact us",
-              "href": "/contact"
+              "label": "Request a quote",
+              "href": "/services#quote"
             }
           }
         }
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-19ixp7",
+          "id": "about-196pay",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
-            "body": "We work alongside owners and finance teams to build sound systems, plan for growth and stay compliant. Every engagement is led by a senior advisor.",
+            "heading": "About Kingsway Advisory",
+            "body": "Kingsway works with owners who have outgrown the spreadsheet they started with. We usually begin with the cash: what comes in, what goes out, and the month where the two don't meet.\n\nFrom there we build a forecast you can update yourself, agree a tax calendar, and meet once a month to compare the plan with what really happened.\n\nThe advisor who takes your first call does the work and writes the report. You are never handed to a junior.",
             "image": {
               "stock": "biz-review",
               "alt": "Advisors reviewing a client's figures together",
               "caption": ""
             },
-            "highlights": [
-              "Senior advisors on every project",
-              "Fixed-fee engagements",
-              "Practical, plain-language reports"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-1aap82",
+          "id": "faq-1adtbk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -215,18 +211,18 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1bhjlb",
+          "id": "services-1bb7ek",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services and prices in London",
             "intro": "",
             "items": [
               {
-                "title": "Financial planning",
-                "description": "Budgets, forecasts and cash-flow models you can actually use.",
+                "title": "Cash-flow forecast",
+                "description": "A twelve-month forecast built from your own bank and sales records, with the three decisions that change it most.",
                 "price": "From £1,500",
                 "image": {
                   "stock": "biz-analytics",
@@ -235,8 +231,8 @@
                 }
               },
               {
-                "title": "Tax advisory",
-                "description": "Planning and compliance support for growing companies.",
+                "title": "Tax calendar and filing",
+                "description": "Every deadline for the year in one calendar, returns prepared and filed, and a call before each payment is due.",
                 "price": "From £900",
                 "image": {
                   "stock": "biz-papers",
@@ -245,8 +241,8 @@
                 }
               },
               {
-                "title": "Business strategy",
-                "description": "Market entry, pricing and growth planning workshops.",
+                "title": "Growth planning days",
+                "description": "Two working days with your team on pricing, hiring or a new market. You leave with a costed plan and named owners.",
                 "price": "From £2,400",
                 "image": {
                   "stock": "biz-workshop",
@@ -264,12 +260,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your question",
+            "intro": "Include what you need help with and when you need it done.",
             "services": [
-              "Financial planning",
-              "Tax advisory",
-              "Business strategy"
+              "Cash-flow forecast",
+              "Tax calendar and filing",
+              "Growth planning days"
             ]
           }
         }
@@ -282,7 +278,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-1dfmh9",
+          "id": "gallery-1dbqgu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -323,20 +319,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1e9gbp",
+          "id": "contact-1e9raq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "",
+            "heading": "Contact Kingsway Advisory",
+            "intro": "We serve the UK and Europe, in person or online.",
             "showForm": true,
             "showMap": true
           }
         },
         {
-          "id": "hours-1f9dc6",
+          "id": "hours-1f79th",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

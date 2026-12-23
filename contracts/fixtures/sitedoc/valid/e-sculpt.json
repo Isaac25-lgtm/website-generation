@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1g44bvb",
+          "id": "hero-1fj1toj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1g5e4qx",
+          "id": "collections-1fk9qtu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1g63ht2",
+          "id": "products-1fl8pwn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1g736x6",
+          "id": "about-1fmkbee",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1g8krxq",
+          "id": "products-1fnf078",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1g99alb",
+          "id": "about-1fog4id",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Vera Stanek",
             "body": "Vera Stanek designs two collections a year, made in a studio in Warsaw from Italian silk and lace.",
             "image": {
               "stock": "fashion-olive-jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1gakkvy",
+          "id": "faq-1fplcsp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1gbeuji",
+          "id": "contact-1fq5xld",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Vera Stanek",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1gci4nv",
+          "id": "hours-1fr9alg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

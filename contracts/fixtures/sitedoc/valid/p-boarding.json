@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-h31brh",
+          "id": "hero-h43tyc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-h4leha",
+          "id": "about-h5gcsr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Theo Park",
             "body": "Independent designer working with teams in Asia and Europe.",
             "highlights": []
           }
@@ -123,14 +123,14 @@
           }
         },
         {
-          "id": "cta-h6fzyh",
+          "id": "cta-h776f8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Theo Park",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-h764fc",
+          "id": "skills-h8u3e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-h8eku7",
+          "id": "contact-h9tka",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

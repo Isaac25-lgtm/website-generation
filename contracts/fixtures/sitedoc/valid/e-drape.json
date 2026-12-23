@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-59a54h",
+          "id": "hero-5jd765",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-5aivq",
+          "id": "collections-5k7kf0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-5b7iaj",
+          "id": "products-5lj0un",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-5cdawj",
+          "id": "about-5mcqxp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Atelier Odile",
-            "body": "Atelier Odile designs relaxed womenswear in natural fibres. We release four small drops a year and restock only what our customers ask for.\n\nOur studio shop is open on Saturdays.",
+            "body": "Atelier Odile designs relaxed womenswear in natural fibres. We release four small drops a year and restock only what our customers ask for.",
             "image": {
               "stock": "fashion-lace-blouse",
               "alt": "A cream lace blouse",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-5d31pm",
+          "id": "products-5n7xz4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-5ech6p",
+          "id": "about-5o42mh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Atelier Odile",
             "body": "Atelier Odile designs relaxed womenswear in natural fibres. We release four small drops a year and restock only what our customers ask for.\n\nOur studio shop is open on Saturdays.",
             "image": {
               "stock": "fashion-boutique-rails",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-5fxu4",
+          "id": "faq-5paxfw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-5gb212",
+          "id": "contact-5q2sl0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Atelier Odile",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-5hdps",
+          "id": "hours-5rcrhw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

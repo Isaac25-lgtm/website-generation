@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1jvdlyk",
+          "id": "hero-1jac6r0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1jwdszy",
+          "id": "collections-1jb7j8f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1jxfzla",
+          "id": "products-1jc334j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1jygluz",
+          "id": "about-1jdj2rl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1jz7ptd",
+          "id": "products-1je3wjj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1k06927",
+          "id": "about-1jf5qjw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Pine & Pitch",
             "body": "Pine & Pitch makes beds, shelves and tables in solid pine, finished with natural soap.",
             "image": {
               "stock": "home-butterfly-chair",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1k1zvy",
+          "id": "faq-1jg5az8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1k2f82",
+          "id": "contact-1jhkja",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Pine & Pitch",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1k33sr5",
+          "id": "hours-1jifqm0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

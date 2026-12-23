@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-19d8t66",
+          "id": "hero-18sf4jw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-19egxxd",
+          "id": "collections-18tkjt6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-19f4zs5",
+          "id": "products-18u51qc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-19gkhmr",
+          "id": "about-18vfs0f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-19hfhkz",
+          "id": "products-18w8135",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-19ibtcs",
+          "id": "about-18x2ii8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Field Notes Parfum",
             "body": "We make perfume from natural materials and publish every ingredient.",
             "image": {
               "stock": "beauty-makeup-flatlay",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-19j8fbr",
+          "id": "faq-18yl1x9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-19kklq6",
+          "id": "contact-18zaom",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Field Notes Parfum",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-19l3ju0",
+          "id": "hours-190hf9p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

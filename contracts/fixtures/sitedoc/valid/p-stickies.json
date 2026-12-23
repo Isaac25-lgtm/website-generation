@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-nv7ee7",
+          "id": "hero-najp1l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-nwdrm5",
+          "id": "about-nba1i3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Kaisa Mets",
             "body": "Product manager helping teams decide what to build.",
             "image": {
               "stock": "pro-window-woman",
@@ -153,14 +153,14 @@
           }
         },
         {
-          "id": "cta-ny49c1",
+          "id": "cta-nd16c7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Kaisa Mets",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-nz7mku",
+          "id": "experience-ne3c10",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-o0e893",
+          "id": "skills-nfhqa7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-o1fnod",
+          "id": "contact-ng1vvf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -1,0 +1,156 @@
+import { describe, expect, it } from "vitest";
+import { TEMPLATES } from "../../src/shared/templates";
+import { PERSONAS } from "../../src/shared/demo";
+import { generateSiteDoc, type AnyAnswers } from "../../src/shared/generate";
+import { chosenGoal, enquiryFor, mainAction, offerFrom, teaser, unsupportedClaim } from "../../src/shared/facts";
+import { reviewSite } from "../../src/shared/quality";
+import { applyPatch, RefinePatch, ruleRefine, tasteful } from "../../src/shared/refine";
+import { renderSite } from "../../src/shared/render";
+import { getTemplate } from "../../src/shared/templates";
+import type { SiteType } from "../../src/shared/pricing";
+
+// The anti-slop rules as behaviour: specific, truthful, and every section earning its place.
+
+const make = (type: SiteType, a: AnyAnswers, tpl?: string) => generateSiteDoc(type, tpl, a);
+const home = (d: ReturnType<typeof make>) => d.pages.find((p) => p.slug === "")!;
+const hero = (d: ReturnType<typeof make>) => { const h = home(d).sections.find((s) => s.kind === "hero")!; if (h.kind !== "hero") throw new Error("no hero"); return h.data; };
+const text = (v: unknown) => JSON.stringify(v);
+
+describe("the brief's worked example: “I sell birthday cakes in Jinja”", () => {
+  const said = { description: "I sell birthday cakes in Jinja." };
+  for (const [type, name] of [["ecommerce", { storeName: "Nakato Bakes" }], ["business", { businessName: "Nakato Bakes" }]] as const) {
+    it(`${type}: says what is sold and where, and asks for date, servings and flavour`, () => {
+      const d = make(type, { ...said, ...name, primaryGoal: "quote" });
+      expect(hero(d).heading).toBe("Birthday cakes in Jinja");
+      expect(hero(d).subheading).toBe("");
+      const all = text(d.pages);
+      for (const ask of [/date you need it/, /how many people/, /flavour/]) expect(all).toMatch(ask);
+      expect(all).toContain("Tell us about your cake");
+      expect(d.seo.title).toBe("Nakato Bakes: Birthday cakes in Jinja");
+    });
+    it(`${type}: never invents a price, delivery area, flavour, review or response time`, () => {
+      const all = text(make(type, { ...said, ...name }));
+      expect(all).not.toMatch(/chocolate|vanilla|deliver(?:y|ed) (?:to|within)|within \d|24 hours|reply|get back|years|trusted|testimonial|\$|UGX/i);
+    });
+  }
+});
+
+describe("wording comes from confirmed facts", () => {
+  it("turns a plain sentence into an offer, and leaves long or clichéd ones alone", () => {
+    expect(offerFrom("We repair phones in Kampala. Walk in any day.")).toEqual({ offer: "We repair phones in Kampala", rest: "Walk in any day." });
+    expect(offerFrom("We're selling handmade soap in Gulu").offer).toBe("Handmade soap in Gulu");
+    expect(offerFrom("We offer seamless solutions.").offer).toBe("");
+    expect(offerFrom("Cakes").offer).toBe("");
+    expect(offerFrom(`We sell ${"very ".repeat(30)}long things.`).offer).toBe("");
+    expect(offerFrom(undefined).offer).toBe("");
+  });
+  it("falls back to trade and town, then to the name alone", () => {
+    expect(hero(make("business", { businessName: "Acme", industry: "Plumbing", city: "Austin" })).heading).toBe("Plumbing in Austin");
+    expect(hero(make("business", { businessName: "Acme" })).heading).toBe("Acme");
+    expect(hero(make("business", { businessName: "Acme", tagline: "Pipes, fixed." , description: "Pipes." })).heading).toBe("Pipes, fixed.");
+  });
+  it("asks each trade for what it really needs", () => {
+    expect(enquiryFor("Leak repairs").intro).toMatch(/what needs fixing/);
+    expect(enquiryFor("Wedding photography").intro).toMatch(/captured/);
+    expect(enquiryFor("Pancakes").heading).toBe("Tell us what you need");
+    expect(enquiryFor("", undefined).intro).toMatch(/where, and by when/);
+  });
+  it("shortens a long story for the home page and keeps it whole on the About page", () => {
+    const about = `${"We bake every morning before six. ".repeat(12).trim()}\n\nOur oven is from 1984.`;
+    const d = make("business", { businessName: "Acme", about, services: [{ title: "Bread" }] });
+    const bodies = d.pages.flatMap((p) => p.sections).filter((s) => s.kind === "about").map((s) => (s.kind === "about" ? s.data.body : ""));
+    expect(bodies[0].length).toBeLessThanOrEqual(300); expect(bodies[0]).toMatch(/six\.$/); expect(bodies[1]).toBe(about);
+    expect(teaser("Short.")).toBe("Short.");
+  });
+  it("does not make an About page that only repeats the home page", () => {
+    expect(make("business", { businessName: "Acme", about: "We bake bread." }).pages.map((p) => p.slug)).not.toContain("about");
+  });
+  it("adds no closing prompt to a page too short to need one", () => {
+    expect(home(make("personal", { name: "Ada", bio: "I write." })).sections.map((s) => s.kind)).toEqual(["hero", "about"]);
+  });
+});
+
+describe("what should a visitor do first?", () => {
+  const full = { phone: "+256 700 000001", whatsapp: "+256700000001", email: "a@b.test", bookingUrl: "https://b.test/x", address: "Main St", projects: [{ title: "P" }], services: [{ title: "S" }], cvAssetId: "ast_1234567890", about: "x".repeat(400) };
+  const goals = { personal: ["contact", "projects", "whatsapp", "call", "cv", "booking"], business: ["form", "call", "whatsapp", "quote", "booking", "work", "visit", "email"], ecommerce: ["shop", "whatsapp", "quote", "call", "visit"] } as const;
+  for (const type of ["personal", "business", "ecommerce"] as const) for (const goal of goals[type]) {
+    const key = type === "personal" ? "primaryCta" : "primaryGoal";
+    it(`${type} / ${goal}: the main button does it, and no button on the site is dead`, () => {
+      const a = { ...full, [key]: goal, name: "N", businessName: "N", storeName: "N" } as AnyAnswers;
+      expect(mainAction(type, a)).toMatchObject({ goal }); expect(mainAction(type, a).missing).toBeUndefined();
+      const d = make(type, a);
+      expect(hero(d).primaryCta).toEqual({ label: mainAction(type, a).label, href: mainAction(type, a).href });
+      expect(reviewSite(d).filter((n) => ["dead-link", "action"].includes(n.code))).toEqual([]);
+    });
+    it(`${type} / ${goal}: without the details it needs, it says so and still works`, () => {
+      const a = { [key]: goal, name: "N", businessName: "N", storeName: "N" } as AnyAnswers;
+      const d = make(type, a);
+      expect(chosenGoal(type, a)).toBe(goal);
+      expect(reviewSite(d).filter((n) => n.code === "dead-link")).toEqual([]);
+      if (["call", "whatsapp", "email", "booking", "visit", "projects", "cv", "work"].includes(goal)) expect(mainAction(type, a).missing).toBeTruthy();
+    });
+  }
+});
+
+describe("every template's finished sample site", () => {
+  for (const tpl of TEMPLATES) {
+    it(`${tpl.id}: nothing generic, repeated, dead or left as sample text`, () => {
+      const d = make(tpl.type, PERSONAS[tpl.id].answers, tpl.id);
+      // Sample sites are fictional, so their example.com addresses and their figures are allowed.
+      const notes = reviewSite({ ...d, contact: { ...d.contact, email: "" } }).filter((n) => n.code !== "claim");
+      expect(notes, JSON.stringify(notes)).toEqual([]);
+    });
+  }
+});
+
+describe("the review a careful designer would give", () => {
+  const base = () => make("business", { businessName: "Acme", description: "We repair phones in Kampala.", services: [{ title: "Screens" }], about: "We fix phones." });
+  const codes = (change: (d: any) => void) => { const d = base(); change(d); return reviewSite(d).map((n) => n.code); };
+  it("passes a specific, honest site", () => expect(reviewSite(base())).toEqual([]));
+  it("catches each kind of weak content", () => {
+    expect(codes((d) => { d.pages[0].sections[0].data.heading = "Welcome to our website"; })).toContain("hero");
+    expect(codes((d) => { d.pages[0].sections[0].data.primaryCta = undefined; })).toContain("action");
+    expect(codes((d) => { d.pages[0].sections[0].data.primaryCta.href = "/gone"; })).toContain("dead-link");
+    expect(codes((d) => { d.pages[0].sections[1].data.heading = "Why choose us"; })).toContain("generic");
+    expect(codes((d) => { d.pages[0].sections[1].data.intro = "Lorem ipsum dolor"; })).toContain("placeholder");
+    expect(codes((d) => { d.pages[0].sections[1].data.intro = "Trusted by 500+ happy clients"; })).toContain("claim");
+    expect(codes((d) => { d.pages[0].sections[1].data.intro = "Hurry, only 3 left"; })).toContain("claim");
+    expect(codes((d) => { d.pages[0].sections[1].data.intro = "Elevate your day"; })).toContain("slop");
+    expect(codes((d) => { d.pages[0].sections[0].data.image = { assetId: "ast_1234567890", alt: "" }; })).toContain("alt");
+    expect(codes((d) => { const t = "We fix phones. ".repeat(20); d.pages[0].sections[1].data.intro = t; d.pages[1].sections[0].data.intro = t; })).toContain("repeat");
+  });
+  it("ignores hidden sections", () => expect(codes((d) => { d.pages[0].sections[1].data.heading = "Why choose us"; d.pages[0].sections[1].hidden = true; })).toEqual([]));
+});
+
+describe("AI wording may only rearrange confirmed facts", () => {
+  const src = "We repair phones in Kampala. Open since 2019. Screens from UGX 80,000.";
+  it("accepts a plain rewrite", () => {
+    expect(unsupportedClaim("Phone repairs in Kampala, open since 2019.", src)).toBeNull();
+    expect(unsupportedClaim("Screens replaced from UGX 80,000", src)).toBeNull();
+  });
+  it("rejects anything the customer never said", () => {
+    for (const bad of ["Trusted phone repairs in Kampala", "Fast repairs", "Phone repairs in Kampala and Entebbe", "Open since 2009", "From UGX 8,000", "Over 500 phones repaired", "Dozens of models", "Certified technicians", "Free delivery", "We repair Samsung phones"]) expect(unsupportedClaim(bad, src), bad).toBeTruthy();
+  });
+  it("does not mistake part of a number for the number", () => expect(unsupportedClaim("80 screens", src)).toBe("80"));
+});
+
+describe("restraint in AI design changes", () => {
+  const patch = RefinePatch.parse({ theme: { cardStyle: "glass", ornament: "blobs", animation: "lively", fontHeading: "lora" } });
+  it("drops decoration nobody asked for and keeps the rest", () => expect(tasteful(patch, "make it warmer").theme).toEqual({ fontHeading: "lora" }));
+  it("respects what the customer asks for", () => expect(tasteful(patch, "frosted glass cards, organic shapes and more movement").theme).toEqual(patch.theme));
+  it("the built-in designer still follows explicit words", () => expect(ruleRefine(make("business", { businessName: "A" }), "glass cards").theme.cardStyle).toBe("glass"));
+  it("an AI patch with a layout we don't have is refused by the schema the AI is shown", async () => {
+    const { REFINE_JSON_SCHEMA } = await import("../../src/worker/lib/ai");
+    for (const v of REFINE_JSON_SCHEMA.properties.heroVariant.enum) expect(RefinePatch.safeParse({ theme: {}, heroVariant: v }).success, v).toBe(true);
+    expect(JSON.stringify(REFINE_JSON_SCHEMA)).not.toMatch(/blobs|glass/);
+  });
+  it("applies cleanly", () => expect(applyPatch(make("business", { businessName: "A" }), tasteful(patch, "x")).theme.fontHeading).toBe("lora"));
+});
+
+describe("photo focal point", () => {
+  const ctx = { mode: "preview" as const, basePath: "/p", projectId: "p", apiBase: "", assetUrl: (id: string) => `/media/${id}`, platformName: "I", platformUrl: "https://i.test", renderedAt: 0 };
+  it("keeps the chosen part of a cropped photo in view", () => {
+    const d = make("business", { businessName: "A", heroImage: { assetId: "ast_1234567890", alt: "x", caption: "", focus: "top" } });
+    expect(renderSite(d, getTemplate(d.templateId, "business"), ctx, "").html).toContain("object-position:50% 0%");
+  });
+});

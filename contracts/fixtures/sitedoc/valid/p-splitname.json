@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-gfai7f",
+          "id": "hero-g6k17o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-gg70r8",
+          "id": "about-g7k3uj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Zora Novak",
             "body": "I art-direct campaigns and lookbooks for fashion labels and cultural institutions.",
             "image": {
               "stock": "pro-city-woman",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-gib45n",
+          "id": "cta-g9el0e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Zora Novak",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-gjl0td",
+          "id": "gallery-ga1uob",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-gkl4me",
+          "id": "contact-gb547v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

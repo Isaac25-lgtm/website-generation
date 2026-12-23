@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-l81ulj",
+          "id": "hero-kpdsr8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-l920w5",
+          "id": "services-kqjyfx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Nairobi",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-lajtwl",
+          "id": "about-kr1q7e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,47 +139,18 @@
           }
         },
         {
-          "id": "cta-lbia2s",
+          "id": "cta-ksjkp2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Keystone Systems",
             "body": "",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-lckam8",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Keystone Systems is a team of engineers, analysts and designers. We start every project by sitting with the people who will use the system.",
-            "image": {
-              "stock": "biz-review",
-              "alt": "Reviewing figures",
-              "caption": ""
-            },
-            "highlights": [
-              "We visit before we design",
-              "Training for every user",
-              "Support after launch"
-            ]
           }
         }
       ]
@@ -191,13 +162,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-lda72h",
+          "id": "services-kt447t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Nairobi",
             "intro": "",
             "items": [
               {
@@ -240,8 +211,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your appointment",
+            "intro": "Include the service you'd like and the days that suit you.",
             "services": [
               "Data and reporting",
               "Systems for clinics and schools",
@@ -258,7 +229,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-lfkknh",
+          "id": "gallery-kv3iuf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -289,13 +260,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-lg3ge0",
+          "id": "contact-kwb765",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Keystone Systems",
             "intro": "",
             "showForm": true,
             "showMap": false

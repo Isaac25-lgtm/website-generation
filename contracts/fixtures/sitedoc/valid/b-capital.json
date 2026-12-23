@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ced3dn",
+          "id": "hero-ca3s3c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-cf2esk",
+          "id": "services-cbjt1i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-cgbod9",
+          "id": "about-ccgfkr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -124,13 +124,13 @@
           }
         },
         {
-          "id": "cta-chby4",
+          "id": "cta-cddk0y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Linden Row Capital",
             "body": "",
             "cta": {
               "label": "Email us",
@@ -147,28 +147,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-ci4qz7",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Linden Row has invested in residential property since 2009. We hold buildings for the long term, restore them to high energy standards and manage them ourselves.",
-            "image": {
-              "stock": "biz-glass",
-              "alt": "A glass facade",
-              "caption": ""
-            },
-            "highlights": [
-              "Buildings held for ten years or more",
-              "Energy upgrades on every purchase",
-              "In-house management"
-            ]
-          }
-        },
-        {
-          "id": "team-cjfqys",
+          "id": "team-cee1lv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -208,7 +187,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-ck9vf2",
+          "id": "services-cfepq4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -242,8 +221,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
               "Acquisition",
               "Restoration",
@@ -260,7 +239,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-cmc66o",
+          "id": "gallery-chkxxq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -291,13 +270,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-cna7ou",
+          "id": "contact-ci8dzg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Linden Row Capital",
             "intro": "",
             "showForm": true,
             "showMap": false

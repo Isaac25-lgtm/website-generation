@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-uwf0qo",
+          "id": "hero-ubdqta",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ux4xls",
+          "id": "about-ucfa0g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Iker Salas",
             "body": "I make small games and interactive websites.",
             "image": {
               "stock": "home-white-room",
@@ -155,14 +155,14 @@
           }
         },
         {
-          "id": "cta-uz5w1v",
+          "id": "cta-ueaw80",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Iker Salas",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-v049kq",
+          "id": "experience-uf7za8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-v17jyt",
+          "id": "skills-ug3pt9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-v29b3s",
+          "id": "contact-uhhcir",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

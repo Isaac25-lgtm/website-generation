@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1pdicr2",
+          "id": "hero-1osczl1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1pe3cbx",
+          "id": "collections-1ot9ie7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1pfod6",
+          "id": "products-1oukio5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1pg1mx7",
+          "id": "about-1ovhs2g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1ph7bhq",
+          "id": "products-1owjt0g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1pibsqj",
+          "id": "about-1ox46nm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Orbit Labs",
             "body": "Orbit Labs designs affordable tech with removable parts and colours you can swap.",
             "image": {
               "stock": "tech-tablet-glasses",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1pjfb0j",
+          "id": "faq-1oydijs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1pkkdxt",
+          "id": "contact-1oz7ah1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Orbit Labs",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1plhh7a",
+          "id": "hours-1p0ba0j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

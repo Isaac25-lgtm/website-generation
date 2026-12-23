@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zwbxwm",
+          "id": "hero-1zb7ihu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1zxh0xj",
+          "id": "about-1zc2o7h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Rafael Ondra",
             "body": "I design furniture, lighting and small objects, and work closely with the workshops that make them.",
             "image": {
               "stock": "pro-coffee-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-1zzleh",
+          "id": "cta-1zeb568",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Rafael Ondra",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-200iy77",
+          "id": "experience-1zfkfyn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-201f81s",
+          "id": "skills-1zgcyio",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-202eqo3",
+          "id": "contact-1zhlcgp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

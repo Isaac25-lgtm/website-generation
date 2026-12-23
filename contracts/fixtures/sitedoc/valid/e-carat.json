@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ivg52",
+          "id": "hero-1iaa9z4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1iwc3n9",
+          "id": "collections-1iblb7o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1ix93zb",
+          "id": "products-1ic2vpd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1iyit2",
+          "id": "about-1idchge",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1iz3qhj",
+          "id": "products-1ieldhi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1j0l7o2",
+          "id": "about-1if4194",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About First Light Diamonds",
             "body": "First Light sells traceable diamonds, each with a record of where it was cut and polished.",
             "image": {
               "stock": "jewel-pink-diamond",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1j1cpoo",
+          "id": "faq-1ig4n4w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1j21ckr",
+          "id": "contact-1ih8ovo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact First Light Diamonds",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1j3ebwo",
+          "id": "hours-1ii5f8p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

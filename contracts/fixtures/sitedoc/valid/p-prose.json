@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-aodu6t",
+          "id": "hero-amc1k2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ap6lc2",
+          "id": "about-angsum",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Tomás Abreu",
             "body": "My features have run in magazines and newspapers in Europe and South America. I also edit annual reports and books for foundations that want their work read, not skimmed.\n\nI take on two editing projects a season.",
             "image": {
               "stock": "pro-writer-woman",
@@ -135,14 +135,14 @@
           }
         },
         {
-          "id": "cta-ard7m",
+          "id": "cta-apwwy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Tomás Abreu",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -158,7 +158,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-aszpf",
+          "id": "experience-aq4sb4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +177,7 @@
           }
         },
         {
-          "id": "education-atc6ix",
+          "id": "education-ar7eg1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-aukz6y",
+          "id": "contact-asay42",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

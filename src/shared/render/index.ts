@@ -94,6 +94,14 @@ function notFound(s: SCtx): string {
   return `<section class="sec"><div class="wrap"><h1>Page not found</h1><p>The page you are looking for does not exist.</p><a class="btn btn-primary" href="${esc(pageUrl(s.ctx, ""))}">Go to the home page</a></div></section>`;
 }
 
+/**
+ * The 3D library is only downloaded when it will be used: not on data saving, very slow connections or browsers without
+ * WebGL, where the still picture that is already on the page simply stays. It never delays the main button.
+ */
+function sceneLoader(src: string): string {
+  return `(function(){var n=navigator.connection||{};if(n.saveData||/(^|-)2g$/.test(n.effectiveType||''))return;try{var k=document.createElement('canvas');if(!(k.getContext('webgl2')||k.getContext('webgl')))return}catch(e){return}var s=document.createElement('script');s.type='module';s.nonce=(document.currentScript||{}).nonce||'';s.src=${JSON.stringify(src).replace(/</g, "\\u003c")};document.body.appendChild(s)})()`;
+}
+
 export function renderSite(doc: SiteDoc, tpl: TemplateDef, ctx: RenderCtx, path: string): RenderResult {
   const route = resolveRoute(doc, path);
   const home = doc.pages.find((p) => p.slug === "") ?? doc.pages[0];
@@ -193,7 +201,7 @@ ${ctx.cardOnly ? "" : notices}
 ${ctx.cardOnly ? "" : waFloat}${ribbon}
 ${ctx.staticMode ? "" : `<script type="application/json" id="is-cfg">${cfg}</script>
 <script${nonceAttr}>${SITE_RUNTIME}</script>`}${has3d && (!ctx.staticMode || ctx.sceneLive) ? `
-<script type="module"${nonceAttr} src="${ctx.mode === "export" ? esc(ctx.platformUrl.replace(/\/$/, "")) : ""}/vendor/scenes3d.js"></script>` : ""}
+<script${nonceAttr}>${sceneLoader(`${ctx.mode === "export" ? ctx.platformUrl.replace(/\/$/, "") : ""}/vendor/scenes3d.js`)}</script>` : ""}
 </body>
 </html>`;
   return { status, html };

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1fvbd86",
+          "id": "hero-1fa5gtj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1fw4lxw",
+          "id": "collections-1fb3meo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1fxavsq",
+          "id": "products-1fcjfz1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1fy5juq",
+          "id": "about-1fdbav0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1fz51it",
+          "id": "products-1fe95ew",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1g06pdp",
+          "id": "about-1ff4062",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Glen & Fell",
             "body": "Glen & Fell cuts jackets and trousers from mountain-weight wool, made in a tailoring workshop in Tyrol.",
             "image": {
               "stock": "men-tweed-buttons",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1g1dij8",
+          "id": "faq-1fgl1p9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1g23c2s",
+          "id": "contact-1fh745e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Glen & Fell",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1g32a4t",
+          "id": "hours-1fiky9k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

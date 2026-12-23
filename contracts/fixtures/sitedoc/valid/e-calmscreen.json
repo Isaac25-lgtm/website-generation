@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1pm7jql",
+          "id": "hero-1p16r4g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1pnhxm3",
+          "id": "collections-1p26es1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1poa6a8",
+          "id": "products-1p39y8a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1ppiejc",
+          "id": "about-1p4klad",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1pqfc6t",
+          "id": "products-1p56t60",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1pri5o3",
+          "id": "about-1p6ahtm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Slow Screen",
             "body": "Slow Screen makes a paper-like tablet for reading, writing and thinking without distraction.",
             "image": {
               "stock": "tech-tablet-glasses",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1pskx8l",
+          "id": "faq-1p718x5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ptagsy",
+          "id": "contact-1p8bcxy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Slow Screen",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1puhi87",
+          "id": "hours-1p9dn5r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

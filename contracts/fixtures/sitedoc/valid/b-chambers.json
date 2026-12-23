@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-c3ft5n",
+          "id": "hero-c0fvha",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-c41ur3",
+          "id": "services-c19v9o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -108,7 +108,7 @@
           }
         },
         {
-          "id": "about-c5gqj4",
+          "id": "about-c2hm12",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -129,14 +129,14 @@
           }
         },
         {
-          "id": "cta-c6k6jq",
+          "id": "cta-c377vl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
-            "body": "",
+            "heading": "Contact Ashford Whitley LLP",
+            "body": "Open Monday – Friday, 8:30 – 17:30.",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
@@ -152,28 +152,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-c7d1cs",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Ashford Whitley is a firm of fourteen lawyers. Every client has a named partner who answers their own phone, and every piece of advice comes with a fixed fee agreed in advance.",
-            "image": {
-              "stock": "biz-window-table",
-              "alt": "A client meeting by a window",
-              "caption": ""
-            },
-            "highlights": [
-              "A named partner for every client",
-              "Fixed fees, agreed in writing",
-              "Advice in plain English"
-            ]
-          }
-        },
-        {
-          "id": "team-c8bcea",
+          "id": "team-c43pkq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +184,7 @@
           }
         },
         {
-          "id": "faq-c9lcuc",
+          "id": "faq-c542um",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +212,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-capqy",
+          "id": "services-c66xpl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -274,7 +253,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-cb8bta",
+          "id": "gallery-c74mut",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -305,20 +284,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-cctzx",
+          "id": "contact-c875ac",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Ashford Whitley LLP",
             "intro": "",
             "showForm": true,
             "showMap": true
           }
         },
         {
-          "id": "hours-cd8dvk",
+          "id": "hours-c9irfz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

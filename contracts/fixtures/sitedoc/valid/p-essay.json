@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ed5mwj",
+          "id": "hero-e46idx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-eejoo5",
+          "id": "about-e5iwy9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Arjun Mehra",
             "body": "Right now I work on testing tools for data pipelines: replaying real traffic, comparing results and catching regressions before customers do. I started programming to build a cricket stats site, and I still write most things by hand before I automate them.\n\nOff the clock I cook, cycle and play badminton badly.",
             "image": {
               "stock": "pro-blazer-laptop-man",
@@ -121,14 +121,14 @@
           }
         },
         {
-          "id": "cta-egthi",
+          "id": "cta-e733pq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Arjun Mehra",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -144,7 +144,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ehhkpb",
+          "id": "experience-e8bmq2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -171,7 +171,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-ei5r74",
+          "id": "gallery-e9cskq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -212,7 +212,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ej3e8i",
+          "id": "contact-eaiafi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

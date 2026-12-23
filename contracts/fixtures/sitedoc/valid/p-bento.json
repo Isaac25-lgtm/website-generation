@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-iq7s3f",
+          "id": "hero-ig3pzs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-ir2uyr",
+          "id": "about-ih7wfo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Inês Duarte",
             "body": "Product design lead with a background in front-end engineering.",
             "image": {
               "stock": "photo-sea",
@@ -147,14 +147,14 @@
           }
         },
         {
-          "id": "cta-itgod6",
+          "id": "cta-ijinv7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Inês Duarte",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -170,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-iu1x99",
+          "id": "skills-ikhs9w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -201,7 +201,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ivhrj3",
+          "id": "contact-il1jw6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

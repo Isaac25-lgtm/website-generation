@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-q0hcyu",
+          "id": "hero-pf1wkp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-q1hbrh",
+          "id": "about-pg83dw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Cian Byrne",
             "body": "Designer and engineer.",
             "highlights": []
           }
@@ -145,14 +145,14 @@
           }
         },
         {
-          "id": "cta-q3l936",
+          "id": "cta-pikowp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Cian Byrne",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -168,7 +168,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-q48eio",
+          "id": "experience-pjeupw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -194,7 +194,7 @@
           }
         },
         {
-          "id": "skills-q561ln",
+          "id": "skills-pk24od",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -224,7 +224,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-q69cnl",
+          "id": "contact-pl540h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

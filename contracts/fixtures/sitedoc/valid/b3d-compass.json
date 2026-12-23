@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-21v7s11",
+          "id": "hero-21a8rz8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-21w2x6x",
+          "id": "services-21bfvh8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in Singapore",
             "intro": "",
             "items": [
               {
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-21xbcg2",
+          "id": "about-21c4n3f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,13 +139,13 @@
           }
         },
         {
-          "id": "cta-21ykanm",
+          "id": "cta-21d3ffj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Wayline Trade Advisory",
             "body": "",
             "cta": {
               "label": "Contact us",
@@ -162,28 +162,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-21z24uc",
+          "id": "about-21eakrg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Wayline Trade Advisory",
             "body": "Wayline has advisers in eight cities who help growing companies enter new markets and stay compliant.",
             "image": {
               "stock": "biz-office",
               "alt": "Our office",
               "caption": ""
             },
-            "highlights": [
-              "Advisers in eight cities",
-              "Fixed-fee projects",
-              "Reports in plain language"
-            ]
+            "highlights": []
           }
         },
         {
-          "id": "faq-2204vn6",
+          "id": "faq-21f7obm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -211,13 +207,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-2219bmb",
+          "id": "services-21g9fsh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in Singapore",
             "intro": "",
             "items": [
               {
@@ -260,8 +256,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your question",
+            "intro": "Include what you need help with and when you need it done.",
             "services": [
               "Market entry",
               "Customs and compliance",
@@ -278,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-223139o",
+          "id": "gallery-21ikixg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -314,13 +310,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-2243910",
+          "id": "contact-21jf2cv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Wayline Trade Advisory",
             "intro": "",
             "showForm": true,
             "showMap": false

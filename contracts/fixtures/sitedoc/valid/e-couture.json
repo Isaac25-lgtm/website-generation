@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-3p9u4w",
+          "id": "banner-3zg0ma",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-3q78gr",
+          "id": "hero-40e4oo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,7 +78,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-3ruvi",
+          "id": "collections-41ixc5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-3s8sn3",
+          "id": "products-42b4th",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-3t5qg",
+          "id": "about-43484s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Maison Arlette",
-            "body": "Maison Arlette is a womenswear atelier in the 11th arrondissement. Every pattern is drafted in the studio and every collection is made in runs of no more than forty pieces.\n\nWe work with two family-run mills in France and Italy, and keep offcuts for scarves and linings.",
+            "body": "Maison Arlette is a womenswear atelier in the 11th arrondissement.",
             "image": {
               "stock": "fashion-atelier",
               "alt": "Rails of garments in the atelier",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3u6h5c",
+          "id": "products-444s1x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,13 +161,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3va3g9",
+          "id": "about-455dfy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Maison Arlette",
             "body": "Maison Arlette is a womenswear atelier in the 11th arrondissement. Every pattern is drafted in the studio and every collection is made in runs of no more than forty pieces.\n\nWe work with two family-run mills in France and Italy, and keep offcuts for scarves and linings.",
             "image": {
               "stock": "fashion-boutique-rails",
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "faq-3wifh6",
+          "id": "faq-469845",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,20 +210,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3xhcb7",
+          "id": "contact-4781i5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Maison Arlette",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-3y2odw",
+          "id": "hours-48cvds",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

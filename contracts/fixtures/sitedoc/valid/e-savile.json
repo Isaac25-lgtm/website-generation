@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-6abccw",
+          "id": "banner-6kck9m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-6b3jtg",
+          "id": "hero-6l3hyw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -78,7 +78,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -89,7 +89,7 @@
           }
         },
         {
-          "id": "collections-6c550x",
+          "id": "collections-6mlf9g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "products-6deuvs",
+          "id": "products-6nj30w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -114,14 +114,14 @@
           }
         },
         {
-          "id": "about-6e2fir",
+          "id": "about-6ofxzh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Ashby & Rowe",
-            "body": "Ashby & Rowe has cut suits since 1998. Our ready-to-wear jackets are made from the same patterns as our made-to-measure, and every one is finished by hand.\n\nBook a fitting and we will adjust any piece before collection.",
+            "body": "Ashby & Rowe has cut suits since 1998.",
             "image": {
               "stock": "men-jacket-buttons",
               "alt": "Jacket cuff buttons",
@@ -139,7 +139,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-6fge4i",
+          "id": "products-6pidzi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -161,13 +161,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-6giq6u",
+          "id": "about-6qfvua",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Ashby & Rowe",
             "body": "Ashby & Rowe has cut suits since 1998. Our ready-to-wear jackets are made from the same patterns as our made-to-measure, and every one is finished by hand.\n\nBook a fitting and we will adjust any piece before collection.",
             "image": {
               "stock": "men-tweed-cloth",
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "faq-6hjgzi",
+          "id": "faq-6reo7t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -210,20 +210,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-6igc46",
+          "id": "contact-6s5365",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Ashby & Rowe",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-6jlcry",
+          "id": "hours-6t257p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-eq30pw",
+          "id": "hero-ehafbg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-erhoox",
+          "id": "about-ei2s1o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Henrik Dahl",
             "body": "Software architect with fifteen years in logistics and healthcare. I help teams choose fewer, better tools and I speak at engineering conferences.",
             "image": {
               "stock": "pro-coffee-man",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-et8vsp",
+          "id": "cta-ekblk5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Henrik Dahl",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-eu8q8e",
+          "id": "experience-elcv9o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -175,7 +175,7 @@
           }
         },
         {
-          "id": "skills-evjvmc",
+          "id": "skills-emhun6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ewkyr6",
+          "id": "contact-en2baw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

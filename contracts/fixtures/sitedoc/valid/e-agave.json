@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1n475vw",
+          "id": "hero-1mj3z42",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1n5aqlo",
+          "id": "collections-1mk37lb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1n6dffc",
+          "id": "products-1mlgplx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1n71524",
+          "id": "about-1mmekqt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1n8l15m",
+          "id": "products-1mnimur",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1n96vl1",
+          "id": "about-1mo38i2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Casa Oscura",
             "body": "Casa Oscura is a family distillery in the Jalisco highlands, cooking agave in stone ovens.",
             "image": {
               "stock": "drink-spritz",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1nachqm",
+          "id": "faq-1mp6lfs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1nbh9cz",
+          "id": "contact-1mq7dg6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Casa Oscura",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1nccymv",
+          "id": "hours-1mr395c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

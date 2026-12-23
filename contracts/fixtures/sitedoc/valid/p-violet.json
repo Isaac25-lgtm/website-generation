@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-v3ft62",
+          "id": "hero-ui921i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,13 +70,13 @@
           }
         },
         {
-          "id": "about-v4khuh",
+          "id": "about-uj8at0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Zhou Ning",
             "body": "Designer and builder.",
             "highlights": []
           }
@@ -144,14 +144,14 @@
           }
         },
         {
-          "id": "cta-v665tn",
+          "id": "cta-ul84c5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Zhou Ning",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -167,7 +167,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-v73z6z",
+          "id": "experience-umfa9w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +193,7 @@
           }
         },
         {
-          "id": "skills-v8eh1q",
+          "id": "skills-unjq15",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +223,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-v9lbp5",
+          "id": "contact-uoozh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

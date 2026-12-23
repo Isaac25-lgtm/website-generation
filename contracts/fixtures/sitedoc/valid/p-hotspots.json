@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-i09nzd",
+          "id": "hero-i4e8h2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-i1knqk",
+          "id": "about-i519dt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Marcus Bell",
             "body": "Producer and composer writing for film, games and other artists.",
             "image": {
               "stock": "home-minimal-living",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-i3g2jh",
+          "id": "cta-i7d2pn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Marcus Bell",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-i4apsn",
+          "id": "gallery-i87y39",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-i5cpu3",
+          "id": "contact-i9ceul",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

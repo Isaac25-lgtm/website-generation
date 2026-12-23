@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-f93ccs",
+          "id": "hero-f0kdk1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-fa83gc",
+          "id": "about-f1jmv5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Priya Raman",
             "body": "I design tools for people who work with money: dashboards, forms and the small moments where people decide whether to trust a product.",
             "image": {
               "stock": "pro-pinkhair-woman",
@@ -133,14 +133,14 @@
           }
         },
         {
-          "id": "cta-fcj9eq",
+          "id": "cta-f395ne",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Priya Raman",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-fdf432",
+          "id": "experience-f4jtrm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fe3y08",
+          "id": "contact-f5a0cg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

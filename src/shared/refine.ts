@@ -24,6 +24,7 @@ export function switchMode(doc: SiteDoc, mode: "light" | "dark"): SiteDoc {
 // Produced either by the AI model (JSON mode) or by the deterministic rule engine.
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const HERO_LAYOUTS = ["split", "centered", "editorial", "fullbleed", "terminal", "mosaic", "stacked", "poster", "minimal"] as const;
 export const RefinePatch = z.object({
   theme: z.object({
     mode: z.enum(["light", "dark"]).optional(),
@@ -34,7 +35,7 @@ export const RefinePatch = z.object({
     headerStyle: Theme.shape.headerStyle.unwrap().optional(), cardStyle: Theme.shape.cardStyle.unwrap().optional(),
     ornament: Theme.shape.ornament.unwrap().optional(),
   }).default({}),
-  heroVariant: z.enum(["split", "centered", "editorial", "fullbleed", "terminal", "mosaic", "stacked", "poster", "minimal"]).optional(),
+  heroVariant: z.enum(HERO_LAYOUTS).optional(),
   explanation: z.string().max(400).default(""),
 });
 export type RefinePatch = z.infer<typeof RefinePatch>;
@@ -55,6 +56,19 @@ export function applyPatch(doc: SiteDoc, patch: RefinePatch): SiteDoc {
     ? doc.pages.map((p) => ({ ...p, sections: p.sections.map((s) => (s.kind === "hero" ? { ...s, variant: patch.heroVariant! } : s)) }))
     : doc.pages;
   return { ...doc, theme, pages };
+}
+
+/**
+ * Decoration needs a reason. Glass cards, blobs, grids and lively motion are the default look of generated sites, so an
+ * AI suggestion may only use them when the customer asked. What the customer asks for in words is always respected.
+ */
+export function tasteful(patch: RefinePatch, request: string): RefinePatch {
+  const r = request.toLowerCase(), theme = { ...patch.theme };
+  if (theme.cardStyle === "glass" && !/glass|frost|transparent|see-through/.test(r)) delete theme.cardStyle;
+  if (theme.ornament === "blobs" && !/blob|organic shape/.test(r)) delete theme.ornament;
+  if (theme.ornament === "grid" && !/grid|graph paper|blueprint/.test(r)) delete theme.ornament;
+  if (theme.animation === "lively" && !/animat|motion|movement|moving|lively|playful|fun\b/.test(r)) delete theme.animation;
+  return { ...patch, theme };
 }
 
 const COLORS: Record<string, string> = {

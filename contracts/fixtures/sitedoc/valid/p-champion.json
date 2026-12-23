@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ih4rjp",
+          "id": "hero-imdg55",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -71,13 +71,13 @@
           }
         },
         {
-          "id": "about-iii7b",
+          "id": "about-in8h3a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Rafa Ortega",
             "body": "Mountaineer, guide and speaker. I have climbed in the Himalaya, the Andes and the Alps, and I speak to teams about decisions under pressure.",
             "image": {
               "stock": "safari-trek",
@@ -85,21 +85,6 @@
               "caption": ""
             },
             "highlights": []
-          }
-        },
-        {
-          "id": "cta-ij17od",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "",
-          "kind": "cta",
-          "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
-            "cta": {
-              "label": "Get in touch",
-              "href": "/contact"
-            }
           }
         }
       ]
@@ -111,7 +96,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "achievements-ik492r",
+          "id": "achievements-ioer6m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -151,7 +136,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-ilkpn3",
+          "id": "gallery-ip3wld",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-im1ynn",
+          "id": "contact-iqhzqf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

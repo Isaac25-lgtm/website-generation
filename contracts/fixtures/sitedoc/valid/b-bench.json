@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-dfigsl",
+          "id": "hero-d8gfs9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-dg1kdx",
+          "id": "services-d9dra0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-dh3ny6",
+          "id": "about-daeb53",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,47 +139,18 @@
           }
         },
         {
-          "id": "cta-dig8pa",
+          "id": "cta-dbefx7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
-            "body": "",
+            "heading": "Contact Clay Room",
+            "body": "Open Tuesday – Sunday, 10:00 – 21:00.",
             "cta": {
               "label": "Contact us",
               "href": "/contact"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-dj3a79",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Clay Room opened in a former print works in 2019. We run small classes of eight, rent shelf space and kiln firings to members, and sell work made in the studio.",
-            "image": {
-              "stock": "home-bud-vases",
-              "alt": "Two bud vases",
-              "caption": ""
-            },
-            "highlights": [
-              "Classes of eight people",
-              "Kiln firings every week",
-              "Open studio for members"
-            ]
           }
         }
       ]
@@ -191,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-dkazvp",
+          "id": "services-dcdzzq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -242,7 +213,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-dlg7a",
+          "id": "gallery-ddh2o8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -273,20 +244,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-dm792c",
+          "id": "contact-deh89h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Clay Room",
             "intro": "",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-dn6zew",
+          "id": "hours-dfgmjc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

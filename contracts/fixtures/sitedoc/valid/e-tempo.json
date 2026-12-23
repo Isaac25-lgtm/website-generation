@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1s47iwy",
+          "id": "hero-1rjl89m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1s5gbsp",
+          "id": "collections-1rk9zgg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1s6jg4g",
+          "id": "products-1rl8yb7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1s71w0t",
+          "id": "about-1rm8a1x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1s8edsm",
+          "id": "products-1rnb9li",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1s91ncx",
+          "id": "about-1rokmra",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Cadence & Co.",
             "body": "Cadence & Co. makes cycling clothes from recycled fabrics and repairs them for free.",
             "image": {
               "stock": "sport-handlebar",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1sa4k9u",
+          "id": "faq-1rpb4mf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1sbch5t",
+          "id": "contact-1rqjj30",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Cadence & Co.",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1sc9zt1",
+          "id": "hours-1rrc7t0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

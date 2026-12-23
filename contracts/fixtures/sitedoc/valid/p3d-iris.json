@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zp4ut9",
+          "id": "hero-1z4df13",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-1zqf2x9",
+          "id": "about-1z5cfhp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Maren Solvik",
             "body": "I design brand identities and the systems that keep them consistent, from logo to signage.",
             "image": {
               "stock": "pro-pinkhair-woman",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-1zs6ptd",
+          "id": "cta-1z7bzwf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Maren Solvik",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1ztdpt6",
+          "id": "experience-1z8a7s6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-1zuh2o7",
+          "id": "skills-1z99to9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1zvb0qq",
+          "id": "contact-1za9c38",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

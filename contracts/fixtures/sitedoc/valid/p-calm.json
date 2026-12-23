@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-sk6rps",
+          "id": "hero-rzdnyj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-slaqt5",
+          "id": "about-s0en20",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Paolo Greco",
             "body": "Product designer working on productivity tools.",
             "image": {
               "stock": "pro-coffee-man",
@@ -154,14 +154,14 @@
           }
         },
         {
-          "id": "cta-sni4fv",
+          "id": "cta-s2hnlt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Paolo Greco",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-so2nsi",
+          "id": "experience-s32vw7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-spj8ue",
+          "id": "skills-s45de0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-sq6x23",
+          "id": "contact-s5gw5d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

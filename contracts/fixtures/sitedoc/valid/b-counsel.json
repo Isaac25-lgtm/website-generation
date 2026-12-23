@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-co5i8u",
+          "id": "hero-cj9zj0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "services-cpaap2",
+          "id": "services-ckclrj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "What we do",
+            "heading": "Services in New York",
             "intro": "",
             "items": [
               {
@@ -103,7 +103,7 @@
           }
         },
         {
-          "id": "about-cq8mpz",
+          "id": "about-cle1ua",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -124,47 +124,18 @@
           }
         },
         {
-          "id": "cta-crfx6q",
+          "id": "cta-cmh5xz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Ready when you are",
+            "heading": "Contact Northgate Advisory",
             "body": "",
             "cta": {
               "label": "Email us",
               "href": "mailto:office@example.com"
             }
-          }
-        }
-      ]
-    },
-    {
-      "id": "about",
-      "slug": "about",
-      "title": "About",
-      "inNav": true,
-      "sections": [
-        {
-          "id": "about-csi3nm",
-          "hidden": false,
-          "aiSuggested": false,
-          "variant": "split",
-          "kind": "about",
-          "data": {
-            "heading": "Our story",
-            "body": "Northgate is five senior advisers who have each run a business. We take a small number of engagements at a time and work on each one ourselves.",
-            "image": {
-              "stock": "biz-boardroom",
-              "alt": "A board meeting",
-              "caption": ""
-            },
-            "highlights": [
-              "Independent: no commission, no products",
-              "Senior advisers on every engagement",
-              "A written recommendation at the end"
-            ]
           }
         }
       ]
@@ -176,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-ctiyox",
+          "id": "services-cn4dp9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services",
+            "heading": "Services in New York",
             "intro": "",
             "items": [
               {
@@ -210,8 +181,8 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Request a quote",
-            "intro": "Tell us about your needs and we'll get back to you.",
+            "heading": "Tell us about your question",
+            "intro": "Include what you need help with and when you need it done.",
             "services": [
               "Sale preparation",
               "Succession",
@@ -228,7 +199,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-cvdy1v",
+          "id": "gallery-cpbrxd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -259,13 +230,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-cwk350",
+          "id": "contact-cq9bz3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
+            "heading": "Contact Northgate Advisory",
             "intro": "",
             "showForm": true,
             "showMap": false

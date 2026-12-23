@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-bp3glr",
+          "id": "hero-bm1oq8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,13 +75,13 @@
           }
         },
         {
-          "id": "about-bq51tw",
+          "id": "about-bnog6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About me",
+            "heading": "About Martin Hale",
             "body": "I have run supply chains, factories and customer operations for three consumer companies across Europe and Asia. I now sit on two boards and advise companies preparing for international expansion.",
             "image": {
               "stock": "pro-exec-man",
@@ -121,14 +121,14 @@
           }
         },
         {
-          "id": "cta-bsdpim",
+          "id": "cta-bp722s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "cta",
           "data": {
-            "heading": "Let's work together",
-            "body": "I'd love to hear about your project.",
+            "heading": "Contact Martin Hale",
+            "body": "",
             "cta": {
               "label": "Get in touch",
               "href": "/contact"
@@ -144,7 +144,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-btiaee",
+          "id": "experience-bq5u7q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -170,7 +170,7 @@
           }
         },
         {
-          "id": "achievements-bukbj4",
+          "id": "achievements-br3stl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-bv7l82",
+          "id": "contact-bsgxf6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

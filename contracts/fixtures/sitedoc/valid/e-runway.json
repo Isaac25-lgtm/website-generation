@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-3zcur",
+          "id": "hero-49h5in",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
               "href": "/shop"
             },
             "secondaryCta": {
-              "label": "Our story",
+              "label": "About us",
               "href": "/about"
             },
             "image": {
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-40bfb5",
+          "id": "collections-4a3zzl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-41c0pl",
+          "id": "products-4bc2hv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-42iwdy",
+          "id": "about-4c6r6d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Nora Vale",
-            "body": "Nora Vale started as a graduate collection in 2019. Today the label releases two collections a year, made in Lombardy by the same three workshops.\n\nEach piece is numbered, and each collection is made once.",
+            "body": "Nora Vale started as a graduate collection in 2019. Today the label releases two collections a year, made in Lombardy by the same three workshops.",
             "image": {
               "stock": "fashion-atelier",
               "alt": "The studio rails",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-432h6g",
+          "id": "products-4dcz93",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,13 +147,13 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-44h7el",
+          "id": "about-4eihqk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "Our story",
+            "heading": "About Nora Vale",
             "body": "Nora Vale started as a graduate collection in 2019. Today the label releases two collections a year, made in Lombardy by the same three workshops.\n\nEach piece is numbered, and each collection is made once.",
             "image": {
               "stock": "fashion-boutique-rails",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-45gbqn",
+          "id": "faq-4fk54j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-467det",
+          "id": "contact-4ghfoy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact us",
-            "intro": "Questions about an order or a product? Get in touch.",
+            "heading": "Contact Nora Vale",
+            "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-471495",
+          "id": "hours-4hb32k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

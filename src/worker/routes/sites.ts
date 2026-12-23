@@ -1,9 +1,9 @@
 import { templateGoals } from "../../shared/taste";
 import { Hono } from "hono";
-import type { Ctx, HonoEnv } from "../env";
+import type { AppEnv, Ctx, HonoEnv } from "../env";
 import { HttpError, baseUrl } from "../env";
 import { randomToken } from "../lib/crypto";
-import { draftDoc, loadAssetMeta, loadStore, renderCtxBase, verifyPreviewToken, type ProjectRow } from "../lib/site";
+import { draftDoc, loadAssetMeta, loadStore, mayBeSeen, renderCtxBase, verifyPreviewToken, type ProjectRow } from "../lib/site";
 import { getBlob } from "../lib/storage";
 import { ensureDemos } from "../seed";
 import { primaryDomain } from "../lib/domains";
@@ -42,7 +42,7 @@ async function servePublished(c: Ctx) {
   const rest = url.pathname.slice(`/s/${slug}`.length);
   if (rest === "") return c.redirect(`/s/${slug}/${url.search}`, 301);
   const row = await c.env.DB.prepare(
-    `${LIVE_SITE} WHERE ps.slug = ? AND p.deleted_at IS NULL`,
+    `${liveSiteSql(c.env)} WHERE ps.slug = ? AND p.deleted_at IS NULL`,
   ).bind(slug).first<LiveRow>();
   const own = row?.status === "live" && !row.paused && !url.searchParams.has("static") ? await primaryDomain(c.env, row.id) : null;
   // The site's own address is the real one, so search engines and visitors end up in one place.
@@ -50,7 +50,8 @@ async function servePublished(c: Ctx) {
   return renderPublished(c, row, `/s/${slug}`, rest, baseUrl(c));
 }
 
-const LIVE_SITE = `SELECT p.id, p.is_demo, ps.status, sv.doc_json, (${PAUSED}) AS paused FROM published_sites ps JOIN projects p ON p.id = ps.project_id
+/** A site published on a test purchase isn't shown once payments are live: `status` then says it isn't published. */
+const liveSiteSql = (env: AppEnv) => `SELECT p.id, p.is_demo, CASE WHEN ps.status = 'live' AND NOT ${mayBeSeen(env)} THEN 'unpublished' ELSE ps.status END AS status, sv.doc_json, (${PAUSED}) AS paused FROM published_sites ps JOIN projects p ON p.id = ps.project_id
        LEFT JOIN site_versions sv ON sv.id = ps.current_version_id`;
 interface LiveRow { id: string; is_demo: number; status: string; doc_json: string | null; paused: number }
 
@@ -63,7 +64,7 @@ export async function serveCustomHost(c: Ctx, projectId: string | null, next: ()
   if (path.startsWith("/api/public/") || path.startsWith("/media/")) return next();
   if (c.req.method !== "GET" && c.req.method !== "HEAD") return text("Not found", 404);
   if (/^\/(?:stock|vendor|scenes)\//.test(path)) return c.env.ASSETS.fetch(c.req.raw);
-  const row = await c.env.DB.prepare(`${LIVE_SITE} WHERE ps.project_id = ? AND p.deleted_at IS NULL`).bind(projectId).first<LiveRow>();
+  const row = await c.env.DB.prepare(`${liveSiteSql(c.env)} WHERE ps.project_id = ? AND p.deleted_at IS NULL`).bind(projectId).first<LiveRow>();
   if (path === "/robots.txt") return text(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`);
   if (path === "/sitemap.xml") {
     const doc = row?.status === "live" && !row.paused && row.doc_json ? parseSiteDoc(JSON.parse(row.doc_json)) : null;

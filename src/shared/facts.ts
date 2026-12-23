@@ -120,20 +120,66 @@ const CLAIMS = /\b(?:award\w*|certif\w+|licen[sc]ed|insured|accredited|guarante\
 const COUNTS = /\b(?:two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|dozens?|hundreds?|thousands?|millions?)\b/gi;
 const COMMON = new Set(["the", "and", "for", "with", "from", "our", "your", "you", "are", "all", "that", "this", "when", "where", "what", "how", "who", "not", "out", "into", "its", "can", "will", "get", "see", "new", "one", "every", "each", "made", "make"]);
 
+const TELL = "(?:say|saying|mention|mentioning|add|adding|include|including|state|tell (?:people|visitors|customers|them))";
+const FORBID = "(?:don['’]?t|do not|never|not|without|avoid(?:ing)?|stop|leave out|leaving out|remove|drop|skip|instead of|rather than)";
+/** Words that only stress an instruction. Without them "do not ever, under any circumstances, mention" reads "do not mention". */
+const STRESS = /,?\s*\b(?:under any circumstances?|in any way|at any point|whatever you do|ever|please|at all|anywhere|again)\b,?/gi;
+const NEW_PART = new RegExp(`,?\\s+but\\s+|,?\\s+and\\s+(?=(?:also |then |just )?(?:${TELL}|${FORBID})\\b)|,\\s*(?=(?:also |then |just |instead )?(?:${TELL}|${FORBID})\\b)`, "i");
+
+/** A wording request taken apart: new facts the customer states, and things they say must not appear. The rest is about style. */
+function readRequest(request: string): { facts: string[]; forbidden: string[] } {
+  const facts: string[] = [], forbidden: string[] = [];
+  for (const sentence of request.replace(STRESS, " ").split(/[;\n!?]+|\.(?!\d)/)) for (const part of sentence.split(NEW_PART)) {
+    const tell = new RegExp(`\\b${TELL}\\b\\s+(?:that\\s+)?`, "i").exec(part), no = new RegExp(`\\b${FORBID}\\b`, "i").exec(part);
+    if (no && (!tell || no.index < tell.index)) {
+      // "We don't deliver" on its own is information about the business, not an instruction.
+      if (!/\b(?:i|we|they|it|you)\s*$/i.test(part.slice(0, no.index))) forbidden.push(part.slice(no.index + no[0].length));
+    } else if (tell) {
+      const said = part.slice(tell.index + tell[0].length);
+      const end = new RegExp(`\\b(?:without|avoiding|leaving out|instead of|rather than)\\b|\\b(?:don['’]?t|do not|never)\\s+${TELL}\\b`, "i").exec(said);
+      facts.push((end ? said.slice(0, end.index) : said).trim());
+      if (end) forbidden.push(said.slice(end.index + end[0].length));
+    }
+  }
+  return { facts: facts.filter(Boolean), forbidden };
+}
+
 /**
  * New facts the customer states while asking for a rewrite ("say we open on Sundays"). Only what follows such a verb
- * counts: "make it faster to read" is about style and must not let the AI claim a fast service.
+ * counts: "make it faster to read" is about style and must not let the AI claim a fast service, and "add a heading
+ * without promising free delivery" states nothing about delivery.
  */
-export function statedFacts(request: string): string {
-  return [...request.matchAll(/(?<!\b(?:don['’]?t|do not|never|not|stop|without|avoid)\s+)\b(?:say|saying|mention|mentioning|add|include|including|state|tell (?:people|visitors|customers|them))\b\s+(?:that\s+)?([^.;\n]+(?:\.\d[^.;\n]*)*)/gi)].map((m) => m[1].trim()).join(". ");
+export const statedFacts = (request: string): string => readRequest(request).facts.join(". ");
+
+const stem = (w: string) => { const s = w.toLowerCase().replace(/['’]s$/, "").replace(/(?:ies|ing|es|ed|s|y|e)$/, ""); return s.length > 2 ? s : w.toLowerCase(); };
+const FILLER = new Set([...COMMON, "about", "anything", "word", "words", "phrase", "use", "using", "there", "have", "any", "too", "offer", "offering", "promise", "promising", "claim", "claiming", "write", "writing", "talk", "talking", "put", "putting", "say", "saying", "mention", "mentioning", "add", "adding", "include", "including", "state", "tell", "people", "visitors", "customers", "them", "show", "showing", "a", "an", "of", "in", "on", "to", "it", "is", "we", "our", "us", "be"]);
+
+/** True when a text says something the customer asked to leave out ("never mention free delivery"), whether or not it is true. */
+export function saysForbidden(text: string, request: string): boolean {
+  const low = text.toLowerCase();
+  return readRequest(request).forbidden.some((f) => {
+    // "Don't make it long" is about style. Naming a thing not to mention, or a promise, is not.
+    const about = new RegExp(`\\b(?:${TELL}|use|using|promis\\w*|claim\\w*|offer\\w*|talk\\w*|writ\\w*|put|show\\w*|words?|about)\\b`, "i").test(f) || (f.match(CLAIMS) ?? []).length > 0;
+    return about && f.split(/\bor\b|\band\b|[,/]/i).some((one) => {
+      const words = (one.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => !FILLER.has(w));
+      return words.length > 0 && words.every((w) => low.includes(stem(w)));
+    });
+  });
 }
+
+const NOT = "(?:not(?!\\s+(?:only|just)\\b)|never|no|without|cannot|(?:ca|do|does|did|is|are|was|were|wo)n['’]?t)";
+const STOPS = '.,;:!?"\\n—–';
+/** "We don't offer free delivery" is no ground for claiming free delivery. */
+const NEGATED = new RegExp(`\\b${NOT}\\b(?:(?!\\bbut\\b)[^${STOPS}])*`, "gi");
+const negatedBefore = new RegExp(`\\b${NOT}\\b(?:(?!\\bbut\\b)[^${STOPS}])*$`, "i");
 
 /** The first claim in `suggested` that the customer's own answers do not support, or null. */
 export function unsupportedClaim(suggested: string, source: string): string | null {
   const known = source.toLowerCase();
   const words = new Set(known.match(/[\p{L}\p{N}]+/gu) ?? []);
   for (const n of suggested.match(/\d+(?:[.,]\d+)*/g) ?? []) if (!new RegExp(`(?<![\\d.,])${n.replace(/[.]/g, "\\.")}(?!\\d|[.,]\\d)`).test(source)) return n;
-  for (const re of [CLAIMS, COUNTS]) for (const m of suggested.match(re) ?? []) if (!known.includes(m.toLowerCase())) return m;
+  const positive = known.replace(NEGATED, " ");
+  for (const re of [CLAIMS, COUNTS]) for (const m of suggested.matchAll(re)) if (!(negatedBefore.test(suggested.slice(0, m.index)) ? known : positive).includes(m[0].toLowerCase())) return m[0];
   // Names of places, people, brands or awards: a capital letter in the middle of a sentence that the customer never wrote.
   // Skipped for languages that capitalise ordinary nouns.
   const mid = (t: string) => [...t.matchAll(/(?<=[\p{Ll}\p{N},;:&-]\s)\p{Lu}[\p{L}'’-]{2,}/gu)].map((m) => m[0]);

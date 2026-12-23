@@ -60,7 +60,7 @@ test.describe("subscription and own address", () => {
 
     // One payment, reported by ten workers at the same moment on a real D1 database, adds its time once.
     const api = `/api/services/projects/${id}`, until = async () => (await (await page.request.get(api)).json()).hosting.coveredUntil;
-    const was = await until(), order = (await (await page.request.post(`${api}/hosting/pay`, { headers: H, data: { months: 1, currency: "USD" } })).json());
+    const was = await until(), order = (await (await page.request.post(`${api}/hosting/pay`, { headers: H, data: { months: 1, currency: "USD", expectedCents: 400 } })).json());
     await page.request.get(order.checkoutUrl, { maxRedirects: 0 });
     const said = await Promise.all(Array.from({ length: 10 }, async () => (await page.request.post(`/api/services/orders/${order.order}/check`, { headers: H, data: {} })).json()));
     expect(new Set(said.map((x) => x.status))).toEqual(new Set(["paid"]));

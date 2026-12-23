@@ -241,16 +241,25 @@ async function phoneView(page: any): Promise<{ phone?: InspirationBrief["phone"]
   }
 }
 
+/** The whole visit in the browser, from starting it to the last picture. After this the page is read without one. */
+const VISIT_MS = 45_000;
+async function within<T>(ms: number, what: string, work: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try { return await Promise.race([work, new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error(`${what} took too long`)), ms); })]); }
+  finally { clearTimeout(timer); }
+}
+
 export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, seed: string, taste: Taste = NO_TASTE): Promise<{ brief: InspirationBrief; screenshot?: Uint8Array; phoneShot?: Uint8Array }> {
   const url = await validatePublicUrl(rawUrl);
   if (!(await robotsAllowed(url))) throw new HttpError(422, "This website asks automated tools not to visit this page (robots.txt). Upload a screenshot instead, or describe the style you like.", "robots_disallowed");
 
   // 1) Try Browser Run for a real rendered view + screenshot.
   if (env.BROWSER) {
-    let browser: { close: () => Promise<void>; newPage: () => Promise<any> } | null = null;
-    try {
+    let browser: { close: () => Promise<void>; newPage: () => Promise<any> } | null = null, over = false;
+    const visit = async () => {
       const puppeteer = (await import("@cloudflare/puppeteer")).default;
       browser = (await puppeteer.launch(env.BROWSER as any)) as any;
+      if (over) { await browser!.close(); throw new Error("too late"); }
       const page = await browser!.newPage();
       await page.setViewport({ width: 1280, height: 800 });
       const resp = await page.goto(url.toString(), { waitUntil: "networkidle2", timeout: 20000 });
@@ -287,11 +296,18 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, se
         buttons: computed.buttons, h1Font: computed.h1Font, bodyFont: computed.bodyFont, h1Px: computed.h1Px, phone, measured,
       });
       return { brief, screenshot: shot, phoneShot };
+    };
+    try {
+      const work = visit();
+      work.catch(() => undefined); // if we stop waiting, closing the browser makes it fail, and nobody is listening
+      return await within(VISIT_MS, "The browser visit", work);
     } catch (e) {
       if (e instanceof HttpError && e.code === "robot_check") throw e;
       console.log("browser-run fallback:", (e as Error)?.message?.slice(0, 200));
     } finally {
-      try { await browser?.close(); } catch { /* ignore */ }
+      over = true;
+      const b = browser as { close: () => Promise<void> } | null;
+      if (b) await within(5000, "Closing the browser", b.close()).catch(() => undefined);
     }
   }
 

@@ -46,7 +46,7 @@ test("a screenshot chosen on the home page reaches the Style step, privately, an
   await page.getByRole("button", { name: "Fonts" }).click();
   await page.getByRole("button", { name: "Colours" }).click();
   await page.getByLabel("Store name").fill("Nakato Bakes");
-  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: `${SHOTS}/51-new-site-example.png`, fullPage: true });
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page).toHaveURL(/\/setup$/, { timeout: 30_000 });
@@ -87,10 +87,60 @@ test("a screenshot chosen on the home page reaches the Style step, privately, an
   await expect(page.getByText(/the date you need it, how many people it should serve and the flavour/)).toBeVisible();
 });
 
+test("the editor never says Saved before the newest change is, and never loses it", async ({ page }) => {
+  await join(page, "saving", "/dashboard/new?type=business");
+  await page.getByLabel("Business name").fill("Nile Repairs");
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel(/Short description/).fill("We repair phones in Kampala.");
+  await page.getByRole("button", { name: /Review & generate/ }).click();
+  await page.getByLabel(/I confirm that I own/).check();
+  await page.getByRole("button", { name: /Generate my website/ }).click();
+  await expect(page).toHaveURL(/\/editor$/, { timeout: 30_000 });
+  const id = page.url().split("/").at(-2)!, state = page.locator('aside [aria-live="polite"]').first();
+  const stored = async () => (await (await page.request.get(`/api/projects/${id}`)).json()).doc.brand.name;
+  await page.getByRole("button", { name: "Site settings & contact" }).click();
+  const name = page.getByLabel("Site / business name");
+  await expect(state).toHaveText("Saved");
+
+  // How the next saves go: held until told, saved with the answer lost, or never arriving.
+  let mode = "ok", sent = 0, busy = 0, most = 0, go: () => void = () => undefined;
+  await page.route("**/draft", async (route) => {
+    sent++; most = Math.max(most, ++busy);
+    try {
+      const m = mode; if (m === "hold") await new Promise<void>((ok) => { go = ok; });
+      if (m === "offline") return await route.abort();
+      const r = await route.fetch(); if (m === "deaf") return await route.abort();
+      await route.fulfill({ response: r });
+    } finally { busy--; }
+  });
+
+  // An edit made while a save is on its way: not "Saved" until its own save lands, and one save at a time.
+  mode = "hold"; await name.fill("One"); await expect.poll(() => sent).toBe(1);
+  await name.fill("Two"); await page.waitForTimeout(1500); expect(sent).toBe(1);
+  go(); await expect.poll(() => sent).toBe(2); await expect(state).not.toHaveText("Saved"); expect(await stored()).toBe("One");
+  mode = "ok"; go(); await expect(state).toHaveText("Saved"); expect(await stored()).toBe("Two"); expect(most).toBe(1);
+
+  // The save arrived but its answer didn't: the next one is not mistaken for another person's change.
+  mode = "deaf"; await name.fill("Three"); await expect(state).toContainText("Save failed"); expect(await stored()).toBe("Three");
+  await name.fill("Four"); mode = "ok"; await expect(state).toHaveText("Saved", { timeout: 30_000 }); expect(await stored()).toBe("Four");
+
+  // No connection: it says so, leaving asks first, and it is saved by itself when the connection returns.
+  mode = "offline"; await name.fill("Five"); await expect(state).toContainText("Save failed");
+  await page.getByRole("link", { name: "Publish" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Stay" }).click(); await expect(page).toHaveURL(/\/editor$/);
+  mode = "ok"; await expect(state).toHaveText("Saved", { timeout: 30_000 }); expect(await stored()).toBe("Five");
+
+  // Straight to Publish after typing: the page opens once the change is saved.
+  mode = "hold"; const n = sent; await name.fill("Six"); await page.getByRole("link", { name: "Publish" }).click();
+  await expect.poll(() => sent).toBe(n + 1); await expect(page).toHaveURL(/\/editor$/);
+  mode = "ok"; go(); await expect(page).toHaveURL(/\/publish$/); expect(await stored()).toBe("Six");
+});
+
 test("a suggested design is compared first: discard changes nothing, keep applies it, undo returns", async ({ page }) => {
   await join(page, "compare", "/dashboard/new?type=business");
   await page.getByLabel("Business name").fill("Nile Repairs");
-  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel(/Short description/).fill("We repair phones in Kampala.");
   await page.getByRole("button", { name: /Review & generate/ }).click();
@@ -191,7 +241,7 @@ test("an administrator needs the phone code, set up with a one-time code from th
 });
 
 test("every template on a phone: the offer and the main button are on the first screen, and nothing runs off the side", async ({ browser }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(480_000);
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const first = await context.newPage();
   await join(first, "phones");
@@ -241,7 +291,7 @@ test("an example website's layout is read in a real browser, and none of its wor
 test("a new shop with no photos and no products still looks finished, and says what is only an example", async ({ page }) => {
   await join(page, "starter", "/dashboard/new?type=ecommerce");
   await page.getByLabel("Store name").fill("Nile Cakes");
-  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel(/Short description/).fill("I sell birthday cakes in Jinja.");
   await page.getByRole("button", { name: /Review & generate/ }).click();
@@ -276,7 +326,7 @@ test("a website you love can be typed the way people say it, without https", asy
 test("wording is polished the way the customer describes it, and shown before and after", async ({ page }) => {
   await join(page, "polish", "/dashboard/new?type=business");
   await page.getByLabel("Business name").fill("Nile Repairs");
-  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/^Available\./)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.getByLabel(/Short description/).fill("We repair phones and laptops in Kampala. Bring your device to our shop on Kampala Road and we tell you the price before we start.");
   await page.getByRole("button", { name: /Review & generate/ }).click();

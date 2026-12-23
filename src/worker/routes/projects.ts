@@ -6,7 +6,7 @@ import { HttpError, baseUrl, now } from "../env";
 import { audit, enforceRate, requireUser } from "../lib/auth";
 import { newId } from "../lib/crypto";
 import { startHosting } from "../lib/hosting";
-import { activeEntitlement, draftDoc, loadAssetMeta, loadStore, ownedProject, previewToken, RESERVED_SLUGS, saveDraft, uniqueSlug, type ProjectRow } from "../lib/site";
+import { activeEntitlement, draftDoc, loadAssetMeta, loadStore, mayBeSeen, mayPublish, ownedProject, previewToken, RESERVED_SLUGS, saveDraft, uniqueSlug, type ProjectRow } from "../lib/site";
 import { aiAvailable, aiJson, CopySuggestion, COPY_JSON_SCHEMA, COPY_SYSTEM, refineSchema, REFINE_SYSTEM } from "../lib/ai";
 import { releaseSuggestion, reserveSuggestion, settleSuggestion, SLOT_MESSAGE, suggestionUsage } from "../lib/ai-quota";
 import { dodoConfigured, paymentsMode } from "../lib/dodo";
@@ -15,7 +15,7 @@ import { FONT_KEYS, parseSiteDoc, type SiteDoc } from "../../shared/schema";
 import { PLANS, isSiteType } from "../../shared/pricing";
 import { getTemplate, TEMPLATE_MAP } from "../../shared/templates";
 import { copySlop } from "../../shared/quality";
-import { homeAbout, statedFacts, unsupportedClaim } from "../../shared/facts";
+import { homeAbout, saysForbidden, statedFacts, unsupportedClaim } from "../../shared/facts";
 import { applyPatch, currentDesign, patchFromReply, RefinePatch, RefineReply, ruleRefine } from "../../shared/refine";
 import { slugify } from "../../shared/util";
 import { renderSite } from "../../shared/render";
@@ -40,7 +40,7 @@ function summary(p: ProjectRow, extra: Record<string, unknown> = {}) {
 projects.get("/", async (c) => {
   const u = requireUser(c);
   const rows = await c.env.DB.prepare(
-    `SELECT p.*, ps.status AS pub_status, ps.last_published_at, sv.version AS pub_version,
+    `SELECT p.*, CASE WHEN ps.status = 'live' AND NOT ${mayBeSeen(c.env)} THEN 'unpublished' ELSE ps.status END AS pub_status, ps.last_published_at, sv.version AS pub_version,
             (SELECT source FROM entitlements e WHERE e.project_id = p.id AND e.status = 'active' ORDER BY created_at DESC LIMIT 1) AS ent_source,
             (SELECT COUNT(*) FROM contact_leads l WHERE l.project_id = p.id AND l.status = 'new') +
             (SELECT COUNT(*) FROM quote_requests q WHERE q.project_id = p.id AND q.status = 'new') AS new_leads,
@@ -201,7 +201,7 @@ async function logJob(c: Ctx, projectId: string, userId: string, kind: "determin
 /** An AI result that has not been delivered yet. Call `settle` once the draft is saved (or could not be). */
 interface PendingAi { settle: (delivered: boolean) => Promise<void> }
 
-async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, opts: { firstBuild?: boolean; request?: string } = {}): Promise<{ doc: SiteDoc; ai: { used: boolean; error?: string }; pending?: PendingAi }> {
+async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, opts: { firstBuild?: boolean; request?: string } = {}): Promise<{ doc: SiteDoc; ai: { used: boolean; error?: string; adds?: string }; pending?: PendingAi }> {
   if (!aiAvailable(c.env)) return { doc, ai: { used: false, error: "AI is not enabled on this platform yet." } };
   const home = doc.pages.find((pg) => pg.slug === "")!;
   const hero = home.sections.find((s) => s.kind === "hero");
@@ -219,15 +219,16 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, o
   const slot = await reserveSuggestion(c.env, { projectId: p.id, userId, kind: "ai_copy", firstBuild: opts.firstBuild });
   if (!slot.ok) return { doc, ai: { used: false, error: SLOT_MESSAGE[slot.reason] } };
   const r = await aiJson(c.env, { system: COPY_SYSTEM, user: JSON.stringify(request ? { ...input, ownerRequest: request } : input), jsonSchema: COPY_JSON_SCHEMA, schema: CopySuggestion, maxTokens: 1400 });
-  if (!r.ok && r.budget) { await releaseSuggestion(c.env, slot.id); return { doc, ai: { used: false, error: SLOT_MESSAGE.budget } }; }
+  if (!r.ok && r.limit) { await releaseSuggestion(c.env, slot.id); return { doc, ai: { used: false, error: SLOT_MESSAGE[r.limit] } }; }
   if (!r.ok) {
     await settleSuggestion(c.env, slot.id, "failed", { model: r.model, error: r.error });
     return { doc, ai: { used: false, error: "The AI service didn't return a valid result, so your original text was kept." } };
   }
   const usage = { model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens };
   // Any suggested field with cliché phrasing, emoji or a claim the customer never made is dropped, keeping their own words.
-  const facts = `${JSON.stringify(input)} ${statedFacts(request)}`;
-  const clean = (x: string) => (copySlop(x) || unsupportedClaim(x, facts) ? "" : x);
+  // So is anything they asked to leave out. What they ask to add is their claim, not a checked fact: it is named so they can confirm it.
+  const site = JSON.stringify(input), stated = statedFacts(request), facts = `${site}. ${stated}`;
+  const clean = (x: string) => (copySlop(x) || unsupportedClaim(x, facts) || saysForbidden(x, request) ? "" : x);
   const d = { ...r.data, heroHeading: clean(r.data.heroHeading), heroSubheading: clean(r.data.heroSubheading), about: clean(r.data.about), seoDescription: clean(r.data.seoDescription), serviceDescriptions: r.data.serviceDescriptions.map(clean) };
   const pages = doc.pages.map((pg) => ({
     ...pg,
@@ -249,7 +250,8 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, o
     await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: "no change" });
     return { doc, ai: { used: false, error: request ? "AI couldn't do that with the facts on your site, so nothing changed. This didn't use a suggestion. To add something new, write it out, for example: say we open on Sundays." : "The AI had no improvements to suggest, so nothing changed. This didn't use a suggestion." } };
   }
-  return { doc: parsed.doc, ai: { used: true }, pending: { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) } };
+  const adds = stated && [d.heroHeading, d.heroSubheading, d.about, d.seoDescription, ...d.serviceDescriptions].some((x) => x && unsupportedClaim(x, site)) ? stated.slice(0, 200) : undefined;
+  return { doc: parsed.doc, ai: { used: true, adds }, pending: { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) } };
 }
 
 /** The document's wording and design, without the "AI suggested" flags, to tell a real change from none. */
@@ -278,15 +280,12 @@ projects.post("/:id/generate", async (c) => {
     throw new HttpError(422, "Some answers couldn't be used. Check the highlighted fields and try again.");
   }
   await logJob(c, p.id, u.id, "deterministic", "succeeded", { provider: "builtin" });
-  let ai: { used: boolean; error?: string } = { used: false };
+  let ai: { used: boolean; error?: string; adds?: string } = { used: false };
   let pending: PendingAi | undefined;
   if (body.useAi) ({ doc, ai, pending } = await polishCopy(c, p, u.id, doc, { firstBuild: true, request: body.wording }));
   const rev = p.draft_revision + 1;
-  await deliver(pending, () => saveDraft(c.env, p.id, doc, rev, u.id, ai.used ? "Generated with AI copy suggestions" : "Generated from your answers", true));
-  await c.env.DB.batch([
-    c.env.DB.prepare("UPDATE project_intake SET completed_at = ? WHERE project_id = ?").bind(now(), p.id),
-    c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ?").bind(p.id),
-  ]);
+  await deliver(pending, () => saveDraft(c.env, p.id, doc, rev, u.id, ai.used ? "Generated with AI copy suggestions" : "Generated from your answers", true, { reviewAgain: true }));
+  await c.env.DB.prepare("UPDATE project_intake SET completed_at = ? WHERE project_id = ?").bind(now(), p.id).run();
   return c.json({ doc, revision: rev, ai });
 });
 
@@ -308,11 +307,7 @@ projects.post("/:id/proposal/:prop/keep", async (c) => {
   const parsed = parseSiteDoc(JSON.parse(r.doc_json));
   if (!parsed.ok) throw new HttpError(422, "That change couldn't be applied safely.");
   const rev = p.draft_revision + 1;
-  await saveDraft(c.env, p.id, parsed.doc, rev, u.id, r.note, true);
-  await c.env.DB.batch([
-    c.env.DB.prepare("DELETE FROM design_proposals WHERE project_id = ?").bind(p.id),
-    c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ? AND ? = 'copy'").bind(p.id, r.kind),
-  ]);
+  await saveDraft(c.env, p.id, parsed.doc, rev, u.id, r.note, true, { reviewAgain: r.kind === "copy", accept: c.req.param("prop") });
   return c.json({ doc: parsed.doc, revision: rev });
 });
 
@@ -337,11 +332,10 @@ projects.post("/:id/ai/copy", async (c) => {
   if (body.preview) {
     let proposal = { id: "" };
     await deliver(r.pending, async () => { proposal = await propose(c, p, "copy", r.doc, "AI copy suggestions"); });
-    return c.json({ proposal, engine: "ai", explanation: "Suggested wording, using only the facts you gave.", note: "", ai: await suggestionUsage(c.env, p.id) });
+    return c.json({ proposal, engine: "ai", explanation: "Suggested wording. Check that everything in it is true.", note: r.ai.adds ? `It adds something you asked for that isn't on your site yet: “${r.ai.adds}”. Keep it only if that's right.` : "", ai: await suggestionUsage(c.env, p.id) });
   }
   const rev = p.draft_revision + 1;
-  await deliver(r.pending, () => saveDraft(c.env, p.id, r.doc, rev, u.id, "AI copy suggestions", true));
-  await c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ?").bind(p.id).run();
+  await deliver(r.pending, () => saveDraft(c.env, p.id, r.doc, rev, u.id, "AI copy suggestions", true, { reviewAgain: true }));
   return c.json({ doc: r.doc, revision: rev });
 });
 
@@ -368,9 +362,9 @@ projects.post("/:id/refine", async (c) => {
     if (wanted && tried?.ok && textOf(tried.doc) !== textOf(doc)) {
       patch = wanted; engine = "ai";
       pending = { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) };
-    } else if (!r.ok && r.budget) {
+    } else if (!r.ok && r.limit) {
       await releaseSuggestion(c.env, slot.id);
-      note = `${SLOT_MESSAGE.budget} The built-in designer handled this request instead.`;
+      note = `${SLOT_MESSAGE[r.limit]} The built-in designer handled this request instead.`;
     } else {
       await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: !r.ok ? r.error : tried?.ok ? "no change" : "rejected by validation" });
       note = "AI couldn't make this change, so the built-in designer handled it. This didn't use a suggestion.";
@@ -403,8 +397,12 @@ projects.put("/:id/draft", async (c) => {
   if (text.length > 600_000) throw new HttpError(413, "This site is too large to save. Remove some content.");
   const body = z.object({ doc: z.unknown(), baseRevision: z.number().int(), checkpoint: z.boolean().default(false), note: z.string().max(160).optional() }).safeParse(JSON.parse(text || "{}"));
   if (!body.success) throw new HttpError(400, "Invalid request.");
-  if (body.data.baseRevision !== p.draft_revision) throw new HttpError(409, "This site was changed in another tab or by another person. Reload to get the latest version.", "conflict", { revision: p.draft_revision });
   const parsed = parseSiteDoc(body.data.doc);
+  if (body.data.baseRevision !== p.draft_revision) {
+    // The same save sent again, because our answer to the first one never arrived.
+    if (parsed.ok && body.data.baseRevision < p.draft_revision && p.draft_json === JSON.stringify(stripOwnerPhotos(parsed.doc))) return c.json({ ok: true, revision: p.draft_revision });
+    throw new HttpError(409, "This site was changed in another tab or by another person. Reload to get the latest version.", "conflict", { revision: p.draft_revision });
+  }
   if (!parsed.ok) throw new HttpError(422, `Couldn't save: ${parsed.error}`, "invalid_doc");
   if (parsed.doc.type !== p.site_type) throw new HttpError(422, "Site type can't be changed.");
   if (!TEMPLATE_MAP[parsed.doc.templateId] || TEMPLATE_MAP[parsed.doc.templateId].type !== p.site_type) throw new HttpError(422, "Unknown template.");
@@ -475,6 +473,15 @@ function publishProblems(doc: SiteDoc, p: ProjectRow, storeCount: number): strin
   return problems;
 }
 
+/** Something changed while we were publishing, so nothing was written. Say what. */
+async function refusePublish(c: Ctx, projectId: string): Promise<never> {
+  const p = await c.env.DB.prepare("SELECT status, deleted_at FROM projects WHERE id = ?").bind(projectId).first<{ status: string; deleted_at: number | null }>();
+  if (!p || p.deleted_at) throw new HttpError(404, "Project not found.", "not_found");
+  if (p.status === "suspended") throw new HttpError(403, "This site has been suspended. Contact support.");
+  if (!(await activeEntitlement(c.env, projectId))) throw new HttpError(402, "Publishing requires an active purchase.", "payment_required");
+  throw new HttpError(409, "Your site was changed in another window while it was being published. Check it, then publish again.", "conflict");
+}
+
 projects.post("/:id/publish", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
@@ -497,24 +504,25 @@ projects.post("/:id/publish", async (c) => {
   if (problems.length) throw new HttpError(422, "A few things are needed before publishing.", "not_ready", { problems });
   const vid = newId("ver");
   const t = now();
+  // Paid for, not suspended, and the draft checked above: asked again in the write itself, so a refund or suspension that
+  // lands in between wins. Everything after the first statement happens only if that one did.
+  const may = mayPublish(c.env, p.id, p.draft_revision), done = "EXISTS (SELECT 1 FROM site_versions WHERE id = ?)";
   const stmts = [
     // The number is taken inside the write, so two publishes at the same moment can't collide on one version.
-    c.env.DB.prepare("INSERT INTO site_versions (id, project_id, version, doc_json, created_by, created_at, note) SELECT ?, ?, COALESCE(MAX(version), 0) + 1, ?, ?, ?, ? FROM site_versions WHERE project_id = ?").bind(vid, p.id, JSON.stringify(doc), u.id, t, `Published revision ${p.draft_revision}`, p.id),
-    c.env.DB.prepare(`INSERT INTO published_sites (project_id, slug, current_version_id, status, first_published_at, last_published_at) VALUES (?, ?, ?, 'live', ?, ?)
-      ON CONFLICT(project_id) DO UPDATE SET current_version_id = excluded.current_version_id, slug = excluded.slug, status = 'live', last_published_at = excluded.last_published_at`).bind(p.id, p.slug, vid, t, t),
-    c.env.DB.prepare("UPDATE projects SET status = 'published', updated_at = ? WHERE id = ?").bind(t, p.id),
-    startHosting(c.env, p.id, t),
+    c.env.DB.prepare(`INSERT INTO site_versions (id, project_id, version, doc_json, created_by, created_at, note) SELECT ?, ?, (SELECT COALESCE(MAX(version), 0) + 1 FROM site_versions WHERE project_id = ?), ?, ?, ?, ? WHERE ${may.sql}`).bind(vid, p.id, p.id, JSON.stringify(doc), u.id, t, `Published revision ${p.draft_revision}`, ...may.args),
+    c.env.DB.prepare(`INSERT INTO published_sites (project_id, slug, current_version_id, status, first_published_at, last_published_at) SELECT id, slug, ?, 'live', ?, ? FROM projects WHERE id = ? AND ${done}
+      ON CONFLICT(project_id) DO UPDATE SET current_version_id = excluded.current_version_id, slug = excluded.slug, status = 'live', last_published_at = excluded.last_published_at`).bind(vid, t, t, p.id, vid),
+    c.env.DB.prepare(`UPDATE projects SET status = 'published', updated_at = ? WHERE id = ? AND ${done}`).bind(t, p.id, vid),
+    startHosting(c.env, p.id, t, vid),
     c.env.DB.prepare("INSERT INTO publication_jobs (id, project_id, user_id, action, version, status, created_at) SELECT ?, ?, ?, 'publish', version, 'succeeded', ? FROM site_versions WHERE id = ?").bind(newId("pub"), p.id, u.id, t, vid),
   ];
-  if (body.contentRightsAck && !p.content_rights_ack_at) {
-    stmts.push(c.env.DB.prepare("UPDATE projects SET content_rights_ack_at = ? WHERE id = ?").bind(t, p.id));
-    stmts.push(c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at) VALUES (?, ?, ?, 'content_rights', '2026-11-20', ?)").bind(newId("cns"), u.id, p.id, t));
-  }
-  if (hasAi && body.aiReviewAck) {
-    stmts.push(c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = ? WHERE id = ?").bind(t, p.id));
-    stmts.push(c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at) VALUES (?, ?, ?, 'ai_review', '2026-11-20', ?)").bind(newId("cns"), u.id, p.id, t));
-  }
-  await c.env.DB.batch(stmts);
+  const agree = (column: "content_rights_ack_at" | "ai_review_ack_at", kind: string) => stmts.push(
+    c.env.DB.prepare(`UPDATE projects SET ${column} = ? WHERE id = ? AND ${done}`).bind(t, p.id, vid),
+    c.env.DB.prepare(`INSERT INTO consents (id, user_id, project_id, kind, version, created_at) SELECT ?, ?, ?, ?, '2026-11-20', ? WHERE ${done}`).bind(newId("cns"), u.id, p.id, kind, t, vid));
+  if (body.contentRightsAck && !p.content_rights_ack_at) agree("content_rights_ack_at", "content_rights");
+  if (hasAi && body.aiReviewAck) agree("ai_review_ack_at", "ai_review");
+  const [wrote] = await c.env.DB.batch(stmts);
+  if (!wrote.meta.changes) await refusePublish(c, p.id);
   const version = (await c.env.DB.prepare("SELECT version FROM site_versions WHERE id = ?").bind(vid).first<{ version: number }>())!.version;
   await audit(c.env, u.id, "site.published", "project", p.id, { version, entitlement: ent.source });
   return c.json({ ok: true, version, url: `${baseUrl(c)}/s/${p.slug}/` });
@@ -550,11 +558,14 @@ projects.post("/:id/versions/:vid/rollback", async (c) => {
   if (!v) throw new HttpError(404, "Version not found.");
   if (p.status === "suspended") throw new HttpError(403, "This site has been suspended.");
   if (!(await activeEntitlement(c.env, p.id))) throw new HttpError(402, "Publishing requires an active purchase.", "payment_required");
-  await c.env.DB.batch([
-    c.env.DB.prepare("UPDATE published_sites SET current_version_id = ?, status = 'live', last_published_at = ? WHERE project_id = ?").bind(v.id, now(), p.id),
-    c.env.DB.prepare("UPDATE projects SET status = 'published', updated_at = ? WHERE id = ?").bind(now(), p.id),
-    c.env.DB.prepare("INSERT INTO publication_jobs (id, project_id, user_id, action, version, status, created_at) VALUES (?, ?, ?, 'rollback', ?, 'succeeded', ?)").bind(newId("pub"), p.id, u.id, v.version, now()),
+  // The same rule as publishing: checked in the write, and the rest follows from the record of it.
+  const may = mayPublish(c.env, p.id), job = newId("pub"), t = now(), done = "EXISTS (SELECT 1 FROM publication_jobs WHERE id = ?)";
+  const [wrote] = await c.env.DB.batch([
+    c.env.DB.prepare(`INSERT INTO publication_jobs (id, project_id, user_id, action, version, status, created_at) SELECT ?, ?, ?, 'rollback', ?, 'succeeded', ? WHERE ${may.sql} AND EXISTS (SELECT 1 FROM published_sites WHERE project_id = ?)`).bind(job, p.id, u.id, v.version, t, ...may.args, p.id),
+    c.env.DB.prepare(`UPDATE published_sites SET current_version_id = ?, status = 'live', last_published_at = ? WHERE project_id = ? AND ${done}`).bind(v.id, t, p.id, job),
+    c.env.DB.prepare(`UPDATE projects SET status = 'published', updated_at = ? WHERE id = ? AND ${done}`).bind(t, p.id, job),
   ]);
+  if (!wrote.meta.changes) await refusePublish(c, p.id);
   await audit(c.env, u.id, "site.rollback", "project", p.id, { version: v.version });
   return c.json({ ok: true, version: v.version });
 });

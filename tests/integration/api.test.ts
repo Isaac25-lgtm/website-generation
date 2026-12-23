@@ -514,8 +514,12 @@ describe("draft concurrency and access revocation", () => {
     const one = JSON.parse(JSON.stringify(p.doc)); one.brand.tagline = "Editor one";
     const two = JSON.parse(JSON.stringify(p.doc)); two.brand.tagline = "Editor two";
     const results = await Promise.all([one, two, one, two].map((doc) => A.req(`/api/projects/${pid}/draft`, { method: "PUT", body: { doc, baseRevision: p.project.revision } })));
-    const codes = results.map((x) => x.status).sort();
-    expect(codes).toEqual([200, 409, 409, 409]);
+    // Each editor sends the same thing twice. One editor wins; their repeat is either "already saved" or a conflict,
+    // never a second version. The other editor gets a conflict both times.
+    const codes = results.map((x) => x.status), won = codes.findIndex((s) => s === 200) % 2;
+    expect(won).toBeGreaterThanOrEqual(0);
+    expect([codes[1 - won], codes[3 - won]]).toEqual([409, 409]);
+    for (const x of results) if (x.status === 200) expect(x.json.revision).toBe(p.project.revision + 1);
     const after = (await A.req(`/api/projects/${pid}`)).json;
     expect(after.project.revision).toBe(p.project.revision + 1);
     const winner = results.find((x) => x.status === 200)!;

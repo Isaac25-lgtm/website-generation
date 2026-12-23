@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { aiJson } from "../../src/worker/lib/ai";
 import { reserveSuggestion, settleSuggestion, suggestionUsage } from "../../src/worker/lib/ai-quota";
 import { freshEnv, seedProject } from "../helpers/d1";
 
@@ -40,11 +42,15 @@ describe("the 20 AI suggestions", () => {
     x.db.prepare("UPDATE generation_jobs SET created_at = ?").run(Date.now() - 10 * 60_000);
     expect((await x.take()).ok).toBe(true);
   });
-  it("the service-wide daily limit stops everyone, and 0 pauses AI", async () => {
-    const x = setup();
-    x.db.prepare("UPDATE system_settings SET value = '1' WHERE key = 'ai_daily_call_budget'").run();
-    expect((await x.take()).ok).toBe(true);
-    expect(await x.take()).toEqual({ ok: false, reason: "daily" });
-    expect((x.db.prepare("SELECT COUNT(*) AS n FROM generation_jobs").get() as any).n).toBe(1);
+  it.each([[0, 0], [1, 1], [3, 3]])("the daily limit of %i counts every request to the model, second tries too, and 0 pauses AI", async (limit, sent) => {
+    const x = setup(); let calls = 0;
+    x.db.prepare("UPDATE system_settings SET value = ? WHERE key = 'ai_daily_call_budget'").run(String(limit));
+    Object.assign(x.env, { AI: { run: async () => { calls++; return { response: {}, usage: { prompt_tokens: 10, completion_tokens: 5 } }; } } });
+    const ask = () => aiJson(x.env, { system: "s", user: "u", jsonSchema: {}, schema: z.object({ need: z.string() }) });
+    for (let i = 0; i < 4; i++) await ask();
+    expect(calls).toBe(sent);
+    expect(await ask()).toMatchObject({ ok: false, limit: "daily" });
+    // A request that wasn't made costs nothing.
+    expect(x.db.prepare("SELECT COUNT(*) AS n FROM ai_spend WHERE micros > 0").get()).toEqual({ n: sent });
   });
 });

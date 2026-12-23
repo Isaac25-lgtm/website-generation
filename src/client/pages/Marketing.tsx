@@ -66,6 +66,9 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
   const [list, setList] = useState<Tpl[]>(() => (keptTemplates()?.templates as Tpl[]) ?? []);
   const [cats, setCats] = useState<Cat[]>(() => (keptTemplates()?.categories as Cat[]) ?? []);
   const [signedIn, setSignedIn] = useState(() => keptTemplates()?.signedIn ?? false);
+  // The kept list may be from before they signed in or out. Who they are now decides what is open to them.
+  const { me, loading } = useApp();
+  const member = loading ? signedIn : !!me;
   const [failed, setFailed] = useState(false);
   const [type, setType] = useState(fixedType ?? kept?.type ?? initialType ?? "all");
   const [cat, setCat] = useState(kept?.cat ?? "all");
@@ -91,7 +94,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
   useEffect(() => { if (list.length) remember.current(); }, [type, cat, style, goal, limit, list.length]);
   // Once the cards are back on the page, return to the same place.
   useLayoutEffect(() => { if (list.length && kept?.y && !embedded) window.scrollTo(0, kept.y); }, [list.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const ofType = useMemo(() => list.filter((t) => type === "all" || t.type === type), [list, type]);
+  const ofType = useMemo(() => list.filter((t) => type === "all" || t.type === type).map((t) => ({ ...t, locked: t.tier === "member" && !member })), [list, type, member]);
   const store = type === "ecommerce";
   const usedCats = useMemo(() => cats.filter((c) => ofType.some((t) => t.category === c.key)), [cats, ofType]);
   // "3d" always gets a filter button, first after "Any style" (owner, 28 Nov 2026).
@@ -138,7 +141,7 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
           {styles.map((s) => <button key={s} aria-pressed={style === s} onClick={() => setStyle(s)} style={{ fontSize: ".85rem", padding: ".3rem .8rem" }}>{s === "all" ? "Any style" : s === "3d" ? "3D" : s}</button>)}
         </div>
       )}
-      {!signedIn && list.some((t) => t.locked) && <p className="muted small" style={{ marginTop: "-.5rem", marginBottom: "1.5rem" }}>Templates marked “Member” unlock when you <Link to="/signup">sign up free</Link> or sign in with Google.</p>}
+      {!member && list.some((t) => t.tier === "member") && <p className="muted small" style={{ marginTop: "-.5rem", marginBottom: "1.5rem" }}>Templates marked “Member” unlock when you <Link to="/signup">sign up free</Link> or sign in with Google.</p>}
       {!list.length && failed && (
         <div className="card stack-sm" role="alert" style={{ textAlign: "center", padding: "2rem", marginBottom: "1.5rem" }}>
           <p style={{ margin: 0 }}>The templates didn't load. Check your connection, then try again.</p>
@@ -207,7 +210,7 @@ export function HowItWorks() {
             ["1. Choose your website type", "Personal ($20), Business ($25) or E-commerce ($100). Each has its own guided questions. The store setup is the most detailed because it covers products, stock, delivery, payments and policies."],
             ["2. Answer guided questions", "Add your bio, services or products, photos, contact details and preferences. Upload your own images, or choose openly licensed photos with attribution handled for you. Answers save automatically, so you can come back later."],
             ["3. Pick a template or paste an inspiration link", `Choose from ${TEMPLATE_COUNT} complete templates for businesses, people and online stores (browse them all; a free account opens them in full). Or paste a website you admire: we open it, measure its layout, colours, fonts, spacing and shapes, and build yours to follow them with your own words and pictures. We never take its text, images, logo or code.`],
-            ["4. Generate & preview", "Your site is built from your answers using our template engine. Optional AI can polish your wording, but it never adds facts. You review everything. Preview it privately on desktop, tablet and mobile."],
+            ["4. Generate & preview", "Your site is built from your answers using our template engine. Optional AI can polish your wording, and is told to use only what you wrote. You check everything before it goes live. Preview it privately on desktop, tablet and mobile."],
             ["5. Edit and refine", "Change text, images, colours, fonts and layout, reorder sections, add pages, or type requests like “use more space” or “make it more elegant”. Every change can be undone, and checkpoints are kept."],
             ["6. Pick your web address", "Choose the name for your site's address, for example /s/your-business. We check that it's free and set it up automatically with a secure https connection when you publish, so there's nothing to configure. " + ownAddressNote(config?.domains)],
             ["7. Publish", `Pay the one-time build fee and your site goes live instantly. ${config?.hosting.status === "active" ? `Your first 3 months of hosting are included. After that the subscription is ${hostingPrice(config).range} a month depending on the site type, and you can stop any time.` : `The subscription, with hosting included, is then ${hostingPrice(config).range} per site per month depending on the site type, billed monthly once you agree to the plan, and you can cancel any time.`} Publishing is unlocked only by a confirmed payment.`],

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { api, fmtDate, money, usd, useApp, useAsync } from "../lib";
 import { Spinner } from "../components/ui";
+import { ugxTotal } from "../../shared/hosting";
 
 // Publish page: the subscription (hosting included) and the customer's own web address.
 
@@ -44,11 +45,15 @@ export function useServices(id: string) {
 const go = (r: { checkoutUrl?: string; paid?: boolean }, paid: () => void) => { if (r.paid) paid(); else window.location.href = r.checkoutUrl!; };
 const EARLIER = "Your earlier payment went through, so there's nothing more to pay.";
 
-function Pay({ currencies, onPay, label, busy }: { currencies: string[]; onPay: (currency: string) => void; label: string; busy: boolean }) {
+/** What we show is what is charged: the amount goes with the order, and a different one is refused. */
+const amounts = (cents: number, ugxPerUsd: number | null, currency: string) => ({ currency, expectedCents: cents, ...(currency === "UGX" && ugxPerUsd ? { expectedMinor: ugxTotal(cents, ugxPerUsd) } : {}) });
+const inShillings = (cents: number, ugxPerUsd: number) => `Pay ${money(ugxTotal(cents, ugxPerUsd), "UGX")} (card or Mobile Money)`;
+
+function Pay({ cents, ugxPerUsd, onPay, label, busy }: { cents: number; ugxPerUsd: number | null; onPay: (currency: string) => void; label: string; busy: boolean }) {
   return (
     <div className="row">
       <button className="btn btn-primary" disabled={busy} onClick={() => onPay("USD")}>{busy && <Spinner />} {label}</button>
-      {currencies.includes("UGX") && <button className="btn" disabled={busy} onClick={() => onPay("UGX")}>Pay in shillings or Mobile Money</button>}
+      {ugxPerUsd && <button className="btn" disabled={busy} onClick={() => onPay("UGX")}>{inShillings(cents, ugxPerUsd)}</button>}
     </div>
   );
 }
@@ -60,8 +65,8 @@ export function SubscriptionCard({ id, data, reload }: { id: string; data: any; 
   const [busy, setBusy] = useState(false);
   const h = data?.hosting;
   if (!h?.active) return null;
-  const run = async (fn: () => Promise<void>) => { setBusy(true); try { await fn(); } catch (e) { toast((e as Error).message, "err"); } setBusy(false); };
-  const pay = (currency: string) => run(async () => { const r = await api(`/api/services/projects/${id}/hosting/pay`, { body: { months, currency, autoRenew: auto && months === 1 && currency === "USD" } }); go(r, () => { toast(EARLIER); reload(); }); });
+  const run = async (fn: () => Promise<void>) => { setBusy(true); try { await fn(); } catch (e) { toast((e as Error).message, "err"); if ((e as { code?: string }).code === "price_changed") reload(); } setBusy(false); };
+  const pay = (currency: string) => run(async () => { const r = await api(`/api/services/projects/${id}/hosting/pay`, { body: { months, ...amounts(h.monthlyCents * months, h.ugxPerUsd, currency), autoRenew: auto && months === 1 && currency === "USD" } }); go(r, () => { toast(EARLIER); reload(); }); });
   const badge = h.phase === "paused" ? ["Paused", ""] : h.phase === "grace" ? ["Renew soon", "amber"] : ["Active", "green"];
   return (
     <div className="card stack-sm">
@@ -70,13 +75,14 @@ export function SubscriptionCard({ id, data, reload }: { id: string; data: any; 
         <>
           {h.phase === "paused" ? <div className="alert warn small">Your site is hidden from visitors because the subscription ended on {fmtDate(h.coveredUntil)}. Everything is saved. Renew to bring it back straight away.</div>
             : h.phase === "grace" ? <div className="alert warn small">Your subscription ended on {fmtDate(h.coveredUntil)}. Renew before {fmtDate(h.pausesAt)} to keep your site online.</div>
-              : <p className="small" style={{ margin: 0 }}>{h.phase === "included" ? "Included with your site" : "Covered"} until <b>{fmtDate(h.coveredUntil)}</b>. {h.autoRenew ? `Then ${usd(h.monthlyCents)} a month on your card.` : "We won't charge you automatically."}</p>}
+              : <p className="small" style={{ margin: 0 }}>{h.phase === "included" ? "Included with your site" : "Covered"} until <b>{fmtDate(h.coveredUntil)}</b>. {h.autoRenew && !h.askAgain ? `Then ${usd(h.monthlyCents)} a month on your card.` : "We won't charge you automatically."}</p>}
           {h.confirm && <div className="alert warn small stack-sm"><span>Your bank wants you to confirm this month's payment. Nothing has been taken yet.</span><a className="btn btn-sm btn-primary" style={{ justifySelf: "start" }} href={h.confirm.url}>Confirm payment</a></div>}
+          {h.askAgain && <div className="alert warn small stack-sm"><span>The subscription is now {usd(h.monthlyCents)} a month. You agreed to {usd(h.card.agreedCents ?? 0)}, so we won't charge your card until you agree to the new price.</span><button className="btn btn-sm btn-primary" style={{ justifySelf: "start" }} disabled={busy} onClick={() => run(async () => { await api(`/api/services/projects/${id}/hosting/auto-renew`, { body: { on: true, expectedCents: h.monthlyCents } }); toast("Thank you. Your card renews at the new price."); reload(); })}>Agree to {usd(h.monthlyCents)} a month</button></div>}
           {h.canPay && (
             <>
               <div className="seg" role="group" aria-label="How long to renew for" style={{ justifySelf: "start" }}>{h.terms.map((m: number) => <button key={m} type="button" aria-pressed={months === m} onClick={() => setMonths(m)}>{m === 12 ? "1 year" : `${m} month${m === 1 ? "" : "s"}`} · {usd(h.monthlyCents * m)}</button>)}</div>
               {months === 1 && h.savedCards && !h.autoRenew && <label className="check small"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Renew automatically every month on this card ({usd(h.monthlyCents)} a month). I can switch this off at any time.</label>}
-              <Pay currencies={h.currencies} busy={busy} onPay={pay} label={`Pay ${usd(h.monthlyCents * months)}`} />
+              <Pay cents={h.monthlyCents * months} ugxPerUsd={h.ugxPerUsd} busy={busy} onPay={pay} label={`Pay ${usd(h.monthlyCents * months)}`} />
               <span className="tiny muted">Renewing early never loses days: the new time is added to the end.</span>
             </>
           )}
@@ -99,7 +105,7 @@ export function AddressCard({ id, data, reload }: { id: string; data: any; reloa
     <div className="stack">
       {d.list.map((x: any) => <Address key={x.id} id={id} d={x} hosting={data.hosting} reload={reload} />)}
       {d.buy && d.connect && <div className="seg" role="group" aria-label="Your own address" style={{ justifySelf: "start" }}><button aria-pressed={mode === "buy"} onClick={() => setTab("buy")}>Get a new address</button><button aria-pressed={mode === "own"} onClick={() => setTab("own")}>I already have one</button></div>}
-      {mode === "buy" ? <Buy id={id} currencies={data.hosting.currencies} reload={reload} /> : <Connect id={id} reload={reload} />}
+      {mode === "buy" ? <Buy id={id} ugxPerUsd={data.hosting.ugxPerUsd} reload={reload} /> : <Connect id={id} reload={reload} />}
     </div>
   );
 }
@@ -121,7 +127,7 @@ function Address({ id, d, hosting, reload }: { id: string; d: any; hosting: any;
       {live && <a className="small" href={url} target="_blank" rel="noreferrer">{url}</a>}
       {bought && !live && d.status !== "failed" && <p className="small muted" style={{ margin: 0 }}>We're registering it and connecting it to your site. This usually takes a few minutes, and we'll email you. There's nothing for you to do.</p>}
       {d.status === "failed" && <div className="alert warn small">{d.problem} You haven't lost anything: our team will refund you or help you choose another name.</div>}
-      {bought && live && d.expiresAt && <div className="row between small"><span className="muted">{d.stage === "renew" ? "Renewal paid, being processed." : `Yours until ${fmtDate(d.expiresAt)}`}</span>{d.stage !== "renew" && hosting.currencies.length > 0 && <button className="btn btn-sm" disabled={!!busy} onClick={() => run("renew", async () => { const r = await api(`/api/services/projects/${id}/domains/${d.id}/renew`, { body: { currency: "USD" } }); go(r, () => { toast(EARLIER); reload(); }); })}>Renew 1 year · {usd(d.renewalCents)}</button>}</div>}
+      {bought && live && d.expiresAt && <div className="row between small"><span className="muted">{d.stage === "renew" ? "Renewal paid, being processed." : `Yours until ${fmtDate(d.expiresAt)}`}</span>{d.stage !== "renew" && hosting.currencies.length > 0 && <span className="row">{hosting.currencies.map((cur: string) => <button key={cur} className="btn btn-sm" disabled={!!busy} onClick={() => run("renew", async () => { const r = await api(`/api/services/projects/${id}/domains/${d.id}/renew`, { body: amounts(d.renewalCents, hosting.ugxPerUsd, cur) }); go(r, () => { toast(EARLIER); reload(); }); })}>Renew 1 year · {cur === "UGX" ? money(ugxTotal(d.renewalCents, hosting.ugxPerUsd), "UGX") : usd(d.renewalCents)}</button>)}</span>}</div>}
       {!bought && !live && (
         <>
           {d.status === "pending_tls" ? <p className="small muted" style={{ margin: 0 }}>We found your record. The security certificate is being issued, usually within a few minutes. We'll keep checking.</p> : (
@@ -166,7 +172,7 @@ function Connect({ id, reload }: { id: string; reload: () => void }) {
   );
 }
 
-function Buy({ id, currencies, reload }: { id: string; currencies: string[]; reload: () => void }) {
+function Buy({ id, ugxPerUsd, reload }: { id: string; ugxPerUsd: number | null; reload: () => void }) {
   const { toast, me } = useApp();
   const [q, setQ] = useState("");
   const [list, setList] = useState<any[] | null>(null);
@@ -179,9 +185,9 @@ function Buy({ id, currencies, reload }: { id: string; currencies: string[]; rel
     for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) { const code = String.fromCharCode(a, b); const n = names.of(code); if (n && n !== code && !/^(EU|EZ|UN|XA|XB|ZZ|QO)$/.test(code)) out.push([code, n]); }
     return out.sort((x, y) => x[1].localeCompare(y[1]));
   }, []);
-  const run = async (fn: () => Promise<void>) => { setBusy(true); try { await fn(); } catch (e: any) { toast(e.message, "err"); if (e.data?.priceCents) setPick({ ...pick, priceCents: e.data.priceCents }); } setBusy(false); };
+  const run = async (fn: () => Promise<void>) => { setBusy(true); try { await fn(); } catch (e: any) { toast(e.message, "err"); if (e.code === "price_changed") reload(); if (e.data?.priceCents) setPick({ ...pick, priceCents: e.data.priceCents }); } setBusy(false); };
   const field = (k: keyof typeof f, label: string, x: Record<string, unknown> = {}) => <label className="field"><span>{label}</span><input value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} required {...x} /></label>;
-  const buy = (currency: string) => run(async () => { const r = await api(`/api/services/projects/${id}/domains/buy`, { body: { name: pick.name, expectedCents: pick.priceCents, currency, contact: f, agree } }); go(r, () => { toast(EARLIER); reload(); }); });
+  const buy = (currency: string) => run(async () => { const r = await api(`/api/services/projects/${id}/domains/buy`, { body: { name: pick.name, ...amounts(pick.priceCents, ugxPerUsd, currency), contact: f, agree } }); go(r, () => { toast(EARLIER); reload(); }); });
   if (pick) return (
     <div className="stack-sm">
       <div className="row between"><b>{pick.name}</b><button className="btn btn-sm btn-ghost" onClick={() => setPick(null)}>Choose another</button></div>
@@ -195,7 +201,7 @@ function Buy({ id, currencies, reload }: { id: string; currencies: string[]; rel
         <div className="grid-2">{field("city", "Town or city", { autoComplete: "address-level2" })}{field("region", "District or state", { autoComplete: "address-level1" })}</div>
         <div className="grid-2">{field("postcode", "Postcode (00000 if none)", { autoComplete: "postal-code" })}<label className="field"><span>Country</span><select value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })}>{countries.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label></div>
         <label className="check small"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required /> <span><b>{pick.name}</b> is spelled correctly. Once registered, a name can't be changed or refunded.</span></label>
-        <div className="row"><button className="btn btn-primary" value="USD" disabled={busy}>{busy && <Spinner />} Pay {usd(pick.priceCents)}</button>{currencies.includes("UGX") && <button className="btn" value="UGX" disabled={busy}>Pay in shillings or Mobile Money</button>}</div>
+        <div className="row"><button className="btn btn-primary" value="USD" disabled={busy}>{busy && <Spinner />} Pay {usd(pick.priceCents)}</button>{ugxPerUsd && <button className="btn" value="UGX" disabled={busy}>{inShillings(pick.priceCents, ugxPerUsd)}</button>}</div>
         <span className="tiny muted">After you pay, look for an email asking you to confirm your address and click its link.</span>
       </form>
     </div>

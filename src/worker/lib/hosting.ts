@@ -4,14 +4,14 @@ import { addMonths, coverage, DAY, GRACE_DAYS, INCLUDED_MONTHS, KEEP_DAYS, month
 import { HOSTING_DEFAULTS, PLANS, type SiteType } from "../../shared/pricing";
 import { paymentsMode } from "./dodo";
 import { notifyOnce } from "./notices";
-import { cardToken, createOrder, hostingActiveFrom, hostingClaim, hostingRecord, settings, STILL_ACTIVE, type HostingRecord } from "./orders";
+import { cardToken, createOrder, DISPUTED, hostingActiveFrom, hostingClaim, hostingRecord, settings, STILL_ACTIVE, type HostingRecord } from "./orders";
 import { eachPage } from "./pages";
 import { serviceProvider } from "./services";
 
 /** Part of the publish transaction: the three included months start once, at the first publication. */
-export const startHosting = (env: AppEnv, projectId: string, t: number) =>
-  env.DB.prepare("INSERT INTO site_hosting (project_id, started_at, included_until, updated_at) SELECT id, ?, ?, ? FROM projects WHERE id = ? AND is_demo = 0 ON CONFLICT(project_id) DO NOTHING")
-    .bind(t, addMonths(t, INCLUDED_MONTHS), t, projectId);
+export const startHosting = (env: AppEnv, projectId: string, t: number, versionId: string) =>
+  env.DB.prepare("INSERT INTO site_hosting (project_id, started_at, included_until, updated_at) SELECT id, ?, ?, ? FROM projects WHERE id = ? AND is_demo = 0 AND EXISTS (SELECT 1 FROM site_versions WHERE id = ?) ON CONFLICT(project_id) DO NOTHING")
+    .bind(t, addMonths(t, INCLUDED_MONTHS), t, projectId, versionId);
 
 export async function monthlyPrice(env: AppEnv, type: SiteType): Promise<number> {
   const s = await settings(env, [`hosting_fee_amount_${type}`]);
@@ -55,21 +55,25 @@ export async function hostingTick(env: AppEnv, siteUrl: string, limit = 200): Pr
       return;
     }
     const card = h.auto_renew && provider?.savedCards ? await cardToken(env, h.project_id, provider.id) : null;
-    if (card && left <= 0) {
+    // Never more than the customer agreed to. If the price has gone up since, they are asked first, and pay by hand until they say yes.
+    const agreed = !!card && price > 0 && price <= card.agreedCents;
+    if (card && price > card.agreedCents) await notifyOnce(env, `price:${h.project_id}:${price}:${card.agreedCents}`, { to: h.email, subject: `The price for "${h.name}" has changed`, text: `Your ImprintSites subscription is now $${(price / 100).toFixed(2)} a month. You agreed to automatic payments of $${(card.agreedCents / 100).toFixed(2)}, so we won't charge your card until you agree to the new price. You can do that, or pay another way, here:\n${manage}\n\nYour site is covered until ${day(c.coveredUntil)}.\n` });
+    if (card && agreed && left <= 0) {
       // Never before the period the customer already has is over. Then on day 0, 3, 6, 9 and 12, once each.
       const tryNo = Math.floor(-left);
       if (tryNo < GRACE_DAYS && tryNo % 3 === 0) {
-        const o = await createOrder(env, {
+        await createOrder(env, {
           kind: "hosting", projectId: h.project_id, userId: h.owner_id, email: card.email, name: h.uname || h.name, months: 1, cents: price, currency: "USD", description: `ImprintSites subscription, ${h.name}`, returnUrl: manage, siteUrl, card: card.token,
-          dedupeKey: `renew:${mode}:${h.project_id}:${c.coveredUntil}:${tryNo}`, claim: hostingClaim(env, h.project_id, c.coveredUntil), coveredUntil: c.coveredUntil,
-          // Still agreed to, still due, nothing else under way, and the bank hasn't already asked them to confirm this month's charge.
+          // Taking money back moves the due date back too. It also switches renewal off, and that moment makes the next charge a new one.
+          dedupeKey: `renew:${mode}:${h.project_id}:${c.coveredUntil}:${tryNo}:${h.auto_off_at ?? 0}`, claim: hostingClaim(env, h.project_id, c.coveredUntil), coveredUntil: c.coveredUntil,
+          // Still agreed to at this price, still due, not in dispute, nothing else under way, and the bank hasn't already asked them to confirm this month's charge.
           onlyIf: {
-            sql: `EXISTS (SELECT 1 FROM site_hosting WHERE project_id = ? AND rev = ? AND auto_renew = 1) AND ${STILL_ACTIVE} AND NOT ${UNSETTLED}
+            sql: `EXISTS (SELECT 1 FROM site_hosting WHERE project_id = ? AND rev = ? AND auto_renew = 1) AND ${STILL_ACTIVE} AND NOT ${UNSETTLED} AND NOT ${DISPUTED}
+              AND EXISTS (SELECT 1 FROM project_cards WHERE project_id = ? AND provider = ? AND mode = ? AND agreed_cents >= ?)
               AND NOT EXISTS (SELECT 1 FROM service_orders WHERE project_id = ? AND kind = 'hosting' AND mode = ? AND covered_until = ? AND auto = 1 AND action_url IS NOT NULL)`,
-            args: [h.project_id, h.rev, String(activeFrom), h.project_id, mode, h.project_id, mode, c.coveredUntil],
+            args: [h.project_id, h.rev, String(activeFrom), h.project_id, mode, h.project_id, h.project_id, provider!.id, mode, price, h.project_id, mode, c.coveredUntil],
           },
         });
-        if (o?.actionUrl) await notifyOnce(env, `confirm:${o.id}`, { to: h.email, subject: `Please confirm your payment for "${h.name}"`, text: `Your bank wants you to confirm this month's $${(price / 100).toFixed(2)} ImprintSites subscription payment. Nothing has been taken yet. Open this page and choose "Confirm payment":\n${manage}\n\nYour site stays online until ${day(c.pausesAt)}. You can also pay another way on the same page.\n` });
       }
       if (tryNo < 3) return; // no "please pay" email while the card is being charged
     }
@@ -78,6 +82,18 @@ export async function hostingTick(env: AppEnv, siteUrl: string, limit = 200): Pr
       return;
     }
     const step = [...REMIND_DAYS].reverse().find((d) => left <= d);
-    if (step) await notifyOnce(env, `remind:${h.project_id}:${c.coveredUntil}:${step}`, { to: h.email, subject: `"${h.name}" is covered until ${day(c.coveredUntil)}`, text: `Your ${PLANS[h.site_type].shortName.toLowerCase()} site is covered until ${day(c.coveredUntil)}. After that, the ImprintSites subscription is $${(price / 100).toFixed(2)} a month, hosting included.\n\n${card ? "It renews on the card you saved. You can switch that off at any time" : "We won't charge you automatically. You can renew now without losing any days"}:\n${manage}\n` });
+    if (step) await notifyOnce(env, `remind:${h.project_id}:${c.coveredUntil}:${step}`, { to: h.email, subject: `"${h.name}" is covered until ${day(c.coveredUntil)}`, text: `Your ${PLANS[h.site_type].shortName.toLowerCase()} site is covered until ${day(c.coveredUntil)}. After that, the ImprintSites subscription is $${(price / 100).toFixed(2)} a month, hosting included.\n\n${agreed ? "It renews on the card you saved. You can switch that off at any time" : "We won't charge you automatically. You can renew now without losing any days"}:\n${manage}\n` });
   });
+  await confirmNotices(env, siteUrl, mode);
+}
+
+/**
+ * The customer's bank wants them to confirm a card charge. Worked out from the charge itself, not from the moment it was
+ * made, so a crash or a failed email at that moment can't lose the message. The charge is never repeated.
+ */
+async function confirmNotices(env: AppEnv, siteUrl: string, mode: string): Promise<void> {
+  const rows = await env.DB.prepare(`SELECT o.id, o.project_id, o.amount_cents, o.covered_until, p.name, u.email FROM service_orders o JOIN projects p ON p.id = o.project_id JOIN users u ON u.id = p.owner_id
+    WHERE o.kind = 'hosting' AND o.mode = ? AND o.auto = 1 AND o.status = 'redirected' AND o.applied_at IS NULL AND o.action_url IS NOT NULL AND p.deleted_at IS NULL
+      AND NOT EXISTS (SELECT 1 FROM notices n WHERE n.key = 'confirm:' || o.id) ORDER BY o.created_at LIMIT 100`).bind(mode).all<{ id: string; project_id: string; amount_cents: number; covered_until: number; name: string; email: string }>();
+  for (const o of rows.results) await notifyOnce(env, `confirm:${o.id}`, { to: o.email, subject: `Please confirm your payment for "${o.name}"`, text: `Your bank wants you to confirm this month's $${(o.amount_cents / 100).toFixed(2)} ImprintSites subscription payment. Nothing has been taken yet. Open this page and choose "Confirm payment":\n${siteUrl}/projects/${o.project_id}/publish\n\nYour site stays online until ${day(o.covered_until + GRACE_DAYS * DAY)}. You can also pay another way on the same page.\n` });
 }

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { whatsappFloatOn } from "../../shared/util";
-import { Link, useParams } from "react-router";
+import { Link, useBlocker, useParams } from "react-router";
 import { api, fmtDate, useApp } from "../lib";
 import { Fields } from "../components/forms";
 import { Icon, LoadingPage, Modal, Spinner } from "../components/ui";
@@ -56,24 +56,68 @@ export default function Editor() {
 
   useEffect(() => {
     api(`/api/projects/${id}`).then((r) => {
-      setProj(r); setAi(r.ai); setDoc(r.doc); docRef.current = r.doc; setRev(r.project.revision); revRef.current = r.project.revision; setFrameRev(r.project.revision);
+      setProj(r); setAi(r.ai); setDoc(r.doc); docRef.current = r.doc; savedRef.current = r.doc; setRev(r.project.revision); revRef.current = r.project.revision; setFrameRev(r.project.revision);
       if (!r.doc) return;
     }).catch((e) => toast(e.message, "err"));
   }, [id]);
 
-  const persist = useCallback(async (checkpoint = false, note?: string) => {
-    window.clearTimeout(timer.current);
+  // Saves go one at a time, each with whatever is on screen when its turn comes. "Saved" is only ever said about the
+  // version the server confirmed: an edit made while a save was on its way stays "Unsaved" until its own save lands.
+  const savedRef = useRef<any>(null);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  /** Versions we sent without hearing back. One of them may have been saved all the same. */
+  const unheard = useRef<any[]>([]);
+  const gone = useRef(false), told = useRef(false);
+  const send = async (checkpoint: boolean, note?: string): Promise<boolean> => {
+    const sent = docRef.current;
+    if (sent === savedRef.current && !checkpoint && !unheard.current.length) { setStatus("saved"); return true; }
     setStatus("saving");
+    const put = (doc = sent) => api(`/api/projects/${id}/draft`, { method: "PUT", body: { doc, baseRevision: revRef.current, ...(doc === sent ? { checkpoint, note } : {}) } });
     try {
-      const r = await api(`/api/projects/${id}/draft`, { method: "PUT", body: { doc: docRef.current, baseRevision: revRef.current, checkpoint, note } });
-      revRef.current = r.revision; setRev(r.revision); setFrameRev(r.revision); setStatus("saved");
+      let r;
+      try { r = await put(); } catch (e: any) {
+        if (e.code !== "conflict" || !unheard.current.length) throw e;
+        // The "other person" may be our own earlier save, whose answer was lost on the way back. Sent again, the server
+        // says it already has it; anything else is still a conflict.
+        let own;
+        for (const d of [...unheard.current].reverse()) { own = await put(d).catch((x) => { if (x.code === "conflict") return null; throw x; }); if (own) break; }
+        if (!own) throw e;
+        revRef.current = own.revision;
+        r = await put();
+      }
+      unheard.current = []; told.current = false;
+      revRef.current = r.revision; savedRef.current = sent; setRev(r.revision); setFrameRev(r.revision);
+      setStatus(docRef.current === sent ? "saved" : "dirty");
       if (checkpoint) toast("Checkpoint saved");
       return true;
     } catch (e: any) {
+      const network = e.status === 0 || e.status >= 500;
+      if (network && !unheard.current.includes(sent)) unheard.current = [...unheard.current.slice(-4), sent];
       setStatus("error");
-      toast(e.code === "conflict" ? "This site changed in another tab. Reload the page to continue." : e.message, "err");
+      if (!network || !told.current) toast(e.code === "conflict" ? "This site changed in another tab. Reload the page to continue." : network ? "Your last change isn't saved yet. We'll keep trying." : e.message, "err");
+      told.current = network;
+      if (network && !gone.current) { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 5000); }
+      return false;
     }
-  }, [id]);
+  };
+  const persist = (checkpoint = false, note?: string): Promise<boolean> => {
+    window.clearTimeout(timer.current);
+    const mine = queue.current.then(() => send(checkpoint, note));
+    queue.current = mine;
+    return mine;
+  };
+  const unsaved = () => docRef.current !== savedRef.current;
+  // Leaving the editor by any link waits for the last change to be saved, and asks if it can't be.
+  const leaving = useBlocker(({ currentLocation, nextLocation }) => unsaved() && currentLocation.pathname !== nextLocation.pathname);
+  useEffect(() => {
+    if (leaving.state !== "blocked") return;
+    const all = async (): Promise<boolean> => (await persist()) && (!unsaved() || all());
+    all().then(async (ok) => {
+      if (ok || (await ask({ title: "Leave without your last change?", message: "It couldn't be saved. If you stay, we'll keep trying.", confirmLabel: "Leave", cancelLabel: "Stay", danger: true })) !== null) leaving.proceed();
+      else leaving.reset();
+    });
+  }, [leaving.state]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { gone.current = false; return () => { gone.current = true; window.clearTimeout(timer.current); }; }, []);
 
   // React may run these updaters after docRef has moved on, so the version to go back to is read first.
   const change = (next: any, immediate = false) => {
@@ -83,14 +127,14 @@ export default function Editor() {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => persist(), immediate ? 50 : 800);
   };
-  const replaceFromServer = (d: any, r: number) => { const was = docRef.current; setPast((p) => [...p.slice(-60), was]); setFuture([]); docRef.current = d; setDoc(d); revRef.current = r; setRev(r); setFrameRev(r); setStatus("saved"); };
+  const replaceFromServer = (d: any, r: number) => { const was = docRef.current; setPast((p) => [...p.slice(-60), was]); setFuture([]); window.clearTimeout(timer.current); docRef.current = d; savedRef.current = d; unheard.current = []; setDoc(d); revRef.current = r; setRev(r); setFrameRev(r); setStatus("saved"); };
   const undo = () => { if (!past.length) return; const prev = past[past.length - 1], was = docRef.current; setPast(past.slice(0, -1)); setFuture((f) => [was, ...f]); docRef.current = prev; setDoc(prev); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
   const redo = () => { if (!future.length) return; const nx = future[0], was = docRef.current; setFuture(future.slice(1)); setPast((p) => [...p, was]); docRef.current = nx; setDoc(nx); setStatus("dirty"); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => persist(), 300); };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !idea && !(e.target as HTMLElement)?.closest("input,textarea")) { e.preventDefault(); e.shiftKey ? redo() : undo(); } };
     window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
   });
-  useEffect(() => { const h = (e: BeforeUnloadEvent) => { if (status === "dirty" || status === "saving") e.preventDefault(); }; window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h); }, [status]);
+  useEffect(() => { const h = (e: BeforeUnloadEvent) => { if (status !== "saved") e.preventDefault(); }; window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h); }, [status]);
 
   // Click-to-select inside the same-origin preview + highlight of the selection
   const page = doc?.pages.find((p: any) => p.id === pageId) ?? doc?.pages[0];
@@ -156,7 +200,7 @@ export default function Editor() {
       <div className="editor">
         <aside aria-label="Pages and sections" inert={!!idea}>
           <div className="panel">
-            <div className="row between"><Link to="/dashboard" className="small">← Sites</Link><span className="tiny muted" aria-live="polite">{status === "saving" ? "Saving…" : status === "dirty" ? "Unsaved" : status === "error" ? "Save failed" : "Saved"}</span></div>
+            <div className="row between"><Link to="/dashboard" className="small">← Sites</Link><span className="tiny muted" aria-live="polite">{status === "saving" ? "Saving…" : status === "dirty" ? "Unsaved" : status === "error" ? <span style={{ color: "var(--err)" }}>Save failed</span> : "Saved"}{status === "error" && <button className="btn btn-sm btn-ghost" style={{ marginLeft: 4 }} onClick={() => persist()}>Try again</button>}</span></div>
             <h2 style={{ fontSize: "1.1rem", margin: ".6rem 0 0" }}>{proj.project.name}</h2>
           </div>
           <div className="panel tree">
@@ -199,10 +243,10 @@ export default function Editor() {
             </div>
             <div className="row" style={{ gap: ".35rem" }}>
               <button className="btn btn-sm" onClick={() => persist(true, "Manual checkpoint")}>Save checkpoint</button>
-              <button className="btn btn-sm" onClick={() => setModal("history")}>History</button>
+              <button className="btn btn-sm" onClick={async () => { if (await persist()) setModal("history"); }}>History</button>
               <a className="btn btn-sm" href={src} target="_blank" rel="noreferrer">Full screen</a>
               {doc.type === "ecommerce" ? <Link className="btn btn-sm" to={`/projects/${id}/store`}>Products</Link> : <Link className="btn btn-sm" to={`/projects/${id}/setup`}>Answers</Link>}
-              <Link className="btn btn-sm btn-primary" to={`/projects/${id}/publish`} onClick={() => persist()}>{Icon.rocket && <span style={{ width: 16, display: "inline-flex" }}>{Icon.rocket}</span>} Publish</Link>
+              <Link className="btn btn-sm btn-primary" to={`/projects/${id}/publish`}>{Icon.rocket && <span style={{ width: 16, display: "inline-flex" }}>{Icon.rocket}</span>} Publish</Link>
             </div>
           </div>
           {idea && (
@@ -303,7 +347,7 @@ export default function Editor() {
       {modal === "addPage" && <AddPage onClose={() => setModal("")} existing={doc.pages.map((p: any) => p.slug)} onAdd={(title, slug) => { const pg = { id: sid("page"), slug, title, inNav: true, sections: [{ id: sid("text"), kind: "text", hidden: false, aiSuggested: false, variant: "", data: { heading: title, body: "" } }] }; change({ ...doc, pages: [...doc.pages, pg] }); setPageId(pg.id); setSel({ kind: "page", pageId: pg.id }); setModal(""); }} />}
       {modal === "template" && (
         <Modal title="Change template (your content is kept)" onClose={() => setModal("")} wide>
-          <TemplateGallery embedded type={doc.type} selected={doc.templateId} onPick={async (t) => { await persist(); try { const r = await api(`/api/projects/${id}/template`, { body: { templateId: t } }); if (r.doc) replaceFromServer(r.doc, r.revision); toast("Template changed"); setModal(""); } catch (e) { toast((e as Error).message, "err"); } }} />
+          <TemplateGallery embedded type={doc.type} selected={doc.templateId} onPick={async (t) => { if (!(await persist())) return; try { const r = await api(`/api/projects/${id}/template`, { body: { templateId: t } }); if (r.doc) replaceFromServer(r.doc, r.revision); toast("Template changed"); setModal(""); } catch (e) { toast((e as Error).message, "err"); } }} />
         </Modal>
       )}
       {modal === "history" && <History id={id!} onClose={() => setModal("")} onRestore={(d, r) => { replaceFromServer(d, r); setModal(""); }} />}

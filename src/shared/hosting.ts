@@ -52,6 +52,12 @@ export function ugxRate(value: string | undefined | null): number | null {
   return n >= 1000 && n <= 20000 ? n : null;
 }
 
+/** What a dollar price comes to in shillings, rounded up to a whole hundred. The customer is shown this before paying it. */
+export const ugxTotal = (cents: number, rate: number): number => Math.ceil(((cents / 100) * rate) / 100) * 100;
+
+/** A name we registered keeps opening the site this long after it expires: it can still be renewed then, and nobody else can take it. */
+export const DOMAIN_GRACE_DAYS = 30;
+
 /** Subscription time given to a site by one payment, or free by an admin. */
 export interface Period { months: number; granted_at: number; active_from: number | null; ends_at: number }
 

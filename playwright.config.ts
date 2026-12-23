@@ -2,7 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests/e2e",
-  timeout: 90_000,
+  // Against the live site every step crosses the internet, sometimes slowly.
+  timeout: process.env.TEST_BASE_URL ? 240_000 : 90_000,
+  expect: { timeout: process.env.TEST_BASE_URL ? 30_000 : 5_000 },
   fullyParallel: false,
   workers: 1,
   retries: 0,

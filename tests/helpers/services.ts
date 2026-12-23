@@ -1,8 +1,10 @@
-import { afterEach, beforeEach, vi } from "vitest";
+import { afterEach, beforeEach, expect, vi } from "vitest";
 import { Hono } from "hono";
-import { addMonths } from "../../src/shared/hosting";
+import { addMonths, ugxTotal } from "../../src/shared/hosting";
 import { HttpError } from "../../src/worker/env";
-import { createOrder } from "../../src/worker/lib/orders";
+import { domainTick, startPurchase } from "../../src/worker/lib/domains";
+import { applyOrder, createOrder } from "../../src/worker/lib/orders";
+import { setSandbox } from "../../src/worker/lib/services";
 import { services, serviceHooks } from "../../src/worker/routes/services";
 import { admin } from "../../src/worker/routes/admin";
 import { freshEnv, seedProject } from "./d1";
@@ -49,4 +51,55 @@ export function setup(extra: Record<string, unknown> = {}, active = true) {
   app.route("/s", services as never).route("/h", serviceHooks as never).route("/a", admin as never);
   const req = async (path: string, body?: unknown, method = body === undefined ? "GET" : "POST", headers: Record<string, string> = {}) => { const r = await app.request(path, { method, headers: { "content-type": "application/json", ...headers }, body: body === undefined ? undefined : JSON.stringify(body) }, x.env as never, { waitUntil() {}, passThroughOnException() {} } as never); return { status: r.status, json: (await r.json()) as any }; };
   return { ...x, pay, host, orders, at, req, asOwner: () => { as = user; }, asAdmin: () => { as = { ...user, role: "admin", isAdmin: true }; }, asOther: () => { as = { ...user, id: "usr_2" }; } };
+}
+
+export const URL_ = "https://i.test";
+export const FLW = { SERVICE_PROVIDER: "flutterwave", SERVICE_SANDBOX: "", DOMAIN_REGISTRAR: "", FLUTTERWAVE_SECRET_KEY: "FLWSECK_TEST-x", FLUTTERWAVE_WEBHOOK_HASH: "hush" };
+export type X = ReturnType<typeof setup>;
+export const autos = (x: X) => x.orders().filter((o) => o.auto === 1);
+export const settle = async (x: X, id: string, state = "paid") => { await setSandbox(x.env, id, state); return applyOrder(x.env, id); };
+/** The amounts the page would show for a price in dollar cents. */
+export const shows = (x: X, cents: number, currency = "USD") => {
+  const rate = Number((x.db.prepare("SELECT value FROM system_settings WHERE key = 'ugx_per_usd'").get() as any)?.value) || 0;
+  return { currency, expectedCents: cents, ...(currency === "UGX" ? { expectedMinor: ugxTotal(cents, rate) || 1 } : {}) };
+};
+/** Pay by hand at the $4 price, as the page does it. */
+export const pay = (x: X, body: Record<string, unknown> = {}, pid = PID) => x.req(`/s/projects/${pid}/hosting/pay`, { months: 1, ...shows(x, 400 * Number(body.months ?? 1), String(body.currency ?? "USD")), ...body });
+export const checkout = async (x: X, body: Record<string, unknown> = {}, pid = PID) => (await pay(x, body, pid)).json;
+export const later = (ms: number) => vi.setSystemTime(Date.now() + ms);
+
+/** A stand-in Flutterwave that remembers what it was asked. */
+export function flutterwaveWorld() {
+  const w = {
+    tx: {} as Record<string, any>, refunds: [] as any[], charges: [] as any[], charge: "ok" as "ok" | "challenge" | "lost", down: false, n: 100,
+    pay(ref: string, over: Record<string, unknown> = {}) { w.tx[ref] = { id: ++w.n, tx_ref: ref, amount: 4, currency: "USD", status: "successful", card: { token: "flw-t1", last_4digits: "4242", expiry: "12/30" }, customer: { email: "usr_1@example.test" }, ...over }; return w.tx[ref]; },
+  };
+  world.net = async (url, init) => {
+    if (w.down) return new Response("{}", { status: 503 });
+    const u = new URL(url), ok = (data: unknown, extra = {}) => Response.json({ status: "success", data, ...extra });
+    if (u.pathname.endsWith("/payments")) return ok({ link: `https://checkout.flw.test/${JSON.parse(String(init!.body)).tx_ref}` });
+    if (u.pathname.endsWith("/tokenized-charges")) {
+      const b = JSON.parse(String(init!.body)); w.charges.push(b);
+      if (w.charge === "lost") throw new Error("connection lost");
+      if (w.charge === "challenge") { const t = w.pay(b.tx_ref, { status: "pending" }); return ok({ ...t, meta: { authorization: { mode: "redirect", redirect: `https://bank.flw.test/3ds/${b.tx_ref}` } } }); }
+      return ok(w.pay(b.tx_ref));
+    }
+    if (u.pathname.endsWith("/verify_by_reference")) { const t = w.tx[u.searchParams.get("tx_ref")!]; return t ? ok(t) : new Response("{}", { status: 400 }); }
+    const one = /\/refunds\/(\d+)$/.exec(u.pathname);
+    if (one) { const r = w.refunds.find((x) => x.id === Number(one[1])); return r ? ok(r) : new Response("{}", { status: 404 }); }
+    if (u.pathname.endsWith("/refunds")) return ok(w.refunds, { meta: { page_info: { total: w.refunds.length, current_page: 1, total_pages: 1 } } });
+    return new Response("{}", { status: 404 });
+  };
+  return w;
+}
+export const hook = (x: X, body: unknown) => x.req("/h/flutterwave", body, "POST", { "verif-hash": "hush" });
+
+export const contact = { name: "Isa Test", email: "isa@example.test", phone: "+256700000000", address: "Plot 1", city: "Jinja", region: "Jinja", postcode: "00000", country: "UG" };
+export async function bought(x: X) {
+  const id = await startPurchase(x.env, { projectId: PID, name: "jinjacakes.com", contact, costCents: 1046, priceCents: 1300, renewalCents: 1300 });
+  await settle(x, await x.pay(12, { kind: "domain_registration", domainId: id, cents: 1300 }));
+  await domainTick(x.env); await domainTick(x.env);
+  const d = () => x.db.prepare("SELECT * FROM domains WHERE id = ?").get(id) as any;
+  expect(d()).toMatchObject({ stage: "done", status: "active" });
+  return { id, d };
 }

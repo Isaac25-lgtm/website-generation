@@ -8,7 +8,7 @@ import { newId, timingSafeEqual } from "../lib/crypto";
 import { paymentsMode } from "../lib/dodo";
 import { advanceOwned, recheckDomain, connectAvailable, connectDomain, domainTick, getDomain, HOSTNAME, isBareName, removeDomain, startPurchase, type DomainRow } from "../lib/domains";
 import { monthlyPrice } from "../lib/hosting";
-import { applyOrder, cardToken, hostingActiveFrom, hostingClaim, hostingRecord, recordDispute, recordRefund, settings, startPayment, stopAutoRenew, type Started } from "../lib/orders";
+import { agreedTo, applyOrder, cardToken, chargeAmount, hostingActiveFrom, hostingClaim, hostingRecord, priceChanged, recordDispute, recordRefund, settings, startPayment, stopAutoRenew, type Started } from "../lib/orders";
 import { registrar } from "../lib/registrar";
 import { providerById, sandboxOn, serviceProvider, setSandbox } from "../lib/services";
 import { ownedProject } from "../lib/site";
@@ -17,6 +17,14 @@ import { ownedProject } from "../lib/site";
 export const services = new Hono<HonoEnv>();
 
 const Currency = z.enum(["USD", "UGX"]).default("USD");
+/** What the page showed the customer. Nothing else is ever charged. */
+const Shown = { expectedCents: z.number().int().positive(), expectedMinor: z.number().int().positive().optional() };
+/** The amount shown in the currency they pay in. In shillings it must have been shown in shillings. */
+const shown = (b: { currency: string; expectedCents: number; expectedMinor?: number }): number => {
+  if (b.currency === "USD") return b.expectedCents;
+  if (!b.expectedMinor) throw new HttpError(400, "Please refresh the page to see the amount in shillings.", "price_changed");
+  return b.expectedMinor;
+};
 
 async function hostingView(c: Ctx, projectId: string, type: "personal" | "business" | "ecommerce") {
   const [h, activeFrom, price, s] = await Promise.all([
@@ -25,12 +33,14 @@ async function hostingView(c: Ctx, projectId: string, type: "personal" | "busine
   ]);
   const provider = serviceProvider(c.env);
   const [card, confirm] = provider ? await Promise.all([
-    c.env.DB.prepare("SELECT last4, expiry FROM project_cards WHERE project_id = ? AND provider = ? AND mode = ?").bind(projectId, provider.id, paymentsMode(c.env)).first<{ last4: string | null; expiry: string | null }>(),
+    c.env.DB.prepare("SELECT last4, expiry, agreed_cents AS agreedCents FROM project_cards WHERE project_id = ? AND provider = ? AND mode = ?").bind(projectId, provider.id, paymentsMode(c.env)).first<{ last4: string | null; expiry: string | null; agreedCents: number | null }>(),
     c.env.DB.prepare("SELECT id, action_url FROM service_orders WHERE project_id = ? AND mode = ? AND status = 'redirected' AND applied_at IS NULL AND action_url IS NOT NULL ORDER BY created_at DESC LIMIT 1").bind(projectId, paymentsMode(c.env)).first<{ id: string; action_url: string }>(),
   ]) : [null, null];
   return {
     active: !!activeFrom, monthlyCents: price, terms: TERMS, canPay: !!activeFrom && !!provider && !!h,
-    currencies: provider ? ["USD", ...(ugxRate(s.ugx_per_usd) ? ["UGX"] : [])] : [], savedCards: !!provider?.savedCards, card,
+    currencies: provider ? ["USD", ...(ugxRate(s.ugx_per_usd) ? ["UGX"] : [])] : [], ugxPerUsd: provider ? ugxRate(s.ugx_per_usd) : null, savedCards: !!provider?.savedCards, card,
+    // Agreed to a lower price than today's: nothing is charged until they agree to the new one.
+    askAgain: !!h?.auto_renew && !!card && price > (card.agreedCents ?? 0),
     // The customer's bank wants them to approve a renewal.
     confirm: confirm ? { order: confirm.id, url: confirm.action_url } : null,
     ...(h ? { startedAt: h.started_at, autoRenew: !!h.auto_renew && !!card, ...coverage(h, now(), activeFrom) } : {}),
@@ -54,7 +64,7 @@ services.get("/projects/:id", async (c) => {
 // ───── Subscription ─────
 services.post("/projects/:id/hosting/pay", async (c) => {
   const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
-  const b = z.object({ months: z.union([z.literal(1), z.literal(3), z.literal(12)]), currency: Currency, autoRenew: z.boolean().default(false) }).parse(await c.req.json());
+  const b = z.object({ months: z.union([z.literal(1), z.literal(3), z.literal(12)]), currency: Currency, autoRenew: z.boolean().default(false), ...Shown }).parse(await c.req.json());
   const activeFrom = await hostingActiveFrom(c.env);
   if (!activeFrom) throw new HttpError(400, "There's nothing to pay yet. Hosting isn't being charged.", "not_active");
   const h = await hostingRecord(c.env, p.id);
@@ -63,10 +73,11 @@ services.post("/projects/:id/hosting/pay", async (c) => {
   // Agreeing to automatic charges is part of this payment and takes effect only when it is paid (lib/orders).
   // Leaving the box empty changes nothing: switching renewal off has its own button.
   const saveCard = b.autoRenew && b.months === 1 && b.currency === "USD" && !!serviceProvider(c.env)?.savedCards;
-  const cents = (await monthlyPrice(c.env, p.site_type)) * b.months;
+  const monthly = await monthlyPrice(c.env, p.site_type), cents = monthly * b.months;
+  if (cents !== b.expectedCents) throw priceChanged({ monthlyCents: monthly });
   const until = coverage(h, now(), activeFrom).coveredUntil;
   const r = await startPayment(c.env, {
-    kind: "hosting", projectId: p.id, userId: u.id, email: u.email, name: u.name || p.name, months: b.months, cents, currency: b.currency, saveCard,
+    kind: "hosting", projectId: p.id, userId: u.id, email: u.email, name: u.name || p.name, months: b.months, cents, currency: b.currency, shownMinor: shown(b), saveCard,
     claim: hostingClaim(c.env, p.id, until), coveredUntil: until, onlyIf: { sql: "EXISTS (SELECT 1 FROM site_hosting WHERE project_id = ? AND rev = ?)", args: [p.id, h.rev] },
     description: `ImprintSites subscription, ${b.months} month${b.months === 1 ? "" : "s"}`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c),
   });
@@ -78,14 +89,18 @@ const started = (r: Started) => (r.paid ? { order: r.id, paid: true } : { checko
 
 services.post("/projects/:id/hosting/auto-renew", async (c) => {
   const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
-  const { on } = z.object({ on: z.boolean() }).parse(await c.req.json());
+  const { on, expectedCents } = z.object({ on: z.boolean(), expectedCents: z.number().int().positive().optional() }).parse(await c.req.json());
   const provider = serviceProvider(c.env);
   if (!on) await stopAutoRenew(c.env, p.id);
   else {
     if (!(provider && (await cardToken(c.env, p.id, provider.id)))) throw new HttpError(400, "Pay for one month with a card first, and tick automatic renewal.");
+    // They agree to one amount: the one they were looking at, if it is still the price.
+    const price = await monthlyPrice(c.env, p.site_type);
+    if (price !== expectedCents) throw priceChanged({ monthlyCents: price });
     await c.env.DB.batch([
+      c.env.DB.prepare("UPDATE project_cards SET agreed_cents = ?, updated_at = ? WHERE project_id = ? AND provider = ? AND mode = ?").bind(price, now(), p.id, provider.id, paymentsMode(c.env)),
       c.env.DB.prepare("UPDATE site_hosting SET auto_renew = 1, rev = rev + 1, updated_at = ? WHERE project_id = ?").bind(now(), p.id),
-      c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at) VALUES (?, ?, ?, 'auto_renew', '2026-12-23', ?)").bind(newId("cns"), u.id, p.id, now()),
+      c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at, detail_json) VALUES (?, ?, ?, 'auto_renew', '2026-12-23', ?, ?)").bind(newId("cns"), u.id, p.id, now(), agreedTo(price)),
     ]);
   }
   await audit(c.env, u.id, on ? "services.auto_renew_on" : "services.auto_renew_off", "project", p.id);
@@ -185,7 +200,7 @@ const ContactBody = z.object({
 
 services.post("/projects/:id/domains/buy", async (c) => {
   const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id")), reg = shop(c);
-  const parsed = z.object({ name: z.string().max(100), expectedCents: z.number().int().positive(), currency: Currency, contact: ContactBody, agree: z.literal(true, "Please confirm the name is spelled correctly.") }).safeParse(await c.req.json().catch(() => ({})));
+  const parsed = z.object({ name: z.string().max(100), ...Shown, currency: Currency, contact: ContactBody, agree: z.literal(true, "Please confirm the name is spelled correctly.") }).safeParse(await c.req.json().catch(() => ({})));
   if (!parsed.success) throw new HttpError(400, parsed.error.issues[0]?.message || "Please check your details.");
   const b = parsed.data, name = cleanHost(b.name);
   if (!HOSTNAME.test(name) || !isBareName(name)) throw new HttpError(400, "Choose a name from the list.");
@@ -193,6 +208,7 @@ services.post("/projects/:id/domains/buy", async (c) => {
   const [o] = await priced(c, await reg.check(c.env, [name]));
   if (!o?.available) throw new HttpError(409, "That name has just been taken. Please choose another.", "taken");
   if (o.priceCents !== b.expectedCents) throw new HttpError(409, `The price of ${name} is now $${o.priceCents! / 100}. Please check and try again.`, "price_changed", { priceCents: o.priceCents });
+  if (shown(b) !== (await chargeAmount(c.env, o.priceCents!, b.currency))) throw priceChanged({ priceCents: o.priceCents });
   // They may already have paid for this name in another window, without us knowing yet.
   const before = await c.env.DB.prepare("SELECT o.id FROM service_orders o JOIN domains d ON d.id = o.domain_id WHERE o.project_id = ? AND o.kind = 'domain_registration' AND o.applied_at IS NULL AND o.status IN ('redirected','review') AND d.hostname = ?").bind(p.id, name).all<{ id: string }>();
   for (const x of before.results) {
@@ -203,9 +219,10 @@ services.post("/projects/:id/domains/buy", async (c) => {
   const phone = `+${b.contact.phone.replace(/\D/g, "")}`;
   const domainId = await startPurchase(c.env, { projectId: p.id, name, contact: { ...b.contact, phone }, costCents: o.costCents!, priceCents: o.priceCents!, renewalCents: o.renewalCents! });
   const r = await startPayment(c.env, {
-    kind: "domain_registration", claim: `domain:${domainId}`, projectId: p.id, userId: u.id, email: u.email, name: b.contact.name, domainId, months: 12, cents: o.priceCents!, currency: b.currency,
+    kind: "domain_registration", claim: `domain:${domainId}`, shownMinor: shown(b), onlyIf: { sql: "EXISTS (SELECT 1 FROM domains WHERE id = ? AND stage = 'pay')", args: [domainId] }, projectId: p.id, userId: u.id, email: u.email, name: b.contact.name, domainId, months: 12, cents: o.priceCents!, currency: b.currency,
     description: `${name}, first year`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c),
   });
+  if (r.paid) setUpDomains(c);
   await audit(c.env, u.id, "domain.purchase_started", "domain", domainId, { hostname: name, cents: o.priceCents });
   return c.json(started(r));
 });
@@ -213,12 +230,13 @@ services.post("/projects/:id/domains/buy", async (c) => {
 services.post("/projects/:id/domains/:did/renew", async (c) => {
   const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
   const d = await getDomain(c.env, p.id, c.req.param("did"));
-  if (!d || d.source !== "purchased" || !d.expires_at || !d.renewal_cents) throw new HttpError(404, "Address not found.");
+  if (!d || d.source !== "purchased" || !d.expires_at || !d.renewal_cents || d.mode !== paymentsMode(c.env)) throw new HttpError(404, "Address not found.");
   if (d.stage === "renew") throw new HttpError(409, "This renewal is already paid and being processed.");
-  const { currency } = z.object({ currency: Currency }).parse(await c.req.json().catch(() => ({})));
+  const b = z.object({ currency: Currency, ...Shown }).parse(await c.req.json().catch(() => ({})));
+  if (b.expectedCents !== d.renewal_cents) throw priceChanged({ priceCents: d.renewal_cents });
   await enforceRate(c.env, `svcpay:${u.id}`, 15, 3600);
   // One payment for each year of a name: the key is the expiry date the customer was shown.
-  const r = await startPayment(c.env, { kind: "domain_renewal", claim: `domain:${d.id}:${d.expires_at}`, coveredUntil: d.expires_at, onlyIf: { sql: "EXISTS (SELECT 1 FROM domains WHERE id = ? AND stage != 'renew' AND expires_at = ?)", args: [d.id, d.expires_at] }, projectId: p.id, userId: u.id, email: u.email, name: u.name || p.name, domainId: d.id, months: 12, cents: d.renewal_cents, currency, description: `${d.hostname}, one more year`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c) });
+  const r = await startPayment(c.env, { kind: "domain_renewal", claim: `domain:${d.id}:${d.expires_at}`, coveredUntil: d.expires_at, onlyIf: { sql: "EXISTS (SELECT 1 FROM domains WHERE id = ? AND stage != 'renew' AND expires_at = ?)", args: [d.id, d.expires_at] }, projectId: p.id, userId: u.id, email: u.email, name: u.name || p.name, domainId: d.id, months: 12, cents: d.renewal_cents, currency: b.currency, shownMinor: shown(b), description: `${d.hostname}, one more year`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c) });
   return c.json(started(r));
 });
 
@@ -247,7 +265,7 @@ serviceHooks.post("/flutterwave", async (c) => {
   const d = j?.data ?? j ?? {}, event = String(j?.event ?? j?.["event.type"] ?? ""), ref = String(d.tx_ref ?? j?.txRef ?? "");
   try {
     if (/charge-?_?back|dispute/i.test(event)) {
-      const known = await recordDispute(c.env, provider.id, { reference: ref, paymentId: String(d.transaction_id ?? d.tx_id ?? "") });
+      const known = await recordDispute(c.env, provider.id, { id: d.id === undefined ? undefined : String(d.id), reference: ref, paymentId: String(d.transaction_id ?? d.tx_id ?? "") });
       return c.json({ ok: true, result: known ? "disputed" : "ignored" });
     }
     // Refund notifications have no event name, only the refund. It is read back like everything else.

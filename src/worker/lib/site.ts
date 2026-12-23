@@ -93,13 +93,23 @@ export function renderCtxBase(c: Ctx, projectId: string, basePath: string, mode:
   };
 }
 
+/** The purchases and grants that count. A test purchase is worth nothing once payments are live. */
+const validSources = (env: AppEnv) => (paymentsMode(env) === "live" ? "'payment_live','admin_demo'" : "'payment_live','payment_test','admin_demo'");
+/** SQL: this project has a purchase or grant that counts now. `project` is a column name or a placeholder, never a value. */
+export const entitled = (env: AppEnv, project: "?" | "p.id" | "ps.project_id") => `EXISTS (SELECT 1 FROM entitlements WHERE project_id = ${project} AND status = 'active' AND source IN (${validSources(env)}))`;
+/** SQL: the public may see this site. Every public page, form, checkout and list asks this as well as looking at its status. Needs the alias `p`. */
+export const mayBeSeen = (env: AppEnv) => `(p.is_demo = 1 OR ${entitled(env, "p.id")})`;
+
 export async function activeEntitlement(env: AppEnv, projectId: string): Promise<{ id: string; source: string } | null> {
-  const mode = paymentsMode(env);
-  const allowed = mode === "live" ? ["payment_live", "admin_demo"] : ["payment_live", "payment_test", "admin_demo"];
-  const r = await env.DB.prepare(`SELECT id, source FROM entitlements WHERE project_id = ? AND status = 'active' AND source IN (${allowed.map(() => "?").join(",")}) ORDER BY created_at DESC LIMIT 1`)
-    .bind(projectId, ...allowed).first<{ id: string; source: string }>();
-  return r ?? null;
+  return env.DB.prepare(`SELECT id, source FROM entitlements WHERE project_id = ? AND status = 'active' AND source IN (${validSources(env)}) ORDER BY created_at DESC LIMIT 1`)
+    .bind(projectId).first<{ id: string; source: string }>();
 }
+
+/** SQL: at the moment of writing, this project may go online: paid for, not suspended or deleted, and still the draft we checked. */
+export const mayPublish = (env: AppEnv, projectId: string, revision?: number): { sql: string; args: unknown[] } => ({
+  sql: `EXISTS (SELECT 1 FROM projects p WHERE p.id = ? AND p.deleted_at IS NULL AND p.status != 'suspended'${revision === undefined ? "" : " AND p.draft_revision = ?"} AND ${entitled(env, "p.id")})`,
+  args: revision === undefined ? [projectId] : [projectId, revision],
+});
 
 /** Key for preview links and order receipts. Production refuses to sign with the development fallback. */
 function signingSecret(env: AppEnv): string {
@@ -113,19 +123,20 @@ function signingSecret(env: AppEnv): string {
  * page and its checkout stop serving. Demo showcase sites are exempt. Returns true if a live site was withdrawn.
  */
 export async function withdrawIfUnentitled(env: AppEnv, projectId: string, actorId: string | null, reason: string): Promise<boolean> {
-  if (await activeEntitlement(env, projectId)) return false;
-  const p = await env.DB.prepare("SELECT is_demo FROM projects WHERE id = ?").bind(projectId).first<{ is_demo: number }>();
-  if (!p || p.is_demo) return false;
-  const t = now();
+  const t = now(), job = newId("pub"), won = "EXISTS (SELECT 1 FROM publication_jobs WHERE id = ?)";
+  // One step: the record of it is written only if there is a live site to take down and nothing that entitles it, and the rest follows from that record.
   const [r] = await env.DB.batch([
-    env.DB.prepare("UPDATE published_sites SET status = 'unpublished' WHERE project_id = ? AND status = 'live'").bind(projectId),
-    env.DB.prepare("UPDATE projects SET status = 'preview_ready', updated_at = ? WHERE id = ? AND status = 'published'").bind(t, projectId),
+    env.DB.prepare(`INSERT INTO publication_jobs (id, project_id, user_id, action, status, created_at) SELECT ?, p.id, ?, 'unpublish', 'succeeded', ? FROM projects p JOIN published_sites ps ON ps.project_id = p.id
+      WHERE p.id = ? AND p.is_demo = 0 AND ps.status = 'live' AND NOT ${entitled(env, "p.id")}`).bind(job, actorId ?? SYSTEM, t, projectId),
+    env.DB.prepare(`UPDATE published_sites SET status = 'unpublished' WHERE project_id = ? AND ${won}`).bind(projectId, job),
+    env.DB.prepare(`UPDATE projects SET status = 'preview_ready', updated_at = ? WHERE id = ? AND status = 'published' AND ${won}`).bind(t, projectId, job),
+    env.DB.prepare(`INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, detail_json, created_at) SELECT ?, ?, 'site.withdrawn', 'project', ?, ?, ? WHERE ${won}`).bind(newId("aud"), actorId, projectId, JSON.stringify({ reason }), t, job),
   ]);
-  if (!r.meta.changes) return false;
-  await env.DB.prepare("INSERT INTO publication_jobs (id, project_id, user_id, action, status, created_at) VALUES (?, ?, ?, 'unpublish', 'succeeded', ?)").bind(newId("pub"), projectId, actorId, t).run();
-  await env.DB.prepare("INSERT INTO audit_logs (id, actor_id, action, target_type, target_id, detail_json, created_at) VALUES (?, ?, 'site.withdrawn', 'project', ?, ?, ?)").bind(newId("aud"), actorId, projectId, JSON.stringify({ reason }), t).run();
-  return true;
+  return !!r.meta.changes;
 }
+
+/** Who a publication record belongs to when nobody pressed a button. */
+const SYSTEM = "system";
 
 export async function previewToken(env: AppEnv, projectId: string, expires: number): Promise<string> {
   return `${expires}.${await hmacB64url(signingSecret(env), `preview:${projectId}:${expires}`)}`;
@@ -159,20 +170,23 @@ export async function uniqueSlug(env: AppEnv, rawBase: string): Promise<string> 
   return `${base.slice(0, 28)}-${newId("x").slice(2, 8)}`;
 }
 
-export async function saveDraft(env: AppEnv, projectId: string, doc: SiteDoc, revision: number, userId: string | null, note: string | null, checkpoint: boolean) {
+export async function saveDraft(env: AppEnv, projectId: string, doc: SiteDoc, revision: number, userId: string | null, note: string | null, checkpoint: boolean, x: { /** New AI wording: the customer must look at it again before publishing. */ reviewAgain?: boolean; /** The suggestion this save accepts. */ accept?: string } = {}) {
   // Owner-supplied preview photos are never allowed on a customer's site.
   doc = stripOwnerPhotos(doc);
   const json = JSON.stringify(doc);
   const t = now();
   // Compare-and-set: the write lands only if the draft is still at the revision this save was based on, so two
   // editors who both loaded revision N can't both succeed; the slower one gets a conflict instead of overwriting.
+  const hist = newId("hist"), saved = "EXISTS (SELECT 1 FROM draft_history WHERE id = ?)";
   const head: D1PreparedStatement[] = [
-    env.DB.prepare("UPDATE projects SET draft_json = ?, draft_revision = ?, template_id = ?, updated_at = ?, status = CASE WHEN status IN ('draft','generating') THEN 'preview_ready' ELSE status END WHERE id = ? AND draft_revision = ?")
+    env.DB.prepare("UPDATE projects SET draft_json = ?, draft_revision = ?, template_id = ?, updated_at = ?, status = CASE WHEN status IN ('draft','generating') THEN 'preview_ready' ELSE status END" + (x.reviewAgain ? ", ai_review_ack_at = NULL" : "") + " WHERE id = ? AND draft_revision = ?")
       .bind(json, revision, doc.templateId, t, projectId, revision - 1),
   ];
   if (checkpoint) {
-    head.push(env.DB.prepare("INSERT INTO draft_history (id, project_id, revision, doc_json, note, created_by, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE changes() = 1").bind(newId("hist"), projectId, revision, json, note, userId, t));
+    head.push(env.DB.prepare("INSERT INTO draft_history (id, project_id, revision, doc_json, note, created_by, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE changes() = 1").bind(hist, projectId, revision, json, note, userId, t));
   }
+  // Only the suggestion that was accepted goes. One made meanwhile, in another tab, is about the new version and stays.
+  if (checkpoint && x.accept) head.push(env.DB.prepare(`DELETE FROM design_proposals WHERE project_id = ? AND id = ? AND ${saved}`).bind(projectId, x.accept, hist));
   const [won] = await env.DB.batch(head);
   if (!won.meta.changes) {
     const cur = await env.DB.prepare("SELECT draft_revision FROM projects WHERE id = ?").bind(projectId).first<{ draft_revision: number }>();

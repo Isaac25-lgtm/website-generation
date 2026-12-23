@@ -1,6 +1,5 @@
 import type { AppEnv } from "../env";
 import { now } from "../env";
-import { rateLimit } from "./auth";
 import { newId } from "./crypto";
 
 // The customer's AI suggestions. A slot is reserved in ONE statement before the model is called, so parallel
@@ -10,7 +9,7 @@ import { newId } from "./crypto";
 const DEAD_MS = 3 * 60_000; // a call that never reported back (the AI time budget is 20 s)
 const KINDS = "('ai_copy','ai_refine')";
 
-export type Slot = { ok: true; id: string } | { ok: false; reason: "limit" | "attempts" | "daily" };
+export type Slot = { ok: true; id: string } | { ok: false; reason: "limit" | "attempts" };
 
 async function num(env: AppEnv, key: string, fallback: number): Promise<number> {
   const r = await env.DB.prepare("SELECT value FROM system_settings WHERE key = ?").bind(key).first<{ value: string }>();
@@ -41,10 +40,6 @@ export async function reserveSuggestion(env: AppEnv, a: { projectId: string; use
       AND (SELECT COUNT(*) FROM generation_jobs WHERE project_id = ?1 AND kind IN ${KINDS}) < ?8`)
     .bind(a.projectId, alive, id, a.userId, a.kind, t, limit, attempts).run();
   if (!ins.meta.changes) return { ok: false, reason: (await suggestionUsage(env, a.projectId)).used >= limit ? "limit" : "attempts" };
-  if (!(await rateLimit(env, "ai:service", await num(env, "ai_daily_call_budget", 2000), 86400))) {
-    await env.DB.prepare("DELETE FROM generation_jobs WHERE id = ?").bind(id).run();
-    return { ok: false, reason: "daily" };
-  }
   return { ok: true, id };
 }
 

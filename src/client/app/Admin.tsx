@@ -129,7 +129,20 @@ function Services() {
   return (
     <div className="stack">
       <div className="row">{data.sites.map((s: any) => <span key={s.state} className="badge">{s.state}: {s.n}</span>)}</div>
-      <h3>Domain names</h3>{data.domains.length ? <div className="table-wrap"><table className="table"><thead><tr><th>Name</th><th>Customer</th><th>State</th><th>Until</th><th /></tr></thead><tbody>{data.domains.map((d: any) => <tr key={d.id}><td>{d.hostname}<div className="tiny muted">{d.source}</div></td><td className="small">{d.email}</td><td>{d.stage || d.status}{d.last_error && <div className="small" style={{ color: "var(--err)" }}>{d.last_error}</div>}</td><td className="small">{d.expires_at ? fmtDate(d.expires_at) : ""}</td><td>{d.stage === "renew" && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/renewed`, "Marked as renewed")}>I've renewed it</button>}{d.stage === "renew" && d.last_error && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/notrenewed`, "Marked as not renewed")}>Not renewing</button>}{d.stage === "registering" && d.last_error && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/retry`, "It will be tried again")}>Not registered: try again</button>}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
+      {(() => {
+        const h = data.health, old = (t: number | null) => t && Date.now() - t > 3 * 86400_000;
+        const late = [
+          h.lateRefunds && `${h.lateRefunds} refund(s) started over three weeks ago haven't finished.`,
+          h.unknownRefunds && `${h.unknownRefunds} refund(s) don't match any payment here.`,
+          h.unknownDisputes && `${h.unknownDisputes} bank dispute(s) don't match any payment here.`,
+          h.waitingEmails && `${h.waitingEmails} email(s) couldn't be sent yet. They are tried again by themselves for three days.`,
+          old(h.oldestAddressCheck) && `Connected addresses are being checked late: the oldest check was ${fmtDate(h.oldestAddressCheck)}.`,
+          old(h.refundsChecked) && `Refunds were last read from the payment company on ${fmtDate(h.refundsChecked)}.`,
+          h.hiddenTestSites && `${h.hiddenTestSites} site(s) were published on a test purchase and aren't shown, because payments are live.`,
+        ].filter(Boolean);
+        return late.length ? <div className="alert warn small"><b>Needs a look</b><ul style={{ margin: 0 }}>{late.map((x) => <li key={x as string}>{x}</li>)}</ul></div> : null;
+      })()}
+      <h3>Domain names</h3>{data.domains.length ? <div className="table-wrap"><table className="table"><thead><tr><th>Name</th><th>Customer</th><th>State</th><th>Until</th><th /></tr></thead><tbody>{data.domains.map((d: any) => <tr key={d.id}><td>{d.hostname}<div className="tiny muted">{d.source}{d.other_mode ? ` · ordered in ${d.mode ?? "an unknown"} mode, so it's left alone` : ""}</div></td><td className="small">{d.email}</td><td>{d.stage || d.status}{d.last_error && <div className="small" style={{ color: "var(--err)" }}>{d.last_error}</div>}</td><td className="small">{d.expires_at ? fmtDate(d.expires_at) : ""}</td><td>{d.hold_reason && d.stage !== "renew" && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/sorted`, "Marked as sorted out")}>Sorted out</button>}{d.stage === "renew" && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/renewed`, "Marked as renewed")}>I've renewed it</button>}{d.stage === "renew" && d.last_error && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/notrenewed`, "Marked as not renewed")}>Not renewing</button>}{d.stage === "registering" && d.last_error && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/retry`, "It will be tried again")}>Not registered: try again</button>}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
       <h3>Subscription and domain payments</h3>{data.orders.length ? <div className="table-wrap"><table className="table"><thead><tr><th>When</th><th>Customer</th><th>For</th><th>Amount</th><th>Status</th><th /></tr></thead><tbody>{data.orders.map((o: any) => <tr key={o.id}><td className="small">{fmtDate(o.created_at)}</td><td className="small">{o.email}</td><td>{o.kind}</td><td>{money(o.charge_minor, o.charge_currency)}</td><td>{o.status}{o.review_reason && <div className="small" style={{ color: "var(--err)" }}>{o.review_reason}</div>}</td><td>{o.review_reason && <div className="row">{o.applied_at ? <button className="btn btn-sm" onClick={() => act(`/api/admin/service-orders/${o.id}/sorted`, "Marked as sorted out")}>{o.status === "review" ? "I've refunded it" : "Sorted out"}</button> : <><button className="btn btn-sm" onClick={() => act(`/api/admin/service-orders/${o.id}/check`, "Looked up again")}>Check again</button><button className="btn btn-sm" onClick={() => act(`/api/admin/service-orders/${o.id}/close`, "Closed")}>Settled: close</button></>}</div>}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
     </div>
   );
@@ -152,7 +165,7 @@ function Settings() {
     assistant_daily_token_budget: "Daily help assistant token budget (0 pauses the assistant)",
     domain_margin_cents: "Your margin on each domain name, in US cents (150 = $1.50)", ugx_per_usd: "Shillings per dollar for Mobile Money (empty = dollars only)",
     ai_monthly_budget_usd: "Most to spend on AI each month, in US dollars (0 pauses AI)",
-    ai_daily_call_budget: "AI suggestions allowed per day across all customers (0 pauses AI)",
+    ai_daily_call_budget: "AI requests allowed per day across all customers; one suggestion can take two (0 pauses AI)",
     ai_generations_per_project: "AI suggestions allowed per site", free_previews_per_day: "Free previews per day", operator_display_name: "Operator name (internal, not shown publicly)", operator_status_note: "Operator status note (internal, not shown publicly)", support_email: "Public support email (leave empty if none)",
   };
   return (

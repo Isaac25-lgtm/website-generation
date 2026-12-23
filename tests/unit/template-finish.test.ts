@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { PERSONAS, demoProductViews } from "../../src/shared/demo";
 import { generateSiteDoc } from "../../src/shared/generate";
 import { renderSite } from "../../src/shared/render";
+import { fullRows } from "../../src/shared/render/store";
 import { TEMPLATES, getTemplate } from "../../src/shared/templates";
 
 const page = (type: any, id: string, answers: object) => renderSite(generateSiteDoc(type, id, answers as any, { starters: false }), getTemplate(id, type), { mode: "template", basePath: "", projectId: "p", apiBase: "", assetUrl: (x: string) => x, platformName: "I", platformUrl: "https://i.test", store: { products: [], collections: [] } } as any, "/").html;
@@ -43,11 +44,24 @@ describe("template finish", () => {
     const credits = readFileSync("public/scenes/CREDITS.txt", "utf8");
     for (const f of readdirSync("public/scenes").filter((x) => /^(photo|earth)-/.test(x))) expect(credits, f).toContain(f);
   });
-  it.each([[1, "row-1"], [2, "row-2"], [3, "row-3"], [4, "row-4"], [5, "row-5"], [6, "row-3"], [7, "row-7"], [8, "row-4"]])("%i featured products end in a full row", (n, shape) => {
+  it.each([[1, "row-1"], [2, "row-2"], [3, "row-3"], [4, "row-4"], [5, "row-5"], [6, "row-3"], [7, "row-mix mix-1"], [8, "row-4"], [11, "row-mix mix-1"], [13, "row-mix mix-3"], [14, "row-mix mix-2"]])("%i featured products end in a full row", (n, shape) => {
     const doc = generateSiteDoc("ecommerce", "e-drape", PERSONAS["e-drape"].answers as any, { starters: false }), all = demoProductViews(PERSONAS["e-drape"], doc.store!.currency);
+    for (const p of doc.pages) for (const s of p.sections) if (s.kind === "products") s.data.limit = 48;
     const products = Array.from({ length: n }, (_, i) => ({ ...all.products[i % all.products.length], id: `p${i}`, handle: `p${i}`, featured: true }));
     const html = renderSite(doc, getTemplate("e-drape", "ecommerce"), { mode: "template", basePath: "", projectId: "p", apiBase: "", assetUrl: (x: string) => x, platformName: "I", platformUrl: "https://i.test", nonce: "", store: { products, collections: all.collections } } as any, "").html;
     expect(html).toMatch(new RegExp(`class="grid products-tall ${shape}[ "]`));
+  });
+  it("any number of featured products fills its last row on a computer and a tablet", () => {
+    for (let n = 1; n <= 48; n++) {
+      const c = fullRows("featured", "", n).trim().split(" "), equal = c.map((x) => /^row-([1-5])$/.exec(x)?.[1]).find(Boolean), mix = c.map((x) => /^mix-([1-3])$/.exec(x)?.[1]).find(Boolean);
+      const wide = equal ? n % Number(equal) : (n - 3 * Number(mix)) % 4;
+      expect(wide, `${n} wide`).toBe(0); if (mix) expect(n - 3 * Number(mix), `${n}`).toBeGreaterThanOrEqual(0);
+      if (n > 2) { expect(c, String(n)).toContain("rows"); expect(c.includes("row-odd"), String(n)).toBe(n % 2 === 1); } // three across, then twos
+    }
+    for (let n = 1; n <= 48; n++) { // large cards: threes, or three over twos
+      const c = fullRows("featured", "large", n).trim().split(" "); expect(c.includes("row-duo") ? (n % 2 ? n - 3 : n) % 2 : n === 1 ? 0 : n % 3, `${n} large`).toBe(0);
+    }
+    expect(fullRows("all", "", 11)).toBe("");
   });
   it("the big-name shops don't repeat the opening's products in the row below", () => {
     for (const t of TEMPLATES.filter((x) => x.variants.hero === "wordgrid")) {

@@ -9,7 +9,9 @@ import type { HonoEnv } from "../env";
 import { HttpError, baseUrl, now } from "../env";
 import { audit, requireAdmin } from "../lib/auth";
 import { newId, randomToken, sha256Hex } from "../lib/crypto";
-import { withdrawIfUnentitled } from "../lib/site";
+import { paymentsMode } from "../lib/dodo";
+import { REFUND_LATE } from "../lib/orders";
+import { mayBeSeen, withdrawIfUnentitled } from "../lib/site";
 
 export const admin = new Hono<HonoEnv>();
 
@@ -151,12 +153,22 @@ const SETTING_KEYS = ["hosting_fee_status", "hosting_fee_amount", "hosting_fee_a
 
 // ───── Subscriptions and domains: only what needs a person ─────
 admin.get("/services", async (c) => {
-  const [orders, domains, sites] = await c.env.DB.batch([
-    c.env.DB.prepare("SELECT o.id, o.kind, o.status, o.mode, o.review_reason, o.applied_at, o.amount_cents, o.charge_currency, o.charge_minor, o.created_at, u.email, p.name FROM service_orders o JOIN users u ON u.id = o.user_id JOIN projects p ON p.id = o.project_id ORDER BY o.review_reason IS NOT NULL DESC, o.created_at DESC LIMIT 100"),
-    c.env.DB.prepare("SELECT d.id, d.hostname, d.source, d.status, d.stage, d.last_error, d.expires_at, d.price_cents, u.email, p.name FROM domains d JOIN projects p ON p.id = d.project_id JOIN users u ON u.id = p.owner_id WHERE d.status != 'not_available' ORDER BY (d.stage IN ('failed','renew') OR d.last_error = 'Needs a person' OR d.last_error LIKE 'Payment refunded%') DESC, d.updated_at DESC LIMIT 100"),
+  const t = now(), mode = paymentsMode(c.env);
+  const DISPUTE = "The customer's bank is disputing this payment. Answer it in the payment company's dashboard.";
+  const [orders, domains, sites, health] = await c.env.DB.batch([
+    c.env.DB.prepare("SELECT o.id, o.kind, o.status, o.mode, CASE WHEN x.order_id IS NOT NULL THEN ? || COALESCE(' ' || o.review_reason, '') ELSE o.review_reason END AS review_reason, x.order_id IS NOT NULL AS disputed, o.applied_at, o.amount_cents, o.charge_currency, o.charge_minor, o.created_at, u.email, p.name FROM service_orders o JOIN users u ON u.id = o.user_id JOIN projects p ON p.id = o.project_id LEFT JOIN (SELECT DISTINCT order_id FROM service_disputes WHERE resolved_at IS NULL) x ON x.order_id = o.id ORDER BY (o.review_reason IS NOT NULL OR x.order_id IS NOT NULL) DESC, o.created_at DESC LIMIT 100").bind(DISPUTE),
+    c.env.DB.prepare("SELECT d.id, d.hostname, d.source, d.status, d.stage, d.mode, d.hold_reason, COALESCE(d.hold_reason, d.last_error) AS last_error, d.source = 'purchased' AND d.stage IN ('register','registering','attach') AND d.mode IS NOT ? AS other_mode, d.expires_at, d.price_cents, u.email, p.name FROM domains d JOIN projects p ON p.id = d.project_id JOIN users u ON u.id = p.owner_id WHERE d.status != 'not_available' ORDER BY (d.hold_reason IS NOT NULL OR other_mode OR d.stage IN ('failed','renew') OR d.last_error = 'Needs a person' OR d.last_error LIKE 'Payment refunded%') DESC, d.updated_at DESC LIMIT 100").bind(mode),
     c.env.DB.prepare("SELECT h.state, COUNT(*) AS n FROM site_hosting h JOIN projects p ON p.id = h.project_id WHERE p.deleted_at IS NULL GROUP BY h.state"),
+    // Work that is quietly falling behind. Each is normally 0 or a few hours.
+    c.env.DB.prepare(`SELECT (SELECT MIN(COALESCE(checked_at, created_at)) FROM domains WHERE status = 'active') AS oldestAddressCheck,
+      (SELECT COUNT(*) FROM service_refunds WHERE state IN ('started','unknown') AND first_at < ?) AS lateRefunds,
+      (SELECT COUNT(*) FROM service_refunds r WHERE r.state = 'paid' AND r.updated_at < ? AND NOT EXISTS (SELECT 1 FROM service_orders o WHERE o.provider = r.provider AND o.provider_payment_id = r.payment_id)) AS unknownRefunds,
+      (SELECT COUNT(*) FROM service_disputes WHERE order_id IS NULL AND resolved_at IS NULL) AS unknownDisputes,
+      (SELECT COUNT(*) FROM notices WHERE msg_json IS NOT NULL AND first_at < ?) AS waitingEmails,
+      (SELECT MIN(CAST(value AS INTEGER)) FROM system_settings WHERE key LIKE 'refunds_checked:%') AS refundsChecked,
+      (SELECT COUNT(*) FROM published_sites ps JOIN projects p ON p.id = ps.project_id WHERE ps.status = 'live' AND p.deleted_at IS NULL AND NOT ${mayBeSeen(c.env)}) AS hiddenTestSites`).bind(t - REFUND_LATE, t - 86400_000, t - 3600_000),
   ]);
-  return c.json({ orders: orders.results, domains: domains.results, sites: sites.results });
+  return c.json({ orders: orders.results, domains: domains.results, sites: sites.results, health: health.results[0], mode });
 });
 
 admin.post("/projects/:pid/hosting/extend", async (c) => {
@@ -170,13 +182,15 @@ admin.post("/projects/:pid/hosting/extend", async (c) => {
 });
 
 /** After a person has renewed a name with the registrar, decided not to, or checked that a stuck registration was never made. */
-admin.post("/domains/:did/:action{renewed|notrenewed|retry}", async (c) => {
+admin.post("/domains/:did/:action{renewed|notrenewed|retry|sorted}", async (c) => {
   const me = requireAdmin(c), action = c.req.param("action"), did = c.req.param("did");
   const d = await c.env.DB.prepare("SELECT stage, expires_at FROM domains WHERE id = ? AND source = 'purchased'").bind(did).first<{ stage: string; expires_at: number | null }>();
-  if (!d || (action === "retry" ? d.stage !== "registering" : d.stage !== "renew" || !d.expires_at)) throw new HttpError(409, "This name isn't waiting for that.");
+  if (!d || (action === "sorted" ? false : action === "retry" ? d.stage !== "registering" : d.stage !== "renew" || !d.expires_at)) throw new HttpError(409, "This name isn't waiting for that.");
   // Two clicks add one year.
-  const r = action === "renewed" ? await c.env.DB.prepare("UPDATE domains SET stage = 'done', last_error = NULL, expires_at = ?, updated_at = ? WHERE id = ? AND stage = 'renew' AND expires_at = ?").bind(addMonths(d.expires_at!, 12), now(), did, d.expires_at).run()
-    : action === "notrenewed" ? await c.env.DB.prepare("UPDATE domains SET stage = 'done', last_error = NULL, updated_at = ? WHERE id = ? AND stage = 'renew'").bind(now(), did).run()
+  const r = action === "renewed" ? await c.env.DB.prepare("UPDATE domains SET stage = 'done', last_error = NULL, hold_reason = NULL, expires_at = ?, updated_at = ? WHERE id = ? AND stage = 'renew' AND expires_at = ?").bind(addMonths(d.expires_at!, 12), now(), did, d.expires_at).run()
+    : action === "notrenewed" ? await c.env.DB.prepare("UPDATE domains SET stage = 'done', last_error = NULL, hold_reason = NULL, updated_at = ? WHERE id = ? AND stage = 'renew'").bind(now(), did).run()
+    // The person has decided what happens to a refunded or disputed name; from here it carries on as usual.
+    : action === "sorted" ? await c.env.DB.prepare("UPDATE domains SET hold_reason = NULL, last_error = CASE WHEN last_error LIKE 'Payment refunded%' THEN NULL ELSE last_error END, updated_at = ? WHERE id = ? AND hold_reason IS NOT NULL").bind(now(), did).run()
     : await c.env.DB.prepare("UPDATE domains SET stage = 'register', last_error = NULL, updated_at = ? WHERE id = ? AND stage = 'registering'").bind(now(), did).run();
   if (!r.meta.changes) throw new HttpError(409, "This name isn't waiting for that.");
   await audit(c.env, me.id, `admin.domain_${action}`, "domain", did);
@@ -191,7 +205,9 @@ admin.post("/service-orders/:oid/:action{check|close|sorted}", async (c) => {
   else {
     // Closing gives nothing and takes nothing; if the money does arrive later, it is still honoured.
     const ok = action === "close" ? await closeOrder(c.env, oid, "failed")
-      : !!(await c.env.DB.prepare("UPDATE service_orders SET review_ack = review_reason, review_reason = NULL, status = CASE WHEN status = 'review' THEN 'refunded' ELSE status END, updated_at = ? WHERE id = ? AND applied_at IS NOT NULL AND review_reason IS NOT NULL").bind(now(), oid).run()).meta.changes;
+      // An open dispute is closed on its own first; anything else about the payment stays until it is dealt with too.
+      : !!(await c.env.DB.prepare("UPDATE service_disputes SET resolved_at = ?, resolved_by = ? WHERE order_id = ? AND resolved_at IS NULL").bind(now(), me.id, oid).run()).meta.changes
+        || !!(await c.env.DB.prepare("UPDATE service_orders SET review_ack = review_reason, review_reason = NULL, status = CASE WHEN status = 'review' THEN 'refunded' ELSE status END, updated_at = ? WHERE id = ? AND applied_at IS NOT NULL AND review_reason IS NOT NULL").bind(now(), oid).run()).meta.changes;
     if (!ok) throw new HttpError(409, "This payment isn't waiting for that.");
   }
   await audit(c.env, me.id, `admin.service_order_${action}`, "service_order", oid, { result });
@@ -211,7 +227,7 @@ admin.put("/settings", async (c) => {
     if (!(SETTING_KEYS as readonly string[]).includes(k)) throw new HttpError(400, `Unknown setting ${k}`);
     if (k === "hosting_fee_status" && !["not_set", "announced", "active"].includes(v)) throw new HttpError(400, "hosting_fee_status must be not_set, announced or active");
     if (k.startsWith("hosting_fee_amount") && !/^\d{1,4}(\.\d{1,2})?$/.test(v.trim())) throw new HttpError(400, "Hosting amounts must be a number such as 4 or 4.50");
-    if (k === "ai_daily_call_budget" && !/^\d{1,6}$/.test(v.trim())) throw new HttpError(400, "The daily AI limit must be a whole number (0 pauses AI)");
+    if (k === "ai_daily_call_budget" && !/^\d{1,6}$/.test(v.trim())) throw new HttpError(400, "The daily AI request limit must be a whole number (0 pauses AI)");
     if (k === "ai_monthly_budget_usd" && !/^\d{1,5}(\.\d{1,2})?$/.test(v.trim())) throw new HttpError(400, "The monthly AI limit must be an amount in US dollars, such as 25 (0 pauses AI)");
     if (k === "hosting_fee_status" && v === "active") {
       // Never start a clock customers can't pay or hear about.

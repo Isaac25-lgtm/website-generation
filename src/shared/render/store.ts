@@ -51,9 +51,14 @@ function knownCard(variant: string): boolean {
 const cardSize = (variant: string): readonly [number, number] => (knownCard(variant) ? CARD_VARIANTS[variant] : [700, 700]);
 const gridClass = (variant: string): string => (knownCard(variant) ? `products-${variant}` : "");
 
-/** On a home page the last row of products should be full: 1 beside its details, 2 to 6 or 8 in equal columns, 7 as three over four. */
-const ROW_SHAPE: Record<number, string> = { 1: "row-1", 2: "row-2", 3: "row-3", 4: "row-4", 5: "row-5", 6: "row-3", 7: "row-7", 8: "row-4", 9: "row-3", 10: "row-5", 12: "row-4" };
-const fullRows = (mode: string, variant: string, n: number): string => (mode === "all" || variant === "large" || variant === "list" ? "" : [ROW_SHAPE[n], n > 2 && n % 2 ? "row-odd" : ""].filter(Boolean).map((c) => ` ${c}`).join(""));
+/**
+ * On a home page the last row of products should be full, however many there are: 1 beside its details, small numbers in
+ * equal columns, and otherwise one to three rows of three over rows of four (7, 11, 13…). The large cards stay large:
+ * threes, or one row of three at most over rows of two.
+ */
+const rowShape = (n: number): string => (n < 6 || n === 10 ? `row-${n === 10 ? 5 : n}` : n === 6 || n === 9 ? "row-3" : n % 4 === 0 ? "row-4" : `row-mix mix-${4 - (n % 4)}`);
+const largeShape = (n: number): string => (n === 1 ? "row-1" : n % 3 === 0 ? "row-3" : "row-duo");
+export const fullRows = (mode: string, variant: string, n: number): string => (n < 1 || mode === "all" || variant === "list" ? "" : ` ${variant === "large" ? largeShape(n) : rowShape(n)}${n > 2 ? ` rows${n % 2 ? " row-odd" : ""}` : ""}`);
 
 export function productCard(s: SCtx, p: ProductView, variant = ""): string {
   const avail = productAvailable(p);

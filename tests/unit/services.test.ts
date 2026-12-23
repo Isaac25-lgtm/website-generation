@@ -10,7 +10,7 @@ import { serviceHooks } from "../../src/worker/routes/services";
 import { TEMPLATE_COUNT } from "../../src/shared/pricing";
 import { TEMPLATES } from "../../src/shared/templates";
 import { seedProject } from "../helpers/d1";
-import { iso, NOW, PID, setup, useServicesWorld, world, ymd } from "../helpers/services";
+import { iso, NOW, pay, PID, setup, shows, useServicesWorld, world, ymd } from "../helpers/services";
 
 useServicesWorld();
 
@@ -137,7 +137,8 @@ describe("money that must not be taken or lost", () => {
     const row = (id: string) => x.db.prepare("SELECT status, review_reason FROM service_orders WHERE id = ?").get(id) as any;
     const settle = async (id: string) => { await setSandbox(x.env, id, "paid"); return applyOrder(x.env, id); };
     const first = await order("domain_registration", await hold());
-    const kept = await hold(), second = await order("domain_registration", kept); // started again: the first hold is gone
+    x.db.exec("DELETE FROM domains"); // somebody else took the name over after an hour, and let it go
+    const kept = await hold(), second = await order("domain_registration", kept);
     expect(await settle(first)).toBe("review"); expect(await applyOrder(x.env, first)).toBe("review");
     expect(row(first).review_reason).toMatch(/no longer held/);
     expect(await settle(second)).toBe("paid");
@@ -173,7 +174,7 @@ describe("switching charging on", () => {
   });
   it("customers can't pay before it's on, or for someone else's site", async () => {
     const x = setup({}, false);
-    expect((await x.req("/s/projects/prj_test000001/hosting/pay", { months: 1 })).json.code).toBe("not_active");
+    expect((await pay(x)).json.code).toBe("not_active");
     x.asOther();
     expect((await x.req("/s/projects/prj_test000001")).status).toBe(404);
     expect((await x.req("/a/services")).status).toBe(403);
@@ -254,7 +255,7 @@ describe("own address: bought for the customer", () => {
     // A year later: reminded once per step, paid, renewed by a person.
     x.at("2028-02-20"); await renewalNotices(x.env, "https://i.test"); await renewalNotices(x.env, "https://i.test");
     expect(world.mails.filter((m) => m.subject.startsWith("Renew jinjacakes.com"))).toHaveLength(1);
-    const again = (await x.req(`/s/projects/prj_test000001/domains/${d().id}/renew`, {})).json.order;
+    const again = (await x.req(`/s/projects/prj_test000001/domains/${d().id}/renew`, shows(x, d().renewal_cents))).json.order;
     await setSandbox(x.env, again, "paid"); await applyOrder(x.env, again);
     expect(d().stage).toBe("renew");
     x.asAdmin(); await x.req(`/a/domains/${d().id}/renewed`, {});
@@ -265,6 +266,7 @@ describe("own address: bought for the customer", () => {
     const x = setup({ PAYMENTS_MODE: "live", SERVICE_SANDBOX: "", SERVICE_PROVIDER: "", DOMAIN_REGISTRAR: "cloudflare", CF_API_TOKEN: "t", CF_ACCOUNT_ID: "acc" });
     const id = await startPurchase(x.env, { projectId: "prj_test000001", name: "jinjacakes.com", contact, costCents: 1046, priceCents: 1300, renewalCents: 1300 });
     x.db.exec("UPDATE domains SET stage='register'");
+    x.db.prepare("INSERT INTO service_orders (id, kind, project_id, user_id, domain_id, months, amount_cents, charge_currency, charge_minor, provider, mode, status, created_at, updated_at) VALUES ('svc_1', 'domain_registration', ?, 'usr_1', ?, 12, 1300, 'USD', 1300, 'flutterwave', 'live', 'paid', 1, 1)").run(PID, id);
     let posts = 0, state: any = null;
     world.net = (url, init) => {
       if (url.endsWith("/domain-check")) return Response.json({ success: true, result: { domains: [{ name: "jinjacakes.com", registrable: true, tier: "standard", pricing: { currency: "USD", registration_cost: "10.46", renewal_cost: "10.46" } }] } });

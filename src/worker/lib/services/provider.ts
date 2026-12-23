@@ -11,7 +11,9 @@ export interface OrderRequest {
 }
 /** "none": the payment company has no payment under this reference. "pending": it has one, still undecided. */
 export type PaymentState = "paid" | "failed" | "pending" | "none" | "refunded";
-export interface RefundRecord { id: string; paymentId: string; amount: number; done: boolean }
+/** "paid": the money has been sent to the customer. "started": it hasn't yet. "unknown": a person has to look. */
+export type RefundState = "started" | "paid" | "failed" | "unknown";
+export interface RefundRecord { id: string; paymentId: string; amount: number; state: RefundState; raw: string }
 export interface PaymentCheck {
   state: PaymentState; reference: string; currency: string; amountMinor: number; paymentId: string | null;
   card?: { token: string; last4?: string; expiry?: string; email: string };
@@ -29,7 +31,7 @@ export interface ServiceProvider {
   chargeCard?(env: AppEnv, o: OrderRequest & { token: string }): Promise<{ actionUrl: string | null }>;
   /** Refunds are separate records at the payment company; the payment itself goes on saying "successful". Amounts are in whole currency units. */
   refund?(env: AppEnv, id: string): Promise<RefundRecord | null>;
-  refundsSince?(env: AppEnv, day: string): Promise<RefundRecord[]>;
+  refundPage?(env: AppEnv, day: string, page: number): Promise<{ refunds: RefundRecord[]; pages: number }>;
 }
 
 const DECIMALS: Record<string, number> = { UGX: 0, RWF: 0, TZS: 0 };

@@ -11,6 +11,7 @@ function setup(type = "business", tpl = "b-meridian") {
   seedProject(x.db, PID, type);
   const doc = generateSiteDoc(type as never, tpl, PERSONAS[tpl].answers);
   x.db.prepare("INSERT INTO site_versions (id, project_id, version, doc_json, created_at) VALUES ('ver_1', ?, 1, ?, 1)").run(PID, JSON.stringify(doc));
+  x.db.exec(`INSERT INTO entitlements (id, project_id, user_id, site_type, source, status, created_at) VALUES ('ent_1','${PID}','usr_1','${type}','payment_live','active',1);`);
   x.db.exec(`INSERT INTO published_sites (project_id, slug, current_version_id, status, first_published_at, last_published_at) VALUES ('${PID}','jinja-cakes','ver_1','live',1,1);
     INSERT INTO domains (id, project_id, hostname, kind, status, source, created_at, updated_at) VALUES ('dom_1','${PID}','www.jinjacakes.com','custom','active','owned',1,1);`);
   const get = async (url: string, init?: RequestInit) => { const r = await worker.fetch(new Request(url, init), x.env, { waitUntil() {}, passThroughOnException() {} } as never); return { status: r.status, headers: r.headers, text: await r.text() }; };

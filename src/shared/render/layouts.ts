@@ -215,7 +215,8 @@ const ATELIER = `
 .lay-atelier .products-atelier{grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,2.75rem) clamp(1rem,2.4vw,2rem)}
 .lay-atelier .products-atelier .product-card:nth-child(2n){margin-top:clamp(1.5rem,4vw,3.5rem)}
 .lay-atelier .products-atelier .ph{aspect-ratio:4/5;border-radius:0}
-.lay-atelier .products-atelier .info{padding-top:.8rem;display:flex;justify-content:space-between;gap:.75rem;border-top:1px solid var(--text);margin-top:.8rem}
+.lay-atelier .products-atelier .p-meta{flex:1 0 100%}
+.lay-atelier .products-atelier .info{padding-top:.8rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem;border-top:1px solid var(--text);margin-top:.8rem}
 .lay-atelier .product-card .p-title{font-family:var(--font-h);font-style:italic;font-size:1.08rem}
 .lay-atelier .product-card .price{font-size:.9rem}
 @media(max-width:860px){.lay-atelier .products-atelier{grid-template-columns:repeat(2,1fr)}.lay-atelier .products-atelier .product-card:nth-child(2n){margin-top:0}}

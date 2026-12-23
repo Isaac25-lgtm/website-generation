@@ -899,7 +899,9 @@ function start(section) {
   });
   canvas.addEventListener("webglcontextrestored", () => { lost = false; dirty = true; kick(); });
   // Free GPU memory when the page goes away (gallery cards are removed and re-added as they scroll).
-  window.addEventListener("pagehide", () => { if (raf) cancelAnimationFrame(raf); renderer.dispose(); });
+  // A page the browser keeps for the Back button is only paused, and carries on when it is shown again.
+  window.addEventListener("pagehide", (e) => { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (!e.persisted) renderer.dispose(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { dirty = true; kick(); } });
 }
 
 motionQuery.addEventListener?.("change", (e) => { reduceMotion = e.matches; for (const update of scenesRunning) update(); });

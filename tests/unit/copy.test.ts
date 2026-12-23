@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TEMPLATES } from "../../src/shared/templates";
 import { PERSONAS } from "../../src/shared/demo";
 import { generateSiteDoc, type AnyAnswers } from "../../src/shared/generate";
-import { chosenGoal, enquiryFor, mainAction, offerFrom, teaser, statedFacts, unsupportedClaim } from "../../src/shared/facts";
+import { saysForbidden, chosenGoal, enquiryFor, mainAction, offerFrom, teaser, statedFacts, unsupportedClaim } from "../../src/shared/facts";
 import { reviewSite } from "../../src/shared/quality";
 import { applyPatch, currentDesign, patchFromReply, RefinePatch, RefineReply, ruleRefine, switchMode, tasteful } from "../../src/shared/refine";
 import { FONT_KEYS } from "../../src/shared/schema";
@@ -143,8 +143,20 @@ describe("facts stated in a wording request", () => {
     ["add delivery within Kampala from $2.50 a trip", "delivery within Kampala from $2.50 a trip"],
     ["make it faster to read and more trusted", ""],
     ["don't mention free delivery", ""], ["do not say we are certified", ""], ["never mention prices", ""],
+    ["Please do not ever mention free delivery", ""], ["Do not, under any circumstances, say we are licensed", ""],
+    ["Add a heading without promising free delivery", "a heading"], ["don't mention prices but say we open on Sundays", "we open on Sundays"],
+    ["say we deliver in Jinja, never mention that it is free", "we deliver in Jinja"], ["Say we do not deliver", "we do not deliver"],
     ["", ""],
   ])("%s", (ask, fact) => expect(statedFacts(ask)).toBe(fact));
+  it("what the customer says to leave out stays out, even when it is true", () => {
+    for (const [ask, text] of [["Please do not ever mention free delivery", "Free delivery in Jinja"], ["never say we are cheap or certified", "Certified bakers"], ["Leave out anything about prices", "See our prices"], ["Add a heading without promising free delivery", "We deliver free"], ["avoid the word artisan", "Artisan bread"]]) expect(saysForbidden(text, ask), ask).toBe(true);
+    for (const [ask, text] of [["don't make it long", "We bake long loaves"], ["Please do not ever mention free delivery", "Delivery in Jinja for $2"], ["say we open on Sundays", "Open on Sundays"], ["Say we don't deliver", "We don't deliver"], ["", "Free delivery"]]) expect(saysForbidden(text, ask), ask).toBe(false);
+  });
+  it("saying what a business doesn't do is no ground for claiming it", () => {
+    const src = "We bake bread in Jinja. We don't offer free delivery, but we are open daily. Not only fresh but organic.";
+    expect(unsupportedClaim("Free delivery in Jinja", src)).toBe("Free"); expect(unsupportedClaim("We don't offer free delivery", src)).toBeNull(); expect(unsupportedClaim("Organic bread", src)).toBeNull();
+    expect(unsupportedClaim("We deliver", `Bread. ${statedFacts("Say we do not deliver")}`)).toBe("deliver");
+  });
 });
 
 describe("restraint in AI design changes", () => {

@@ -114,6 +114,7 @@ export default function Wizard() {
             await save(rights ? { contentRightsAck: true } : {});
             const r = await api(`/api/projects/${id}/generate`, { body: { useAi, wording } });
             if (useAi && !r.ai.used && r.ai.error) toast(r.ai.error, "err");
+            if (r.ai.adds) toast(`AI added “${r.ai.adds}”, as you asked. Check that it's right.`);
             nav(`/projects/${id}/editor`);
           }} />}
           {cur.special !== "review" && (
@@ -319,7 +320,7 @@ function ReviewStep({ proj, answers, steps, goTo, onGenerate, aiAvailable }: { p
       <ul className="stack-sm" style={{ listStyle: "none", padding: 0 }}>{checks.map(([l, ok, s]) => <li key={l} className="row"><span className={`badge ${ok ? "green" : "amber"}`}>{ok ? "✓" : "!"}</span> {l} {!ok && <button className="btn btn-sm btn-ghost" onClick={() => goTo(s)}>Add in “{steps[s].title}”</button>}</li>)}</ul>
       {type === "ecommerce" && <p className="small muted">Products are managed in the Products step and your store dashboard. Publishing requires at least one active product.</p>}
       <div className="ai-box">
-        <label className="check"><input type="checkbox" checked={useAi} disabled={!aiAvailable} onChange={(e) => setUseAi(e.target.checked)} /> <span><b>Polish my wording with AI</b> (optional)<br /><span className="muted small">{aiAvailable ? "AI may rephrase your headline, about text and descriptions for clarity, using only facts you gave. Suggested text is highlighted for your review before publishing." : "AI suggestions are not enabled on the platform right now. Your site is still generated fully from your answers."}</span></span></label>
+        <label className="check"><input type="checkbox" checked={useAi} disabled={!aiAvailable} onChange={(e) => setUseAi(e.target.checked)} /> <span><b>Polish my wording with AI</b> (optional)<br /><span className="muted small">{aiAvailable ? "AI may rephrase your headline, about text and descriptions for clarity. It is told to use only what you wrote, but it can make mistakes. Suggested text is highlighted for your review before publishing." : "AI suggestions are not enabled on the platform right now. Your site is still generated fully from your answers."}</span></span></label>
         {useAi && <label className="field" style={{ marginTop: ".75rem" }}><span>How should it read? (optional)</span><textarea className="input" rows={2} style={{ minHeight: 60 }} maxLength={400} placeholder="e.g. friendly and short, or formal for law firms" value={wording} onChange={(e) => setWording(e.target.value)} /></label>}
       </div>
       <label className="check"><input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} /> <span>I confirm that I own or have permission to use all text, photos, logos and files I've added, and that they don't infringe anyone's rights.</span></label>

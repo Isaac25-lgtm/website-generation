@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { PAUSED } from "../lib/orders";
+import { mayBeSeen } from "../lib/site";
 import { z } from "zod";
 import type { AppEnv, Ctx, HonoEnv } from "../env";
 import { HttpError, baseUrl, now } from "../env";
@@ -28,7 +29,7 @@ async function liveSite(env: AppEnv, projectId: string): Promise<LiveSite> {
   const r = await env.DB.prepare(
     `SELECT p.id, p.slug, p.is_demo, sv.doc_json, u.email FROM published_sites ps
        JOIN projects p ON p.id = ps.project_id JOIN site_versions sv ON sv.id = ps.current_version_id JOIN users u ON u.id = p.owner_id
-      WHERE ps.project_id = ? AND ps.status = 'live' AND p.deleted_at IS NULL AND p.status != 'suspended' AND NOT ${PAUSED}`,
+      WHERE ps.project_id = ? AND ps.status = 'live' AND p.deleted_at IS NULL AND p.status != 'suspended' AND NOT ${PAUSED} AND ${mayBeSeen(env)}`,
   ).bind(projectId).first<{ id: string; slug: string; is_demo: number; doc_json: string; email: string }>();
   if (!r) throw new HttpError(404, "This site isn't published.");
   const parsed = parseSiteDoc(JSON.parse(r.doc_json));

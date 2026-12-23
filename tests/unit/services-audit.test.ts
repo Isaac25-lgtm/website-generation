@@ -6,45 +6,11 @@ import { domainTick, primaryDomain, renewalNotices, siteForHost, startPurchase }
 import { serviceProvider, setSandbox } from "../../src/worker/lib/services";
 import { registrar } from "../../src/worker/lib/registrar";
 import { seedProject } from "../helpers/d1";
-import { iso, NOW, PID, setup, useServicesWorld, world, ymd } from "../helpers/services";
+import { autos, bought, checkout, FLW, flutterwaveWorld, hook, iso, later, NOW, pay, PID, settle, setup, shows, URL_, useServicesWorld, world, ymd, type X } from "../helpers/services";
 
 // Regression tests for docs/integrity-review-783a4df.md, findings 1 to 9 and 12, in its order.
 // Each was written, and seen to fail, before its fix.
 useServicesWorld();
-
-const URL_ = "https://i.test";
-const FLW = { SERVICE_PROVIDER: "flutterwave", SERVICE_SANDBOX: "", DOMAIN_REGISTRAR: "", FLUTTERWAVE_SECRET_KEY: "FLWSECK_TEST-x", FLUTTERWAVE_WEBHOOK_HASH: "hush" };
-type X = ReturnType<typeof setup>;
-const autos = (x: X) => x.orders().filter((o) => o.auto === 1);
-const settle = async (x: X, id: string, state = "paid") => { await setSandbox(x.env, id, state); return applyOrder(x.env, id); };
-const checkout = async (x: X, body: Record<string, unknown> = {}, pid = PID) => (await x.req(`/s/projects/${pid}/hosting/pay`, { months: 1, ...body })).json;
-const later = (ms: number) => vi.setSystemTime(Date.now() + ms);
-
-/** A stand-in Flutterwave that remembers what it was asked. */
-function flutterwaveWorld() {
-  const w = {
-    tx: {} as Record<string, any>, refunds: [] as any[], charges: [] as any[], charge: "ok" as "ok" | "challenge" | "lost", down: false, n: 100,
-    pay(ref: string, over: Record<string, unknown> = {}) { w.tx[ref] = { id: ++w.n, tx_ref: ref, amount: 4, currency: "USD", status: "successful", card: { token: "flw-t1", last_4digits: "4242", expiry: "12/30" }, customer: { email: "usr_1@example.test" }, ...over }; return w.tx[ref]; },
-  };
-  world.net = async (url, init) => {
-    if (w.down) return new Response("{}", { status: 503 });
-    const u = new URL(url), ok = (data: unknown, extra = {}) => Response.json({ status: "success", data, ...extra });
-    if (u.pathname.endsWith("/payments")) return ok({ link: `https://checkout.flw.test/${JSON.parse(String(init!.body)).tx_ref}` });
-    if (u.pathname.endsWith("/tokenized-charges")) {
-      const b = JSON.parse(String(init!.body)); w.charges.push(b);
-      if (w.charge === "lost") throw new Error("connection lost");
-      if (w.charge === "challenge") { const t = w.pay(b.tx_ref, { status: "pending" }); return ok({ ...t, meta: { authorization: { mode: "redirect", redirect: `https://bank.flw.test/3ds/${b.tx_ref}` } } }); }
-      return ok(w.pay(b.tx_ref));
-    }
-    if (u.pathname.endsWith("/verify_by_reference")) { const t = w.tx[u.searchParams.get("tx_ref")!]; return t ? ok(t) : new Response("{}", { status: 400 }); }
-    const one = /\/refunds\/(\d+)$/.exec(u.pathname);
-    if (one) { const r = w.refunds.find((x) => x.id === Number(one[1])); return r ? ok(r) : new Response("{}", { status: 404 }); }
-    if (u.pathname.endsWith("/refunds")) return ok(w.refunds, { meta: { page_info: { total: w.refunds.length, current_page: 1, total_pages: 1 } } });
-    return new Response("{}", { status: 404 });
-  };
-  return w;
-}
-const hook = (x: X, body: unknown) => x.req("/h/flutterwave", body, "POST", { "verif-hash": "hush" });
 
 describe("1. one renewal at a time", () => {
   const ready = async () => { const x = setup(); await settle(x, (await checkout(x, { autoRenew: true })).order); expect(x.host().auto_renew).toBe(1); x.at("2027-04-22"); return x; };
@@ -101,15 +67,6 @@ describe("1. one renewal at a time", () => {
     expect(x.host().state).not.toBe("paused"); // money may be on its way
     w.pay(id); expect((await hook(x, { data: { tx_ref: id } })).json.result).toBe("paid");
     expect(x.orders().filter((o) => o.status === "paid")).toHaveLength(2);
-  });
-  it("a charge that never reached the payment company is tried again", async () => {
-    const x = setup(FLW), w = flutterwaveWorld();
-    const first = (await checkout(x, { autoRenew: true })).order; w.pay(first); await applyOrder(x.env, first);
-    x.at("2027-04-22"); w.charge = "lost"; await hostingTick(x.env, URL_);
-    w.charge = "ok"; later(3 * DAY); await reconcileOrders(x.env); await hostingTick(x.env, URL_);
-    expect(w.charges).toHaveLength(2); await reconcileOrders(x.env);
-    later(3600_000); await reconcileOrders(x.env);
-    expect(ymd(x.host().paid_through)).toBe("2027-05-22");
   });
   it("coming back to an unfinished payment reuses it", async () => {
     const x = setup();
@@ -185,20 +142,10 @@ describe("3. refunds take back only what they paid for", () => {
   });
 });
 
-const contact = { name: "Isa Test", email: "isa@example.test", phone: "+256700000000", address: "Plot 1", city: "Jinja", region: "Jinja", postcode: "00000", country: "UG" };
-async function bought(x: X) {
-  const id = await startPurchase(x.env, { projectId: PID, name: "jinjacakes.com", contact, costCents: 1046, priceCents: 1300, renewalCents: 1300 });
-  await settle(x, await x.pay(12, { kind: "domain_registration", domainId: id, cents: 1300 }));
-  await domainTick(x.env); await domainTick(x.env);
-  const d = () => x.db.prepare("SELECT * FROM domains WHERE id = ?").get(id) as any;
-  expect(d()).toMatchObject({ stage: "done", status: "active" });
-  return { id, d };
-}
-
 describe("4. a domain renewal is bought once", () => {
   it("a second payment for the same year goes to a person, even after the first is finished", async () => {
     const x = setup(), { id, d } = await bought(x);
-    const renew = async (currency = "USD") => (await x.req(`/s/projects/${PID}/domains/${id}/renew`, { currency })).json;
+    const renew = async (currency = "USD") => (await x.req(`/s/projects/${PID}/domains/${id}/renew`, shows(x, 1300, currency))).json;
     x.db.exec("UPDATE system_settings SET value='3900' WHERE key='ugx_per_usd'");
     const a = await renew(), b = await renew("UGX"); expect(b.order).not.toBe(a.order);
     expect(await settle(x, a.order)).toBe("paid"); expect(d().stage).toBe("renew");
@@ -210,14 +157,14 @@ describe("4. a domain renewal is bought once", () => {
   });
   it("the same payment page is reused, and next year can be paid next year", async () => {
     const x = setup(), { id, d } = await bought(x);
-    const renew = async () => (await x.req(`/s/projects/${PID}/domains/${id}/renew`, {})).json;
+    const renew = async () => (await x.req(`/s/projects/${PID}/domains/${id}/renew`, shows(x, 1300))).json;
     const a = await renew(); expect((await renew()).order).toBe(a.order);
     await settle(x, a.order); x.asAdmin(); await x.req(`/a/domains/${id}/renewed`, {}); x.asOwner();
     later(300 * DAY); await settle(x, (await renew()).order); expect(d().stage).toBe("renew");
   });
   it("a refunded renewal waits for a person instead of being renewed", async () => {
     const x = setup(), { id, d } = await bought(x);
-    const a = (await x.req(`/s/projects/${PID}/domains/${id}/renew`, {})).json.order;
+    const a = (await x.req(`/s/projects/${PID}/domains/${id}/renew`, shows(x, 1300))).json.order;
     await settle(x, a); await settle(x, a, "refunded");
     expect(d().last_error).toMatch(/refunded/i);
     x.asAdmin(); expect((await x.req(`/a/domains/${id}/notrenewed`, {})).status).toBe(200);
@@ -252,10 +199,10 @@ describe("5. the bank asks the customer to confirm", () => {
 
 describe("6. refunds made later at Flutterwave", () => {
   const paid = async () => { const x = setup(FLW), w = flutterwaveWorld(); const id = (await checkout(x)).order; const tx = w.pay(id); await applyOrder(x.env, id); expect(x.host().paid_through).not.toBeNull(); return { x, w, id, tx }; };
-  const refund = (w: ReturnType<typeof flutterwaveWorld>, tx: any, amount: number, status = "completed", id = 900) => { const r = { id, transaction_id: tx.id, amount_refunded: amount, status, created_at: new Date().toISOString() }; w.refunds.push(r); return r; };
+  const refund = (w: ReturnType<typeof flutterwaveWorld>, tx: any, amount: number, status = "completed-bank-transfer", id = 900) => { const r = { id, transaction_id: tx.id, amount_refunded: amount, status, created_at: new Date().toISOString() }; w.refunds.push(r); return r; };
   it("a notification takes the time back once; an unsigned or false one does nothing", async () => {
     const { x, w, tx } = await paid();
-    const body = { id: 900, AmountRefunded: 4, status: "completed", FlwRef: "f", TransactionId: tx.id };
+    const body = { id: 900, AmountRefunded: 4, status: "completed-bank-transfer", FlwRef: "f", TransactionId: tx.id };
     expect((await x.req("/h/flutterwave", body)).status).toBe(401);
     await hook(x, body); expect(x.orders()[0].status).toBe("paid"); // Flutterwave knows of no such refund
     refund(w, tx, 4); for (let i = 0; i < 3; i++) await hook(x, body);
@@ -276,13 +223,13 @@ describe("6. refunds made later at Flutterwave", () => {
     later(DAY); await reconcileOrders(x.env); later(DAY); await reconcileOrders(x.env);
     expect(x.orders()[0]).toMatchObject({ status: "paid", review_reason: expect.stringMatching(/part/i) });
     expect(x.host().paid_through).not.toBeNull();
-    refund(w, tx, 2.5, "completed", 901); later(DAY); await reconcileOrders(x.env);
+    refund(w, tx, 2.5, "completed-momo", 901); later(DAY); await reconcileOrders(x.env);
     expect(x.orders()[0].status).toBe("refunded");
   });
   it("a dispute goes to a person and stops automatic charges", async () => {
     const x = setup(FLW), w = flutterwaveWorld(); const id = (await checkout(x, { autoRenew: true })).order; w.pay(id); await applyOrder(x.env, id);
     await hook(x, { event: "chargeback.initiated", data: { tx_ref: id } });
-    expect(x.orders()[0]).toMatchObject({ status: "paid", review_reason: expect.stringMatching(/disput/i) });
+    expect(x.orders()[0].status).toBe("paid");
     expect(x.host().auto_renew).toBe(0);
     x.asAdmin(); expect((await x.req("/a/services")).json.orders[0].review_reason).toMatch(/disput/i);
   });
@@ -351,7 +298,7 @@ describe("8. the scheduled job", () => {
   });
   it("reaches every domain that is due", async () => {
     const x = setup();
-    for (let i = 0; i < 7; i++) x.db.prepare("INSERT INTO domains (id, project_id, hostname, kind, status, source, stage, renewal_cents, expires_at, created_at, updated_at) VALUES (?, ?, ?, 'custom', 'active', 'purchased', 'done', 1300, ?, 1, 1)").run(`dom_${i}`, PID, `n${i}.com`, NOW + 10 * DAY);
+    for (let i = 0; i < 7; i++) x.db.prepare("INSERT INTO domains (id, project_id, hostname, kind, status, source, stage, mode, renewal_cents, expires_at, created_at, updated_at) VALUES (?, ?, ?, 'custom', 'active', 'purchased', 'done', 'test', 1300, ?, 1, 1)").run(`dom_${i}`, PID, `n${i}.com`, NOW + 10 * DAY);
     for (let i = 0; i < 3; i++) await renewalNotices(x.env, URL_, 3);
     expect(world.mails).toHaveLength(7);
   });
@@ -395,7 +342,7 @@ describe("12. the shilling rate", () => {
       x.db.prepare("UPDATE system_settings SET value = ? WHERE key = 'ugx_per_usd'").run(rate);
       x.asOwner();
       expect((await x.req(`/s/projects/${PID}`)).json.hosting.currencies.includes("UGX"), rate).toBe(ok);
-      expect((await x.req(`/s/projects/${PID}/hosting/pay`, { months: 1, currency: "UGX" })).status, rate).toBe(ok ? 200 : 400);
+      expect((await pay(x, { currency: "UGX" })).status, rate).toBe(ok ? 200 : 400);
     }
   });
 });

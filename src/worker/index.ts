@@ -21,7 +21,9 @@ import { assistant } from "./routes/assistant";
 import { services, serviceHooks } from "./routes/services";
 import { domainTick, isPlatformHost, renewalNotices, siteForHost } from "./lib/domains";
 import { hostingTick } from "./lib/hosting";
-import { reconcileOrders, settings } from "./lib/orders";
+import { PAUSED, reconcileOrders, settings } from "./lib/orders";
+import { flushNotices } from "./lib/notices";
+import { mayBeSeen } from "./lib/site";
 import { PLANS } from "../shared/pricing";
 import { PUBLIC_DEMOS } from "../shared/demo";
 
@@ -72,7 +74,7 @@ app.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\nDisallow: /api/\n
 app.get("/sitemap.xml", async (c) => {
   const b = baseUrl(c);
   const pages = ["/", "/pricing", "/templates", "/how-it-works", "/contact", "/terms", "/privacy", "/refunds"];
-  const sitesLive = await c.env.DB.prepare("SELECT ps.slug, ps.last_published_at FROM published_sites ps JOIN projects p ON p.id = ps.project_id WHERE ps.status = 'live' AND p.deleted_at IS NULL LIMIT 5000").all<{ slug: string; last_published_at: number }>();
+  const sitesLive = await c.env.DB.prepare(`SELECT ps.slug, ps.last_published_at FROM published_sites ps JOIN projects p ON p.id = ps.project_id WHERE ps.status = 'live' AND p.deleted_at IS NULL AND NOT ${PAUSED} AND ${mayBeSeen(c.env)} LIMIT 5000`).all<{ slug: string; last_published_at: number }>();
   const urls = [...pages.map((p) => `<url><loc>${b}${p}</loc></url>`), ...sitesLive.results.map((s) => `<url><loc>${b}/s/${s.slug}/</loc><lastmod>${new Date(s.last_published_at).toISOString().slice(0, 10)}</lastmod></url>`)];
   return c.body(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>`, 200, { "content-type": "application/xml" });
 });
@@ -107,7 +109,7 @@ export default {
     if (evt.cron !== NIGHTLY) {
       const siteUrl = env.PUBLIC_BASE_URL?.replace(/\/$/, "") || (await settings(env, ["public_base_url"])).public_base_url || "";
       // Each job stands alone: one failing must not stop the others.
-      for (const [name, job] of [["checkouts", () => reconcileOpenCheckouts(env)], ["orders", () => reconcileOrders(env)], ["domains", () => domainTick(env)], ["hosting", () => hostingTick(env, siteUrl)], ["renewals", () => renewalNotices(env, siteUrl)]] as const) {
+      for (const [name, job] of [["emails", () => flushNotices(env)], ["checkouts", () => reconcileOpenCheckouts(env)], ["orders", () => reconcileOrders(env)], ["domains", () => domainTick(env)], ["hosting", () => hostingTick(env, siteUrl)], ["renewals", () => renewalNotices(env, siteUrl)]] as const) {
         try { await job(); } catch (e) { console.error("scheduled job failed", name, (e as Error).message); }
       }
       return;

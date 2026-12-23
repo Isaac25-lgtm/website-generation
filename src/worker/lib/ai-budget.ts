@@ -1,5 +1,6 @@
 import type { AppEnv } from "../env";
 import { now } from "../env";
+import { rateLimit } from "./auth";
 import { newId } from "./crypto";
 
 // A monthly dollar limit on everything the platform spends on AI: design and wording suggestions and the help assistant.
@@ -33,6 +34,13 @@ export async function aiSpend(env: AppEnv): Promise<{ month: string; usd: number
   const m = month(now());
   const [limitUsd, r] = await Promise.all([monthlyLimitUsd(env), env.DB.prepare("SELECT COALESCE(SUM(micros), 0) AS n FROM ai_spend WHERE month = ?").bind(m).first<{ n: number }>()]);
   return { month: m, usd: (r?.n ?? 0) / 1e6, limitUsd };
+}
+
+/** One request to the model, out of the day's allowance for suggestions. Counted for every request, so a second try counts too. */
+export async function takeDailyCall(env: AppEnv): Promise<boolean> {
+  const r = await env.DB.prepare("SELECT value FROM system_settings WHERE key = 'ai_daily_call_budget'").first<{ value: string }>();
+  const n = Number(r?.value);
+  return rateLimit(env, "ai:service", r && r.value !== "" && Number.isFinite(n) && n >= 0 ? n : 2000, 86400);
 }
 
 export interface Hold { id: string; model: string }

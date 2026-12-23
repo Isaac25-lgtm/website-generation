@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zxhk77",
+          "id": "hero-208cnxy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-1zyejiv",
+          "id": "about-2091p5e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,49 +102,49 @@
             "intro": "",
             "items": [
               {
-                "title": "Lake communities",
-                "description": "A year with fishing families.",
+                "title": "Garden season",
+                "description": "A summer story in lace and linen.",
                 "role": "Photographer",
                 "period": "2025",
                 "tags": [
-                  "Documentary"
+                  "Editorial"
                 ],
                 "images": [
                   {
-                    "stock": "photo-fisherman-gold",
-                    "alt": "Fisherman at golden hour",
+                    "stock": "fashion-lace-blouse",
+                    "alt": "A woman in a lace blouse",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Portraits of makers",
-                "description": "Artists photographed where they work.",
+                "title": "White terrace",
+                "description": "Slip dresses in late light.",
+                "role": "Photographer",
+                "period": "2025",
+                "tags": [
+                  "Campaign"
+                ],
+                "images": [
+                  {
+                    "stock": "fashion-slip-dress",
+                    "alt": "A woman in a slip dress",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Olive",
+                "description": "Portraits for a small outerwear label.",
                 "role": "Photographer",
                 "period": "2024",
                 "tags": [
-                  "Portraits"
+                  "Lookbook"
                 ],
                 "images": [
                   {
-                    "stock": "photo-street-artist",
-                    "alt": "A street artist",
-                    "caption": ""
-                  }
-                ]
-              },
-              {
-                "title": "Coastline",
-                "description": "Sea and light along the coast.",
-                "role": "Photographer",
-                "period": "2023",
-                "tags": [
-                  "Landscape"
-                ],
-                "images": [
-                  {
-                    "stock": "photo-sea",
-                    "alt": "The sea",
+                    "stock": "fashion-olive-jacket",
+                    "alt": "A woman in an olive jacket",
                     "caption": ""
                   }
                 ]
@@ -153,7 +153,7 @@
           }
         },
         {
-          "id": "cta-200isym",
+          "id": "cta-20bglfm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-2017erk",
+          "id": "experience-20cjlcm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -195,7 +195,7 @@
           }
         },
         {
-          "id": "skills-20253i9",
+          "id": "skills-20dkdhi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -225,7 +225,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-2032evb",
+          "id": "gallery-20eg3r0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -276,7 +276,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-204fzhs",
+          "id": "contact-20fjs7o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -4,11 +4,11 @@
   "templateId": "e-cheekycards",
   "brand": {
     "name": "Rude Post",
-    "tagline": "Cards that say what you meant."
+    "tagline": "Notebooks for people with something to say."
   },
   "seo": {
-    "title": "Rude Post — Cards that say what you meant.",
-    "description": "Rude Post makes greetings cards with honest messages, printed in Manchester.",
+    "title": "Rude Post — Notebooks for people with something to say.",
+    "description": "Rude Post makes notebooks and planners with honest covers, printed in Manchester.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1wsbnsb",
+          "id": "hero-1x380s4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Greetings cards",
-            "heading": "Cards that say what you meant.",
-            "subheading": "Rude Post makes greetings cards with honest messages, printed in Manchester.",
+            "eyebrow": "Stationery",
+            "heading": "Notebooks for people with something to say.",
+            "subheading": "Rude Post makes notebooks and planners with honest covers, printed in Manchester.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1wtfb9v",
+          "id": "collections-1x4geba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1wu2q3x",
+          "id": "products-1x56ouq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1wvb6n3",
+          "id": "about-1x68g7v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Rude Post",
-            "body": "Rude Post makes greetings cards with honest messages, printed in Manchester.",
+            "body": "Rude Post makes notebooks and planners with honest covers, printed in Manchester.",
             "image": {
               "stock": "paper-grid-notebook",
               "alt": "Grid notebook",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1wwdc9t",
+          "id": "products-1x7icv8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1wx17d0",
+          "id": "about-1x8d84j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Rude Post",
-            "body": "Rude Post makes greetings cards with honest messages, printed in Manchester.",
+            "body": "Rude Post makes notebooks and planners with honest covers, printed in Manchester.",
             "image": {
               "stock": "paper-travel-journal",
               "alt": "Travel journal",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1wy75bw",
+          "id": "faq-1x9k8i4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1wza6dx",
+          "id": "contact-1xa5khe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1x0kgjs",
+          "id": "hours-1xbhyzs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

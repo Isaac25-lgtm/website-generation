@@ -109,7 +109,7 @@ const JEWEL = `
 .lay-jewel .pdp .p-price{font-family:var(--font-h)}
 .lay-jewel .about.split .media{border-radius:0}
 @media(max-width:1000px){.lay-jewel .products-jewel{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.lay-jewel .products-jewel{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.lay-jewel .products-jewel,.lay-jewel .tiles{grid-template-columns:repeat(2,1fr)}}
 `;
 
 const INTERIORS = `
@@ -161,6 +161,7 @@ const WORDMARK = `
 .lay-wordmark .products-hair{grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--text);border-left:1px solid var(--text)}
 .lay-wordmark .products-hair .product-card{border-right:1px solid var(--text)!important;border-bottom:1px solid var(--text)!important;padding:1rem}
 .lay-wordmark .products-hair .ph{aspect-ratio:1;border-radius:0}
+.lay-wordmark .row-5 .info,.lay-wordmark .row-4 .info{flex-wrap:wrap}
 .lay-wordmark .product-card .info{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;padding-top:.8rem}
 .lay-wordmark .product-card .p-title{font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:.02em}
 .lay-wordmark .product-card .price{color:var(--text);font-weight:800}
@@ -181,6 +182,7 @@ const POP = `
 .lay-pop .product-card .price{background:var(--text);color:var(--bg);border-radius:999px;padding:.2rem .7rem;font-weight:700;font-size:.85rem;white-space:nowrap}
 .lay-pop .btn{border-radius:999px;font-weight:800}
 @media(max-width:860px){.lay-pop .products-pop{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.lay-pop .products-pop .info{flex-direction:column;align-items:flex-start;padding:.75rem .8rem}}
 `;
 
 const SPORT = `
@@ -269,6 +271,7 @@ export const STORE_HERO_CSS = `
 .hero.wordgrid .wg-items{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-left:1px solid var(--text);margin-top:1.5rem}
 .hero.wordgrid .wg-items a{border-right:1px solid var(--text);border-bottom:1px solid var(--text);border-top:1px solid var(--text);padding:.8rem;text-decoration:none;display:grid;gap:.5rem;font-weight:700;font-size:.8rem;text-transform:uppercase}
 .hero.wordgrid .wg-items img{aspect-ratio:1;object-fit:cover;width:100%}
+.hero.wordgrid .wg-photo{grid-column:span 2;border:1px solid var(--text);border-left:0;position:relative;overflow:hidden;min-height:260px}.hero.wordgrid .wg-photo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .hero.popstack{background:var(--surface);color:var(--text);padding:clamp(2.5rem,6vw,5rem) 0 0;overflow:hidden}
 .hero.popstack .ps-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
 .hero.popstack h1{font-weight:800;font-size:clamp(2.8rem,7vw,6.2rem);line-height:.92;letter-spacing:-.035em;max-width:11ch;color:var(--text)}

@@ -201,7 +201,9 @@ export function personalHero(s: SCtx, sec: Hero, variant: string, actions: strin
 
     case "bento": {
       const projTiles = projects.slice(0, 3).map((p) => `<a class="b proj" href="${esc(work)}">${img(s, p.images[0], { w: 600, h: 400, fallbackSeed: p.title })}<span>${esc(p.title)}${p.period ? `<small>${esc(p.period)}</small>` : ""}</span></a>`).join("");
-      return head("bento", `<div class="wrap"><div class="bgrid"><div class="b intro"><h1>${esc(name)}</h1><p>${esc(d.heading)}</p>${actions}</div>${place ? `<div class="b where"><span class="lbl">Based in</span><strong>${esc(place)}</strong></div>` : ""}<div class="b hello">${photo(900, 600)}<span>hello</span></div>${skills.length ? `<div class="b list"><span class="lbl">Services</span><ul>${skills.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${projTiles}${role ? `<div class="b status"><span class="lbl">Current role</span><strong>${esc(role)}</strong></div>` : ""}<a class="b talk" href="${esc(contactHref)}"><span class="lbl">Let's talk</span><strong>Start a conversation →</strong></a></div></div>`);
+      // The last tile stretches to the end of its row, so the grid never ends in a hole.
+      const cells = 7 + (place ? 1 : 0) + (skills.length ? 1 : 0) + (projTiles.match(/class="b /g) ?? []).length + (role ? 1 : 0);
+      return head("bento", `<div class="wrap"><div class="bgrid"><div class="b intro"><h1>${esc(name)}</h1><p>${esc(d.heading)}</p>${actions}</div>${place ? `<div class="b where"><span class="lbl">Based in</span><strong>${esc(place)}</strong></div>` : ""}<div class="b hello">${photo(900, 600)}<span>hello</span></div>${skills.length ? `<div class="b list"><span class="lbl">Services</span><ul>${skills.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${projTiles}${role ? `<div class="b status"><span class="lbl">Current role</span><strong>${esc(role)}</strong></div>` : ""}<a class="b talk" style="--span:${1 + ((4 - (cells % 4)) % 4)}" href="${esc(contactHref)}"><span class="lbl">Let's talk</span><strong>Start a conversation →</strong></a></div></div>`);
     }
 
     case "champion":

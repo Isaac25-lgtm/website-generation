@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-lx6mh9",
+          "id": "hero-m8fux9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-lyiakb",
+          "id": "about-m9g5qk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,49 +102,49 @@
             "intro": "",
             "items": [
               {
-                "title": "Keynote: leading change",
-                "description": "A 40-minute talk for leadership teams.",
-                "role": "Speaker",
+                "title": "Fresh pasta, start to finish",
+                "description": "A short film with one cook and one table.",
+                "role": "Director",
                 "period": "2025",
                 "tags": [
-                  "Keynote"
+                  "Film"
                 ],
                 "images": [
                   {
-                    "stock": "pro-speaker-man",
-                    "alt": "On stage",
+                    "stock": "food-fresh-pasta",
+                    "alt": "Fresh pasta",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Strategy workshops",
-                "description": "Half-day sessions for boards.",
-                "role": "Facilitator",
-                "period": "2025",
-                "tags": [
-                  "Workshop"
-                ],
-                "images": [
-                  {
-                    "stock": "biz-boardroom",
-                    "alt": "A boardroom",
-                    "caption": ""
-                  }
-                ]
-              },
-              {
-                "title": "Podcast series",
-                "description": "Conversations with founders.",
+                "title": "Market stories",
+                "description": "The people behind the stalls.",
                 "role": "Host",
                 "period": "Weekly",
                 "tags": [
-                  "Podcast"
+                  "Series"
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Notes",
+                    "stock": "food-market-crates",
+                    "alt": "Crates at a market",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Three days by the pool",
+                "description": "A travel film for a small resort.",
+                "role": "Director",
+                "period": "2024",
+                "tags": [
+                  "Travel"
+                ],
+                "images": [
+                  {
+                    "stock": "stay-pool",
+                    "alt": "A hotel pool",
                     "caption": ""
                   }
                 ]
@@ -153,7 +153,7 @@
           }
         },
         {
-          "id": "cta-m0if2l",
+          "id": "cta-mbjl6q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-m12p6y",
+          "id": "experience-mceb5f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-m2i9gz",
+          "id": "skills-mdb01k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-m3euif",
+          "id": "contact-me4799",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

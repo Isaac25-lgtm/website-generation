@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-gi5x1x",
+          "id": "hero-gp1337",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -62,11 +62,15 @@
             "primaryCta": {
               "label": "Get in touch",
               "href": "/contact"
+            },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
             }
           }
         },
         {
-          "id": "about-gj8dh",
+          "id": "about-gq67mi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,6 +79,76 @@
             "heading": "About Siobhán Grady",
             "body": "Chief of staff to three founders over ten years, in software, retail and healthcare.",
             "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "The yearly plan",
+                "description": "One page per team, read by everyone in an hour.",
+                "role": "Chief of staff",
+                "period": "2024",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "paper-planner",
+                    "alt": "A planner",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Hiring forty people",
+                "description": "A fair interview, the same for every candidate.",
+                "role": "Chief of staff",
+                "period": "2022",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "biz-window-table",
+                    "alt": "Two people talking",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Monday meeting, rebuilt",
+                "description": "From ninety minutes to twenty-five.",
+                "role": "Operations lead",
+                "period": "2018",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "room-white-boardroom",
+                    "alt": "A meeting room",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-gsgvul",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Contact Siobhán Grady",
+            "body": "",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
           }
         }
       ]
@@ -86,7 +160,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-gk3m26",
+          "id": "experience-gt4n3o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,7 +201,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-gl644e",
+          "id": "contact-gufpok",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

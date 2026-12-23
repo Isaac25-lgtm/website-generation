@@ -7,20 +7,38 @@ export class ApiError extends Error {
   constructor(public status: number, message: string, public code?: string, public data?: any) { super(message); }
 }
 
-export async function api<T = any>(path: string, opts: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {
+export async function api<T = any>(path: string, opts: { method?: string; body?: unknown; form?: FormData; signal?: AbortSignal } = {}): Promise<T> {
   const headers: Record<string, string> = { "x-requested-with": "imprintsites-app" };
   let body: BodyInit | undefined;
   if (opts.form) body = opts.form;
   else if (opts.body !== undefined) { headers["content-type"] = "application/json"; body = JSON.stringify(opts.body); }
   let res: Response;
   try {
-    res = await fetch(path, { method: opts.method ?? (body ? "POST" : "GET"), headers, body, credentials: "same-origin" });
+    res = await fetch(path, { method: opts.method ?? (body ? "POST" : "GET"), headers, body, credentials: "same-origin", signal: opts.signal });
   } catch {
     throw new ApiError(0, "Network error. Check your connection and try again.");
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(res.status, data.error || `Request failed (${res.status})`, data.code, data);
   return data as T;
+}
+
+// ── Template list ──
+// Kept while the page is open, so coming back to the gallery is instant. A weak connection gets a few tries,
+// each with a time limit, instead of an empty gallery.
+export interface TemplateList<T = any> { templates: T[]; categories?: { key: string; label: string }[]; signedIn: boolean }
+let templateList: TemplateList | null = null;
+export const keptTemplates = (): TemplateList | null => templateList;
+export async function loadTemplates(waits = [600, 1500, 3000]): Promise<TemplateList> {
+  for (let n = 0; ; n++) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 9000);
+    try { return (templateList = await api<TemplateList>("/api/templates", { signal: stop.signal })); }
+    catch (e) {
+      const passing = e instanceof ApiError && (e.status === 0 || e.status >= 500);
+      if (!passing || n >= waits.length) throw e;
+    } finally { clearTimeout(timer); }
+    await new Promise((ok) => setTimeout(ok, waits[n]));
+  }
 }
 
 // ── Auth + config ──

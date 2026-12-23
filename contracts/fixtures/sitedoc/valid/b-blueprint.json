@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-v9b8yv",
+          "id": "hero-vkc13p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "biz-boardroom",
+              "stock": "city-glass-dome",
               "alt": "Ledger Line Trust",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-va34vn",
+          "id": "services-vlfb7o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Long-term investment",
-                "description": "Patient capital for profitable private companies.",
+                "title": "Bridges and roads",
+                "description": "Loans matched to the life of the structure.",
                 "price": "",
                 "image": {
-                  "stock": "biz-dark-boardroom",
-                  "alt": "A boardroom",
+                  "stock": "city-teal-bridge",
+                  "alt": "Bridges and roads",
                   "caption": ""
                 }
               },
               {
-                "title": "Property",
-                "description": "Residential and commercial buildings held for decades.",
+                "title": "Water",
+                "description": "Treatment works and pipelines.",
                 "price": "",
                 "image": {
-                  "stock": "biz-towers",
-                  "alt": "Office towers",
+                  "stock": "trade-pipes",
+                  "alt": "Water",
                   "caption": ""
                 }
               },
               {
-                "title": "Family governance",
-                "description": "Structures that help families decide together.",
+                "title": "Energy",
+                "description": "Solar, wind and storage.",
                 "price": "",
                 "image": {
-                  "stock": "biz-window-table",
-                  "alt": "A meeting by a window",
+                  "stock": "solar-hillside",
+                  "alt": "Energy",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-vb8ewk",
+          "id": "about-vmgqgu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Ledger Line Trust",
             "body": "We lend to public infrastructure projects and stay with them for decades.",
             "image": {
-              "stock": "biz-boardroom",
-              "alt": "Boardroom",
+              "stock": "city-glass-dome",
+              "alt": "Ledger Line Trust at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-vc58tr",
+          "id": "cta-vn8j29",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-vd3uh4",
+          "id": "about-vo63uz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Ledger Line Trust",
             "body": "We lend to public infrastructure projects and stay with them for decades.",
             "image": {
-              "stock": "biz-review",
-              "alt": "Reviewing figures",
+              "stock": "biz-boardroom",
+              "alt": "Ledger Line Trust at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-vefps6",
+          "id": "faq-vpkxa9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-vfgdw8",
+          "id": "services-vqkbqy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Long-term investment",
-                "description": "Patient capital for profitable private companies.",
+                "title": "Bridges and roads",
+                "description": "Loans matched to the life of the structure.",
                 "price": "",
                 "image": {
-                  "stock": "biz-dark-boardroom",
-                  "alt": "A boardroom",
+                  "stock": "city-teal-bridge",
+                  "alt": "Bridges and roads",
                   "caption": ""
                 }
               },
               {
-                "title": "Property",
-                "description": "Residential and commercial buildings held for decades.",
+                "title": "Water",
+                "description": "Treatment works and pipelines.",
                 "price": "",
                 "image": {
-                  "stock": "biz-towers",
-                  "alt": "Office towers",
+                  "stock": "trade-pipes",
+                  "alt": "Water",
                   "caption": ""
                 }
               },
               {
-                "title": "Family governance",
-                "description": "Structures that help families decide together.",
+                "title": "Energy",
+                "description": "Solar, wind and storage.",
                 "price": "",
                 "image": {
-                  "stock": "biz-window-table",
-                  "alt": "A meeting by a window",
+                  "stock": "solar-hillside",
+                  "alt": "Energy",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your question",
             "intro": "Include what you need help with and when you need it done.",
             "services": [
-              "Long-term investment",
-              "Property",
-              "Family governance"
+              "Bridges and roads",
+              "Water",
+              "Energy"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-vhfl56",
+          "id": "gallery-vs4bpz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
+                "stock": "city-glass-dome",
+                "alt": "Ledger Line Trust at work",
+                "caption": ""
+              },
+              {
                 "stock": "biz-boardroom",
-                "alt": "Boardroom",
+                "alt": "Ledger Line Trust at work",
                 "caption": ""
               },
               {
-                "stock": "biz-review",
-                "alt": "Reviewing figures",
-                "caption": ""
-              },
-              {
-                "stock": "biz-office",
-                "alt": "Office",
+                "stock": "build-site-above",
+                "alt": "Ledger Line Trust at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-viah88",
+          "id": "contact-vth5h0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

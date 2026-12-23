@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-bobble",
   "brand": {
-    "name": "Pom Pom Knits",
-    "tagline": "Warm hats for small heads."
+    "name": "Pom Pom",
+    "tagline": "Soft things for small people."
   },
   "seo": {
-    "title": "Pom Pom Knits — Warm hats for small heads.",
-    "description": "Pom Pom Knits makes hats and mittens in soft wool, knitted by a cooperative in the north of Iceland.",
+    "title": "Pom Pom — Soft things for small people.",
+    "description": "Pom Pom makes first shoes, baskets and blankets with a small cooperative in the north of Iceland.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1v1hljj",
+          "id": "hero-1vcfoa3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Children's knitwear",
-            "heading": "Warm hats for small heads.",
-            "subheading": "Pom Pom Knits makes hats and mittens in soft wool, knitted by a cooperative in the north of Iceland.",
+            "eyebrow": "Nursery",
+            "heading": "Soft things for small people.",
+            "subheading": "Pom Pom makes first shoes, baskets and blankets with a small cooperative in the north of Iceland.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "kids-baby-feet",
-              "alt": "Pom Pom Knits",
+              "alt": "Pom Pom",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1v24bkp",
+          "id": "collections-1vde3d2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1v3ech",
+          "id": "products-1vej0yy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1v44o63",
+          "id": "about-1vfyxc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Pom Pom Knits",
-            "body": "Pom Pom Knits makes hats and mittens in soft wool, knitted by a cooperative in the north of Iceland.",
+            "heading": "About Pom Pom",
+            "body": "Pom Pom makes first shoes, baskets and blankets with a small cooperative in the north of Iceland.",
             "image": {
               "stock": "kids-basket",
               "alt": "Woven Moses basket",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1v5knge",
+          "id": "products-1vg32sg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1v6dloi",
+          "id": "about-1vh5igy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Pom Pom Knits",
-            "body": "Pom Pom Knits makes hats and mittens in soft wool, knitted by a cooperative in the north of Iceland.",
+            "heading": "About Pom Pom",
+            "body": "Pom Pom makes first shoes, baskets and blankets with a small cooperative in the north of Iceland.",
             "image": {
               "stock": "kids-bassinet",
               "alt": "Rocking bassinet",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1v75jdb",
+          "id": "faq-1vifmdg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1v83svh",
+          "id": "contact-1vj4qxk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Pom Pom Knits",
+            "heading": "Contact Pom Pom",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1v99s3e",
+          "id": "hours-1vk2k1p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

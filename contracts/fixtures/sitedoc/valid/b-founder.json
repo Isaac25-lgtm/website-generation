@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-zzbbou",
+          "id": "hero-10a4heo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-100ekp8",
+          "id": "services-10blc8n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Operations review",
+                "description": "Two weeks inside your agency, one clear plan.",
+                "price": "$6,000",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Brand identity",
+                  "stock": "room-white-boardroom",
+                  "alt": "Operations review",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Team workshops",
+                "description": "Roles, meetings and who decides what.",
+                "price": "$3,500",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Websites",
+                  "stock": "biz-workshop",
+                  "alt": "Team workshops",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Monthly advice",
+                "description": "One long call and a written note each month.",
+                "price": "$1,200 a month",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Packaging",
+                  "stock": "paper-planner",
+                  "alt": "Monthly advice",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-10164c9",
+          "id": "about-10caw1v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Mara Ellison Studio",
             "body": "I ran an agency for twelve years. Now I help other founders build calmer ones.",
             "image": {
-              "stock": "work-drawing",
-              "alt": "Mara Ellison Studio work",
+              "stock": "home-loft",
+              "alt": "Mara Ellison Studio at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-1021yzn",
+          "id": "cta-10df3hd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-103irk0",
+          "id": "about-10e42fy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Mara Ellison Studio",
             "body": "I ran an agency for twelve years. Now I help other founders build calmer ones.",
             "image": {
-              "stock": "work-pattern",
-              "alt": "Mara Ellison Studio work",
+              "stock": "home-coffee-table",
+              "alt": "Mara Ellison Studio at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-104kb3g",
+          "id": "faq-10fj7xw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-105k1nr",
+          "id": "services-10g6g1z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Operations review",
+                "description": "Two weeks inside your agency, one clear plan.",
+                "price": "$6,000",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Brand identity",
+                  "stock": "room-white-boardroom",
+                  "alt": "Operations review",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Team workshops",
+                "description": "Roles, meetings and who decides what.",
+                "price": "$3,500",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Websites",
+                  "stock": "biz-workshop",
+                  "alt": "Team workshops",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Monthly advice",
+                "description": "One long call and a written note each month.",
+                "price": "$1,200 a month",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Packaging",
+                  "stock": "paper-planner",
+                  "alt": "Monthly advice",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your question",
+            "intro": "Include what you need help with and when you need it done.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Operations review",
+              "Team workshops",
+              "Monthly advice"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-1072qbb",
+          "id": "gallery-10i33zu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-drawing",
-                "alt": "Mara Ellison Studio work",
+                "stock": "home-loft",
+                "alt": "Mara Ellison Studio at work",
                 "caption": ""
               },
               {
-                "stock": "work-pattern",
-                "alt": "Mara Ellison Studio work",
+                "stock": "home-coffee-table",
+                "alt": "Mara Ellison Studio at work",
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Mara Ellison Studio work",
+                "stock": "biz-window-table",
+                "alt": "Mara Ellison Studio at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-10816r7",
+          "id": "contact-10j75qd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

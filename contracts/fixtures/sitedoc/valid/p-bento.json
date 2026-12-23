@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ig3pzs",
+          "id": "hero-ip6nvr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-ih7wfo",
+          "id": "about-iq1zy6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes",
+                    "stock": "tech-marble-laptop",
+                    "alt": "A laptop",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "biz-glass",
-                    "alt": "Office",
+                    "stock": "photo-lake-louise",
+                    "alt": "A mountain lake",
                     "caption": ""
                   }
                 ]
@@ -137,8 +137,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "Pattern",
+                    "stock": "room-white-desk",
+                    "alt": "A white desk",
                     "caption": ""
                   }
                 ]
@@ -147,7 +147,7 @@
           }
         },
         {
-          "id": "cta-ijinv7",
+          "id": "cta-isjx5n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -170,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-ikhs9w",
+          "id": "skills-itbmss",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -201,7 +201,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-il1jw6",
+          "id": "contact-iuier5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

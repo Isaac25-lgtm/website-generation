@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ojldsw",
+          "id": "hero-1oueeau",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1okg79a",
+          "id": "collections-1ov3ay3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1oli9p9",
+          "id": "products-1owjazz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1om848q",
+          "id": "about-1ox829p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
             "heading": "About Midnight Bakehouse",
             "body": "Midnight Bakehouse bakes thick cookies every night and ships them in the morning.",
             "image": {
-              "stock": "food-spread-jar",
-              "alt": "Hazelnut spread",
+              "stock": "food-chocolate-cake",
+              "alt": "Chocolate layer cake",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1on5e5v",
+          "id": "products-1oya4ki",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,7 +147,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1ooenba",
+          "id": "about-1ozecao",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,15 +156,15 @@
             "heading": "About Midnight Bakehouse",
             "body": "Midnight Bakehouse bakes thick cookies every night and ships them in the morning.",
             "image": {
-              "stock": "food-pasta-jar",
-              "alt": "Bronze-cut pasta, 500 g",
+              "stock": "food-berry-pies",
+              "alt": "Berry pie for two",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1op5edy",
+          "id": "faq-1p08hrv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1oq1bgq",
+          "id": "contact-1p1bmw2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1oretll",
+          "id": "hours-1p2impe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

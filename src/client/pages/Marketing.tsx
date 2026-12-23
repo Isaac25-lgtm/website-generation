@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useNavigationType, useSearchParams } from "react-router";
-import { api, hostingLine, hostingPrice, useApp, usd } from "../lib";
+import { api, hostingLine, hostingPrice, keptTemplates, loadTemplates, useApp, usd } from "../lib";
 import { Field, Icon, Modal, SiteThumb, Spinner } from "../components/ui";
 import { ownAddressNote, PLANS, TEMPLATE_COUNT } from "../../shared/pricing";
 import { GOALS, type GoalKey } from "../../shared/taste";
@@ -63,16 +63,19 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
   const memory = showcase ? null : `is_gallery:${fixedType ?? "all"}`;
   const back = useNavigationType() === "POP";
   const [kept] = useState<{ type?: string; cat?: string; style?: string; goal?: string; limit?: number; y?: number } | null>(() => { try { return memory && (embedded || back) ? JSON.parse(sessionStorage.getItem(memory) || "null") : null; } catch { return null; } });
-  const [list, setList] = useState<Tpl[]>([]);
-  const [cats, setCats] = useState<Cat[]>([]);
-  const [signedIn, setSignedIn] = useState(false);
+  const [list, setList] = useState<Tpl[]>(() => (keptTemplates()?.templates as Tpl[]) ?? []);
+  const [cats, setCats] = useState<Cat[]>(() => (keptTemplates()?.categories as Cat[]) ?? []);
+  const [signedIn, setSignedIn] = useState(() => keptTemplates()?.signedIn ?? false);
+  const [failed, setFailed] = useState(false);
   const [type, setType] = useState(fixedType ?? kept?.type ?? initialType ?? "all");
   const [cat, setCat] = useState(kept?.cat ?? "all");
   const [style, setStyle] = useState(kept?.style ?? "all");
   const [goal, setGoal] = useState(kept?.goal ?? "all");
   const [limit, setLimit] = useState(showcase ?? kept?.limit ?? FIRST);
   const [open, setOpen] = useState<Tpl | null>(null);
-  useEffect(() => { api("/api/templates").then((r) => { setList(r.templates); setCats(r.categories ?? []); setSignedIn(r.signedIn); }).catch(() => {}); }, []);
+  const here = useRef(true);
+  const load = () => { setFailed(false); loadTemplates().then((r) => { if (!here.current) return; setList(r.templates as Tpl[]); setCats((r.categories ?? []) as Cat[]); setSignedIn(r.signedIn); }).catch(() => { if (here.current) setFailed(true); }); };
+  useEffect(() => { here.current = true; load(); return () => { here.current = false; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const first = useRef(true);
   useEffect(() => { if (first.current) { first.current = false; return; } setLimit(showcase ?? FIRST); }, [type, cat, style, goal, showcase]);
   const remember = useRef(() => {});
@@ -136,10 +139,18 @@ export function TemplateGallery({ embedded, onPick, type: fixedType, selected, i
         </div>
       )}
       {!signedIn && list.some((t) => t.locked) && <p className="muted small" style={{ marginTop: "-.5rem", marginBottom: "1.5rem" }}>Templates marked “Member” unlock when you <Link to="/signup">sign up free</Link> or sign in with Google.</p>}
+      {!list.length && failed && (
+        <div className="card stack-sm" role="alert" style={{ textAlign: "center", padding: "2rem", marginBottom: "1.5rem" }}>
+          <p style={{ margin: 0 }}>The templates didn't load. Check your connection, then try again.</p>
+          <div className="row" style={{ justifyContent: "center" }}><button className="btn btn-primary" onClick={load}>Try again</button></div>
+        </div>
+      )}
+      {!list.length && !failed && <p className="sr-only" role="status">Loading templates</p>}
       <div className="grid-3">
+        {!list.length && !failed && Array.from({ length: showcase ?? 6 }, (_, i) => <div key={i} className="card tpl-wait" aria-hidden="true"><i /><b /><b /></div>)}
         {shown.map((t) => (
           <article key={t.id} className={`card hover tpl-card ${selected === t.id ? "plan featured" : ""}`}>
-            <SiteThumb src={`/api/templates/${t.id}/preview/`} title={`${t.name} template preview`} locked={t.locked ? <span>Member</span> : undefined} live={t.styles.includes("3d")} />
+            <SiteThumb src={`/api/templates/${t.id}/preview/`} title={`${t.name} template preview`} picture={`/thumbs/${t.id}.webp`} live={t.styles.includes("3d")} />
             <div className="meta stack-sm">
               <div className="row between"><strong style={{ fontFamily: "var(--font-h)", fontSize: "1.1rem" }}>{t.name}</strong><div className="swatches" aria-hidden="true">{["bg", "primary", "accent", "text"].map((k) => <i key={k} style={{ background: t.colors[k] }} />)}</div></div>
               <p className="muted small" style={{ margin: 0 }}>{t.description}</p>

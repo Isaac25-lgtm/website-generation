@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-synth",
   "brand": {
-    "name": "Carry Instruments",
-    "tagline": "Instruments small enough to carry."
+    "name": "Carry Audio",
+    "tagline": "Speakers small enough to carry."
   },
   "seo": {
-    "title": "Carry Instruments — Instruments small enough to carry.",
-    "description": "We design synthesisers, speakers and recorders with plain controls and long lives.",
+    "title": "Carry Audio — Speakers small enough to carry.",
+    "description": "We design speakers and headphones with plain controls and long lives.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1psb7ju",
+          "id": "hero-1q339m1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Music tech",
-            "heading": "Instruments small enough to carry.",
-            "subheading": "We design synthesisers, speakers and recorders with plain controls and long lives.",
+            "eyebrow": "Audio",
+            "heading": "Speakers small enough to carry.",
+            "subheading": "We design speakers and headphones with plain controls and long lives.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "tech-studio-desk",
-              "alt": "Carry Instruments",
+              "alt": "Carry Audio",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1ptif7f",
+          "id": "collections-1q4brty",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1pueeyu",
+          "id": "products-1q55x2w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1pvg8mi",
+          "id": "about-1q6h5bz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Carry Instruments",
-            "body": "We design synthesisers, speakers and recorders with plain controls and long lives.",
+            "heading": "About Carry Audio",
+            "body": "We design speakers and headphones with plain controls and long lives.",
             "image": {
               "stock": "tech-headphones-copper",
               "alt": "Studio headphones",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1pwd01a",
+          "id": "products-1q75vjl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1pxd87m",
+          "id": "about-1q8bojl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Carry Instruments",
-            "body": "We design synthesisers, speakers and recorders with plain controls and long lives.",
+            "heading": "About Carry Audio",
+            "body": "We design speakers and headphones with plain controls and long lives.",
             "image": {
               "stock": "tech-speaker-ceramic",
               "alt": "Ceramic desk speaker",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1py2qee",
+          "id": "faq-1q96db6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1pz2nsd",
+          "id": "contact-1qah4se",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Carry Instruments",
+            "heading": "Contact Carry Audio",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1q06vq4",
+          "id": "hours-1qb8lkc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

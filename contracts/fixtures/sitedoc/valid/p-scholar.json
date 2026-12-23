@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-g4lt4",
+          "id": "hero-g5pji",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -63,15 +63,19 @@
               "label": "Get in touch",
               "href": "/contact"
             },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
             "image": {
-              "art": "scholar-head",
-              "alt": "Portrait",
+              "stock": "pro-portrait-woman-head",
+              "alt": "Portrait of Dr. Naledi Mokoena",
               "caption": ""
             }
           }
         },
         {
-          "id": "about-hj419",
+          "id": "about-he6qu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -80,11 +84,81 @@
             "heading": "About Dr. Naledi Mokoena",
             "body": "I study how community health programmes can reach more people at lower cost. My work combines field trials, survey methods and health economics.",
             "image": {
-              "art": "scholar-head",
-              "alt": "Portrait",
+              "stock": "pro-portrait-woman-head",
+              "alt": "Portrait of Dr. Naledi Mokoena",
               "caption": ""
             },
             "highlights": []
+          }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Community health visits",
+                "description": "What regular home visits cost, and what they save.",
+                "role": "Principal investigator",
+                "period": "2023 — now",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "health-notes",
+                    "alt": "Notes at a desk",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Clean water survey",
+                "description": "A household survey across forty villages.",
+                "role": "Co-investigator",
+                "period": "2021",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "photo-teal-lake",
+                    "alt": "A lake",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Handbook for field teams",
+                "description": "A practical guide to running a survey well.",
+                "role": "Author",
+                "period": "2020",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "paper-notebook-pencil",
+                    "alt": "A notebook and pencil",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-jjtca",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Contact Dr. Naledi Mokoena",
+            "body": "",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
           }
         }
       ]
@@ -96,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-i57xv",
+          "id": "experience-k8pxm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -122,7 +196,7 @@
           }
         },
         {
-          "id": "education-j1oll",
+          "id": "education-l7a0s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -146,7 +220,7 @@
           }
         },
         {
-          "id": "skills-kbtvv",
+          "id": "skills-m4ccu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -168,7 +242,7 @@
           }
         },
         {
-          "id": "achievements-l5shw",
+          "id": "achievements-nb0n6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -198,7 +272,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-mdjju",
+          "id": "contact-o6gwo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

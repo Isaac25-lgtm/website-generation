@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ylgm31",
+          "id": "hero-yw70fb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-ym8ixh",
+          "id": "services-yx5lmi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Solar and battery units",
+                "description": "Quiet power that arrives ready to connect.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "solar-panel",
+                  "alt": "A solar panel",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Installation",
+                "description": "Wired, tested and signed off by our own electricians.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "trade-electrician",
+                  "alt": "An electrician at a panel",
                   "caption": ""
                 }
               },
               {
                 "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "description": "Support on site, wherever the road ends.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "auto-four-by-four",
+                  "alt": "A four-wheel-drive vehicle",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-yn75wv",
+          "id": "about-yyhd4s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Fluxion Power",
             "body": "Fluxion designs and builds compact power units.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "solar-hillside",
+              "alt": "Fluxion Power at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-yobzbo",
+          "id": "cta-yzd67r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-yphms6",
+          "id": "about-z04vv6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Fluxion Power",
             "body": "Fluxion designs and builds compact power units.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "trade-electrician",
+              "alt": "Fluxion Power at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-yq3n5j",
+          "id": "faq-z1d18t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-yr2c0y",
+          "id": "services-z2heoj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Solar and battery units",
+                "description": "Quiet power that arrives ready to connect.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "solar-panel",
+                  "alt": "A solar panel",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Installation",
+                "description": "Wired, tested and signed off by our own electricians.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "trade-electrician",
+                  "alt": "An electrician at a panel",
                   "caption": ""
                 }
               },
               {
                 "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "description": "Support on site, wherever the road ends.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "auto-four-by-four",
+                  "alt": "A four-wheel-drive vehicle",
                   "caption": ""
                 }
               }
@@ -259,8 +259,8 @@
             "heading": "Tell us about your appointment",
             "intro": "Include the service you'd like and the days that suit you.",
             "services": [
-              "Engineering",
-              "Manufacturing",
+              "Solar and battery units",
+              "Installation",
               "Field service"
             ]
           }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-ytk7t6",
+          "id": "gallery-z45kje",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
+                "stock": "solar-hillside",
+                "alt": "Fluxion Power at work",
                 "caption": ""
               },
               {
-                "stock": "make-apron",
-                "alt": "An engineer at work",
+                "stock": "trade-electrician",
+                "alt": "Fluxion Power at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
-                "caption": ""
-              },
-              {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "auto-battery",
+                "alt": "Fluxion Power at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-yu9d5s",
+          "id": "contact-z5hlz0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

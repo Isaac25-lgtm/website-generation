@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-14fbfwa",
+          "id": "hero-14qbejj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-14ggmyn",
+          "id": "services-14rbybv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Books",
-                "description": "Four new titles a year, printed in small runs.",
-                "price": "From £14",
+                "title": "The annual report",
+                "description": "Jobs, homes and health in sixty coastal towns.",
+                "price": "Free",
                 "image": {
-                  "stock": "obj-old-books",
-                  "alt": "Books on a shelf",
+                  "stock": "obj-reading-list",
+                  "alt": "A stack of books",
                   "caption": ""
                 }
               },
               {
-                "title": "Prints",
-                "description": "Limited-edition prints from our archive.",
-                "price": "From £40",
+                "title": "Town studies",
+                "description": "A close look at one town, for its council.",
+                "price": "From £8,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "A drawing",
+                  "stock": "photo-boat",
+                  "alt": "A boat near the shore",
                   "caption": ""
                 }
               },
               {
-                "title": "Archive visits",
-                "description": "Reading-room appointments for researchers.",
-                "price": "By appointment",
+                "title": "Talks and briefings",
+                "description": "The findings, explained in an hour.",
+                "price": "From £600",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "An open book",
+                  "stock": "biz-boardroom",
+                  "alt": "A briefing",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-14hcmbj",
+          "id": "about-14s120p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-14isee",
+          "id": "cta-14thqbe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-14j5npp",
+          "id": "about-14ua4lt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -179,7 +179,7 @@
           }
         },
         {
-          "id": "faq-14k866w",
+          "id": "faq-14va046",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-14ll3sc",
+          "id": "services-14w37tg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Books",
-                "description": "Four new titles a year, printed in small runs.",
-                "price": "From £14",
+                "title": "The annual report",
+                "description": "Jobs, homes and health in sixty coastal towns.",
+                "price": "Free",
                 "image": {
-                  "stock": "obj-old-books",
-                  "alt": "Books on a shelf",
+                  "stock": "obj-reading-list",
+                  "alt": "A stack of books",
                   "caption": ""
                 }
               },
               {
-                "title": "Prints",
-                "description": "Limited-edition prints from our archive.",
-                "price": "From £40",
+                "title": "Town studies",
+                "description": "A close look at one town, for its council.",
+                "price": "From £8,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "A drawing",
+                  "stock": "photo-boat",
+                  "alt": "A boat near the shore",
                   "caption": ""
                 }
               },
               {
-                "title": "Archive visits",
-                "description": "Reading-room appointments for researchers.",
-                "price": "By appointment",
+                "title": "Talks and briefings",
+                "description": "The findings, explained in an hour.",
+                "price": "From £600",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "An open book",
+                  "stock": "biz-boardroom",
+                  "alt": "A briefing",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Books",
-              "Prints",
-              "Archive visits"
+              "The annual report",
+              "Town studies",
+              "Talks and briefings"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-14nbl5k",
+          "id": "gallery-14yfxo5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-14olcu2",
+          "id": "contact-14z30u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

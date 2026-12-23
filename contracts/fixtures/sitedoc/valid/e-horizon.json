@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-horizon",
   "brand": {
-    "name": "Far Field Instruments",
-    "tagline": "Synths for open spaces."
+    "name": "Far Field Audio",
+    "tagline": "Speakers for big, quiet rooms."
   },
   "seo": {
-    "title": "Far Field Instruments — Synths for open spaces.",
-    "description": "Far Field makes analogue synthesisers in small batches in a workshop by the sea.",
+    "title": "Far Field Audio — Speakers for big, quiet rooms.",
+    "description": "Far Field builds loudspeakers in small batches in a workshop by the sea.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1q13akd",
+          "id": "hero-1qc9f3d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Synthesisers",
-            "heading": "Synths for open spaces.",
-            "subheading": "Far Field makes analogue synthesisers in small batches in a workshop by the sea.",
+            "eyebrow": "Audio",
+            "heading": "Speakers for big, quiet rooms.",
+            "subheading": "Far Field builds loudspeakers in small batches in a workshop by the sea.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "tech-woofer",
-              "alt": "Far Field Instruments",
+              "alt": "Far Field Audio",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1q2j764",
+          "id": "collections-1qdf4pb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1q3bdp6",
+          "id": "products-1qe7dda",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1q4l9gc",
+          "id": "about-1qf7tre",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Far Field Instruments",
-            "body": "Far Field makes analogue synthesisers in small batches in a workshop by the sea.",
+            "heading": "About Far Field Audio",
+            "body": "Far Field builds loudspeakers in small batches in a workshop by the sea.",
             "image": {
               "stock": "tech-headphones-copper",
               "alt": "Studio headphones",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1q5flao",
+          "id": "products-1qg6icq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1q6fl0m",
+          "id": "about-1qhkkc7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Far Field Instruments",
-            "body": "Far Field makes analogue synthesisers in small batches in a workshop by the sea.",
+            "heading": "About Far Field Audio",
+            "body": "Far Field builds loudspeakers in small batches in a workshop by the sea.",
             "image": {
               "stock": "tech-speaker-ceramic",
               "alt": "Ceramic desk speaker",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1q7eujh",
+          "id": "faq-1qik0rm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1q83yu8",
+          "id": "contact-1qjk76y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Far Field Instruments",
+            "heading": "Contact Far Field Audio",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1q9g6mu",
+          "id": "hours-1qkcfoq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-xr2hzu",
+          "id": "hero-y2koxi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "safari-plains",
+              "stock": "farm-red-soil",
               "alt": "Greenfield Materials",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-xse3yw",
+          "id": "services-y35582",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Plant feedstocks",
+                "description": "Sugars from grain grown close to our plant.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "farm-grain",
+                  "alt": "A field of grain",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Cleaning ingredients",
+                "description": "Mild bases for soap and detergent makers.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "beauty-soap-bars",
+                  "alt": "Bars of soap",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Water treatment",
+                "description": "Bio-based agents for towns and factories.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "trade-pipes",
+                  "alt": "Water pipes",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-xt8mad",
+          "id": "about-y44er0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Greenfield Materials",
             "body": "We turn plant sugars into everyday chemicals in our own plant.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "farm-greenhouse",
+              "alt": "Greenfield Materials at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-xub9d4",
+          "id": "cta-y5cvb4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-xviwds",
+          "id": "about-y6ilst",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Greenfield Materials",
             "body": "We turn plant sugars into everyday chemicals in our own plant.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "farm-grain",
+              "alt": "Greenfield Materials at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-xwe80q",
+          "id": "faq-y7bcmg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-xxkbmq",
+          "id": "services-y852xq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Plant feedstocks",
+                "description": "Sugars from grain grown close to our plant.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "farm-grain",
+                  "alt": "A field of grain",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Cleaning ingredients",
+                "description": "Mild bases for soap and detergent makers.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "beauty-soap-bars",
+                  "alt": "Bars of soap",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Water treatment",
+                "description": "Bio-based agents for towns and factories.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "trade-pipes",
+                  "alt": "Water pipes",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about the job",
             "intro": "Include the kind of place, its size and how often it needs cleaning.",
             "services": [
-              "Engineering",
-              "Manufacturing",
-              "Field service"
+              "Plant feedstocks",
+              "Cleaning ingredients",
+              "Water treatment"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-xz4jr4",
+          "id": "gallery-yakgqe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
+                "stock": "farm-greenhouse",
+                "alt": "Greenfield Materials at work",
                 "caption": ""
               },
               {
-                "stock": "make-apron",
-                "alt": "An engineer at work",
+                "stock": "farm-grain",
+                "alt": "Greenfield Materials at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
-                "caption": ""
-              },
-              {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "beauty-soap-bars",
+                "alt": "Greenfield Materials at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-y0bdvn",
+          "id": "contact-yb51pv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

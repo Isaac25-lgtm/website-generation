@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-stripe",
   "brand": {
-    "name": "Left Bank Knits",
-    "tagline": "Striped knits from the Left Bank."
+    "name": "Left Bank",
+    "tagline": "Easy dresses from the Left Bank."
   },
   "seo": {
-    "title": "Left Bank Knits — Striped knits from the Left Bank.",
-    "description": "A Parisian knitwear house known for stripes, soft jersey and black-and-white tailoring.",
+    "title": "Left Bank — Easy dresses from the Left Bank.",
+    "description": "A Parisian house known for easy dresses, short jackets and plain colours.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1hjfjii",
+          "id": "hero-1hu6f2k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Knitwear",
-            "heading": "Striped knits from the Left Bank.",
-            "subheading": "A Parisian knitwear house known for stripes, soft jersey and black-and-white tailoring.",
+            "eyebrow": "Womenswear",
+            "heading": "Easy dresses from the Left Bank.",
+            "subheading": "A Parisian house known for easy dresses, short jackets and plain colours.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "fashion-street",
-              "alt": "Left Bank Knits",
+              "alt": "Left Bank",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1hkjke4",
+          "id": "collections-1hv1b06",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1hlanig",
+          "id": "products-1hwgktn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1hm1emx",
+          "id": "about-1hxdeaz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Left Bank Knits",
-            "body": "A Parisian knitwear house known for stripes, soft jersey and black-and-white tailoring.",
+            "heading": "About Left Bank",
+            "body": "A Parisian house known for easy dresses, short jackets and plain colours.",
             "image": {
               "stock": "fashion-slip-dress",
               "alt": "Bias-cut slip dress",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1hnayl0",
+          "id": "products-1hyjcwp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1ho9pic",
+          "id": "about-1hz5vzd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Left Bank Knits",
-            "body": "A Parisian knitwear house known for stripes, soft jersey and black-and-white tailoring.",
+            "heading": "About Left Bank",
+            "body": "A Parisian house known for easy dresses, short jackets and plain colours.",
             "image": {
               "stock": "fashion-olive-jacket",
               "alt": "Olive utility jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1hpg3po",
+          "id": "faq-1i05mfw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1hqcsya",
+          "id": "contact-1i14wqc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Left Bank Knits",
+            "heading": "Contact Left Bank",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1hrkcmx",
+          "id": "hours-1i22xg3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

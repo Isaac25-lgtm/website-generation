@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ia8tyc",
+          "id": "hero-ij4gaz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-ibgtzy",
+          "id": "about-ik5hp2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -107,7 +107,13 @@
                 "role": "Collection",
                 "period": "2025",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "photo-fog-lake",
+                    "alt": "Fog on a mountain lake",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Writing retreats",
@@ -115,13 +121,19 @@
                 "role": "Teacher",
                 "period": "Yearly",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "photo-pastel-dunes",
+                    "alt": "A walker on pale dunes",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-idfsdn",
+          "id": "cta-im18s5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -144,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ieg256",
+          "id": "experience-in3ts5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -171,7 +183,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ifbx38",
+          "id": "contact-io52cy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

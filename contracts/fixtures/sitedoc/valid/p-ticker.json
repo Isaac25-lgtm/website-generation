@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-noh2qe",
+          "id": "hero-nz81dh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-np3p7o",
+          "id": "about-o07b1y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,24 +102,8 @@
             "intro": "",
             "items": [
               {
-                "title": "Keynote: leading change",
-                "description": "A 40-minute talk for leadership teams.",
-                "role": "Speaker",
-                "period": "2025",
-                "tags": [
-                  "Keynote"
-                ],
-                "images": [
-                  {
-                    "stock": "pro-speaker-man",
-                    "alt": "On stage",
-                    "caption": ""
-                  }
-                ]
-              },
-              {
-                "title": "Strategy workshops",
-                "description": "Half-day sessions for boards.",
+                "title": "Team offsite programme",
+                "description": "Two days that end with one shared plan.",
                 "role": "Facilitator",
                 "period": "2025",
                 "tags": [
@@ -127,15 +111,31 @@
                 ],
                 "images": [
                   {
-                    "stock": "biz-boardroom",
-                    "alt": "A boardroom",
+                    "stock": "biz-team",
+                    "alt": "A team planning together",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Podcast series",
-                "description": "Conversations with founders.",
+                "title": "Strategy in a day",
+                "description": "A full-day session for leadership teams.",
+                "role": "Facilitator",
+                "period": "2025",
+                "tags": [
+                  "Strategy"
+                ],
+                "images": [
+                  {
+                    "stock": "biz-workshop",
+                    "alt": "A workshop",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "The Monday show",
+                "description": "Twenty minutes with someone who builds things.",
                 "role": "Host",
                 "period": "Weekly",
                 "tags": [
@@ -143,8 +143,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Notes",
+                    "stock": "tech-headphones-dark",
+                    "alt": "Headphones",
                     "caption": ""
                   }
                 ]
@@ -153,7 +153,7 @@
           }
         },
         {
-          "id": "cta-nr1pxy",
+          "id": "cta-o2jm0w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-nsbfk",
+          "id": "experience-o360ol",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-nt2xus",
+          "id": "skills-o4w5t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-nue9hv",
+          "id": "contact-o5gp0n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-fibw7d",
+          "id": "hero-fpfrhv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-fjjwwi",
+          "id": "about-fqingu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "A notebook and coffee",
+                    "stock": "obj-pencil-coffee",
+                    "alt": "Coffee and a pencil",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "obj-open-book",
-                    "alt": "An open book",
+                    "stock": "obj-page-wall",
+                    "alt": "A wall of open books",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-fl9r8n",
+          "id": "cta-fscsh7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-fmcvok",
+          "id": "experience-ft2snw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fn8jjl",
+          "id": "contact-fudaow",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

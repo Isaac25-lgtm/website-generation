@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1zqd1j0",
+          "id": "hero-201eeqn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-1zrdw7m",
+          "id": "about-202hsn2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -111,8 +111,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-open-book",
-                    "alt": "An open book",
+                    "stock": "obj-reading-list",
+                    "alt": "A small stack of books",
                     "caption": ""
                   }
                 ]
@@ -127,8 +127,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "A notebook",
+                    "stock": "obj-pencil-coffee",
+                    "alt": "Coffee and a pencil",
                     "caption": ""
                   }
                 ]
@@ -143,8 +143,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-old-books",
-                    "alt": "Old books",
+                    "stock": "obj-book-alley",
+                    "alt": "An alley of books",
                     "caption": ""
                   }
                 ]
@@ -153,7 +153,7 @@
           }
         },
         {
-          "id": "cta-1zt9yz8",
+          "id": "cta-2049sbi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1zueemi",
+          "id": "experience-2059iwy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-1zvcotc",
+          "id": "skills-2066oki",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1zwiu4o",
+          "id": "contact-2072rvk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ebe3wo",
+          "id": "hero-ei3b3b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-ec7my1",
+          "id": "about-ej1mur",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -107,7 +107,13 @@
                 "role": "Author",
                 "period": "2025",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "art-yellow-pencils",
+                    "alt": "Pencils on yellow",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Text in motion",
@@ -115,7 +121,13 @@
                 "role": "Author",
                 "period": "2024",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "photo-neon-silhouette",
+                    "alt": "A figure in front of bright screens",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Drawing for children",
@@ -123,13 +135,19 @@
                 "role": "Author",
                 "period": "2023",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "make-daisies",
+                    "alt": "Daisies",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-ee97jc",
+          "id": "cta-el7c4u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -152,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-efhvu9",
+          "id": "experience-em9744",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -186,7 +204,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-egd5o5",
+          "id": "contact-enc3gx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

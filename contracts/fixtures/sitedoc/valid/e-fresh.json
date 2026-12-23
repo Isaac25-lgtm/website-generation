@@ -8,7 +8,7 @@
   },
   "seo": {
     "title": "Field & Basket — Farm-fresh groceries to your door.",
-    "description": "Fruit, vegetables and pantry staples from independent farms.",
+    "description": "Vegetables, bread and pantry staples from independent farms.",
     "lang": "en"
   },
   "theme": {
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "banner-32k7y0",
+          "id": "banner-37eihj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -64,7 +64,7 @@
           }
         },
         {
-          "id": "hero-332nds",
+          "id": "hero-3878xv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -72,7 +72,7 @@
           "data": {
             "eyebrow": "Groceries",
             "heading": "Farm-fresh groceries to your door.",
-            "subheading": "Fruit, vegetables and pantry staples from independent farms.",
+            "subheading": "Vegetables, bread and pantry staples from independent farms.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -80,11 +80,16 @@
             "secondaryCta": {
               "label": "About us",
               "href": "/about"
+            },
+            "image": {
+              "stock": "food-veg-board",
+              "alt": "Fresh vegetables on a board",
+              "caption": ""
             }
           }
         },
         {
-          "id": "collections-341uxl",
+          "id": "collections-39ctlh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,7 +100,7 @@
           }
         },
         {
-          "id": "products-35ez8h",
+          "id": "products-3aefol",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,7 +114,7 @@
           }
         },
         {
-          "id": "about-36eysu",
+          "id": "about-3bl5n8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -129,7 +134,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-374sjx",
+          "id": "products-3ccwdo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -151,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-38cwof",
+          "id": "about-3dhdtn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -163,7 +168,7 @@
           }
         },
         {
-          "id": "faq-3951pe",
+          "id": "faq-3e1eeb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -191,7 +196,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3aay1f",
+          "id": "contact-3fdtrw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

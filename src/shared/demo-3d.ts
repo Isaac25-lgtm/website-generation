@@ -1,6 +1,6 @@
 import type { ImageRef } from "./schema";
 import type { Persona } from "./demo";
-import { PERSONAL_KITS } from "./demo-premium";
+import { PERSONAL_KITS, workFor } from "./demo-premium";
 import { KITS, shopPersonas, type ShopRow } from "./demo-store";
 import { KITS2 } from "./demo-store2";
 import { KITS3 } from "./demo-store3";
@@ -36,7 +36,7 @@ export const SCENE_PERSONAS: Record<string, Persona> = Object.fromEntries(ROWS.m
   return [id, { answers: {
     name, title, location, tagline, bio, email: "hello@example.com",
     headshot: st(headshot, name),
-    projects: k.projects, experience: k.experience, skills: k.skills, gallery: k.gallery,
+    projects: workFor(id, kit), experience: k.experience, skills: k.skills, gallery: k.gallery,
   } }];
 }));
 
@@ -95,7 +95,7 @@ const SHOPS: ShopRow[] = [
   ["e3d-sphere", "tech", "Lowtide Audio", "Speakers and headphones, made to last.", "Audio hardware", "Oslo", "Norway", "EUR", 0.95, "tech-speakers-twin", "Lowtide designs speakers and headphones with repairable parts and a ten-year warranty."],
   ["e3d-plinth", "ceramics", "Stone & Slip", "Tableware thrown by hand.", "Ceramics studio", "Ghent", "Belgium", "EUR", 0.95, "make-ceramics-shelf", "Stone & Slip is a small studio making stoneware for everyday tables, fired in a wood kiln outside Ghent."],
   ["e3d-twist", "fashion", "Maison Arlo", "Evening and day, cut with care.", "Womenswear", "Milan", "Italy", "EUR", 0.95, "fashion-atelier", "Maison Arlo designs womenswear in small runs, cut and sewn in a family workshop near Milan."],
-  ["e3d-weave", "home", "Loom & Field", "Linen and wool for slow homes.", "Textiles and homeware", "Edinburgh", "United Kingdom", "GBP", 0.8, "home-cushions", "Loom & Field weaves linen and wool throws, cushions and bedding with mills in Scotland and Ireland."],
+  ["e3d-weave", "home", "Loom & Field", "Linen and wool for slow homes.", "Textiles and homeware", "Edinburgh", "United Kingdom", "GBP", 0.8, "men-tweed-cloth", "Loom & Field weaves linen and wool throws, cushions and bedding with mills in Scotland and Ireland."],
   ["e3d-turntable", "jewellery", "Cassia Gold", "Fine jewellery in recycled gold.", "Fine jewellery", "Geneva", "Switzerland", "CHF", 0.9, "jewel-layered", "Cassia Gold makes rings, chains and earrings in recycled gold, finished by hand in a small workshop."],
   ["e3d-playroom", "kids", "Pocket Parade", "Toys that last longer than childhood.", "Toys and nursery", "Melbourne", "Australia", "AUD", 1.5, "kids-teddy-mobile", "Pocket Parade makes wooden and soft toys designed to be handed down."],
 ];

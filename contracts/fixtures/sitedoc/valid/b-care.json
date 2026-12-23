@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-109j6q3",
+          "id": "hero-10kwvf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-10ae7yj",
+          "id": "services-10lcg14",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Primary care",
-                "description": "Family doctors and nurses in twelve neighbourhood clinics.",
+                "title": "Individual therapy",
+                "description": "Fifty minutes, weekly, with the same therapist.",
                 "price": "",
                 "image": {
-                  "stock": "pro-desk-woman",
-                  "alt": "A clinician at a desk",
+                  "stock": "home-armchair-detail",
+                  "alt": "An armchair in a quiet room",
                   "caption": ""
                 }
               },
               {
-                "title": "Mental health",
-                "description": "Counselling and therapy, in person or online.",
+                "title": "Couples",
+                "description": "Time for both of you to be heard.",
                 "price": "",
                 "image": {
-                  "stock": "pro-window-woman",
-                  "alt": "A counsellor by a window",
+                  "stock": "biz-window-table",
+                  "alt": "Two people talking by a window",
                   "caption": ""
                 }
               },
               {
-                "title": "Community programmes",
-                "description": "Health education in schools and workplaces.",
+                "title": "Online sessions",
+                "description": "The same care, from wherever you are.",
                 "price": "",
                 "image": {
-                  "stock": "biz-workshop",
-                  "alt": "A community workshop",
+                  "stock": "tech-tablet-glasses",
+                  "alt": "A tablet and a pair of glasses",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-10bfh0",
+          "id": "about-10m2fmy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-10c60e9",
+          "id": "cta-10n4qsk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-10d5xwi",
+          "id": "about-10o8zxf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -179,7 +179,7 @@
           }
         },
         {
-          "id": "faq-10el3ht",
+          "id": "faq-10p4r7a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-10f86x7",
+          "id": "services-10qb8gz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Primary care",
-                "description": "Family doctors and nurses in twelve neighbourhood clinics.",
+                "title": "Individual therapy",
+                "description": "Fifty minutes, weekly, with the same therapist.",
                 "price": "",
                 "image": {
-                  "stock": "pro-desk-woman",
-                  "alt": "A clinician at a desk",
+                  "stock": "home-armchair-detail",
+                  "alt": "An armchair in a quiet room",
                   "caption": ""
                 }
               },
               {
-                "title": "Mental health",
-                "description": "Counselling and therapy, in person or online.",
+                "title": "Couples",
+                "description": "Time for both of you to be heard.",
                 "price": "",
                 "image": {
-                  "stock": "pro-window-woman",
-                  "alt": "A counsellor by a window",
+                  "stock": "biz-window-table",
+                  "alt": "Two people talking by a window",
                   "caption": ""
                 }
               },
               {
-                "title": "Community programmes",
-                "description": "Health education in schools and workplaces.",
+                "title": "Online sessions",
+                "description": "The same care, from wherever you are.",
                 "price": "",
                 "image": {
-                  "stock": "biz-workshop",
-                  "alt": "A community workshop",
+                  "stock": "tech-tablet-glasses",
+                  "alt": "A tablet and a pair of glasses",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Primary care",
-              "Mental health",
-              "Community programmes"
+              "Individual therapy",
+              "Couples",
+              "Online sessions"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-10h9kvf",
+          "id": "gallery-10s206d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-10iaunq",
+          "id": "contact-10t35og",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

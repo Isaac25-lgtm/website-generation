@@ -163,19 +163,19 @@ describe("3D hero templates", () => {
 
   it("business 3D heroes lead with the headline and keep the company name above it", () => {
     const html = page("b3d-spire");
-    expect(html).toContain('class="hero s3d-monolith h3d h3d-full h3d-lead"');
+    expect(html).toContain('class="hero s3d-monolith h3d h3d-full h3d-lead h3d-photo"');
     expect(html).toMatch(/<span class="eyebrow">Northquay Developments<\/span><h1>Homes on the water, built to stay\.<\/h1>/);
   });
 
   it("photo scenes get the site's photos and the ribbon gets its label", () => {
-    for (const id of ["p3d-helix", "p3d-shelf", "p3d-sway"]) expect(page(id), id).toMatch(/data-images="\[&quot;/);
+    for (const id of ["p3d-helix", "p3d-sway", "p3d-prism"]) expect(page(id), id).toMatch(/data-images="\[&quot;/);
     expect(page("p3d-ribbon")).toContain('data-label="Strategist and speaker · Mexico City"');
   });
 
   for (const id of SCENE_IDS) {
     it(`${id}: hero has a poster that exists, a canvas and the scene script`, () => {
       const html = page(id);
-      expect(html).toMatch(/<section [^>]*class="hero s3d-[a-z]+ h3d h3d-(split|full)( h3d-lead)?" data-scene="[a-z]+"/);
+      expect(html).toMatch(/<section [^>]*class="hero s3d-[a-z]+ h3d h3d-(split|full)( h3d-lead)?( h3d-photo)?" data-scene="[a-z]+"/);
       expect(html).toContain(`src="/scenes/${id}.webp"`);
       expect(existsSync(`public/scenes/${id}.webp`)).toBe(true);
       expect(html).toContain('<canvas class="h3d-canvas"></canvas>');
@@ -286,7 +286,7 @@ describe("audit 3231a9e fixes: 3D heroes on customer sites", () => {
       expect(html, id).not.toContain("<footer");
       expect(html, id).not.toMatch(/mailto:|tel:/);
       expect(html, id).not.toContain('id="is-cfg"');
-      if (tpl.variants.hero && ["s3d-gallery", "s3d-spiral", "s3d-shelf", "s3d-cloth"].includes(tpl.variants.hero)) expect(images(html).length, id).toBeGreaterThan(0);
+      if (tpl.variants.hero && ["s3d-gallery", "s3d-spiral", "s3d-cloth"].includes(tpl.variants.hero)) expect(images(html).length, id).toBeGreaterThan(0);
     }
   });
 });

@@ -8,7 +8,7 @@
   },
   "seo": {
     "title": "Hearth & Hand — Handmade by artisans, made to last.",
-    "description": "Baskets, ceramics and textiles from artisan cooperatives.",
+    "description": "Ceramics, textiles and candles from artisan cooperatives.",
     "lang": "en"
   },
   "theme": {
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-3jhkzr",
+          "id": "hero-3o1zae",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -58,7 +58,7 @@
           "data": {
             "eyebrow": "Handmade goods",
             "heading": "Handmade by artisans, made to last.",
-            "subheading": "Baskets, ceramics and textiles from artisan cooperatives.",
+            "subheading": "Ceramics, textiles and candles from artisan cooperatives.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -66,11 +66,16 @@
             "secondaryCta": {
               "label": "About us",
               "href": "/about"
+            },
+            "image": {
+              "stock": "make-potter",
+              "alt": "A potter shaping clay on a wheel",
+              "caption": ""
             }
           }
         },
         {
-          "id": "collections-3kcurc",
+          "id": "collections-3pe2bb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +86,7 @@
           }
         },
         {
-          "id": "products-3l5ta1",
+          "id": "products-3q30ax",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,14 +100,14 @@
           }
         },
         {
-          "id": "about-3m9awx",
+          "id": "about-3r4xt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Hearth & Hand",
-            "body": "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one makes cloth. The maker's name is on the label of every piece.",
+            "body": "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one pours candles. The maker's name is on the label of every piece.",
             "highlights": []
           }
         }
@@ -115,7 +120,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3nihmc",
+          "id": "products-3sfj6z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,19 +142,19 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3o7364",
+          "id": "about-3ta29o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Hearth & Hand",
-            "body": "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one makes cloth. The maker's name is on the label of every piece.\n\nWe order in the quantities a workshop can make in a month, pay when the order is placed, and don't ask for discounts. When something sells out, the next batch is usually four to six weeks away.",
+            "body": "Hearth & Hand sells work from five craft cooperatives: two weave, two throw pots and one pours candles. The maker's name is on the label of every piece.\n\nWe order in the quantities a workshop can make in a month, pay when the order is placed, and don't ask for discounts. When something sells out, the next batch is usually four to six weeks away.",
             "highlights": []
           }
         },
         {
-          "id": "faq-3p7wy1",
+          "id": "faq-3u9m60",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,8 +167,8 @@
                 "a": "Yes. The glazes are food safe and dishwasher safe. Avoid sudden changes of temperature."
               },
               {
-                "q": "Why does my basket look different from the photo?",
-                "a": "Each one is woven by hand, so the pattern and tone vary a little."
+                "q": "Why does my mug look different from the photo?",
+                "a": "Each one is thrown and glazed by hand, so the shape and tone vary a little."
               }
             ]
           }
@@ -177,7 +182,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3q7spl",
+          "id": "contact-3vkdx2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

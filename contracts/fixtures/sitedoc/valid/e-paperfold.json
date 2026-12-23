@@ -4,11 +4,11 @@
   "templateId": "e-paperfold",
   "brand": {
     "name": "Fold Studio",
-    "tagline": "Soft furniture and lights in folded paper."
+    "tagline": "Tableware in soft, folded shapes."
   },
   "seo": {
-    "title": "Fold Studio — Soft furniture and lights in folded paper.",
-    "description": "Fold Studio designs flexible paper furniture, lights and tableware in Vancouver.",
+    "title": "Fold Studio — Tableware in soft, folded shapes.",
+    "description": "Fold Studio makes plates, mugs and vases by hand in Vancouver.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1taj2cj",
+          "id": "hero-1tlgigx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Design studio",
-            "heading": "Soft furniture and lights in folded paper.",
-            "subheading": "Fold Studio designs flexible paper furniture, lights and tableware in Vancouver.",
+            "eyebrow": "Ceramics",
+            "heading": "Tableware in soft, folded shapes.",
+            "subheading": "Fold Studio makes plates, mugs and vases by hand in Vancouver.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1tb5g8e",
+          "id": "collections-1tmf7wd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1tcecng",
+          "id": "products-1tnf2yh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1td9592",
+          "id": "about-1tokeub",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Fold Studio",
-            "body": "Fold Studio designs flexible paper furniture, lights and tableware in Vancouver.",
+            "body": "Fold Studio makes plates, mugs and vases by hand in Vancouver.",
             "image": {
               "stock": "make-mug-shelf",
               "alt": "Everyday mug",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1tebhm9",
+          "id": "products-1tp9ho4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1tf5agd",
+          "id": "about-1tqdd5t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Fold Studio",
-            "body": "Fold Studio designs flexible paper furniture, lights and tableware in Vancouver.",
+            "body": "Fold Studio makes plates, mugs and vases by hand in Vancouver.",
             "image": {
               "stock": "home-white-jug",
               "alt": "Porcelain jug",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1tg5y8m",
+          "id": "faq-1trbfv1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1thfi87",
+          "id": "contact-1tsipce",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1ti8js0",
+          "id": "hours-1tteh07",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

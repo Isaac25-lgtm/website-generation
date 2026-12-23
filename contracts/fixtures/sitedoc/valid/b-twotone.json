@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-13ll515",
+          "id": "hero-13wgpqv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "work-pattern",
+              "stock": "room-minimal-studio",
               "alt": "Second Light",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-13mk5nt",
+          "id": "services-13xcjv8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Strategy",
+                "description": "What you stand for, in one page.",
+                "price": "From €5,000",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Brand identity",
+                  "stock": "obj-reading-list",
+                  "alt": "Strategy",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Brand design",
+                "description": "Logo, type, colour and tone.",
+                "price": "From €9,000",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Websites",
+                  "stock": "plant-eucalyptus",
+                  "alt": "Brand design",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Guidelines",
+                "description": "A handbook your team will open.",
+                "price": "From €4,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Packaging",
+                  "stock": "paper-grid-notebook",
+                  "alt": "Guidelines",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-13n93rj",
+          "id": "about-13ya0f8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Second Light",
             "body": "Second Light is a studio of eight.",
             "image": {
-              "stock": "work-pattern",
-              "alt": "Second Light work",
+              "stock": "room-minimal-studio",
+              "alt": "Second Light at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-13oi6cz",
+          "id": "cta-13z91sy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-13pasp4",
+          "id": "about-1401ls4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Second Light",
             "body": "Second Light is a studio of eight.",
             "image": {
-              "stock": "obj-journal",
-              "alt": "Second Light work",
+              "stock": "plant-red-maple",
+              "alt": "Second Light at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-13ql7bs",
+          "id": "faq-141apa",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-13r6qu6",
+          "id": "services-142fcy7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Strategy",
+                "description": "What you stand for, in one page.",
+                "price": "From €5,000",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Brand identity",
+                  "stock": "obj-reading-list",
+                  "alt": "Strategy",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Brand design",
+                "description": "Logo, type, colour and tone.",
+                "price": "From €9,000",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Websites",
+                  "stock": "plant-eucalyptus",
+                  "alt": "Brand design",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Guidelines",
+                "description": "A handbook your team will open.",
+                "price": "From €4,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Packaging",
+                  "stock": "paper-grid-notebook",
+                  "alt": "Guidelines",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Strategy",
+              "Brand design",
+              "Guidelines"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-13tf2c6",
+          "id": "gallery-144d5z6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-pattern",
-                "alt": "Second Light work",
+                "stock": "room-minimal-studio",
+                "alt": "Second Light at work",
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Second Light work",
+                "stock": "plant-red-maple",
+                "alt": "Second Light at work",
                 "caption": ""
               },
               {
-                "stock": "home-bud-vases",
-                "alt": "Second Light work",
+                "stock": "room-tall-windows",
+                "alt": "Second Light at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-13uk53w",
+          "id": "contact-145hkzd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

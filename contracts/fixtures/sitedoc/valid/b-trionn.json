@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-13b1vsu",
+          "id": "hero-13mkxt9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "obj-book-pages",
+              "stock": "room-white-boardroom",
               "alt": "Arcline Digital",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-13c7ef2",
+          "id": "services-13nl61z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Mobile apps",
+                "description": "iOS and Android, one team.",
+                "price": "From $20,000",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Brand identity",
+                  "stock": "tech-smartwatch",
+                  "alt": "Mobile apps",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
+                "title": "Web platforms",
+                "description": "Built to grow with your customers.",
+                "price": "From $25,000",
+                "image": {
+                  "stock": "city-golden-skyline",
+                  "alt": "Web platforms",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Dashboards",
+                "description": "Live numbers, clearly drawn.",
                 "price": "From $12,000",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Websites",
-                  "caption": ""
-                }
-              },
-              {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
-                "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Packaging",
+                  "stock": "biz-analytics",
+                  "alt": "Dashboards",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-13dhs75",
+          "id": "about-13o7t2p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Arcline Digital",
             "body": "A team of thirty designers and engineers.",
             "image": {
-              "stock": "obj-book-pages",
-              "alt": "Arcline Digital work",
+              "stock": "room-white-boardroom",
+              "alt": "Arcline Digital at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-13ean96",
+          "id": "cta-13p2juj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-13ff6qb",
+          "id": "about-13qkpif",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Arcline Digital",
             "body": "A team of thirty designers and engineers.",
             "image": {
-              "stock": "home-glass-jar",
-              "alt": "Arcline Digital work",
+              "stock": "city-teal-bridge",
+              "alt": "Arcline Digital at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-13g67db",
+          "id": "faq-13r8nei",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-13hcnar",
+          "id": "services-13skasp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Mobile apps",
+                "description": "iOS and Android, one team.",
+                "price": "From $20,000",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Brand identity",
+                  "stock": "tech-smartwatch",
+                  "alt": "Mobile apps",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
+                "title": "Web platforms",
+                "description": "Built to grow with your customers.",
+                "price": "From $25,000",
+                "image": {
+                  "stock": "city-golden-skyline",
+                  "alt": "Web platforms",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Dashboards",
+                "description": "Live numbers, clearly drawn.",
                 "price": "From $12,000",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Websites",
-                  "caption": ""
-                }
-              },
-              {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
-                "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Packaging",
+                  "stock": "biz-analytics",
+                  "alt": "Dashboards",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Mobile apps",
+              "Web platforms",
+              "Dashboards"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-13j509y",
+          "id": "gallery-13uely9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "obj-book-pages",
-                "alt": "Arcline Digital work",
+                "stock": "room-white-boardroom",
+                "alt": "Arcline Digital at work",
                 "caption": ""
               },
               {
-                "stock": "home-glass-jar",
-                "alt": "Arcline Digital work",
+                "stock": "city-teal-bridge",
+                "alt": "Arcline Digital at work",
                 "caption": ""
               },
               {
-                "stock": "work-wireframes",
-                "alt": "Arcline Digital work",
+                "stock": "tech-studio-desk",
+                "alt": "Arcline Digital at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-13k8po0",
+          "id": "contact-13vdmor",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

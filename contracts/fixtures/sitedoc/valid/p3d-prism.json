@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1yxckks",
+          "id": "hero-1z8h65h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-1yydy3u",
+          "id": "about-1z98j1n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,49 +102,49 @@
             "intro": "",
             "items": [
               {
-                "title": "Keynote: leading change",
-                "description": "A 40-minute talk for leadership teams.",
-                "role": "Speaker",
+                "title": "Boutique relaunch",
+                "description": "Windows, email and opening night.",
+                "role": "Campaign lead",
                 "period": "2025",
                 "tags": [
-                  "Keynote"
+                  "Retail"
                 ],
                 "images": [
                   {
-                    "stock": "pro-speaker-man",
-                    "alt": "On stage",
+                    "stock": "fashion-boutique-rails",
+                    "alt": "Clothes on rails",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Strategy workshops",
-                "description": "Half-day sessions for boards.",
-                "role": "Facilitator",
-                "period": "2025",
+                "title": "Restaurant opening",
+                "description": "Fully booked for its first month.",
+                "role": "Campaign lead",
+                "period": "2024",
                 "tags": [
-                  "Workshop"
+                  "Hospitality"
                 ],
                 "images": [
                   {
-                    "stock": "biz-boardroom",
-                    "alt": "A boardroom",
+                    "stock": "drink-wine-bar",
+                    "alt": "A wine bar",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Podcast series",
-                "description": "Conversations with founders.",
-                "role": "Host",
-                "period": "Weekly",
+                "title": "Rooftop season",
+                "description": "One idea carried across a whole summer.",
+                "role": "Creative lead",
+                "period": "2023",
                 "tags": [
-                  "Podcast"
+                  "Campaign"
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Notes",
+                    "stock": "stay-rooftop",
+                    "alt": "A rooftop terrace",
                     "caption": ""
                   }
                 ]
@@ -153,7 +153,7 @@
           }
         },
         {
-          "id": "cta-1z058j4",
+          "id": "cta-1zbjv5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1z15xzm",
+          "id": "experience-1zc27hi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-1z2il3b",
+          "id": "skills-1zd4j7u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1z3l2dl",
+          "id": "contact-1ze1yne",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

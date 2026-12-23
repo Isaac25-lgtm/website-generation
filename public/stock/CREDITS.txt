@@ -307,3 +307,100 @@ make-candle-shelf.webp — "Candle Decoration" by Christian Mackie, via StockSna
 make-mug-shelf.webp — "Art Craft" by Linh Pham, via StockSnap. https://stocksnap.io/photo/art-craft-FRRB2WV88A CC0 1.0
 tech-tablet-glasses.webp — "Glasses White" by Nordwood Themes, via StockSnap. https://stocksnap.io/photo/glasses-white-ETYYX6WJQI CC0 1.0
 tech-desk-overhead.webp — "Glasses White" by Nordwood Themes, via StockSnap. https://stocksnap.io/photo/glasses-white-ETYYX6WJQI CC0 1.0 (legacy URL for the replacement photo)
+food-birthday-cake.webp — "Birthday Cake" by Altered Reality, via StockSnap. https://stocksnap.io/photo/birthday-cake-W7T1J6B7DM CC0 1.0
+food-wedding-cake.webp — "Cake Food" by Ana Paula Lima, via StockSnap. https://stocksnap.io/photo/cake-food-GNWZ7VU0EC CC0 1.0
+food-tiered-cake.webp — "Cake Sweets" by Tikkho Maciel, via StockSnap. https://stocksnap.io/photo/cake-sweets-OERKMJSHP2 CC0 1.0
+food-chocolate-cake.webp — "Fork Bread" by Toa Heftiba, via StockSnap. https://stocksnap.io/photo/fork-bread-TU3KHCS4ZC CC0 1.0
+food-cupcake.webp — "Chocolate Cupcake" by Jess Watters, via StockSnap. https://stocksnap.io/photo/chocolate-cupcake-MVUV6FAYNY CC0 1.0
+food-donut.webp — "Donut Sprinkles" by Bango Renders, via StockSnap. https://stocksnap.io/photo/donut-sprinkles-GI8MR5LOLC CC0 1.0
+hair-blow-dry.webp — "Woman Hair" by Healthy Living, via StockSnap. https://stocksnap.io/photo/woman-hair-D5CG6JAYN3 CC0 1.0
+hair-scissors.webp — "Barbershop Scissors" by Nick Demou, via StockSnap. https://stocksnap.io/photo/barbershop-scissors-R9YRHH2JQY CC0 1.0
+hair-barber-tools.webp — "Barbershop Brush" by Nick Demou, via StockSnap. https://stocksnap.io/photo/barbershop-brush-GZP9ZEQPFL CC0 1.0
+hair-barber-chair.webp — "Barber shop Chair" by Skitter Photo, via StockSnap. https://stocksnap.io/photo/barbershop-chair-7M505B7MYV CC0 1.0
+hair-cut.webp — "Hairdresser Cut" by Matt Moloney, via StockSnap. https://stocksnap.io/photo/hairdresser-cut-S7UEWWIRTD CC0 1.0
+beauty-manicure.webp — "People Hands" by Freestocks.org, via StockSnap. https://stocksnap.io/photo/people-hands-5M4DNCN8ZW CC0 1.0
+health-stethoscope.webp — "Male Doctor" by Direct Media, via StockSnap. https://stocksnap.io/photo/male-doctor-XTPQ1UMFH1 CC0 1.0 (cropped)
+health-notes.webp — "Doctor Working" by Direct Media, via StockSnap. https://stocksnap.io/photo/doctor-working-WTWX4BZ4FD CC0 1.0 (cropped)
+health-tablets.webp — "Tablets Pills" by khunkorn laowisit, via StockSnap. https://stocksnap.io/photo/tablets-pills-LT8Q65T7MA CC0 1.0
+health-leaf.webp — "Pills Medicine" by Michal Jarmoluk, via StockSnap. https://stocksnap.io/photo/pills-medicine-I4P7JN8SCN CC0 1.0
+dental-chair.webp — "Chair Dentist" by Daniel Frank, via StockSnap. https://stocksnap.io/photo/chair-dentist-3J10QN5PTS CC0 1.0
+dental-room.webp — "Chair Dentist" by Daniel Frank, via StockSnap. https://stocksnap.io/photo/chair-dentist-N79O15BH30 CC0 1.0
+dental-above.webp — "Chair Dentist" by Daniel Frank, via StockSnap. https://stocksnap.io/photo/chair-dentist-E4SV0WQ539 CC0 1.0
+auto-garage.webp — "Beetle Buggy" by Ryan McGuire, via StockSnap. https://stocksnap.io/photo/beetle-buggy-A0737DFF83 CC0 1.0
+auto-engine.webp — "Engine Machine" by Michael Mroczek, via StockSnap. https://stocksnap.io/photo/engine-machine-RDQ85OYVLO CC0 1.0
+auto-bodywork.webp — "Car Garage" by Leeroy, via StockSnap. https://stocksnap.io/photo/car-garage-D3AFE4D6F8 CC0 1.0
+auto-battery.webp — "Jumper cables Battery" by Pawel Kadysz, via StockSnap. https://stocksnap.io/photo/jumpercables-battery-T7T37KWY8G CC0 1.0
+auto-sockets.webp — "Ratchet Sockets" by One Idea LLC, via StockSnap. https://stocksnap.io/photo/ratchet-sockets-4RHOB6RC3S CC0 1.0
+auto-motorcycle.webp — "Motorcycle Honda" by Andrew James Kovalsky, via StockSnap. https://stocksnap.io/photo/motorcycle-honda-DWKVL4HHDU CC0 1.0
+auto-four-by-four.webp — "Safari Adventure" by World Travel Adventures, via StockSnap. https://stocksnap.io/photo/safari-adventure-Y4OT2EOKYG CC0 1.0
+build-site-above.webp — "Building Structure" by Chuttersnap, via StockSnap. https://stocksnap.io/photo/building-structure-7CMLX06CWF CC0 1.0
+build-plans.webp — "Construction Plans" by Burst, via StockSnap. https://stocksnap.io/photo/construction-plans-69YZFGFBSY CC0 1.0
+build-level.webp — "Level Construction" by Michal Jarmoluk, via StockSnap. https://stocksnap.io/photo/level-construction-5HW69DS6ER CC0 1.0
+build-crane.webp — "Construction Clouds" by Burak Kebapci, via StockSnap. https://stocksnap.io/photo/construction-clouds-8W9SFG7F9N CC0 1.0
+build-digger.webp — "Construction Equipment" by Matt Bango, via StockSnap. https://stocksnap.io/photo/construction-equipment-FXFBTLISCO CC0 1.0
+trade-electrician.webp — "Electrician Electricity" by Michal Jarmoluk, via StockSnap. https://stocksnap.io/photo/electrician-electricity-3A5FXM89OG CC0 1.0
+trade-wires.webp — "Cables Wires" by Michal Jarmoluk, via StockSnap. https://stocksnap.io/photo/cables-wires-NTBTAJYIOK CC0 1.0
+trade-pipes.webp — "Drainage Pipes" by Tim Sullivan, via StockSnap. https://stocksnap.io/photo/drainage-pipes-J7GDUQ3PHC CC0 1.0
+farm-red-soil.webp — "Farming Fields" by World Travel Adventures, via StockSnap. https://stocksnap.io/photo/farming-fields-VRZVVGVJN4 CC0 1.0
+farm-cattle.webp — "Goats Beautiful" by Helena Lopes, via StockSnap. https://stocksnap.io/photo/goats-beautiful-SMGCFUMPM3 CC0 1.0
+farm-greenhouse.webp — "Farm Greenhouse" by World Travel Adventures, via StockSnap. https://stocksnap.io/photo/farm-greenhouse-DTYRHJB63M CC0 1.0
+farm-grain.webp — "Tractor Field" by Ian Livesey, via StockSnap. https://stocksnap.io/photo/tractor-field-OYF2RHMKWN CC0 1.0
+farm-beekeeper.webp — "Bee Person" by Ian Livesey, via StockSnap. https://stocksnap.io/photo/bee-person-OMX3XLKJNU CC0 1.0
+church-aisle.webp — "Architecture Building" by Michael D Beckwith, via StockSnap. https://stocksnap.io/photo/architecture-building-PN5JN0TAIU CC0 1.0
+church-arches.webp — "Architecture Building" by null, via StockSnap. https://stocksnap.io/photo/architecture-building-VC3Z71TX2R CC0 1.0
+church-pews.webp — "Church Interior" by Matt Bango, via StockSnap. https://stocksnap.io/photo/church-interior-NLKKBIH0J3 CC0 1.0
+solar-panel.webp — "Solar Panels" by Matt Bango, via StockSnap. https://stocksnap.io/photo/solar-panels-EFYB8VJXNT CC0 1.0
+solar-field.webp — "Solar Panels" by Matt Bango, via StockSnap. https://stocksnap.io/photo/solar-panels-VZK8YEAJDO CC0 1.0
+solar-hillside.webp — "Solar Panels" by Matt Bango, via StockSnap. https://stocksnap.io/photo/solar-panels-WVYUXNQBP8 CC0 1.0
+pets-three-dogs.webp — "Boxer dog Portrait" by Nancy Guth, via StockSnap. https://stocksnap.io/photo/boxerdog-portrait-KBZCTLSNWU CC0 1.0
+pets-resting-dog.webp — "Dog Sad" by Ken Cooper, via StockSnap. https://stocksnap.io/photo/dog-sad-2SQMYBPQGK CC0 1.0
+pets-woodland-walk.webp — "Dog Dog owner" by Humphrey, via StockSnap. https://stocksnap.io/photo/dog-dogowner-XJ76RLS1FI CC0 1.0
+sport-gym.webp — "Gym Interior" by Humphrey Muleba, via StockSnap. https://stocksnap.io/photo/gym-interior-LNCLN1NE6K CC0 1.0
+event-hall.webp — "Events Venue" by Sweet Ice Cream Photography, via StockSnap. https://stocksnap.io/photo/events-venue-5K1C2ZXZZP CC0 1.0
+event-table.webp — "Wedding Celebration" by Ivan, via StockSnap. https://stocksnap.io/photo/wedding-celebration-MLZK9UI7Y7 CC0 1.0
+learn-ruler.webp — "Student School" by Tamarcus Brown, via StockSnap. https://stocksnap.io/photo/student-school-KBTSP7FFIY CC0 1.0
+art-banana.webp — "Minimal Nana" by Mike Dorner dorner, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_Nana_(Unsplash).jpg CC0 1.0
+art-teal-spotlights.webp — "Minimalism" by Kyaw Tun mahuyar, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimalism_(Unsplash).jpg CC0 1.0
+art-yellow-pencils.webp — "Minimal pencils on yellow" by Joanna Kosinska joannakosinska, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_pencils_on_yellow_(Unsplash).jpg CC0 1.0
+auto-silhouette.webp — "Mercedes minimal silhouette" by Samuele Errico Piccarini samuele_piccarini, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Mercedes_minimal_silhouette_(Unsplash).jpg CC0 1.0
+city-airport-hall.webp — "Airport hall interior" by kychan kychan, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Airport_hall_interior_(Unsplash).jpg CC0 1.0
+city-glass-dome.webp — "Calgary skylight interior" by Jean-Frederic Fortier jffortier, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Calgary_skylight_interior_(Unsplash).jpg CC0 1.0
+city-golden-skyline.webp — "Frankfurt Skyline at night" by Mathias Konrath konni, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Frankfurt_Skyline_at_night_(Unsplash).jpg CC0 1.0
+city-museum-night.webp — "Night at the museum" by Daniel H. Tong danieltong, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Night_at_the_museum_(Unsplash).jpg CC0 1.0
+city-museum-stair.webp — "Victorian museum interior" by Kaiyu Wang marktwinkle, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Victorian_museum_interior_(Unsplash).jpg CC0 1.0
+city-night-corner.webp — "Metropolis at night" by Carlos Zurita carloszurita, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Metropolis_at_night_(Unsplash).jpg CC0 1.0
+city-singapore-night.webp — "Singapore night" by Pierpaolo Lanfrancotti goofy1981, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Singapore_night_(Unsplash).jpg CC0 1.0
+city-teal-bridge.webp — "High Trestle Trail Bridge, Madrid, Iowa, United States (Unsplash F9o7u-CnDJk)" by Tony Webster tonywebster, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:High_Trestle_Trail_Bridge,_Madrid,_Iowa,_United_States_(Unsplash_F9o7u-CnDJk).jpg CC0 1.0
+city-yellow-facade.webp — "Minimal yellow and blue facade" by Ren Ran renran, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_yellow_and_blue_facade_(Unsplash).jpg CC0 1.0
+fashion-grey-rail.webp — "Minimal Designer Wardrobe" by Igor Ovsyannykov igorovsyannykov, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_Designer_Wardrobe_(Unsplash).jpg CC0 1.0
+flower-amber-dahlia.webp — "Minimal orange dahlia" by Alex Blăjan alexb, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_orange_dahlia_(Unsplash).jpg CC0 1.0
+food-blue-cafe.webp — "Empty cozy café" by Michael Dam michaeldam, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Empty_cozy_caf%C3%A9_(Unsplash).jpg CC0 1.0
+food-cafe-bar.webp — "Cafe bar counter" by Serge Esteve sce767, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Cafe_bar_counter_(Unsplash).jpg CC0 1.0
+food-plate-wall.webp — "London cafe" by Chance Anderson chanceanderson, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:London_cafe_(Unsplash).jpg CC0 1.0
+food-quiet-bar.webp — "Samuel Sosina 2014" by Samuel Sosina samsosina, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Samuel_Sosina_2014_(Unsplash).jpg CC0 1.0
+food-restaurant-table.webp — "Interior of a restaurant" by Zeny Rosalina iamzeny, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Interior_of_a_restaurant_(Unsplash).jpg CC0 1.0
+food-street-cafe.webp — "Outdoor Cafe" by Henrique Félix henriquefelix, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Outdoor_Cafe_(Unsplash).jpg CC0 1.0
+men-heritage-shop.webp — "Vintage apparel store interior" by Clark Street Mercantile mercantile, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Vintage_apparel_store_interior_(Unsplash).jpg CC0 1.0
+obj-book-alley.webp — "Glen Noble 2015" by Glen Noble glennoble, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Glen_Noble_2015_(Unsplash).jpg CC0 1.0
+obj-page-wall.webp — "FIKA Cafe, Toronto, Canada" by Patrick Tomasso impatrickt, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:FIKA_Cafe,_Toronto,_Canada_(Unsplash).jpg CC0 1.0
+obj-pencil-coffee.webp — "Monochrome coffee and pencil" by PICSELI picseli, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Monochrome_coffee_and_pencil_(Unsplash).jpg CC0 1.0
+obj-reading-list.webp — "Minimal Reading List" by Jaz King jking, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_Reading_List_(Unsplash).jpg CC0 1.0
+photo-fog-lake.webp — "The fog was rolling in" by Kimon Maritz kimonmaritz, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:The_fog_was_rolling_in_(Unsplash).jpg CC0 1.0
+photo-lake-louise.webp — "Boat on Lake Louise" by April Portrais aprilanne147, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Boat_on_Lake_Louise_(Unsplash).jpg CC0 1.0
+photo-neon-silhouette.webp — "Date night" by Kevin Lee kevin_lee, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Date_night_(Unsplash).jpg CC0 1.0
+photo-pastel-dunes.webp — "Minimal hike on the dunes" by Matt Le mattlephoto, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_hike_on_the_dunes_(Unsplash).jpg CC0 1.0
+photo-swimmer.webp — "Rick's Cafe, Negril, Jamaica" by Simson Petrol simson_petrol, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Rick%27s_Cafe,_Negril,_Jamaica_(Unsplash).jpg CC0 1.0
+plant-eucalyptus.webp — "Minimal dark green leaves" by Kelli Tungay kellitungay, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_dark_green_leaves_(Unsplash).jpg CC0 1.0
+plant-pink-jar.webp — "Minimal flower bottle" by SnapbyThree MY snapbythree, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_flower_bottle_(Unsplash).jpg CC0 1.0
+plant-red-maple.webp — "Minimal red leaves on white" by Grant McCurdy gmccurdy, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_red_leaves_on_white_(Unsplash).jpg CC0 1.0
+room-blue-kitchen.webp — "Blue white kitchen interior" by NeONBRAND neonbrand, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Blue_white_kitchen_interior_(Unsplash).jpg CC0 1.0
+room-coworking.webp — "Communal Coworking interior" by Dan Gold danielcgold, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Communal_Coworking_interior_(Unsplash).jpg CC0 1.0
+room-minimal-studio.webp — "Minimal creative interior" by Breather breather, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_creative_interior_(Unsplash).jpg CC0 1.0
+room-tall-windows.webp — "Spacious interior windows" by Breather breather, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Spacious_interior_windows_(Unsplash).jpg CC0 1.0
+room-vintage-studio.webp — "Quaint vintage interior" by Jazmin Quaynor jazminantoinette, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Quaint_vintage_interior_(Unsplash).jpg CC0 1.0
+room-white-boardroom.webp — "White minimal interior" by Breather breather, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:White_minimal_interior_(Unsplash).jpg CC0 1.0
+room-white-desk.webp — "Minimal desk and painting" by Breather breather, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_desk_and_painting_(Unsplash).jpg CC0 1.0
+tech-desk-tray.webp — "Gather, The minimal, modular organizer." by Jeff Sheldon ugmonk, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Gather,_The_minimal,_modular_organizer._(Unsplash).jpg CC0 1.0
+tech-gear-flatlay.webp — "Ottomon and interior design" by Jeff Hopper jeffhopper, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Ottomon_and_interior_design_(Unsplash).jpg CC0 1.0
+tech-marble-laptop.webp — "Minimal laptop keyboard" by Scott Webb scottwebb, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_laptop_keyboard_(Unsplash).jpg CC0 1.0
+tech-turntable.webp — "Minimal vinyl player" by Lee  Campbell leecampbell, via Wikimedia Commons (Unsplash, CC0 period). https://commons.wikimedia.org/wiki/File:Minimal_vinyl_player_(Unsplash).jpg CC0 1.0

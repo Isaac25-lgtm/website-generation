@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-crunch",
   "brand": {
-    "name": "Fun Guy Snacks",
-    "tagline": "Crisps made from mushrooms."
+    "name": "Sprinkle Club",
+    "tagline": "Doughnuts and cupcakes, by post."
   },
   "seo": {
-    "title": "Fun Guy Snacks — Crisps made from mushrooms.",
-    "description": "Fun Guy makes crunchy snacks from mushrooms and vegetables, in flavours that taste like something.",
+    "title": "Sprinkle Club — Doughnuts and cupcakes, by post.",
+    "description": "Sprinkle Club bakes doughnuts, cupcakes and birthday cakes in Seattle and sends them the same morning.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1o1hypo",
+          "id": "hero-1ocjuia",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Snacks",
-            "heading": "Crisps made from mushrooms.",
-            "subheading": "Fun Guy makes crunchy snacks from mushrooms and vegetables, in flavours that taste like something.",
+            "eyebrow": "Bakery",
+            "heading": "Doughnuts and cupcakes, by post.",
+            "subheading": "Sprinkle Club bakes doughnuts, cupcakes and birthday cakes in Seattle and sends them the same morning.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -68,14 +68,14 @@
               "href": "/about"
             },
             "image": {
-              "stock": "food-market-crates",
-              "alt": "Fun Guy Snacks",
+              "stock": "food-donut",
+              "alt": "Sprinkle Club",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1o2cpp0",
+          "id": "collections-1od47vn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1o31tyv",
+          "id": "products-1oe8ea4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,17 +100,17 @@
           }
         },
         {
-          "id": "about-1o4j931",
+          "id": "about-1ofkc76",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Fun Guy Snacks",
-            "body": "Fun Guy makes crunchy snacks from mushrooms and vegetables, in flavours that taste like something.",
+            "heading": "About Sprinkle Club",
+            "body": "Sprinkle Club bakes doughnuts, cupcakes and birthday cakes in Seattle and sends them the same morning.",
             "image": {
-              "stock": "food-spread-jar",
-              "alt": "Hazelnut spread",
+              "stock": "food-chocolate-cake",
+              "alt": "Chocolate layer cake",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1o51dlp",
+          "id": "products-1oggop8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,24 +147,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1o6jxfh",
+          "id": "about-1oh4fui",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Fun Guy Snacks",
-            "body": "Fun Guy makes crunchy snacks from mushrooms and vegetables, in flavours that taste like something.",
+            "heading": "About Sprinkle Club",
+            "body": "Sprinkle Club bakes doughnuts, cupcakes and birthday cakes in Seattle and sends them the same morning.",
             "image": {
-              "stock": "food-pasta-jar",
-              "alt": "Bronze-cut pasta, 500 g",
+              "stock": "food-berry-pies",
+              "alt": "Berry pie for two",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1o7jcyh",
+          "id": "faq-1oiabzn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1o84zqm",
+          "id": "contact-1oj1qdr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Fun Guy Snacks",
+            "heading": "Contact Sprinkle Club",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1o95ijd",
+          "id": "hours-1oka4sj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

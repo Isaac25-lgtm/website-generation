@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-f62nr2",
+          "id": "hero-fd91av",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-f7av36",
+          "id": "about-fef3cz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Checkout wireframes",
+                    "stock": "men-shop",
+                    "alt": "A clothing shop",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "biz-window-table",
-                    "alt": "Planning",
+                    "stock": "food-cafe-bar",
+                    "alt": "A busy cafe counter",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-f9xpy",
+          "id": "cta-fg351e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-faawiv",
+          "id": "experience-fh1as5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fb4maz",
+          "id": "contact-fij641",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

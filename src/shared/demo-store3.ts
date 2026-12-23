@@ -27,6 +27,75 @@ export const KITS3: Readonly<Record<string, Kit>> = Object.freeze({
     ],
   },
 
+  bakery: {
+    collections: ["Cakes", "Biscuits", "Bread"],
+    products: [
+      { title: "Chocolate chip cookies, box of 6", price: 18, description: "Brown butter, sea salt and two kinds of chocolate.", collection: "Biscuits", stock: 40, featured: true, image: "food-cookies" },
+      { title: "Chocolate layer cake", price: 46, description: "Three layers with a dark ganache. Serves ten.", collection: "Cakes", stock: 9, featured: true, image: "food-chocolate-cake" },
+      { title: "Berry pie for two", price: 16, description: "A lattice pie with an all-butter crust.", collection: "Cakes", stock: 12, featured: true, image: "food-berry-pies" },
+      { title: "Glazed doughnuts, 6", price: 15, description: "Proved overnight and glazed in the morning.", collection: "Biscuits", stock: 24, featured: true, image: "food-donut" },
+      { title: "Cupcakes, box of 6", price: 21, description: "Vanilla sponge with a light buttercream.", collection: "Cakes", stock: 20, image: "food-cupcake" },
+      { title: "Braided loaf", price: 9, description: "An egg-rich loaf, plaited by hand.", collection: "Bread", stock: 18, image: "food-braided-loaf" },
+      { title: "Sourdough bagels, 6", price: 12, description: "Boiled, then baked with sesame.", collection: "Bread", stock: 20, image: "food-bagels" },
+      { title: "Birthday cake", price: 58, description: "Made to order with the name piped on top.", collection: "Cakes", stock: 6, image: "food-birthday-cake" },
+    ],
+    faqs: [
+      { q: "How fresh are the baked goods?", a: "We bake on the morning of dispatch, and send them by next-day delivery." },
+      { q: "Do you list allergens?", a: "Yes. Every product page lists ingredients, with allergens in bold." },
+    ],
+  },
+
+  table: {
+    collections: ["Pasta", "Boxes", "Bread"],
+    products: [
+      { title: "Bronze-cut pasta, 500 g", price: 7, description: "Durum wheat dried slowly for a rough surface that holds sauce.", collection: "Pasta", stock: 60, featured: true, image: "food-pasta-jar" },
+      { title: "Vegetable box", price: 24, description: "Peppers, onions and herbs for three dinners.", collection: "Boxes", stock: 20, featured: true, image: "food-veg-board" },
+      { title: "Fresh pasta kit", price: 26, description: "Flour, semolina, a wooden board and a recipe card for four.", collection: "Pasta", stock: 12, featured: true, image: "food-fresh-pasta" },
+      { title: "Spaghetti supper box", price: 32, description: "Pasta, tomatoes and basil, measured for four.", collection: "Boxes", stock: 15, featured: true, image: "food-spaghetti-flatlay" },
+      { title: "Market crate", price: 38, description: "Roots, onions and fruit, picked the day before.", collection: "Boxes", stock: 10, image: "food-market-crates" },
+      { title: "Dinner for two", price: 28, description: "Pasta and greens, ready in ten minutes.", collection: "Pasta", stock: 14, image: "food-pasta-bowl" },
+      { title: "Sourdough bagels, 6", price: 12, description: "Boiled, then baked with sesame.", collection: "Bread", stock: 20, image: "food-bagels" },
+    ],
+    faqs: [
+      { q: "How is fresh food sent?", a: "In an insulated box, by next-day delivery." },
+      { q: "Do you list allergens?", a: "Yes. Every product page lists ingredients, with allergens in bold." },
+    ],
+  },
+
+  supplements: {
+    collections: ["Daily", "Tea", "Routine"],
+    products: [
+      { title: "Daily greens, 60 capsules", price: 28, description: "One capsule with breakfast. A two-month supply.", collection: "Daily", stock: 40, featured: true, image: "health-leaf" },
+      { title: "Multivitamin, 90 tablets", price: 24, description: "The dose of every ingredient is printed on the front.", collection: "Daily", stock: 50, featured: true, image: "health-tablets" },
+      { title: "Herbal tea, 100 g", price: 14, description: "Mint, fennel and orange peel. No caffeine.", collection: "Tea", stock: 30, featured: true, image: "tea-loose-jar" },
+      { title: "Habit planner", price: 22, description: "One page a week, with space for sleep, meals and walks.", collection: "Routine", stock: 25, featured: true, image: "paper-planner" },
+      { title: "Glass tea cup", price: 16, description: "Heatproof glass, 250 ml.", collection: "Tea", stock: 18, image: "tea-glass-cup" },
+      { title: "Starter set", price: 58, description: "Greens, multivitamin and tea for the first month.", collection: "Daily", stock: 12, image: "health-tablets" },
+    ],
+    faqs: [
+      { q: "When should I take them?", a: "With food, at the time of day you'll remember." },
+      { q: "Can I take these with my medicine?", a: "Please ask your doctor or pharmacist first." },
+    ],
+  },
+
+  prints: {
+    collections: ["Landscape", "City", "Colour"],
+    products: [
+      { title: "Fog, first light", price: 140, description: "Pigment print on cotton paper, 50 x 70 cm. Edition of fifty.", collection: "Landscape", stock: 12, featured: true, image: "photo-fog-lake" },
+      { title: "The swimmer", price: 160, description: "Pigment print, 50 x 70 cm. Edition of fifty.", collection: "Colour", stock: 9, featured: true, image: "photo-swimmer" },
+      { title: "Night corner", price: 150, description: "Pigment print, 50 x 70 cm. Edition of fifty.", collection: "City", stock: 14, featured: true, image: "city-night-corner" },
+      { title: "Pale dunes", price: 140, description: "Pigment print, 50 x 70 cm. Edition of fifty.", collection: "Landscape", stock: 11, featured: true, image: "photo-pastel-dunes" },
+      { title: "Yellow facade", price: 120, description: "Pigment print, 40 x 50 cm. Edition of fifty.", collection: "Colour", stock: 20, featured: true, image: "city-yellow-facade" },
+      { title: "Under the bridge", price: 150, description: "Pigment print, 50 x 70 cm. Edition of fifty.", collection: "City", stock: 8, featured: true, image: "city-teal-bridge" },
+      { title: "Boat on the lake", price: 140, description: "Pigment print, 50 x 70 cm. Edition of fifty.", collection: "Landscape", stock: 10, image: "photo-lake-louise" },
+      { title: "Red maple", price: 110, description: "Pigment print, 40 x 50 cm. Edition of fifty.", collection: "Colour", stock: 16, image: "plant-red-maple" },
+    ],
+    faqs: [
+      { q: "Are the prints framed?", a: "They are sent unframed. Write to us if you'd like a frame made." },
+      { q: "Is each print numbered?", a: "Yes, by hand, and it comes with a signed certificate." },
+    ],
+  },
+
   drinks: {
     collections: ["Bottles", "Mixers", "Glassware"],
     products: [
@@ -237,8 +306,8 @@ export const KITS3: Readonly<Record<string, Kit>> = Object.freeze({
 
 const SHOPS: ShopRow[] = [
   // Fashion and menswear
-  ["e-shirting", "fashion", "Plain Weave", "One button-down, made properly, in five fabrics.", "Shirts", "Lisbon", "Portugal", "EUR", 0.9, "fashion-wooden-hangers", "Plain Weave makes one button-down pattern and refines it every season. Each piece is cut and sewn in a family workshop in northern Portugal.", "Tops & jackets"],
-  ["e-knitroom", "fashion", "Wool & Water", "Knitwear made slowly in the north.", "Knitwear", "Bergen", "Norway", "NOK", 9.5, "fashion-linen-robes", "Wool & Water designs jumpers and cardigans knitted by a small mill on the west coast of Norway."],
+  ["e-shirting", "fashion", "Plain Weave", "Simple clothes, made properly, in five fabrics.", "Clothing", "Lisbon", "Portugal", "EUR", 0.9, "fashion-wooden-hangers", "Plain Weave makes a few good shapes and refines them every season. Each piece is cut and sewn in a family workshop in northern Portugal.", "Tops & jackets"],
+  ["e-knitroom", "fashion", "Linen & Water", "Clothes made slowly in the north.", "Clothing", "Bergen", "Norway", "NOK", 9.5, "fashion-linen-robes", "Linen & Water designs dresses, jackets and bags with a small workshop on the west coast of Norway."],
   ["e-earthtone", "menswear", "Common Ground", "Clothes in the colours of the land.", "Menswear", "Vancouver", "Canada", "CAD", 1.3, "men-grey-knit", "Common Ground makes a small range of utility clothing in natural, undyed fibres."],
   ["e-highland", "menswear", "Glen & Fell", "Tailoring that can handle a hill walk.", "Outdoor tailoring", "Innsbruck", "Austria", "EUR", 1.05, "men-tweed-cloth", "Glen & Fell cuts jackets and trousers from mountain-weight wool, made in a tailoring workshop in Tyrol."],
   ["e-sculpt", "fashion", "Vera Stanek", "Evening dresses with a hard edge.", "Designer womenswear", "Warsaw", "Poland", "EUR", 1.2, "fashion-slip-dress", "Vera Stanek designs two collections a year, made in a studio in Warsaw from Italian silk and lace.", "Dresses"],
@@ -248,8 +317,8 @@ const SHOPS: ShopRow[] = [
   ["e-petal", "fashion", "Rosa Lind", "Soft dresses for summer days.", "Womenswear", "Stockholm", "Sweden", "SEK", 10.5, "fashion-floral-dress", "Rosa Lind designs floral dresses and blouses, made in small runs in Lithuania.", "Dresses"],
   ["e-silhouette", "fashion", "Form Atelier", "Sculptural clothes in quiet colours.", "Designer womenswear", "Los Angeles", "United States", "USD", 1.2, "fashion-atelier", "Form Atelier drapes every pattern on the stand before it's drafted, and makes each style in small numbers."],
   ["e-heritagebag", "bags", "Ashcombe & Co.", "Leather bags from a Somerset factory.", "Leather goods", "Somerset", "United Kingdom", "GBP", 0.85, "bag-street-handbags", "Ashcombe & Co. has made bags in the same Somerset factory for forty years, from English bridle and Italian calf leather.", "Small bags"],
-  ["e-workwear", "menswear", "Dock Street", "Workwear for people who don't work in an office.", "Workwear", "Glasgow", "United Kingdom", "GBP", 0.8, "men-jacket-buttons", "Dock Street makes chore jackets, overshirts and trousers in heavy cotton, built to be repaired."],
-  ["e-stripe", "fashion", "Left Bank Knits", "Striped knits from the Left Bank.", "Knitwear", "Paris", "France", "EUR", 1.1, "fashion-street", "A Parisian knitwear house known for stripes, soft jersey and black-and-white tailoring."],
+  ["e-workwear", "menswear", "Dock Street", "Suits for people who would rather not wear one.", "Tailoring", "Glasgow", "United Kingdom", "GBP", 0.8, "men-jacket-buttons", "Dock Street makes soft suits, tweed and plain shirts in heavy cloth, built to be repaired."],
+  ["e-stripe", "fashion", "Left Bank", "Easy dresses from the Left Bank.", "Womenswear", "Paris", "France", "EUR", 1.1, "fashion-street", "A Parisian house known for easy dresses, short jackets and plain colours."],
   // Jewellery
   ["e-mineral", "jewellery", "Mineral Studio", "Plain gold, nothing to hide.", "Fine jewellery", "Copenhagen", "Denmark", "DKK", 7, "jewel-rings-grey", "Mineral Studio makes minimal fine jewellery in recycled gold, with prices shown by gram."],
   ["e-solid", "jewellery", "Karat Club", "Solid gold, priced fairly.", "Gold jewellery", "Melbourne", "Australia", "AUD", 1.5, "jewel-layered", "Karat Club makes solid gold chains and rings, with the gold price shown next to ours."],
@@ -261,10 +330,10 @@ const SHOPS: ShopRow[] = [
   ["e-cabin", "furniture", "Pine & Pitch", "Simple furniture for small homes.", "Furniture", "Helsinki", "Finland", "EUR", 0.95, "home-white-room", "Pine & Pitch makes beds, shelves and tables in solid pine, finished with natural soap."],
   ["e-sandstone", "home", "Sandstone House", "Hand-made things for a calmer home.", "Home décor", "Jaipur", "India", "USD", 0.9, "home-pink-vase", "Sandstone House works with block printers, weavers and potters across Rajasthan."],
   ["e-claywork", "ceramics", "Clay & Kiln", "Tableware thrown by hand in Yorkshire.", "Ceramics", "Whitby", "United Kingdom", "GBP", 0.85, "make-ceramics-shelf", "Clay & Kiln is one potter and one wood-fired kiln. Everything is thrown, trimmed and glazed by hand."],
-  ["e-paintbox", "home", "Paint Pot", "Paint colours that are easy to choose.", "Paint", "Brooklyn", "United States", "USD", 1, "home-red-chair", "Paint Pot makes a short list of carefully mixed colours and sends peel-and-stick swatches first."],
-  ["e-colourcard", "home", "Colour Card", "Forty colours, chosen for real rooms.", "Paint", "Toronto", "Canada", "CAD", 1.35, "home-orange-armchair", "Colour Card sells forty paint colours in low-odour, washable finishes, with samples posted free."],
+  ["e-paintbox", "home", "Coral House", "Colour for every corner of the home.", "Homeware", "Brooklyn", "United States", "USD", 1, "home-red-chair", "Coral House makes vases, lights and cushions in a short list of carefully mixed colours."],
+  ["e-colourcard", "home", "Colour Card", "Homeware in colours chosen for real rooms.", "Homeware", "Toronto", "Canada", "CAD", 1.35, "home-orange-armchair", "Colour Card sells vases, cushions and lights in forty matching colours, with samples posted free."],
   ["e-hearth", "home", "Hearth & Table", "Kitchen and table things made with care.", "Homeware", "Chicago", "United States", "USD", 1, "home-kitchen", "Hearth & Table works with small makers on cookware, linens and tableware for everyday cooking."],
-  ["e-darkroom", "home", "Darkroom Prints", "Photographs printed in limited editions.", "Photographic prints", "Berlin", "Germany", "EUR", 1, "home-loft", "Darkroom Prints publishes photographs by twelve photographers in numbered editions of fifty."],
+  ["e-darkroom", "prints", "Darkroom Prints", "Photographs printed in limited editions.", "Photographic prints", "Berlin", "Germany", "EUR", 1, "city-museum-night", "Darkroom Prints publishes photographs by twelve photographers in numbered editions of fifty."],
   // Coffee, drinks and food
   ["e-dripper", "coffee", "Kettle & Cone Coffee", "Pour-over coffee, made slowly.", "Coffee", "Kyoto", "Japan", "JPY", 150, "coffee-pourover", "Kettle & Cone roasts light coffee for pour-over and makes ceramic drippers with a potter in Gifu."],
   ["e-roastery", "coffee", "Ninth Hour", "Coffee roasted in south London.", "Coffee roaster", "London", "United Kingdom", "GBP", 0.8, "coffee-latte-art", "Ninth Hour roasts twice a week and runs three cafés in south London."],
@@ -273,23 +342,23 @@ const SHOPS: ShopRow[] = [
   ["e-ranchwater", "drinks", "Prairie Fizz", "Sparkling water with lime and a kick.", "Drinks", "Austin", "United States", "USD", 1, "drink-lemon-soda", "Prairie Fizz makes sparkling drinks with real lime, inspired by long afternoons in West Texas.", "Mixers"],
   ["e-distilled", "drinks", "Fallow & Field", "Distilled, non-alcoholic spirits.", "Non-alcoholic spirits", "Bristol", "United Kingdom", "GBP", 0.8, "drink-citrus-tonic", "Fallow & Field distils botanicals one by one, then blends them into spirits without alcohol."],
   ["e-agave", "drinks", "Casa Oscura", "Tequila made from highland agave.", "Tequila", "Guadalajara", "Mexico", "USD", 1.3, "drink-pour", "Casa Oscura is a family distillery in the Jalisco highlands, cooking agave in stone ovens."],
-  ["e-chutney", "food", "Spice Route Pantry", "Chutneys and pickles for every table.", "Condiments", "New York", "United States", "USD", 1, "food-spread-jar", "Spice Route makes chutneys, pickles and chilli crisp from family recipes.", "Pantry"],
+  ["e-chutney", "table", "Spice Route Pantry", "Good things for every table.", "Pantry", "New York", "United States", "USD", 1, "food-veg-board", "Spice Route packs pasta, vegetables and bread from growers and bakers we know by name.", "Boxes"],
   ["e-aperitivo", "drinks", "Ora d'Oro", "Aperitivo hour, bottled.", "Aperitifs", "Turin", "Italy", "EUR", 1, "drink-spritz", "Ora d'Oro makes bitter aperitifs and spritzes in a small Turin distillery."],
-  ["e-snackbar", "food", "Big Cat Snacks", "Loud flavours, proper ingredients.", "Snacks", "Los Angeles", "United States", "USD", 1, "food-chocolate-berries", "Big Cat makes bold snacks and sweets with short ingredient lists.", "Sweet"],
+  ["e-snackbar", "bakery", "Big Cat Snacks", "Loud flavours, proper ingredients.", "Bakery", "Los Angeles", "United States", "USD", 1, "food-chocolate-berries", "Big Cat bakes biscuits, doughnuts and cakes with short ingredient lists.", "Biscuits"],
   ["e-coldbrew", "coffee", "Spoonful Coffee", "Coffee concentrate, one spoon at a time.", "Coffee concentrate", "San Francisco", "United States", "USD", 1, "coffee-black-mug", "Spoonful makes an ultra-concentrated coffee. One spoon makes a cup, hot or iced."],
-  ["e-chilioil", "food", "Hot Pot Co.", "Chilli oil with coffee in it.", "Hot sauce", "Philadelphia", "United States", "USD", 1, "food-pasta-bowl", "Hot Pot makes chilli oils and crisps, including our coffee chilli crunch.", "Pantry"],
-  ["e-crunch", "food", "Fun Guy Snacks", "Crisps made from mushrooms.", "Snacks", "Seattle", "United States", "USD", 1, "food-market-crates", "Fun Guy makes crunchy snacks from mushrooms and vegetables, in flavours that taste like something.", "Sweet"],
-  ["e-patisserie", "food", "Pâtisserie Brume", "Pastries and cakes from a Manhattan kitchen.", "Pâtisserie", "New York", "United States", "USD", 1.1, "food-berry-pies", "Brume bakes French pastries and seasonal cakes, delivered across Manhattan every morning.", "Sweet"],
-  ["e-cookiebox", "food", "Midnight Bakehouse", "Very large cookies, baked after dark.", "Bakery", "Los Angeles", "United States", "USD", 1, "food-cookies", "Midnight Bakehouse bakes thick cookies every night and ships them in the morning.", "Sweet"],
+  ["e-chilioil", "table", "Red Table", "Pasta suppers with a bit of heat.", "Pasta and sauces", "Philadelphia", "United States", "USD", 1, "food-pasta-bowl", "Red Table makes slow-dried pasta and supper boxes for people who like dinner hot.", "Pasta"],
+  ["e-crunch", "bakery", "Sprinkle Club", "Doughnuts and cupcakes, by post.", "Bakery", "Seattle", "United States", "USD", 1, "food-donut", "Sprinkle Club bakes doughnuts, cupcakes and birthday cakes in Seattle and sends them the same morning.", "Cakes"],
+  ["e-patisserie", "bakery", "Pâtisserie Brume", "Pastries and cakes from a Manhattan kitchen.", "Pâtisserie", "New York", "United States", "USD", 1.1, "food-berry-pies", "Brume bakes French pastries and seasonal cakes, delivered across Manhattan every morning.", "Cakes"],
+  ["e-cookiebox", "bakery", "Midnight Bakehouse", "Very large cookies, baked after dark.", "Bakery", "Los Angeles", "United States", "USD", 1, "food-cookies", "Midnight Bakehouse bakes thick cookies every night and ships them in the morning.", "Biscuits"],
   // Tech
   ["e-pocket", "gadgets", "Orbit Labs", "Useful gadgets in bright colours.", "Consumer tech", "Shenzhen", "China", "USD", 0.9, "tech-flatlay-grey", "Orbit Labs designs affordable tech with removable parts and colours you can swap."],
   ["e-calmscreen", "gadgets", "Slow Screen", "A tablet you can read in the sun.", "Tablets", "San Francisco", "United States", "USD", 1, "tech-studio-desk", "Slow Screen makes a paper-like tablet for reading, writing and thinking without distraction.", "Devices"],
   ["e-dial", "gadgets", "Turnkey", "Physical controls for a digital desk.", "Desk tech", "Amsterdam", "Netherlands", "EUR", 0.95, "tech-speaker-white", "Turnkey makes knobs, dials and keys that control your computer and lights.", "Devices"],
   ["e-ring", "gadgets", "Restmark Health", "Sleep and recovery, on your wrist.", "Wearables", "Helsinki", "Finland", "EUR", 1, "tech-smartwatch", "Restmark Health makes a titanium watch that tracks sleep, recovery and heart rate.", "Wearables"],
-  ["e-synth", "tech", "Carry Instruments", "Instruments small enough to carry.", "Music tech", "Stockholm", "Sweden", "SEK", 10.5, "tech-studio-desk", "We design synthesisers, speakers and recorders with plain controls and long lives."],
-  ["e-horizon", "tech", "Far Field Instruments", "Synths for open spaces.", "Synthesisers", "Wellington", "New Zealand", "NZD", 1.6, "tech-woofer", "Far Field makes analogue synthesisers in small batches in a workshop by the sea."],
+  ["e-synth", "tech", "Carry Audio", "Speakers small enough to carry.", "Audio", "Stockholm", "Sweden", "SEK", 10.5, "tech-studio-desk", "We design speakers and headphones with plain controls and long lives."],
+  ["e-horizon", "tech", "Far Field Audio", "Speakers for big, quiet rooms.", "Audio", "Wellington", "New Zealand", "NZD", 1.6, "tech-woofer", "Far Field builds loudspeakers in small batches in a workshop by the sea."],
   ["e-remade", "tech", "Second Life Audio", "Speakers made from plastic waste.", "Recycled tech", "London", "United Kingdom", "GBP", 0.8, "tech-earbuds-pastel", "Second Life Audio presses its speaker cases from household plastic waste, each one marbled differently.", "Speakers"],
-  ["e-haptic", "tech", "Touchpoint", "Controllers you feel as well as hear.", "Audio controllers", "Berlin", "Germany", "EUR", 1, "tech-headphones-dark", "Touchpoint makes haptic controllers and headphones for producers and sound designers."],
+  ["e-haptic", "tech", "Touchpoint", "Headphones you feel as well as hear.", "Audio", "Berlin", "Germany", "EUR", 1, "tech-headphones-dark", "Touchpoint makes headphones and desk speakers for producers and sound designers."],
   ["e-hifi", "tech", "Plinth Audio", "Hi-fi furniture and speakers.", "Hi-fi", "New York", "United States", "USD", 1.3, "tech-speakers-twin", "Plinth Audio builds speakers and hi-fi consoles in solid wood.", "Speakers"],
   // Sport
   ["e-piste", "ski", "Haute Neige", "Skis made in the Alps since 1962.", "Skis", "Grenoble", "France", "EUR", 1, "sport-skier", "Haute Neige makes skis in its own factory at the foot of the Alps."],
@@ -305,21 +374,21 @@ const SHOPS: ShopRow[] = [
   // Four-star top-up
   ["e-cornercafe", "coffee", "Little Corner", "Your neighbourhood café, now online.", "Café", "Belgrade", "Serbia", "EUR", 0.85, "coffee-hand-cup", "Little Corner is a café on a quiet street, roasting its own beans in the back room since 2016."],
   ["e-bedside", "wellness", "Night Owl Rest", "Better sleep, one evening at a time.", "Sleep", "Brooklyn", "United States", "USD", 1, "home-cushions", "Night Owl Rest makes things for the hour before bed: eye pillows, teas and oils."],
-  ["e-gutfeeling", "wellness", "Sunny Side Health", "Supplements explained in plain English.", "Supplements", "London", "United Kingdom", "GBP", 0.8, "home-glass-jar", "Sunny Side makes a short range of daily supplements and publishes the research behind each one."],
-  ["e-labnotes", "wellness", "Formula Nine", "Supplements with the doses on the front.", "Supplements", "Munich", "Germany", "EUR", 1, "beauty-dropper-tan", "Formula Nine makes supplements with clinically studied doses, tested by an independent laboratory."],
+  ["e-gutfeeling", "supplements", "Sunny Side Health", "Supplements explained in plain English.", "Supplements", "London", "United Kingdom", "GBP", 0.8, "health-leaf", "Sunny Side makes a short range of daily supplements and publishes the research behind each one."],
+  ["e-labnotes", "supplements", "Formula Nine", "Supplements with the doses on the front.", "Supplements", "Munich", "Germany", "EUR", 1, "health-tablets", "Formula Nine makes supplements with clinically studied doses, tested by an independent laboratory."],
   ["e-reset", "wellness", "Slow Morning Co.", "Small rituals for calmer mornings.", "Wellness", "Byron Bay", "Australia", "AUD", 1.5, "home-white-jug", "Slow Morning makes teas, oils and bath bars for a calmer start to the day."],
   ["e-mercantile", "kids", "Oak Street General", "A general store for small people.", "Children's shop", "Kansas City", "United States", "USD", 1, "kids-basket", "Oak Street General stocks toys, clothes and nursery things chosen by two parents who run the shop."],
-  ["e-bobble", "kids", "Pom Pom Knits", "Warm hats for small heads.", "Children's knitwear", "Reykjavik", "Iceland", "EUR", 1, "kids-baby-feet", "Pom Pom Knits makes hats and mittens in soft wool, knitted by a cooperative in the north of Iceland."],
+  ["e-bobble", "kids", "Pom Pom", "Soft things for small people.", "Nursery", "Reykjavik", "Iceland", "EUR", 1, "kids-baby-feet", "Pom Pom makes first shoes, baskets and blankets with a small cooperative in the north of Iceland."],
   ["e-isola", "kids", "Piccola Isola", "Clothes for children, made in Italy.", "Children's fashion", "Florence", "Italy", "EUR", 1, "kids-tiny-sneakers", "Piccola Isola makes clothes and shoes for babies and small children in workshops around Florence."],
-  ["e-circus", "kids", "Big Top Toys", "Toys designed to last a childhood.", "Toys", "Zurich", "Switzerland", "CHF", 0.95, "kids-teddy-mobile", "Big Top designs wooden toys and nursery things with Swiss toymakers."],
+  ["e-circus", "kids", "Big Top", "Nursery things designed to last a childhood.", "Nursery", "Zurich", "Switzerland", "CHF", 0.95, "kids-teddy-mobile", "Big Top designs cribs, mobiles and first shoes with Swiss makers."],
   ["e-accord", "fragrance", "Maison Petrichor", "Perfume that smells like the first rain.", "Niche perfume", "Paris", "France", "EUR", 1.1, "frag-garden-portrait", "Maison Petrichor composes small-batch perfumes in Paris, with natural and safe synthetic materials."],
   ["e-crew", "streetwear", "Block Party", "Drops for the people who show up.", "Streetwear", "Amsterdam", "Netherlands", "EUR", 1, "street-hoodie-camera", "Block Party started as a weekend market stall and still makes every drop with its own community."],
   ["e-afterhours", "streetwear", "Late Shift", "Streetwear for the night.", "Streetwear", "Los Angeles", "United States", "USD", 1, "street-hood-fern", "Late Shift makes heavyweight basics and limited drops, released at midnight."],
   ["e-planner", "stationery", "Margin Notes", "Planners for people who like paper.", "Planners", "Toronto", "Canada", "CAD", 1.35, "paper-notebook-pencil", "Margin Notes designs planners and notebooks printed and bound in Toronto."],
-  ["e-cheekycards", "stationery", "Rude Post", "Cards that say what you meant.", "Greetings cards", "Manchester", "United Kingdom", "GBP", 0.8, "paper-notebook-coffee", "Rude Post makes greetings cards with honest messages, printed in Manchester."],
+  ["e-cheekycards", "stationery", "Rude Post", "Notebooks for people with something to say.", "Stationery", "Manchester", "United Kingdom", "GBP", 0.8, "paper-notebook-coffee", "Rude Post makes notebooks and planners with honest covers, printed in Manchester."],
   ["e-sparkling", "drinks", "Fizzwell", "Sparkling drinks with real fruit.", "Soft drinks", "Lisbon", "Portugal", "EUR", 0.9, "drink-lemon-soda", "Fizzwell makes lightly sparkling drinks with fruit from Portuguese orchards.", "Mixers"],
   ["e-cellar", "wine", "Low Cellar", "Natural wine, chosen by people who drink it.", "Wine shop", "Melbourne", "Australia", "AUD", 1.5, "drink-wine-pour", "Low Cellar is a small wine shop that sells low-intervention wine from growers it has visited."],
-  ["e-paperfold", "ceramics", "Fold Studio", "Soft furniture and lights in folded paper.", "Design studio", "Vancouver", "Canada", "CAD", 1.35, "make-mug-shelf", "Fold Studio designs flexible paper furniture, lights and tableware in Vancouver."],
+  ["e-paperfold", "ceramics", "Fold Studio", "Tableware in soft, folded shapes.", "Ceramics", "Vancouver", "Canada", "CAD", 1.35, "make-mug-shelf", "Fold Studio makes plates, mugs and vases by hand in Vancouver."],
 ];
 
 export const STORE3_PERSONAS: Record<string, Persona> = shopPersonas(SHOPS, { ...KITS, ...KITS2, ...KITS3 });

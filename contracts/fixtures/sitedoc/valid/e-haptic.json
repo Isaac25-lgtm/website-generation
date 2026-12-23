@@ -4,11 +4,11 @@
   "templateId": "e-haptic",
   "brand": {
     "name": "Touchpoint",
-    "tagline": "Controllers you feel as well as hear."
+    "tagline": "Headphones you feel as well as hear."
   },
   "seo": {
-    "title": "Touchpoint — Controllers you feel as well as hear.",
-    "description": "Touchpoint makes haptic controllers and headphones for producers and sound designers.",
+    "title": "Touchpoint — Headphones you feel as well as hear.",
+    "description": "Touchpoint makes headphones and desk speakers for producers and sound designers.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1qj39bs",
+          "id": "hero-1quw1h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Audio controllers",
-            "heading": "Controllers you feel as well as hear.",
-            "subheading": "Touchpoint makes haptic controllers and headphones for producers and sound designers.",
+            "eyebrow": "Audio",
+            "heading": "Headphones you feel as well as hear.",
+            "subheading": "Touchpoint makes headphones and desk speakers for producers and sound designers.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1qkdcip",
+          "id": "collections-1qvjpj7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1qllen4",
+          "id": "products-1qwl8w8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1qme3u",
+          "id": "about-1qx3izu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Touchpoint",
-            "body": "Touchpoint makes haptic controllers and headphones for producers and sound designers.",
+            "body": "Touchpoint makes headphones and desk speakers for producers and sound designers.",
             "image": {
               "stock": "tech-headphones-copper",
               "alt": "Studio headphones",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1qn9m0w",
+          "id": "products-1qykjl0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1qo63m7",
+          "id": "about-1qzddfv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Touchpoint",
-            "body": "Touchpoint makes haptic controllers and headphones for producers and sound designers.",
+            "body": "Touchpoint makes headphones and desk speakers for producers and sound designers.",
             "image": {
               "stock": "tech-speaker-ceramic",
               "alt": "Ceramic desk speaker",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1qpl1lk",
+          "id": "faq-1r02l9y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1qqauif",
+          "id": "contact-1r14p4c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1qrd1jj",
+          "id": "hours-1r271nq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-chilioil",
   "brand": {
-    "name": "Hot Pot Co.",
-    "tagline": "Chilli oil with coffee in it."
+    "name": "Red Table",
+    "tagline": "Pasta suppers with a bit of heat."
   },
   "seo": {
-    "title": "Hot Pot Co. — Chilli oil with coffee in it.",
-    "description": "Hot Pot makes chilli oils and crisps, including our coffee chilli crunch.",
+    "title": "Red Table — Pasta suppers with a bit of heat.",
+    "description": "Red Table makes slow-dried pasta and supper boxes for people who like dinner hot.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ns6m04",
+          "id": "hero-1o325xe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Hot sauce",
-            "heading": "Chilli oil with coffee in it.",
-            "subheading": "Hot Pot makes chilli oils and crisps, including our coffee chilli crunch.",
+            "eyebrow": "Pasta and sauces",
+            "heading": "Pasta suppers with a bit of heat.",
+            "subheading": "Red Table makes slow-dried pasta and supper boxes for people who like dinner hot.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "food-pasta-bowl",
-              "alt": "Hot Pot Co.",
+              "alt": "Red Table",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1nt6mdr",
+          "id": "collections-1o4k36q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1nu1xe",
+          "id": "products-1o5hlgd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,17 +100,17 @@
           }
         },
         {
-          "id": "about-1nvdayq",
+          "id": "about-1o615ec",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Hot Pot Co.",
-            "body": "Hot Pot makes chilli oils and crisps, including our coffee chilli crunch.",
+            "heading": "About Red Table",
+            "body": "Red Table makes slow-dried pasta and supper boxes for people who like dinner hot.",
             "image": {
-              "stock": "food-spread-jar",
-              "alt": "Hazelnut spread",
+              "stock": "food-veg-board",
+              "alt": "Vegetable box",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1nw67x",
+          "id": "products-1o7gp8k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,24 +147,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1nxetav",
+          "id": "about-1o8fbdq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Hot Pot Co.",
-            "body": "Hot Pot makes chilli oils and crisps, including our coffee chilli crunch.",
+            "heading": "About Red Table",
+            "body": "Red Table makes slow-dried pasta and supper boxes for people who like dinner hot.",
             "image": {
-              "stock": "food-pasta-jar",
-              "alt": "Bronze-cut pasta, 500 g",
+              "stock": "food-fresh-pasta",
+              "alt": "Fresh pasta kit",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1nybr94",
+          "id": "faq-1o9kn2f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -173,8 +173,8 @@
             "heading": "Frequently asked questions",
             "items": [
               {
-                "q": "How fresh are the baked goods?",
-                "a": "We bake on the morning of dispatch, and send them by next-day delivery."
+                "q": "How is fresh food sent?",
+                "a": "In an insulated box, by next-day delivery."
               },
               {
                 "q": "Do you list allergens?",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1nzhq63",
+          "id": "contact-1oa1mb8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Hot Pot Co.",
+            "heading": "Contact Red Table",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1o08eaf",
+          "id": "hours-1obkpuo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

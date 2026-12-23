@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1275gqc",
+          "id": "hero-12ijjxd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "biz-boardroom",
+              "stock": "city-golden-skyline",
               "alt": "Lantern Ventures",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-12855jx",
+          "id": "services-12j6uzt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Long-term investment",
-                "description": "Patient capital for profitable private companies.",
+                "title": "Energy",
+                "description": "Storage, heat and clean power.",
                 "price": "",
                 "image": {
-                  "stock": "biz-dark-boardroom",
-                  "alt": "A boardroom",
+                  "stock": "solar-field",
+                  "alt": "Energy",
                   "caption": ""
                 }
               },
               {
-                "title": "Property",
-                "description": "Residential and commercial buildings held for decades.",
+                "title": "Industry",
+                "description": "Machines, materials and building.",
                 "price": "",
                 "image": {
-                  "stock": "biz-towers",
-                  "alt": "Office towers",
+                  "stock": "build-site-above",
+                  "alt": "Industry",
                   "caption": ""
                 }
               },
               {
-                "title": "Family governance",
-                "description": "Structures that help families decide together.",
+                "title": "Health",
+                "description": "Devices and tests for ordinary clinics.",
                 "price": "",
                 "image": {
-                  "stock": "biz-window-table",
-                  "alt": "A meeting by a window",
+                  "stock": "dental-chair",
+                  "alt": "Health",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-129en41",
+          "id": "about-12k38gi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Lantern Ventures",
             "body": "Lantern invests at the first round and stays for the long run.",
             "image": {
-              "stock": "biz-boardroom",
-              "alt": "Boardroom",
+              "stock": "biz-review",
+              "alt": "Lantern Ventures at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-12ai2du",
+          "id": "cta-12lce3d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-12b5xwz",
+          "id": "about-12m7s4l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Lantern Ventures",
             "body": "Lantern invests at the first round and stays for the long run.",
             "image": {
-              "stock": "biz-review",
-              "alt": "Reviewing figures",
+              "stock": "city-golden-skyline",
+              "alt": "Lantern Ventures at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-12c4cnl",
+          "id": "faq-12n7peb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-12dl6ms",
+          "id": "services-12okfej",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Long-term investment",
-                "description": "Patient capital for profitable private companies.",
+                "title": "Energy",
+                "description": "Storage, heat and clean power.",
                 "price": "",
                 "image": {
-                  "stock": "biz-dark-boardroom",
-                  "alt": "A boardroom",
+                  "stock": "solar-field",
+                  "alt": "Energy",
                   "caption": ""
                 }
               },
               {
-                "title": "Property",
-                "description": "Residential and commercial buildings held for decades.",
+                "title": "Industry",
+                "description": "Machines, materials and building.",
                 "price": "",
                 "image": {
-                  "stock": "biz-towers",
-                  "alt": "Office towers",
+                  "stock": "build-site-above",
+                  "alt": "Industry",
                   "caption": ""
                 }
               },
               {
-                "title": "Family governance",
-                "description": "Structures that help families decide together.",
+                "title": "Health",
+                "description": "Devices and tests for ordinary clinics.",
                 "price": "",
                 "image": {
-                  "stock": "biz-window-table",
-                  "alt": "A meeting by a window",
+                  "stock": "dental-chair",
+                  "alt": "Health",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Long-term investment",
-              "Property",
-              "Family governance"
+              "Energy",
+              "Industry",
+              "Health"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-12fcli2",
+          "id": "gallery-12qflwm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-boardroom",
-                "alt": "Boardroom",
-                "caption": ""
-              },
-              {
                 "stock": "biz-review",
-                "alt": "Reviewing figures",
+                "alt": "Lantern Ventures at work",
                 "caption": ""
               },
               {
-                "stock": "biz-office",
-                "alt": "Office",
+                "stock": "city-golden-skyline",
+                "alt": "Lantern Ventures at work",
+                "caption": ""
+              },
+              {
+                "stock": "room-white-boardroom",
+                "alt": "Lantern Ventures at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-12ga0rk",
+          "id": "contact-12ria43",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

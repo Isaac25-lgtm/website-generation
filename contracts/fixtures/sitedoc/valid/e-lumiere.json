@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-3bitdb",
+          "id": "hero-3gdkbi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -66,11 +66,16 @@
             "secondaryCta": {
               "label": "About us",
               "href": "/about"
+            },
+            "image": {
+              "stock": "beauty-serum-portrait",
+              "alt": "A woman applying face oil",
+              "caption": ""
             }
           }
         },
         {
-          "id": "collections-3c8zxj",
+          "id": "collections-3h9yoy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +86,7 @@
           }
         },
         {
-          "id": "products-3dbagf",
+          "id": "products-3i4hpw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,7 +100,7 @@
           }
         },
         {
-          "id": "about-3eawat",
+          "id": "about-3j8kcj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -115,7 +120,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3f4yw4",
+          "id": "products-3kcxjz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,7 +142,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3gaf9g",
+          "id": "about-3lkorm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -149,7 +154,7 @@
           }
         },
         {
-          "id": "faq-3hii9f",
+          "id": "faq-3mh010",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +182,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3iav34",
+          "id": "contact-3nj4pi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

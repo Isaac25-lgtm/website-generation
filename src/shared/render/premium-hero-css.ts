@@ -93,7 +93,7 @@ ${SM}{.hero.stickies .wrap{display:flex;flex-direction:column}.hero.stickies h1{
 
   initials: `.hero.initials{background:#0c0c0c;color:#f1f1ef;overflow:hidden}
 .hero.initials .in-big{margin:0;font-family:var(--font-h);font-size:clamp(9rem,34vw,30rem);line-height:.78;letter-spacing:-.06em;font-weight:700}
-.hero.initials .in-row{display:flex;justify-content:space-between;gap:2rem;align-items:end;margin-top:2.5rem;position:relative;z-index:1;background:inherit;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem}
+.hero.initials .in-row{display:flex;justify-content:space-between;gap:2rem;align-items:end;margin-top:clamp(2.5rem,6vw,5.5rem);position:relative;z-index:1;background:inherit;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem}
 .hero.initials h1{color:inherit;font-size:clamp(1.4rem,2.4vw,2rem);margin:0}.hero.initials .in-row p{margin:0;max-width:44ch;opacity:.8}
 .hero.initials .btn{color:#f1f1ef;border-color:rgba(255,255,255,.5)}.hero.initials .btn-primary{background:#f1f1ef;color:#0c0c0c}`,
 
@@ -208,7 +208,7 @@ ${SM}{.hero.stacked3 .wrap{grid-template-columns:1fr}}`,
 .hero.photogrid h1{font-size:clamp(1.8rem,3vw,2.4rem);margin:0}.hero.photogrid .pgr-head .actions{margin:0;flex:none}.hero.photogrid .pgr-head p{margin:.5rem 0 0;max-width:40ch;color:var(--muted)}
 .hero.photogrid .pgr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hero.photogrid figure{margin:0;aspect-ratio:4/5;overflow:hidden}${img100(".hero.photogrid figure")}
-${SM}{.hero.photogrid .pgr-grid{grid-template-columns:repeat(2,1fr)}.hero.photogrid .pgr-head{flex-direction:column;align-items:flex-start;gap:1.25rem}}`,
+${SM}{.hero.photogrid .pgr-grid{grid-template-columns:repeat(2,1fr)}.hero.photogrid .three figure:first-child{grid-column:1/-1;aspect-ratio:4/3}.hero.photogrid .pgr-head{flex-direction:column;align-items:flex-start;gap:1.25rem}}`,
 
   gridpaper: `.hero.gridpaper{background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:32px 32px}
 .hero.gridpaper .wrap{max-width:720px;background:var(--bg);padding:clamp(1.5rem,4vw,2.5rem);border:1px solid var(--border)}

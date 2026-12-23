@@ -47,10 +47,10 @@ export const SCENE_PERSONAL_TEMPLATES: TemplateDef[] = ROWS.map(([id, name, hero
 type BizRow = [id: string, name: string, hero: string, pal: Pal, h: Theme["fontHeading"], b: Theme["fontBody"], description: string, industries: string, extra?: Partial<{ dark: boolean; tier: "public" | "member" }>];
 
 const BIZ_ROWS: BizRow[] = [
-  ["b3d-spire", "Spire", "s3d-monolith", ["#0a0c10", "#141820", "#eef0f4", "#9aa1ad", "#eef0f4", "#e4b56a"], "cormorant", "jost", "Dark towers with lit floors standing in still water at night. For property developers and architects.", "real estate developer, architecture firm, property company", { dark: true, tier: "public" }],
-  ["b3d-valley", "Valley", "s3d-valley", ["#eef1ee", "#dfe5df", "#18211d", "#56635c", "#24412f", "#8fa58a"], "fraunces", "dm-sans", "A slow flight over a mountain valley fading into morning haze. For lodges, hotels and tour companies.", "lodge, hotel, tour operator, retreat"],
-  ["b3d-compass", "Compass", "s3d-globe", ["#f7f6f2", "#ecebe5", "#121a24", "#586270", "#121a24", "#d9572b"], "inter-tight", "inter", "A dotted globe with routes drawing themselves between world cities: a decorative global network for firms that work across borders.", "consultancy, logistics, trade advisory, NGO"],
-  ["b3d-haze", "Haze", "s3d-haze", ["#f4eee6", "#e9d9c8", "#1c1712", "#6b5f53", "#b0553a", "#e2b68f"], "instrument-serif", "inter", "A soft wash of your brand colours moving slowly behind a serif headline. Warm and quietly premium.", "creative studio, consultancy, agency, wellness brand"],
+  ["b3d-spire", "Spire", "s3d-monolith", ["#04141a", "#0c222a", "#f1f5f5", "#a3b6ba", "#f1f5f5", "#e9b872"], "cormorant", "jost", "A city skyline at night standing over open water that moves and reflects it. For property developers, architects and hotels.", "real estate developer, architecture firm, property company", { dark: true, tier: "public" }],
+  ["b3d-valley", "Valley", "s3d-valley", ["#eef1ee", "#dfe5df", "#18211d", "#56635c", "#24412f", "#8fa58a"], "fraunces", "dm-sans", "A mountain lake with real depth, and mist drifting between the peaks. For lodges, hotels and tour companies.", "lodge, hotel, tour operator, retreat"],
+  ["b3d-compass", "Compass", "s3d-globe", ["#04070f", "#0d1526", "#f3f6fb", "#a2b0c6", "#f3f6fb", "#ff9d52"], "inter-tight", "inter", "The Earth at night, turning slowly, with city lights and glowing routes between trading cities. For firms that work across borders.", "consultancy, logistics, trade advisory, NGO", { dark: true }],
+  ["b3d-haze", "Haze", "s3d-haze", ["#f4eee6", "#e9d9c8", "#1c1712", "#6b5f53", "#b0553a", "#e2b68f"], "instrument-serif", "inter", "Your own space seen through a sheet of ribbed glass that bends and catches the light. Warm and quietly premium.", "creative studio, consultancy, agency, wellness brand"],
 ];
 
 export const SCENE_BUSINESS_TEMPLATES: TemplateDef[] = BIZ_ROWS.map(([id, name, hero, c, h, b, description, industries, x = {}]) => ({
@@ -74,7 +74,7 @@ const STORE_ROWS: StoreRow[] = [
   ["e3d-twist", "Twist", "fashion", "editorial", "signature", ["#111010", "#1c1a19", "#f2eee9", "#aaa39b", "#f2eee9", "#c9a27a"], "bodoni-moda", "inter", "Your collection on a turning helix that winds further as shoppers scroll. A lookbook in 3D.", "fashion, womenswear, boutique", { dark: true, hero: "s3d-spiral" }],
   ["e3d-weave", "Weave", "home", "lifestyle", "signature", ["#f6f3ee", "#ebe5dc", "#24211c", "#645e55", "#24211c", "#a3643f"], "fraunces", "inter", "One product photograph rippling like fabric beside a warm serif headline. For textiles and homeware.", "textiles, bedding, homeware", { hero: "s3d-cloth" }],
   ["e3d-turntable", "Turntable", "jewellery", "jewel", "signature", ["#0e0d0c", "#191715", "#f1ebe1", "#aca394", "#f1ebe1", "#d4b06a"], "cormorant", "inter", "Your pieces on a slowly turning ring of photographs, on black. For jewellery and watches.", "jewellery, watches, fine jewellery", { dark: true, hero: "s3d-gallery" }],
-  ["e3d-playroom", "Playroom", "kids", "pop", "signature", ["#fffaf3", "#ffe3c9", "#24170f", "#66544a", "#24170f", "#ff7a45"], "bricolage", "inter", "Soft shapes float beside your headline and bounce away from the cursor. For toys and children's shops.", "toys, kids, nursery", { radius: "xl", hero: "s3d-push" }],
+  ["e3d-playroom", "Playroom", "kids", "pop", "signature", ["#fffaf3", "#ffe3c9", "#24170f", "#66544a", "#d6452b", "#2f7de0"], "bricolage", "inter", "Soft shapes float beside your headline and bounce away from the cursor. For toys and children's shops.", "toys, kids, nursery", { radius: "xl", hero: "s3d-push" }],
 ];
 
 export const SCENE_STORE_TEMPLATES: TemplateDef[] = storeRows(STORE_ROWS).map((t) => ({ ...t, styles: ["3d", ...t.styles] }));

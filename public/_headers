@@ -16,3 +16,7 @@
 # sites, so they never get the cross-origin header. They still display normally in our own pages.
 /stock/owner-*
   ! Access-Control-Allow-Origin
+
+# Gallery pictures of our own templates. Some show the owner's photos, so no cross-origin header here either.
+/thumbs/*
+  Cache-Control: public, max-age=3600

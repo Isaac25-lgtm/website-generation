@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1xxg10s",
+          "id": "hero-1y8km4h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-1xyhyd7",
+          "id": "about-1y9fqxy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,51 +102,51 @@
             "intro": "",
             "items": [
               {
-                "title": "Payments dashboard",
-                "description": "Orders, refunds and payouts in one place.",
-                "role": "Engineer",
+                "title": "Solar monitoring",
+                "description": "Live output and fault alerts for 40 sites.",
+                "role": "Lead engineer",
                 "period": "2025",
                 "tags": [
-                  "TypeScript",
-                  "PostgreSQL"
+                  "Go",
+                  "IoT"
                 ],
                 "images": [
                   {
-                    "stock": "biz-analytics",
-                    "alt": "Charts on a laptop",
+                    "stock": "solar-field",
+                    "alt": "Solar panels in a field",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Delivery tracking",
-                "description": "Live tracking for 3,000 daily deliveries.",
-                "role": "Tech lead",
+                "title": "Greenhouse sensors",
+                "description": "Water and heat, adjusted every ten minutes.",
+                "role": "Engineer",
                 "period": "2024",
                 "tags": [
-                  "Go",
-                  "Maps"
+                  "Embedded"
                 ],
                 "images": [
                   {
-                    "stock": "biz-glass",
-                    "alt": "An office building",
+                    "stock": "farm-greenhouse",
+                    "alt": "A greenhouse",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Open-source form library",
-                "description": "Accessible forms for React apps.",
-                "role": "Maintainer",
+                "title": "Clinic records",
+                "description": "Patient notes that open without a connection.",
+                "role": "Engineer",
                 "period": "2023",
                 "tags": [
-                  "Open source"
+                  "PostgreSQL",
+                  "Offline"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Form sketches",
+                    "stock": "health-notes",
+                    "alt": "A doctor writing notes",
                     "caption": ""
                   }
                 ]
@@ -155,7 +155,7 @@
           }
         },
         {
-          "id": "cta-1y0jtbs",
+          "id": "cta-1yb4pu3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -178,7 +178,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1y1b7pe",
+          "id": "experience-1yc6gjw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "id": "skills-1y2gccr",
+          "id": "skills-1ydbkl5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +234,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1y39b5h",
+          "id": "contact-1ye7e8r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

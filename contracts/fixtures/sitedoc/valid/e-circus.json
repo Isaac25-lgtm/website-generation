@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-circus",
   "brand": {
-    "name": "Big Top Toys",
-    "tagline": "Toys designed to last a childhood."
+    "name": "Big Top",
+    "tagline": "Nursery things designed to last a childhood."
   },
   "seo": {
-    "title": "Big Top Toys — Toys designed to last a childhood.",
-    "description": "Big Top designs wooden toys and nursery things with Swiss toymakers.",
+    "title": "Big Top — Nursery things designed to last a childhood.",
+    "description": "Big Top designs cribs, mobiles and first shoes with Swiss makers.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1vjhyob",
+          "id": "hero-1vuy0o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Toys",
-            "heading": "Toys designed to last a childhood.",
-            "subheading": "Big Top designs wooden toys and nursery things with Swiss toymakers.",
+            "eyebrow": "Nursery",
+            "heading": "Nursery things designed to last a childhood.",
+            "subheading": "Big Top designs cribs, mobiles and first shoes with Swiss makers.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "kids-teddy-mobile",
-              "alt": "Big Top Toys",
+              "alt": "Big Top",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1vkhe7l",
+          "id": "collections-1vvklbs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1vlfrly",
+          "id": "products-1vwjmug",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1vm75iu",
+          "id": "about-1vxddh9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Big Top Toys",
-            "body": "Big Top designs wooden toys and nursery things with Swiss toymakers.",
+            "heading": "About Big Top",
+            "body": "Big Top designs cribs, mobiles and first shoes with Swiss makers.",
             "image": {
               "stock": "kids-basket",
               "alt": "Woven Moses basket",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1vnh21d",
+          "id": "products-1vyhsae",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1vodb9x",
+          "id": "about-1vz3y1n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Big Top Toys",
-            "body": "Big Top designs wooden toys and nursery things with Swiss toymakers.",
+            "heading": "About Big Top",
+            "body": "Big Top designs cribs, mobiles and first shoes with Swiss makers.",
             "image": {
               "stock": "kids-bassinet",
               "alt": "Rocking bassinet",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1vpr9p",
+          "id": "faq-1w06wyu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,20 +192,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1vq94pb",
+          "id": "contact-1w1goo4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Big Top Toys",
+            "heading": "Contact Big Top",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1vrhylx",
+          "id": "hours-1w22153",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

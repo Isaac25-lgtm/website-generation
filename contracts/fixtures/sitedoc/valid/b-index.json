@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-14zgeyq",
+          "id": "hero-15af7n3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "obj-open-book",
+              "stock": "obj-page-wall",
               "alt": "Archive Press",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-15059lx",
+          "id": "services-15b309t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -89,8 +89,8 @@
                 "description": "Four new titles a year, printed in small runs.",
                 "price": "From £14",
                 "image": {
-                  "stock": "obj-old-books",
-                  "alt": "Books on a shelf",
+                  "stock": "obj-book-alley",
+                  "alt": "Books",
                   "caption": ""
                 }
               },
@@ -99,8 +99,8 @@
                 "description": "Limited-edition prints from our archive.",
                 "price": "From £40",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "A drawing",
+                  "stock": "food-plate-wall",
+                  "alt": "Prints",
                   "caption": ""
                 }
               },
@@ -109,8 +109,8 @@
                 "description": "Reading-room appointments for researchers.",
                 "price": "By appointment",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "An open book",
+                  "stock": "obj-old-books",
+                  "alt": "Archive visits",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-151847g",
+          "id": "about-15c7xsl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Archive Press",
             "body": "A small press publishing four books a year.",
             "image": {
-              "stock": "obj-open-book",
-              "alt": "An open book",
+              "stock": "obj-page-wall",
+              "alt": "Archive Press at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-1522dar",
+          "id": "cta-15d3mgm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-153dq09",
+          "id": "about-15e315g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Archive Press",
             "body": "A small press publishing four books a year.",
             "image": {
-              "stock": "obj-journal",
-              "alt": "Notebook",
+              "stock": "obj-reading-list",
+              "alt": "Archive Press at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-154dsi3",
+          "id": "faq-15f2ecd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1558js7",
+          "id": "services-15gkp4r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -221,8 +221,8 @@
                 "description": "Four new titles a year, printed in small runs.",
                 "price": "From £14",
                 "image": {
-                  "stock": "obj-old-books",
-                  "alt": "Books on a shelf",
+                  "stock": "obj-book-alley",
+                  "alt": "Books",
                   "caption": ""
                 }
               },
@@ -231,8 +231,8 @@
                 "description": "Limited-edition prints from our archive.",
                 "price": "From £40",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "A drawing",
+                  "stock": "food-plate-wall",
+                  "alt": "Prints",
                   "caption": ""
                 }
               },
@@ -241,8 +241,8 @@
                 "description": "Reading-room appointments for researchers.",
                 "price": "By appointment",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "An open book",
+                  "stock": "obj-old-books",
+                  "alt": "Archive visits",
                   "caption": ""
                 }
               }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-15756hl",
+          "id": "gallery-15ikx5m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
+                "stock": "obj-page-wall",
+                "alt": "Archive Press at work",
+                "caption": ""
+              },
+              {
+                "stock": "obj-reading-list",
+                "alt": "Archive Press at work",
+                "caption": ""
+              },
+              {
                 "stock": "obj-open-book",
-                "alt": "An open book",
-                "caption": ""
-              },
-              {
-                "stock": "obj-journal",
-                "alt": "Notebook",
-                "caption": ""
-              },
-              {
-                "stock": "pro-reader-woman",
-                "alt": "A reader",
+                "alt": "Archive Press at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-158575j",
+          "id": "contact-15je3pn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

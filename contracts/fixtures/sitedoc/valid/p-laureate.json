@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-btg7ol",
+          "id": "hero-c07hky",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-bub57o",
+          "id": "about-c1j16h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -107,7 +107,13 @@
                 "role": "Lead architect",
                 "period": "2024",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "city-museum-stair",
+                    "alt": "A public building",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Social housing, Valencia",
@@ -115,13 +121,19 @@
                 "role": "Partner",
                 "period": "2022",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "city-yellow-facade",
+                    "alt": "A yellow and white facade",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-bw7r9h",
+          "id": "cta-c3etra",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -144,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-bxe5cc",
+          "id": "experience-c4c7uq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -163,7 +175,7 @@
           }
         },
         {
-          "id": "achievements-bygwlt",
+          "id": "achievements-c5b62h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -198,7 +210,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-bz6c7b",
+          "id": "contact-c61fdh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

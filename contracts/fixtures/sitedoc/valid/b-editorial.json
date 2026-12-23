@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1456o4",
+          "id": "hero-14gcgfq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,42 +75,42 @@
           }
         },
         {
-          "id": "services-146cfv6",
+          "id": "services-14h2927",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Montreal",
+            "heading": "Services in Montreal",
             "intro": "",
             "items": [
               {
-                "title": "Books",
-                "description": "Four new titles a year, printed in small runs.",
-                "price": "From £14",
+                "title": "Exhibitions",
+                "description": "Free shows in public buildings.",
+                "price": "",
                 "image": {
-                  "stock": "obj-old-books",
-                  "alt": "Books on a shelf",
+                  "stock": "city-museum-night",
+                  "alt": "Exhibitions",
                   "caption": ""
                 }
               },
               {
-                "title": "Prints",
-                "description": "Limited-edition prints from our archive.",
-                "price": "From £40",
+                "title": "Publications",
+                "description": "Essays and guides on better places.",
+                "price": "",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "A drawing",
+                  "stock": "obj-page-wall",
+                  "alt": "Publications",
                   "caption": ""
                 }
               },
               {
-                "title": "Archive visits",
-                "description": "Reading-room appointments for researchers.",
-                "price": "By appointment",
+                "title": "Research",
+                "description": "How people really use a street.",
+                "price": "",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "An open book",
+                  "stock": "city-yellow-facade",
+                  "alt": "Research",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-147eet9",
+          "id": "about-14i5kti",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Design Council North",
             "body": "A non-profit organisation promoting good design in public life.",
             "image": {
-              "stock": "obj-open-book",
-              "alt": "An open book",
+              "stock": "city-museum-stair",
+              "alt": "Design Council North at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-148i3ui",
+          "id": "cta-14jfsmb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-14923qz",
+          "id": "about-14kex6k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Design Council North",
             "body": "A non-profit organisation promoting good design in public life.",
             "image": {
-              "stock": "obj-journal",
-              "alt": "Notebook",
+              "stock": "room-white-boardroom",
+              "alt": "Design Council North at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-14af210",
+          "id": "faq-14lspd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-14bkcam",
+          "id": "services-14m32le",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Montreal",
+            "heading": "Services in Montreal",
             "intro": "",
             "items": [
               {
-                "title": "Books",
-                "description": "Four new titles a year, printed in small runs.",
-                "price": "From £14",
+                "title": "Exhibitions",
+                "description": "Free shows in public buildings.",
+                "price": "",
                 "image": {
-                  "stock": "obj-old-books",
-                  "alt": "Books on a shelf",
+                  "stock": "city-museum-night",
+                  "alt": "Exhibitions",
                   "caption": ""
                 }
               },
               {
-                "title": "Prints",
-                "description": "Limited-edition prints from our archive.",
-                "price": "From £40",
+                "title": "Publications",
+                "description": "Essays and guides on better places.",
+                "price": "",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "A drawing",
+                  "stock": "obj-page-wall",
+                  "alt": "Publications",
                   "caption": ""
                 }
               },
               {
-                "title": "Archive visits",
-                "description": "Reading-room appointments for researchers.",
-                "price": "By appointment",
+                "title": "Research",
+                "description": "How people really use a street.",
+                "price": "",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "An open book",
+                  "stock": "city-yellow-facade",
+                  "alt": "Research",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Books",
-              "Prints",
-              "Archive visits"
+              "Exhibitions",
+              "Publications",
+              "Research"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-14d4mm5",
+          "id": "gallery-14o7qyv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "obj-open-book",
-                "alt": "An open book",
+                "stock": "city-museum-stair",
+                "alt": "Design Council North at work",
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Notebook",
+                "stock": "room-white-boardroom",
+                "alt": "Design Council North at work",
                 "caption": ""
               },
               {
-                "stock": "pro-reader-woman",
-                "alt": "A reader",
+                "stock": "obj-reading-list",
+                "alt": "Design Council North at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-14edx4f",
+          "id": "contact-14p2tv2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

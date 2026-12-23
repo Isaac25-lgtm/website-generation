@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-upl980",
+          "id": "hero-v0cqpn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "work-pattern",
+              "stock": "art-yellow-pencils",
               "alt": "Bright & Fable",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-uqivns",
+          "id": "services-v1ana9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
+                "title": "Snack packaging",
+                "description": "Boxes and bags that stand out on a full shelf.",
                 "price": "From $9,000",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Brand identity",
+                  "stock": "food-market-crates",
+                  "alt": "Snack packaging",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
+                "title": "Drinks identity",
+                "description": "Name, label and launch.",
                 "price": "From $12,000",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Websites",
+                  "stock": "drink-lemon-soda",
+                  "alt": "Drinks identity",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Campaigns",
+                "description": "One bright idea, everywhere at once.",
+                "price": "From $18,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Packaging",
+                  "stock": "art-banana",
+                  "alt": "Campaigns",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-urgmt4",
+          "id": "about-v25pap",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Bright & Fable",
             "body": "Bright & Fable is fourteen designers and writers.",
             "image": {
-              "stock": "work-pattern",
-              "alt": "Bright & Fable work",
+              "stock": "art-yellow-pencils",
+              "alt": "Bright & Fable at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-us5qbx",
+          "id": "cta-v35uk2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-ut9ixy",
+          "id": "about-v4c0y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Bright & Fable",
             "body": "Bright & Fable is fourteen designers and writers.",
             "image": {
-              "stock": "obj-journal",
-              "alt": "Bright & Fable work",
+              "stock": "plant-pink-jar",
+              "alt": "Bright & Fable at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-uul2fj",
+          "id": "faq-v5e68e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-uv9qtu",
+          "id": "services-v673nq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
+                "title": "Snack packaging",
+                "description": "Boxes and bags that stand out on a full shelf.",
                 "price": "From $9,000",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Brand identity",
+                  "stock": "food-market-crates",
+                  "alt": "Snack packaging",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
+                "title": "Drinks identity",
+                "description": "Name, label and launch.",
                 "price": "From $12,000",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Websites",
+                  "stock": "drink-lemon-soda",
+                  "alt": "Drinks identity",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Campaigns",
+                "description": "One bright idea, everywhere at once.",
+                "price": "From $18,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Packaging",
+                  "stock": "art-banana",
+                  "alt": "Campaigns",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Snack packaging",
+              "Drinks identity",
+              "Campaigns"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-uxj6de",
+          "id": "gallery-v84c1r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-pattern",
-                "alt": "Bright & Fable work",
+                "stock": "art-yellow-pencils",
+                "alt": "Bright & Fable at work",
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Bright & Fable work",
+                "stock": "plant-pink-jar",
+                "alt": "Bright & Fable at work",
                 "caption": ""
               },
               {
-                "stock": "home-bud-vases",
-                "alt": "Bright & Fable work",
+                "stock": "food-plate-wall",
+                "alt": "Bright & Fable at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-uy1f0j",
+          "id": "contact-v9ld8n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

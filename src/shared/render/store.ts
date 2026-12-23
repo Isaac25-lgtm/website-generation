@@ -51,6 +51,10 @@ function knownCard(variant: string): boolean {
 const cardSize = (variant: string): readonly [number, number] => (knownCard(variant) ? CARD_VARIANTS[variant] : [700, 700]);
 const gridClass = (variant: string): string => (knownCard(variant) ? `products-${variant}` : "");
 
+/** On a home page the last row of products should be full: 1 beside its details, 2 to 6 or 8 in equal columns, 7 as three over four. */
+const ROW_SHAPE: Record<number, string> = { 1: "row-1", 2: "row-2", 3: "row-3", 4: "row-4", 5: "row-5", 6: "row-3", 7: "row-7", 8: "row-4", 9: "row-3", 10: "row-5", 12: "row-4" };
+const fullRows = (mode: string, variant: string, n: number): string => (mode === "all" || variant === "large" || variant === "list" ? "" : [ROW_SHAPE[n], n > 2 && n % 2 ? "row-odd" : ""].filter(Boolean).map((c) => ` ${c}`).join(""));
+
 export function productCard(s: SCtx, p: ProductView, variant = ""): string {
   const avail = productAvailable(p);
   const [w, h] = cardSize(variant);
@@ -95,7 +99,7 @@ export function renderProductsSection(s: SCtx, sec: Extract<Section, { kind: "pr
     const featured = products.filter((p) => p.featured);
     products = (featured.length ? featured : products).slice(0, d.limit);
   }
-  const grid = products.length ? `<div class="grid ${cls}" style="${cls ? "" : "--min:240px"}">${products.map((p) => productCard(s, p, variant)).join("")}</div>` : d.mode === "all" && (s.ctx.query?.get("q") || s.ctx.query?.get("c")) ? `<p>No products match your search.</p>` : emptyStore(s);
+  const grid = products.length ? `<div class="grid ${cls}${fullRows(d.mode, variant, products.length)}" style="${cls ? "" : "--min:240px"}">${products.map((p) => productCard(s, p, variant)).join("")}</div>` : d.mode === "all" && (s.ctx.query?.get("q") || s.ctx.query?.get("c")) ? `<p>No products match your search.</p>` : emptyStore(s);
   const more = d.mode !== "all" && s.doc.pages.some((p) => p.slug === "shop") && s.page.slug !== "shop" ? `<div class="actions"><a class="btn btn-ghost" href="${esc(pageUrl(s.ctx, "shop"))}">View all products</a></div>` : "";
   return `<section id="${esc(sec.id)}" class="sec products${alt ? " alt" : ""}"><div class="wrap rv">${d.heading || d.intro ? `<div class="sec-head">${d.heading ? `<h2>${esc(d.heading)}</h2>` : ""}${d.intro ? `<p class="lead">${esc(d.intro)}</p>` : ""}</div>` : ""}${tools}${grid}${more}</div></section>`;
 }
@@ -111,7 +115,7 @@ export function renderCollectionsSection(s: SCtx, sec: Extract<Section, { kind: 
         const first = s.ctx.store?.products.find((p) => p.collections.includes(c.handle) && p.images[0]);
         return `<a class="tile" href="${esc(shop)}?c=${encodeURIComponent(c.handle)}">${img(s, first?.images[0], { w: 800, h: 600, fallbackSeed: c.name, alt: "" })}<span>${esc(c.name)}</span></a>`;
       }).join("")}</div>`;
-  return `<section id="${esc(sec.id)}" class="sec collections${alt ? " alt" : ""}"><div class="wrap rv">${sec.data.heading ? `<div class="sec-head"><h2>${esc(sec.data.heading)}</h2>${sec.data.intro ? `<p class="lead">${esc(sec.data.intro)}</p>` : ""}</div>` : ""}${inner}</div></section>`;
+  return `<section id="${esc(sec.id)}" class="sec collections${variant === "chips" ? " links" : ""}${alt ? " alt" : ""}"><div class="wrap rv">${sec.data.heading ? `<div class="sec-head"><h2>${esc(sec.data.heading)}</h2>${sec.data.intro ? `<p class="lead">${esc(sec.data.intro)}</p>` : ""}</div>` : ""}${inner}</div></section>`;
 }
 
 export function productPage(s: SCtx, p: ProductView): string {

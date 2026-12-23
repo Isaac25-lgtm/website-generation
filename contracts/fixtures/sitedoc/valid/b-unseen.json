@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-12r916r",
+          "id": "hero-132k7ri",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "obj-journal",
+              "stock": "photo-fog-lake",
               "alt": "Quiet Room Studio",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-12s849i",
+          "id": "services-133gqan",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Berlin",
+            "heading": "Services in Berlin",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Films",
+                "description": "Short documentaries and brand films.",
+                "price": "",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Brand identity",
+                  "stock": "tech-lenses",
+                  "alt": "Films",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Identities",
+                "description": "Marks and type for museums and labels.",
+                "price": "",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Websites",
+                  "stock": "city-museum-night",
+                  "alt": "Identities",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Digital",
+                "description": "Quiet websites with a point of view.",
+                "price": "",
                 "image": {
-                  "stock": "work-pattern",
-                  "alt": "Packaging",
+                  "stock": "photo-swimmer",
+                  "alt": "Digital",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-12t503k",
+          "id": "about-134jx5t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Quiet Room Studio",
             "body": "A small creative studio.",
             "image": {
-              "stock": "obj-journal",
-              "alt": "Quiet Room Studio work",
+              "stock": "photo-fog-lake",
+              "alt": "Quiet Room Studio at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-12u23hr",
+          "id": "cta-135g25y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-12vbv88",
+          "id": "about-1362zj6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Quiet Room Studio",
             "body": "A small creative studio.",
             "image": {
-              "stock": "home-bud-vases",
-              "alt": "Quiet Room Studio work",
+              "stock": "auto-silhouette",
+              "alt": "Quiet Room Studio at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-12wt07",
+          "id": "faq-137ks49",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-12x89sa",
+          "id": "services-138hgzp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Berlin",
+            "heading": "Services in Berlin",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Films",
+                "description": "Short documentaries and brand films.",
+                "price": "",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Brand identity",
+                  "stock": "tech-lenses",
+                  "alt": "Films",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Identities",
+                "description": "Marks and type for museums and labels.",
+                "price": "",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Websites",
+                  "stock": "city-museum-night",
+                  "alt": "Identities",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Digital",
+                "description": "Quiet websites with a point of view.",
+                "price": "",
                 "image": {
-                  "stock": "work-pattern",
-                  "alt": "Packaging",
+                  "stock": "photo-swimmer",
+                  "alt": "Digital",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your shoot",
+            "intro": "Include the date, the place and what you'd like captured.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Films",
+              "Identities",
+              "Digital"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-12zciko",
+          "id": "gallery-13a8y3a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "obj-journal",
-                "alt": "Quiet Room Studio work",
+                "stock": "photo-fog-lake",
+                "alt": "Quiet Room Studio at work",
                 "caption": ""
               },
               {
-                "stock": "home-bud-vases",
-                "alt": "Quiet Room Studio work",
+                "stock": "auto-silhouette",
+                "alt": "Quiet Room Studio at work",
                 "caption": ""
               },
               {
-                "stock": "home-pink-vase",
-                "alt": "Quiet Room Studio work",
+                "stock": "city-teal-bridge",
+                "alt": "Quiet Room Studio at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-130c72z",
+          "id": "contact-13b6yng",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

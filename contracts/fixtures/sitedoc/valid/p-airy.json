@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-rd9l2i",
+          "id": "hero-robxms",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-re5lfx",
+          "id": "about-rpcyrr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -92,8 +92,8 @@
             "intro": "",
             "items": [
               {
-                "title": "A book about small habits",
-                "description": "Twelve essays on doing a little every day.",
+                "title": "Notes from the road",
+                "description": "Eleven journeys made without flying.",
                 "role": "Author",
                 "period": "2025",
                 "tags": [
@@ -101,31 +101,31 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-open-book",
-                    "alt": "An open book",
+                    "stock": "paper-travel-journal",
+                    "alt": "A travel journal",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Weekly letter",
-                "description": "One practical idea every Sunday.",
+                "title": "Letters from the lake",
+                "description": "One letter from the same shore each month.",
                 "role": "Writer",
-                "period": "Weekly",
+                "period": "Monthly",
                 "tags": [
-                  "Newsletter"
+                  "Letters"
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "A notebook",
+                    "stock": "photo-boat",
+                    "alt": "A boat on still water",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Magazine features",
-                "description": "Long reads on food and work.",
+                "title": "A year in the hills",
+                "description": "Four seasons above the fog line.",
                 "role": "Writer",
                 "period": "2024",
                 "tags": [
@@ -133,8 +133,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-old-books",
-                    "alt": "Old books",
+                    "stock": "photo-misty-mountains",
+                    "alt": "Mountains in mist",
                     "caption": ""
                   }
                 ]
@@ -143,7 +143,7 @@
           }
         },
         {
-          "id": "cta-rg90fd",
+          "id": "cta-rrfe2q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -166,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-rha8p6",
+          "id": "experience-rs6gbd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
           }
         },
         {
-          "id": "skills-ri72zd",
+          "id": "skills-rt9hx6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -222,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-rj1hr8",
+          "id": "contact-rujvob",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

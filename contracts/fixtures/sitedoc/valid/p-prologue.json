@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-gc51nl",
+          "id": "hero-gjg2sl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-gdbch8",
+          "id": "about-gkf5mv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Logo sketches",
+                    "stock": "city-golden-skyline",
+                    "alt": "A city skyline at dusk",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Sketchbook",
+                    "stock": "food-restaurant-table",
+                    "alt": "A restaurant table",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-gf6i50",
+          "id": "cta-gmgygg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-gg9byc",
+          "id": "experience-gn6lxh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-gh8ism",
+          "id": "contact-gofos9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

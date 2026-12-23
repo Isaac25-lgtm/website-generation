@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1xqas2r",
+          "id": "hero-1y1dv3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-1xrh12r",
+          "id": "about-1y23nm4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,50 +102,50 @@
             "intro": "",
             "items": [
               {
-                "title": "Booking app redesign",
-                "description": "Cut the booking flow from nine steps to four.",
+                "title": "Smartwatch app",
+                "description": "Three taps for everything you do daily.",
                 "role": "Lead designer",
                 "period": "2025",
                 "tags": [
                   "Product",
+                  "Wearables"
+                ],
+                "images": [
+                  {
+                    "stock": "tech-smartwatch",
+                    "alt": "A smartwatch",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Headphone launch",
+                "description": "Packaging and launch pages.",
+                "role": "Designer",
+                "period": "2024",
+                "tags": [
+                  "Launch"
+                ],
+                "images": [
+                  {
+                    "stock": "tech-headphones-wood",
+                    "alt": "Headphones on wood",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "City cycling app",
+                "description": "Quieter routes, chosen by people who ride them.",
+                "role": "Product designer",
+                "period": "2023",
+                "tags": [
                   "Mobile"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes on paper",
-                    "caption": ""
-                  }
-                ]
-              },
-              {
-                "title": "Identity for a coffee roaster",
-                "description": "Name, logo and packaging for a new roastery.",
-                "role": "Designer",
-                "period": "2024",
-                "tags": [
-                  "Brand"
-                ],
-                "images": [
-                  {
-                    "stock": "work-sketches",
-                    "alt": "Logo sketches",
-                    "caption": ""
-                  }
-                ]
-              },
-              {
-                "title": "Design system",
-                "description": "Components shared by eight product teams.",
-                "role": "Design lead",
-                "period": "2023",
-                "tags": [
-                  "Systems"
-                ],
-                "images": [
-                  {
-                    "stock": "work-pattern",
-                    "alt": "A geometric pattern",
+                    "stock": "sport-cyclists-city",
+                    "alt": "Cyclists in a city",
                     "caption": ""
                   }
                 ]
@@ -154,7 +154,7 @@
           }
         },
         {
-          "id": "cta-1xt6fc7",
+          "id": "cta-1y4jgwe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-1xujfr1",
+          "id": "experience-1y5byfd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "skills-1xv643y",
+          "id": "skills-1y6ec29",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1xwl88d",
+          "id": "contact-1y7403k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-12hjxgk",
+          "id": "hero-12sgt1u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-glass-jar",
+              "stock": "photo-neon-silhouette",
               "alt": "Loud Matter",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-12ie875",
+          "id": "services-12t174y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in New York",
+            "heading": "Services in New York",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Campaigns",
+                "description": "Launches people talk about.",
+                "price": "",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Brand identity",
+                  "stock": "city-night-corner",
+                  "alt": "Campaigns",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Sites",
+                "description": "Pages with sound, film and motion.",
+                "price": "",
                 "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Websites",
+                  "stock": "tech-headphones-dark",
+                  "alt": "Sites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Products",
+                "description": "Shoes, gadgets and limited editions.",
+                "price": "",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "Packaging",
+                  "stock": "shoe-runners-magenta",
+                  "alt": "Products",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-12j8id7",
+          "id": "about-12u95nq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Loud Matter",
             "body": "A creative agency of forty.",
             "image": {
-              "stock": "home-glass-jar",
-              "alt": "Loud Matter work",
+              "stock": "photo-neon-silhouette",
+              "alt": "Loud Matter at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-12kihbj",
+          "id": "cta-12vdplt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-12lumb",
+          "id": "about-12wfjrr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Loud Matter",
             "body": "A creative agency of forty.",
             "image": {
-              "stock": "work-wireframes",
-              "alt": "Loud Matter work",
+              "stock": "city-singapore-night",
+              "alt": "Loud Matter at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-12mblp1",
+          "id": "faq-12x90f7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-12nbztr",
+          "id": "services-12yl95e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in New York",
+            "heading": "Services in New York",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Campaigns",
+                "description": "Launches people talk about.",
+                "price": "",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Brand identity",
+                  "stock": "city-night-corner",
+                  "alt": "Campaigns",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Sites",
+                "description": "Pages with sound, film and motion.",
+                "price": "",
                 "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Websites",
+                  "stock": "tech-headphones-dark",
+                  "alt": "Sites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Products",
+                "description": "Shoes, gadgets and limited editions.",
+                "price": "",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "Packaging",
+                  "stock": "shoe-runners-magenta",
+                  "alt": "Products",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Campaigns",
+              "Sites",
+              "Products"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-12piyru",
+          "id": "gallery-1306yb4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-glass-jar",
-                "alt": "Loud Matter work",
+                "stock": "photo-neon-silhouette",
+                "alt": "Loud Matter at work",
                 "caption": ""
               },
               {
-                "stock": "work-wireframes",
-                "alt": "Loud Matter work",
+                "stock": "city-singapore-night",
+                "alt": "Loud Matter at work",
                 "caption": ""
               },
               {
-                "stock": "work-sketches",
-                "alt": "Loud Matter work",
+                "stock": "fashion-hero",
+                "alt": "Loud Matter at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-12q4id9",
+          "id": "contact-1316ko8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

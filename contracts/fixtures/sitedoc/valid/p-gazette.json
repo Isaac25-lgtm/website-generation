@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-gyfecz",
+          "id": "hero-h7japy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-gzcall",
+          "id": "about-h8bv6r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -107,7 +107,13 @@
                 "role": "Designer",
                 "period": "2025",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "obj-reading-list",
+                    "alt": "A small stack of books",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Museum catalogue",
@@ -115,7 +121,13 @@
                 "role": "Designer",
                 "period": "2024",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "city-museum-stair",
+                    "alt": "A museum hall",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "A new literary quarterly",
@@ -123,13 +135,19 @@
                 "role": "Art director",
                 "period": "2023",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "obj-page-wall",
+                    "alt": "A wall of open books",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-h1d7m6",
+          "id": "cta-haa6gc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -152,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-h29h20",
+          "id": "experience-hbg83",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -186,7 +204,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-h3b39u",
+          "id": "contact-hcbmup",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

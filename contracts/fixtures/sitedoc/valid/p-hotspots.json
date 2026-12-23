@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-i4e8h2",
+          "id": "hero-id2j5t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-i519dt",
+          "id": "about-ieerfp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "home-pendant-shelves",
-                    "alt": "Studio shelves",
+                    "stock": "tech-turntable",
+                    "alt": "A turntable",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-i7d2pn",
+          "id": "cta-igakc3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-i87y39",
+          "id": "gallery-ih3dv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,8 +176,8 @@
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Notebook",
+                "stock": "tech-headphones-wood",
+                "alt": "Headphones",
                 "caption": ""
               }
             ]
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-i9ceul",
+          "id": "contact-ii1izc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

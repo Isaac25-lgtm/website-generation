@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-srcr95",
+          "id": "hero-t2evek",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-ssa8xp",
+          "id": "about-t3focx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -92,50 +92,49 @@
             "intro": "",
             "items": [
               {
-                "title": "Booking app redesign",
-                "description": "Cut the booking flow from nine steps to four.",
-                "role": "Lead designer",
+                "title": "Bentwood chair",
+                "description": "One curve, four joints and no screws.",
+                "role": "Designer",
                 "period": "2025",
                 "tags": [
-                  "Product",
-                  "Mobile"
+                  "Furniture"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes on paper",
+                    "stock": "home-wood-chair",
+                    "alt": "A wooden chair",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Identity for a coffee roaster",
-                "description": "Name, logo and packaging for a new roastery.",
+                "title": "Square pendant",
+                "description": "A light for long tables.",
                 "role": "Designer",
                 "period": "2024",
                 "tags": [
-                  "Brand"
+                  "Lighting"
                 ],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Logo sketches",
+                    "stock": "home-square-pendant",
+                    "alt": "A square pendant light",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Design system",
-                "description": "Components shared by eight product teams.",
-                "role": "Design lead",
+                "title": "Stoneware range",
+                "description": "Everyday bowls, glazed in small batches.",
+                "role": "Maker",
                 "period": "2023",
                 "tags": [
-                  "Systems"
+                  "Ceramics"
                 ],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "A geometric pattern",
+                    "stock": "make-ceramics-shelf",
+                    "alt": "Ceramics on a shelf",
                     "caption": ""
                   }
                 ]
@@ -144,7 +143,7 @@
           }
         },
         {
-          "id": "cta-su357o",
+          "id": "cta-t5g5hd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -167,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-sviwxy",
+          "id": "experience-t6bz92",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +192,7 @@
           }
         },
         {
-          "id": "skills-sw82br",
+          "id": "skills-t7kggb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-sxcmdx",
+          "id": "contact-t828da",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

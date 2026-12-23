@@ -8,7 +8,7 @@
   },
   "seo": {
     "title": "Voltline — Gadgets that just work.",
-    "description": "Phone accessories, audio and smart-home gear with a two-year warranty.",
+    "description": "Audio, wearables and desk gear with a two-year warranty.",
     "lang": "en"
   },
   "theme": {
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-2uhn7h",
+          "id": "hero-2z7u37",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -58,7 +58,7 @@
           "data": {
             "eyebrow": "Electronics",
             "heading": "Gadgets that just work.",
-            "subheading": "Phone accessories, audio and smart-home gear with a two-year warranty.",
+            "subheading": "Audio, wearables and desk gear with a two-year warranty.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -66,11 +66,16 @@
             "secondaryCta": {
               "label": "About us",
               "href": "/about"
+            },
+            "image": {
+              "stock": "tech-headphones-dark",
+              "alt": "Black headphones in low light",
+              "caption": ""
             }
           }
         },
         {
-          "id": "collections-2vl77x",
+          "id": "collections-3090j1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +86,7 @@
           }
         },
         {
-          "id": "products-2w1bg0",
+          "id": "products-31fteu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,7 +100,7 @@
           }
         },
         {
-          "id": "about-2x6pf8",
+          "id": "about-32cfxc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -115,7 +120,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-2yivn",
+          "id": "products-333l1j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,7 +142,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-2zg3ud",
+          "id": "about-342c93",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -149,7 +154,7 @@
           }
         },
         {
-          "id": "faq-303xpt",
+          "id": "faq-352a16",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +182,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-31305d",
+          "id": "contact-367bh8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -99,13 +99,14 @@ export default function Editor() {
     const d = frame.current?.contentDocument;
     if (!d) return;
     const style = d.createElement("style");
-    style.textContent = `section[id]{cursor:pointer}section[id]:hover{outline:2px dashed rgba(26,92,255,.55);outline-offset:-2px}.is-sel{outline:3px solid #1a5cff!important;outline-offset:-3px}`;
+    style.textContent = `section[id],.hero-below{cursor:pointer}section[id]:hover,.hero-below:hover{outline:2px dashed rgba(26,92,255,.55);outline-offset:-2px}.is-sel{outline:3px solid #1a5cff!important;outline-offset:-3px}`;
     d.head.appendChild(style);
     d.addEventListener("click", (e) => {
       const t = e.target as HTMLElement;
       if (t.closest("a,button,input,select,textarea,label,summary")) { if (t.closest("a")) e.preventDefault(); }
-      const s = t.closest("section[id], div.banner[id]") as HTMLElement | null;
-      if (s && page) { const found = page.sections.find((x: any) => x.id === s.id); if (found) setSel({ kind: "section", pageId: page.id, sectionId: s.id }); }
+      const s = t.closest("section[id], div.banner[id], .hero-below") as HTMLElement | null;
+      const id = s?.dataset.for || s?.id; // the picture below an opening belongs to that opening
+      if (id && page) { const found = page.sections.find((x: any) => x.id === id); if (found) setSel({ kind: "section", pageId: page.id, sectionId: id }); }
     }, true);
     highlight();
   };

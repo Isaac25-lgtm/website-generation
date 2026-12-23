@@ -4,11 +4,11 @@
   "templateId": "e-salonbar",
   "brand": {
     "name": "Atelier Mane",
-    "tagline": "Salon-quality care for your hair at home."
+    "tagline": "Salon-quality care at home."
   },
   "seo": {
-    "title": "Atelier Mane — Salon-quality care for your hair at home.",
-    "description": "Atelier Mane was started by two stylists who wanted their clients' hair to look as good at home as in the chair.",
+    "title": "Atelier Mane — Salon-quality care at home.",
+    "description": "Atelier Mane was started by two stylists who wanted their clients to look as good at home as in the chair.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-161c991",
+          "id": "hero-16c4yxj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Hair care",
-            "heading": "Salon-quality care for your hair at home.",
-            "subheading": "Atelier Mane was started by two stylists who wanted their clients' hair to look as good at home as in the chair.",
+            "eyebrow": "Hair and skin care",
+            "heading": "Salon-quality care at home.",
+            "subheading": "Atelier Mane was started by two stylists who wanted their clients to look as good at home as in the chair.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -68,14 +68,14 @@
               "href": "/about"
             },
             "image": {
-              "stock": "beauty-towel-cream",
+              "stock": "hair-blow-dry",
               "alt": "Atelier Mane",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-16266j5",
+          "id": "collections-16das7y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-163jbvl",
+          "id": "products-16egi75",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-164apca",
+          "id": "about-16fftoz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Atelier Mane",
-            "body": "Atelier Mane was started by two stylists who wanted their clients' hair to look as good at home as in the chair.",
+            "body": "Atelier Mane was started by two stylists who wanted their clients to look as good at home as in the chair.",
             "image": {
               "stock": "beauty-cream-jar",
               "alt": "Rich night cream",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1659b74",
+          "id": "products-16gl8wz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1667bvj",
+          "id": "about-16h5twi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Atelier Mane",
-            "body": "Atelier Mane was started by two stylists who wanted their clients' hair to look as good at home as in the chair.",
+            "body": "Atelier Mane was started by two stylists who wanted their clients to look as good at home as in the chair.",
             "image": {
               "stock": "beauty-face-cream",
               "alt": "Day moisturiser",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1673ll",
+          "id": "faq-16i9imx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,7 +196,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-168cluz",
+          "id": "contact-16jtv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -209,7 +209,7 @@
           }
         },
         {
-          "id": "hours-169escq",
+          "id": "hours-16k1fpb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

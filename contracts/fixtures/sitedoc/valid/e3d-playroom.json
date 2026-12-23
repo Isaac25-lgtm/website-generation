@@ -18,8 +18,8 @@
       "surface": "#ffe3c9",
       "text": "#24170f",
       "muted": "#66544a",
-      "primary": "#24170f",
-      "accent": "#ff7a45"
+      "primary": "#d6452b",
+      "accent": "#2f7de0"
     },
     "fontHeading": "bricolage",
     "fontBody": "inter",
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-233dujt",
+          "id": "hero-23e10x8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-234dkbq",
+          "id": "collections-23f265l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-235hml4",
+          "id": "products-23g5h3y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-236kfl4",
+          "id": "about-23h6n63",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-237fvj5",
+          "id": "products-23i5134",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,7 +147,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-238b8x6",
+          "id": "about-23jdewd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-239hwma",
+          "id": "faq-23k7itl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-23abt4e",
+          "id": "contact-23li3i2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-23bfijh",
+          "id": "hours-23m5ff4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

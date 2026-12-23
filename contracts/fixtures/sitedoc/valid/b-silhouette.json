@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-y12jdl",
+          "id": "hero-ycf6hd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "photo-misty-mountains",
+              "stock": "city-teal-bridge",
               "alt": "Northwind Robotics",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-y2flad",
+          "id": "services-yd5lpe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Structure inspection",
+                "description": "Cranes, bridges and towers, checked from the ground.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "build-crane",
+                  "alt": "A tower crane",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Pipeline inspection",
+                "description": "Crawlers that travel two kilometres on one charge.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "trade-pipes",
+                  "alt": "Large pipes",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Robot engineering",
+                "description": "Custom sensors and arms, built to your drawings.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "make-caliper",
+                  "alt": "A caliper measuring a part",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-y3b8yn",
+          "id": "about-yec0hj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Northwind Robotics",
             "body": "Northwind builds inspection robots so people don't have to climb into dangerous places.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "make-caliper",
+              "alt": "Northwind Robotics at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-y4ggaw",
+          "id": "cta-yf8tgg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-y5js8o",
+          "id": "about-yg6kfw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Northwind Robotics",
             "body": "Northwind builds inspection robots so people don't have to climb into dangerous places.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "build-crane",
+              "alt": "Northwind Robotics at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-y65b02",
+          "id": "faq-yh66dk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-y74jdg",
+          "id": "services-yiapwk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Structure inspection",
+                "description": "Cranes, bridges and towers, checked from the ground.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "build-crane",
+                  "alt": "A tower crane",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Pipeline inspection",
+                "description": "Crawlers that travel two kilometres on one charge.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "trade-pipes",
+                  "alt": "Large pipes",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Robot engineering",
+                "description": "Custom sensors and arms, built to your drawings.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "make-caliper",
+                  "alt": "A caliper measuring a part",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Engineering",
-              "Manufacturing",
-              "Field service"
+              "Structure inspection",
+              "Pipeline inspection",
+              "Robot engineering"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-y9iref",
+          "id": "gallery-yk7rop",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
+                "stock": "make-caliper",
+                "alt": "Northwind Robotics at work",
                 "caption": ""
               },
               {
-                "stock": "make-apron",
-                "alt": "An engineer at work",
+                "stock": "build-crane",
+                "alt": "Northwind Robotics at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
-                "caption": ""
-              },
-              {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "biz-workshop",
+                "alt": "Northwind Robotics at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ya1lfy",
+          "id": "contact-yl9dxz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

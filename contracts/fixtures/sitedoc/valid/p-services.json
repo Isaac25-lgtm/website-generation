@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-txekle",
+          "id": "hero-u82rzv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-tydkws",
+          "id": "about-u9crdp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -92,50 +92,49 @@
             "intro": "",
             "items": [
               {
-                "title": "Booking app redesign",
-                "description": "Cut the booking flow from nine steps to four.",
-                "role": "Lead designer",
+                "title": "Candle maker identity",
+                "description": "Name, labels and tins for a small workshop.",
+                "role": "Brand designer",
                 "period": "2025",
                 "tags": [
-                  "Product",
-                  "Mobile"
+                  "Packaging"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes on paper",
+                    "stock": "make-candle-tin",
+                    "alt": "A candle in a tin",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Identity for a coffee roaster",
-                "description": "Name, logo and packaging for a new roastery.",
+                "title": "Wine bar menus and signs",
+                "description": "Menus, window lettering and coasters.",
                 "role": "Designer",
                 "period": "2024",
                 "tags": [
-                  "Brand"
+                  "Identity"
                 ],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Logo sketches",
+                    "stock": "drink-wine-bar",
+                    "alt": "A wine bar",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Design system",
-                "description": "Components shared by eight product teams.",
-                "role": "Design lead",
+                "title": "Hotel wayfinding",
+                "description": "Signs that guests can follow without asking.",
+                "role": "Lead designer",
                 "period": "2023",
                 "tags": [
-                  "Systems"
+                  "Signage"
                 ],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "A geometric pattern",
+                    "stock": "stay-lobby",
+                    "alt": "A hotel lobby",
                     "caption": ""
                   }
                 ]
@@ -144,7 +143,7 @@
           }
         },
         {
-          "id": "cta-u0k5z3",
+          "id": "cta-ub4871",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -167,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-u14cna",
+          "id": "experience-uc1xci",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +192,7 @@
           }
         },
         {
-          "id": "skills-u2n2a",
+          "id": "skills-udp1s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-u3izy4",
+          "id": "contact-ueffl2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

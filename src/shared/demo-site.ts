@@ -67,8 +67,8 @@ export const SITE_PERSONAS: Record<string, Persona> = {
     bio: "Backend and data engineer with ten years of experience in payments and logistics. I care about clear schemas, small services and dashboards that people trust.",
     email: "kenji@example.com", headshot: st("pro-laptop-man", "Kenji Watanabe at a laptop"), primaryCta: "contact",
     projects: [
-      { title: "Event pipeline rebuild", role: "Tech lead", period: "2025", description: "Replaced a nightly batch with a streaming pipeline; reports now update within a minute.", tags: "Kafka, PostgreSQL" },
-      { title: "Fraud rules engine", role: "Engineer", period: "2023", description: "A rules service checking 2 million payments a day.", tags: "Go, Redis" },
+      { title: "Event pipeline rebuild", role: "Tech lead", period: "2025", description: "Replaced a nightly batch with a streaming pipeline; reports now update within a minute.", tags: "Kafka, PostgreSQL", images: [st("city-night-corner", "City traffic at night")] },
+      { title: "Fraud rules engine", role: "Engineer", period: "2023", description: "A rules service checking 2 million payments a day.", tags: "Go, Redis", images: [st("tech-marble-laptop", "A laptop on marble")] },
     ],
     experience: [
       { role: "Senior software engineer", org: "Payments company (fictional)", period: "2021 — now", location: "Toronto", description: "Data platform and reporting." },
@@ -84,6 +84,11 @@ export const SITE_PERSONAS: Record<string, Persona> = {
     tagline: "Clinical research on heart failure in older adults.",
     bio: "I am a consultant cardiologist and lead a research group studying heart failure care for patients over seventy-five. Our trials test simpler treatment plans that patients can follow at home.",
     email: "office@example.com", headshot: st("pro-glasses-woman", "Portrait of Dr. Ingrid Solberg"), primaryCta: "contact",
+    projects: [
+      { title: "Heart failure at home", role: "Lead investigator", period: "2024 — now", description: "A trial of simpler treatment plans with 420 patients over seventy-five.", images: [{ stock: "health-stethoscope", alt: "A doctor with a tablet", caption: "" }] },
+      { title: "Fewer tablets, same care", role: "Lead investigator", period: "2021 — 2023", description: "Which medicines older patients can safely stop taking.", images: [{ stock: "health-tablets", alt: "Tablets", caption: "" }] },
+      { title: "A guide for families", role: "Author", period: "2022", description: "A short printed guide to living with heart failure.", images: [{ stock: "health-notes", alt: "Notes at a desk", caption: "" }] },
+    ],
     experience: [
       { role: "Consultant cardiologist", org: "University hospital (fictional)", period: "2017 — now", location: "Bergen", description: "Heart failure clinic and research group lead." },
       { role: "Research fellow", org: "Cardiology institute (fictional)", period: "2013 — 2017", description: "Trials in home-based care." },
@@ -102,8 +107,8 @@ export const SITE_PERSONAS: Record<string, Persona> = {
     bio: "I have run supply chains, factories and customer operations for three consumer companies across Europe and Asia. I now sit on two boards and advise companies preparing for international expansion.",
     email: "office@example.com", headshot: st("pro-exec-man", "Martin Hale seated in his office"), primaryCta: "contact",
     projects: [
-      { title: "Asia manufacturing move", role: "COO", period: "2019 — 2021", description: "Moved production for 1,200 products to two new plants without a stock-out." },
-      { title: "Customer operations rebuild", role: "COO", period: "2016 — 2018", description: "Brought service in-house across eight countries." },
+      { title: "Asia manufacturing move", role: "COO", period: "2019 — 2021", description: "Moved production for 1,200 products to two new plants without a stock-out.", images: [st("auto-sockets", "Machined metal parts")] },
+      { title: "Customer operations rebuild", role: "COO", period: "2016 — 2018", description: "Brought service in-house across eight countries.", images: [st("city-airport-hall", "A large hall")] },
     ],
     experience: [
       { role: "Board member", org: "Two consumer companies (fictional)", period: "2022 — now", location: "Zurich" },
@@ -121,8 +126,8 @@ export const SITE_PERSONAS: Record<string, Persona> = {
     bio: "I lead a practice of twenty architects designing libraries, schools and social housing in Spain and Latin America. Our buildings are known for daylight, local materials and low running costs.",
     email: "studio@example.com", headshot: st("pro-suit-window", "Rafael Moreno by a window"), primaryCta: "contact",
     projects: [
-      { title: "Municipal library, Seville", role: "Lead architect", period: "2024", description: "A 4,000 m² library built around a shaded courtyard." },
-      { title: "Social housing, Valencia", role: "Partner", period: "2022", description: "120 homes in timber and brick, rated nearly zero-energy." },
+      { title: "Municipal library, Seville", role: "Lead architect", period: "2024", description: "A 4,000 m² library built around a shaded courtyard.", images: [st("city-museum-stair", "A public building")] },
+      { title: "Social housing, Valencia", role: "Partner", period: "2022", description: "120 homes in timber and brick, rated nearly zero-energy.", images: [st("city-yellow-facade", "A yellow and white facade")] },
     ],
     experience: [{ role: "Founding partner", org: "Architecture practice (fictional)", period: "2008 — now", location: "Madrid" }],
     achievements: [

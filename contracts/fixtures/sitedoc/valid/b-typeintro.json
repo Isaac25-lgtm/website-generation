@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-vjhdao",
+          "id": "hero-vu238l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "work-drawing",
+              "stock": "room-white-desk",
               "alt": "Halden Works",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-vkaxuq",
+          "id": "services-vv9vm4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Copenhagen",
+            "heading": "Services in Copenhagen",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Objects",
+                "description": "Lamps, vessels and small furniture.",
+                "price": "",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Brand identity",
+                  "stock": "home-pendant-shelves",
+                  "alt": "Objects",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Spaces",
+                "description": "Shops, studios and apartments.",
+                "price": "",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Websites",
+                  "stock": "room-minimal-studio",
+                  "alt": "Spaces",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Stories",
+                "description": "Books and exhibitions about how things are made.",
+                "price": "",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Packaging",
+                  "stock": "obj-page-wall",
+                  "alt": "Stories",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-vl3fvn",
+          "id": "about-vw2smz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Halden Works",
             "body": "Halden Works is a small collective of independent designers sharing one studio.",
             "image": {
-              "stock": "work-drawing",
-              "alt": "Halden Works work",
+              "stock": "room-white-desk",
+              "alt": "Halden Works at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-vmjs16",
+          "id": "cta-vx8zya",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-vnikdk",
+          "id": "about-vyc0ss",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Halden Works",
             "body": "Halden Works is a small collective of independent designers sharing one studio.",
             "image": {
-              "stock": "work-pattern",
-              "alt": "Halden Works work",
+              "stock": "plant-eucalyptus",
+              "alt": "Halden Works at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-voola",
+          "id": "faq-vzhzps",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-vpiwsi",
+          "id": "services-w0lii",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Copenhagen",
+            "heading": "Services in Copenhagen",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Objects",
+                "description": "Lamps, vessels and small furniture.",
+                "price": "",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Brand identity",
+                  "stock": "home-pendant-shelves",
+                  "alt": "Objects",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Spaces",
+                "description": "Shops, studios and apartments.",
+                "price": "",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Websites",
+                  "stock": "room-minimal-studio",
+                  "alt": "Spaces",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Stories",
+                "description": "Books and exhibitions about how things are made.",
+                "price": "",
                 "image": {
-                  "stock": "work-sketches",
-                  "alt": "Packaging",
+                  "stock": "obj-page-wall",
+                  "alt": "Stories",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Objects",
+              "Spaces",
+              "Stories"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-vr5575",
+          "id": "gallery-w236gb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-drawing",
-                "alt": "Halden Works work",
+                "stock": "room-white-desk",
+                "alt": "Halden Works at work",
                 "caption": ""
               },
               {
-                "stock": "work-pattern",
-                "alt": "Halden Works work",
+                "stock": "plant-eucalyptus",
+                "alt": "Halden Works at work",
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Halden Works work",
+                "stock": "home-wood-chair",
+                "alt": "Halden Works at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-vs6znx",
+          "id": "contact-w3kw0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

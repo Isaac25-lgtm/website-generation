@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-h43tyc",
+          "id": "hero-hd23rn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-h5gcsr",
+          "id": "about-hef0sc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -99,8 +99,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes",
+                    "stock": "city-airport-hall",
+                    "alt": "An airport hall",
                     "caption": ""
                   }
                 ]
@@ -113,8 +113,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Sketches",
+                    "stock": "food-street-cafe",
+                    "alt": "A street cafe",
                     "caption": ""
                   }
                 ]
@@ -123,7 +123,7 @@
           }
         },
         {
-          "id": "cta-h776f8",
+          "id": "cta-hg6yel",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-h8u3e",
+          "id": "skills-hhklg8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-h9tka",
+          "id": "contact-hi7l2a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

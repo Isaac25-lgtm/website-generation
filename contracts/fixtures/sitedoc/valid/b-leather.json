@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-10t8126",
+          "id": "hero-114esal",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-10ule51",
+          "id": "services-115gv2k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Hides for bag makers",
+                "description": "Firm, vegetable-tanned sides in six colours.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "bag-leather-duffle",
+                  "alt": "A leather holdall",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Leather for shoemakers",
+                "description": "Soles and uppers, cut to your patterns.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "men-brogues",
+                  "alt": "Leather brogues",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Upholstery leather",
+                "description": "Large, even hides for chairs and benches.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "home-leather-armchair",
+                  "alt": "A leather armchair",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-10vl8q9",
+          "id": "about-1161ef1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Tannery Row",
             "body": "We tan leather with plant extracts in a family tannery.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "make-apron",
+              "alt": "Tannery Row at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-10w80w2",
+          "id": "cta-1172ayq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-10xi8gr",
+          "id": "about-118g0t2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Tannery Row",
             "body": "We tan leather with plant extracts in a family tannery.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "bag-leather-pack",
+              "alt": "Tannery Row at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-10ydl0n",
+          "id": "faq-1197hju",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-10zj7x2",
+          "id": "services-11a7nlb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Hides for bag makers",
+                "description": "Firm, vegetable-tanned sides in six colours.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "bag-leather-duffle",
+                  "alt": "A leather holdall",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Leather for shoemakers",
+                "description": "Soles and uppers, cut to your patterns.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "men-brogues",
+                  "alt": "Leather brogues",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Upholstery leather",
+                "description": "Large, even hides for chairs and benches.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "home-leather-armchair",
+                  "alt": "A leather armchair",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Engineering",
-              "Manufacturing",
-              "Field service"
+              "Hides for bag makers",
+              "Leather for shoemakers",
+              "Upholstery leather"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-111gfnq",
+          "id": "gallery-11cdpg0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
-                "caption": ""
-              },
-              {
                 "stock": "make-apron",
-                "alt": "An engineer at work",
+                "alt": "Tannery Row at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
+                "stock": "bag-leather-pack",
+                "alt": "Tannery Row at work",
                 "caption": ""
               },
               {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "home-leather-armchair",
+                "alt": "Tannery Row at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1127sws",
+          "id": "contact-11d1syg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

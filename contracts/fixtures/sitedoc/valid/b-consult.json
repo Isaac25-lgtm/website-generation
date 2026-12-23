@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-11xk27c",
+          "id": "hero-128i6kk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-bud-vases",
+              "stock": "tech-desk-overhead",
               "alt": "Keel Systems",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-11ybebr",
+          "id": "services-129gohc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Nairobi",
+            "heading": "Services in Nairobi",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Accounts and invoicing",
+                "description": "Orders, invoices and payments in step.",
+                "price": "",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Brand identity",
+                  "stock": "biz-papers",
+                  "alt": "Accounts and invoicing",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Stock and orders",
+                "description": "Every branch on the same numbers.",
+                "price": "",
                 "image": {
-                  "stock": "work-pattern",
-                  "alt": "Websites",
+                  "stock": "men-shop",
+                  "alt": "Stock and orders",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Reports",
+                "description": "Monday's figures, ready on Monday.",
+                "price": "",
                 "image": {
-                  "stock": "obj-journal",
-                  "alt": "Packaging",
+                  "stock": "biz-analytics",
+                  "alt": "Reports",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-11zl25b",
+          "id": "about-12a8wam",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Keel Systems",
             "body": "Keel helps businesses join up their accounting, stock and sales systems.",
             "image": {
-              "stock": "home-bud-vases",
-              "alt": "Keel Systems work",
+              "stock": "tech-desk-overhead",
+              "alt": "Keel Systems at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-120iqid",
+          "id": "cta-12be6ut",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1216sfj",
+          "id": "about-12caajq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Keel Systems",
             "body": "Keel helps businesses join up their accounting, stock and sales systems.",
             "image": {
-              "stock": "home-pink-vase",
-              "alt": "Keel Systems work",
+              "stock": "biz-office",
+              "alt": "Keel Systems at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-122jcqu",
+          "id": "faq-12dfl6o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1239iqm",
+          "id": "services-12el8qt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Nairobi",
+            "heading": "Services in Nairobi",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Accounts and invoicing",
+                "description": "Orders, invoices and payments in step.",
+                "price": "",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Brand identity",
+                  "stock": "biz-papers",
+                  "alt": "Accounts and invoicing",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Stock and orders",
+                "description": "Every branch on the same numbers.",
+                "price": "",
                 "image": {
-                  "stock": "work-pattern",
-                  "alt": "Websites",
+                  "stock": "men-shop",
+                  "alt": "Stock and orders",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Reports",
+                "description": "Monday's figures, ready on Monday.",
+                "price": "",
                 "image": {
-                  "stock": "obj-journal",
-                  "alt": "Packaging",
+                  "stock": "biz-analytics",
+                  "alt": "Reports",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your question",
+            "intro": "Include what you need help with and when you need it done.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Accounts and invoicing",
+              "Stock and orders",
+              "Reports"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-125i0r8",
+          "id": "gallery-12g97xg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-bud-vases",
-                "alt": "Keel Systems work",
+                "stock": "tech-desk-overhead",
+                "alt": "Keel Systems at work",
                 "caption": ""
               },
               {
-                "stock": "home-pink-vase",
-                "alt": "Keel Systems work",
+                "stock": "biz-office",
+                "alt": "Keel Systems at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-jug",
-                "alt": "Keel Systems work",
+                "stock": "tech-marble-laptop",
+                "alt": "Keel Systems at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-126gie2",
+          "id": "contact-12hv0l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

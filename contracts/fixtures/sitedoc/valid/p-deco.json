@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-hgavn3",
+          "id": "hero-hp9vf5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-hh5ijt",
+          "id": "about-hq165w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -99,8 +99,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-drawing",
-                    "alt": "Drawing",
+                    "stock": "plant-pink-jar",
+                    "alt": "Flowers in a jar on pink",
                     "caption": ""
                   }
                 ]
@@ -123,7 +123,7 @@
           }
         },
         {
-          "id": "cta-hj5bbc",
+          "id": "cta-hscx5w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-hkox3",
+          "id": "gallery-ht1i4m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,18 +156,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-drawing",
-                "alt": "Drawing",
+                "stock": "plant-pink-jar",
+                "alt": "Flowers in a jar on pink",
                 "caption": ""
               },
               {
-                "stock": "work-sketches",
-                "alt": "Sketches",
+                "stock": "art-yellow-pencils",
+                "alt": "Pencils on yellow",
                 "caption": ""
               },
               {
-                "stock": "work-pattern",
-                "alt": "Pattern",
+                "stock": "flower-amber-dahlia",
+                "alt": "An amber dahlia",
                 "caption": ""
               }
             ]
@@ -182,7 +182,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-hlk7pi",
+          "id": "contact-hufcm9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

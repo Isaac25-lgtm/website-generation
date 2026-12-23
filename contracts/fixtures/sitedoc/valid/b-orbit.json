@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-xh73p4",
+          "id": "hero-xskkl4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "photo-teal-lake",
+              "stock": "farm-cattle",
               "alt": "Meridian Orbital",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-xi8dkh",
+          "id": "services-xt4v5g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Satellite imaging",
+                "description": "Fresh pictures of any site, every morning.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "tech-lenses",
+                  "alt": "Camera lenses",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Crop monitoring",
+                "description": "Field health and soil moisture for growers.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "farm-red-soil",
+                  "alt": "Farmland seen from above",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Climate data",
+                "description": "Long records, cleaned and ready to use.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "biz-analytics",
+                  "alt": "Charts on a laptop",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-xj9p25",
+          "id": "about-xu87g0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Meridian Orbital",
             "body": "We build small imaging satellites and sell the data to researchers and farmers.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "solar-field",
+              "alt": "Meridian Orbital at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-xkh216",
+          "id": "cta-xv51tb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-xl6yn5",
+          "id": "about-xwd4jc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Meridian Orbital",
             "body": "We build small imaging satellites and sell the data to researchers and farmers.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "farm-grain",
+              "alt": "Meridian Orbital at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-xmbo1z",
+          "id": "faq-xx3is3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-xn2evd",
+          "id": "services-xy2p8k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Satellite imaging",
+                "description": "Fresh pictures of any site, every morning.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "tech-lenses",
+                  "alt": "Camera lenses",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Crop monitoring",
+                "description": "Field health and soil moisture for growers.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "farm-red-soil",
+                  "alt": "Farmland seen from above",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Climate data",
+                "description": "Long records, cleaned and ready to use.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "biz-analytics",
+                  "alt": "Charts on a laptop",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Engineering",
-              "Manufacturing",
-              "Field service"
+              "Satellite imaging",
+              "Crop monitoring",
+              "Climate data"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-xpb3re",
+          "id": "gallery-y0fxru",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
+                "stock": "solar-field",
+                "alt": "Meridian Orbital at work",
                 "caption": ""
               },
               {
-                "stock": "make-apron",
-                "alt": "An engineer at work",
+                "stock": "farm-grain",
+                "alt": "Meridian Orbital at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
-                "caption": ""
-              },
-              {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "tech-lenses",
+                "alt": "Meridian Orbital at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-xqj3d6",
+          "id": "contact-y19u7e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

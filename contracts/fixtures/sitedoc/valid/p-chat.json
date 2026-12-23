@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-tc16ez",
+          "id": "hero-tncopy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-tdcees",
+          "id": "about-to94q5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -133,8 +133,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Notes",
+                    "stock": "tech-turntable",
+                    "alt": "A turntable",
                     "caption": ""
                   }
                 ]
@@ -143,7 +143,7 @@
           }
         },
         {
-          "id": "cta-tf9ly5",
+          "id": "cta-tqvn8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -166,7 +166,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-tgcqy3",
+          "id": "experience-traldx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
           }
         },
         {
-          "id": "skills-th5no6",
+          "id": "skills-tsj14v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -222,7 +222,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ti1u7d",
+          "id": "contact-ttalns",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

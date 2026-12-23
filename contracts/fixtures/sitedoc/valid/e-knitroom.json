@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-knitroom",
   "brand": {
-    "name": "Wool & Water",
-    "tagline": "Knitwear made slowly in the north."
+    "name": "Linen & Water",
+    "tagline": "Clothes made slowly in the north."
   },
   "seo": {
-    "title": "Wool & Water — Knitwear made slowly in the north.",
-    "description": "Wool & Water designs jumpers and cardigans knitted by a small mill on the west coast of Norway.",
+    "title": "Linen & Water — Clothes made slowly in the north.",
+    "description": "Linen & Water designs dresses, jackets and bags with a small workshop on the west coast of Norway.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1eszk9",
+          "id": "hero-1f3cmjv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Knitwear",
-            "heading": "Knitwear made slowly in the north.",
-            "subheading": "Wool & Water designs jumpers and cardigans knitted by a small mill on the west coast of Norway.",
+            "eyebrow": "Clothing",
+            "heading": "Clothes made slowly in the north.",
+            "subheading": "Linen & Water designs dresses, jackets and bags with a small workshop on the west coast of Norway.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "fashion-linen-robes",
-              "alt": "Wool & Water",
+              "alt": "Linen & Water",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1etilj9",
+          "id": "collections-1f46ba7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1eukz0h",
+          "id": "products-1f5m2t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1evgzde",
+          "id": "about-1f6clo1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Wool & Water",
-            "body": "Wool & Water designs jumpers and cardigans knitted by a small mill on the west coast of Norway.",
+            "heading": "About Linen & Water",
+            "body": "Linen & Water designs dresses, jackets and bags with a small workshop on the west coast of Norway.",
             "image": {
               "stock": "fashion-slip-dress",
               "alt": "Bias-cut slip dress",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1ewi7ck",
+          "id": "products-1f73kh3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1ex18vs",
+          "id": "about-1f84jfp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Wool & Water",
-            "body": "Wool & Water designs jumpers and cardigans knitted by a small mill on the west coast of Norway.",
+            "heading": "About Linen & Water",
+            "body": "Linen & Water designs dresses, jackets and bags with a small workshop on the west coast of Norway.",
             "image": {
               "stock": "fashion-olive-jacket",
               "alt": "Olive utility jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1eyanzi",
+          "id": "faq-1f95ufn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1ezdpbu",
+          "id": "contact-1fajr7g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Wool & Water",
+            "heading": "Contact Linen & Water",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1f01he1",
+          "id": "hours-1fbnm9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

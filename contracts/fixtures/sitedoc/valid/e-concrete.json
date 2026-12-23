@@ -8,7 +8,7 @@
   },
   "seo": {
     "title": "CONCRETE — Streetwear from the block.",
-    "description": "Heavyweight tees, hoodies and caps.",
+    "description": "Heavyweight hoodies, headwear and shoes.",
     "lang": "en"
   },
   "theme": {
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-3r6pk3",
+          "id": "hero-3w54e7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -58,7 +58,7 @@
           "data": {
             "eyebrow": "Streetwear",
             "heading": "Streetwear from the block.",
-            "subheading": "Heavyweight tees, hoodies and caps.",
+            "subheading": "Heavyweight hoodies, headwear and shoes.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -66,11 +66,16 @@
             "secondaryCta": {
               "label": "About us",
               "href": "/about"
+            },
+            "image": {
+              "stock": "street-hoodie-camera",
+              "alt": "A photographer in a hoodie",
+              "caption": ""
             }
           }
         },
         {
-          "id": "collections-3s77cf",
+          "id": "collections-3xl7zu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -81,7 +86,7 @@
           }
         },
         {
-          "id": "products-3teljo",
+          "id": "products-3y99o3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -95,14 +100,14 @@
           }
         },
         {
-          "id": "about-3ugick",
+          "id": "about-3zewor",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About CONCRETE",
-            "body": "CONCRETE prints heavyweight tees and hoodies in small runs in Los Angeles. Each drop is printed once and not restocked.",
+            "body": "CONCRETE makes heavyweight hoodies and headwear in small runs in Los Angeles. Each drop is made once and not restocked.",
             "highlights": []
           }
         }
@@ -115,7 +120,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-3v8hr5",
+          "id": "products-406o2g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -137,19 +142,19 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-3w9z9k",
+          "id": "about-41axys",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About CONCRETE",
-            "body": "CONCRETE prints heavyweight tees and hoodies in small runs in Los Angeles. Each drop is printed once and not restocked.",
+            "body": "CONCRETE makes heavyweight hoodies and headwear in small runs in Los Angeles. Each drop is made once and not restocked.",
             "highlights": []
           }
         },
         {
-          "id": "faq-3xlazb",
+          "id": "faq-4271ox",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -158,12 +163,12 @@
             "heading": "Frequently asked questions",
             "items": [
               {
-                "q": "How do your tees fit?",
+                "q": "How do your hoodies fit?",
                 "a": "Boxy and slightly cropped. Take your usual size for the intended fit."
               },
               {
                 "q": "Will a sold-out drop come back?",
-                "a": "No. Each design is printed once."
+                "a": "No. Each design is made once."
               }
             ]
           }
@@ -177,7 +182,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-3ydhiu",
+          "id": "contact-43965j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

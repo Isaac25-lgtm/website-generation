@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-eo91cm",
+          "id": "hero-eve5q8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-epbfha",
+          "id": "about-ew209u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Sketchbook",
+                    "stock": "coffee-beans",
+                    "alt": "Coffee beans",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes",
+                    "stock": "solar-field",
+                    "alt": "A solar field",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-ereuw5",
+          "id": "cta-eybqkw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-es4q12",
+          "id": "skills-ezg4ip",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -186,7 +186,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-etaxgy",
+          "id": "contact-f0131s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-wn6ooh",
+          "id": "hero-wyaqka",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-pink-vase",
+              "stock": "work-drawing",
               "alt": "Northline",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-woagzn",
+          "id": "services-wzbu92",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Product design",
+                "description": "From first sketch to production drawings.",
+                "price": "From €14,000",
                 "image": {
-                  "stock": "work-pattern",
-                  "alt": "Brand identity",
+                  "stock": "tech-smartwatch",
+                  "alt": "Product design",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Brand systems",
+                "description": "A complete set of rules your team can use.",
+                "price": "From €9,000",
                 "image": {
-                  "stock": "obj-journal",
-                  "alt": "Websites",
+                  "stock": "paper-planner",
+                  "alt": "Brand systems",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Digital",
+                "description": "Sites and shops that load fast.",
+                "price": "From €12,000",
                 "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Packaging",
+                  "stock": "tech-marble-laptop",
+                  "alt": "Digital",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-wpim3e",
+          "id": "about-x02on0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Northline",
             "body": "Northline works with growing companies in Scandinavia.",
             "image": {
-              "stock": "home-pink-vase",
-              "alt": "Northline work",
+              "stock": "work-drawing",
+              "alt": "Northline at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-wqizdf",
+          "id": "cta-x16f4p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-wrl9gi",
+          "id": "about-x2kdcp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Northline",
             "body": "Northline works with growing companies in Scandinavia.",
             "image": {
-              "stock": "home-white-jug",
-              "alt": "Northline work",
+              "stock": "home-loft",
+              "alt": "Northline at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-ws596c",
+          "id": "faq-x3gvtk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-wtffjv",
+          "id": "services-x48dx6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Product design",
+                "description": "From first sketch to production drawings.",
+                "price": "From €14,000",
                 "image": {
-                  "stock": "work-pattern",
-                  "alt": "Brand identity",
+                  "stock": "tech-smartwatch",
+                  "alt": "Product design",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Brand systems",
+                "description": "A complete set of rules your team can use.",
+                "price": "From €9,000",
                 "image": {
-                  "stock": "obj-journal",
-                  "alt": "Websites",
+                  "stock": "paper-planner",
+                  "alt": "Brand systems",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Digital",
+                "description": "Sites and shops that load fast.",
+                "price": "From €12,000",
                 "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Packaging",
+                  "stock": "tech-marble-laptop",
+                  "alt": "Digital",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Product design",
+              "Brand systems",
+              "Digital"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-wvf3pb",
+          "id": "gallery-x6ext4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-pink-vase",
-                "alt": "Northline work",
+                "stock": "work-drawing",
+                "alt": "Northline at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-jug",
-                "alt": "Northline work",
+                "stock": "home-loft",
+                "alt": "Northline at work",
                 "caption": ""
               },
               {
-                "stock": "biz-glass",
-                "alt": "Northline work",
+                "stock": "tech-speaker-ceramic",
+                "alt": "Northline at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ww16v6",
+          "id": "contact-x7g3bn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

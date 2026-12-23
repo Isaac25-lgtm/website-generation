@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1g2top",
+          "id": "hero-1igh5b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -66,11 +66,16 @@
             "secondaryCta": {
               "label": "Our services",
               "href": "/services"
+            },
+            "image": {
+              "stock": "trade-electrician",
+              "alt": "A technician at work",
+              "caption": ""
             }
           }
         },
         {
-          "id": "services-1h4sg0",
+          "id": "services-1jh854",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -82,23 +87,38 @@
               {
                 "title": "Leak repairs",
                 "description": "Taps, pipes, tanks and toilets fixed properly.",
-                "price": "From $90"
+                "price": "From $90",
+                "image": {
+                  "stock": "trade-pipes",
+                  "alt": "New water pipes",
+                  "caption": ""
+                }
               },
               {
                 "title": "Installations",
                 "description": "Water heaters, sinks, showers and pumps.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "room-blue-kitchen",
+                  "alt": "A fitted kitchen",
+                  "caption": ""
+                }
               },
               {
                 "title": "Electrical fixes",
                 "description": "Sockets, lighting and safe wiring checks.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "trade-wires",
+                  "alt": "Electrical wiring",
+                  "caption": ""
+                }
               }
             ]
           }
         },
         {
-          "id": "about-1il8m2",
+          "id": "about-1k1waw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -106,11 +126,16 @@
           "data": {
             "heading": "About Bright Plumbing & Repairs",
             "body": "A small team of qualified technicians handling leaks, installations and repairs for homes and offices.",
+            "image": {
+              "stock": "home-kitchen",
+              "alt": "A finished kitchen",
+              "caption": ""
+            },
             "highlights": []
           }
         },
         {
-          "id": "cta-1jj89z",
+          "id": "cta-1l4f3l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -133,7 +158,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1kht9y",
+          "id": "services-1mdrud",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -145,17 +170,32 @@
               {
                 "title": "Leak repairs",
                 "description": "Taps, pipes, tanks and toilets fixed properly.",
-                "price": "From $90"
+                "price": "From $90",
+                "image": {
+                  "stock": "trade-pipes",
+                  "alt": "New water pipes",
+                  "caption": ""
+                }
               },
               {
                 "title": "Installations",
                 "description": "Water heaters, sinks, showers and pumps.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "room-blue-kitchen",
+                  "alt": "A fitted kitchen",
+                  "caption": ""
+                }
               },
               {
                 "title": "Electrical fixes",
                 "description": "Sockets, lighting and safe wiring checks.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "trade-wires",
+                  "alt": "Electrical wiring",
+                  "caption": ""
+                }
               }
             ]
           }
@@ -179,13 +219,44 @@
       ]
     },
     {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-1ofvwg",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "home-kitchen",
+                "alt": "A finished kitchen",
+                "caption": ""
+              },
+              {
+                "stock": "make-tools",
+                "alt": "Our tools",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "contact",
       "slug": "contact",
       "title": "Contact",
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1mdeuc",
+          "id": "contact-1pat8k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -198,7 +269,7 @@
           }
         },
         {
-          "id": "hours-1naaa2",
+          "id": "hours-1q1np6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

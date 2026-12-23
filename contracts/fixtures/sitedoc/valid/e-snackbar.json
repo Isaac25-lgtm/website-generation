@@ -8,7 +8,7 @@
   },
   "seo": {
     "title": "Big Cat Snacks — Loud flavours, proper ingredients.",
-    "description": "Big Cat makes bold snacks and sweets with short ingredient lists.",
+    "description": "Big Cat bakes biscuits, doughnuts and cakes with short ingredient lists.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1na4ds8",
+          "id": "hero-1nlcnk8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Snacks",
+            "eyebrow": "Bakery",
             "heading": "Loud flavours, proper ingredients.",
-            "subheading": "Big Cat makes bold snacks and sweets with short ingredient lists.",
+            "subheading": "Big Cat bakes biscuits, doughnuts and cakes with short ingredient lists.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1nb95dr",
+          "id": "collections-1nm9avd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1ncg4op",
+          "id": "products-1nnioi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,17 +100,17 @@
           }
         },
         {
-          "id": "about-1nddv92",
+          "id": "about-1no4vcr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Big Cat Snacks",
-            "body": "Big Cat makes bold snacks and sweets with short ingredient lists.",
+            "body": "Big Cat bakes biscuits, doughnuts and cakes with short ingredient lists.",
             "image": {
-              "stock": "food-spread-jar",
-              "alt": "Hazelnut spread",
+              "stock": "food-chocolate-cake",
+              "alt": "Chocolate layer cake",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1nee97w",
+          "id": "products-1np7x1i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,24 +147,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1nfkt3h",
+          "id": "about-1nqd3eo",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Big Cat Snacks",
-            "body": "Big Cat makes bold snacks and sweets with short ingredient lists.",
+            "body": "Big Cat bakes biscuits, doughnuts and cakes with short ingredient lists.",
             "image": {
-              "stock": "food-pasta-jar",
-              "alt": "Bronze-cut pasta, 500 g",
+              "stock": "food-berry-pies",
+              "alt": "Berry pie for two",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1ngbbgn",
+          "id": "faq-1nrjq5d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1nhdda",
+          "id": "contact-1nssfx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1nil3qd",
+          "id": "hours-1nt27zw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

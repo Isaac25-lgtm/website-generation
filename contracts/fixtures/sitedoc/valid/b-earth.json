@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ybdl41",
+          "id": "hero-ymdmc3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "safari-plains",
+              "stock": "photo-fog-lake",
               "alt": "Deepcore Energy",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-ycfp5m",
+          "id": "services-ynampg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Drilling",
+                "description": "Surveying, drilling and testing of new wells.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "build-digger",
+                  "alt": "An excavator on open ground",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Heat networks",
+                "description": "Insulated pipework from the plant to every street.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "trade-pipes",
+                  "alt": "Pipes ready to be laid",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Plant design",
+                "description": "Drawings, permits and construction.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "build-plans",
+                  "alt": "An engineer working on plans",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-ydaw5r",
+          "id": "about-yokd45",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Deepcore Energy",
             "body": "Deepcore drills, builds and runs geothermal heating plants.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "build-digger",
+              "alt": "Deepcore Energy at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-yejexq",
+          "id": "cta-yp7k35",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-yff0ge",
+          "id": "about-yq8zbl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Deepcore Energy",
             "body": "Deepcore drills, builds and runs geothermal heating plants.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "trade-pipes",
+              "alt": "Deepcore Energy at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-ygk7a7",
+          "id": "faq-yrfg7z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-yhgqwb",
+          "id": "services-ys5zxa",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Drilling",
+                "description": "Surveying, drilling and testing of new wells.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "build-digger",
+                  "alt": "An excavator on open ground",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Heat networks",
+                "description": "Insulated pipework from the plant to every street.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "trade-pipes",
+                  "alt": "Pipes ready to be laid",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Plant design",
+                "description": "Drawings, permits and construction.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "build-plans",
+                  "alt": "An engineer working on plans",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us what you need",
-            "intro": "Include what you need, where, and by when.",
+            "heading": "Tell us about your project",
+            "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Engineering",
-              "Manufacturing",
-              "Field service"
+              "Drilling",
+              "Heat networks",
+              "Plant design"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-yj1uv1",
+          "id": "gallery-yug9ke",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
+                "stock": "build-digger",
+                "alt": "Deepcore Energy at work",
                 "caption": ""
               },
               {
-                "stock": "make-apron",
-                "alt": "An engineer at work",
+                "stock": "trade-pipes",
+                "alt": "Deepcore Energy at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
-                "caption": ""
-              },
-              {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "photo-lake-louise",
+                "alt": "Deepcore Energy at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-yk3hzx",
+          "id": "contact-yv94l8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

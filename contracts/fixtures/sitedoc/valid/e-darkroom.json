@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1kshy5d",
+          "id": "hero-1l3ldka",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/about"
             },
             "image": {
-              "stock": "home-loft",
+              "stock": "city-museum-night",
               "alt": "Darkroom Prints",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1ktfo1u",
+          "id": "collections-1l44rsf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1kubiz7",
+          "id": "products-1l54x5c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1kva1su",
+          "id": "about-1l6kfzk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
             "heading": "About Darkroom Prints",
             "body": "Darkroom Prints publishes photographs by twelve photographers in numbered editions of fifty.",
             "image": {
-              "stock": "home-pink-vase",
-              "alt": "Blush ceramic vase",
+              "stock": "photo-swimmer",
+              "alt": "The swimmer",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1kwhar8",
+          "id": "products-1l7ajgd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,7 +147,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1kxgb1p",
+          "id": "about-1l8idan",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,15 +156,15 @@
             "heading": "About Darkroom Prints",
             "body": "Darkroom Prints publishes photographs by twelve photographers in numbered editions of fifty.",
             "image": {
-              "stock": "home-white-jug",
-              "alt": "White pitcher",
+              "stock": "city-night-corner",
+              "alt": "Night corner",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1kykbbq",
+          "id": "faq-1l9kkv0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -173,16 +173,12 @@
             "heading": "Frequently asked questions",
             "items": [
               {
-                "q": "Are your ceramics food safe?",
-                "a": "Yes. All glazes are lead-free and food safe. Wash by hand to keep the finish."
+                "q": "Are the prints framed?",
+                "a": "They are sent unframed. Write to us if you'd like a frame made."
               },
               {
-                "q": "Do your lights come with bulbs?",
-                "a": "Pendants and wall lights come with a warm dimmable bulb. Ceiling lights should be fitted by an electrician."
-              },
-              {
-                "q": "How do you pack fragile pieces?",
-                "a": "In recycled card and paper, with no plastic. Anything that arrives damaged is replaced free."
+                "q": "Is each print numbered?",
+                "a": "Yes, by hand, and it comes with a signed certificate."
               }
             ]
           }
@@ -196,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1kzleay",
+          "id": "contact-1ladynr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -209,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1l0bcln",
+          "id": "hours-1lb7wyd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

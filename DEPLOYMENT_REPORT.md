@@ -341,3 +341,17 @@ Commits `7e0ee54` and `e323030`, then the one that adds this section. No new mig
 - **Checks on 15cd4515:** unit 3,233; smoke 40/40 (now includes reading an example's layout in Cloudflare's browser), records removed.
 - **Checks on 9b8bbeec:** browser suite against the live site, 29 passed and 1 skipped (it changes a local database). Three journeys weren't in that run: two needed more sign-ups than the live hourly limit, and `services.spec.ts` needs the local database.
 - **Local browser suite before the wording box was added:** 31 passed, 1 skipped, 1 failed. The 3D gallery card test ran out of time with 0.7 GB of memory free, then passed 3 of 3 alone, and passed on the live site. Integration 68 passed, 3 skipped, also before the wording box.
+
+## 23 December 2026: every template reviewed, smoother 3D, sturdier gallery (versions fcbf50c7 to 63fb8c6f)
+
+The code is in the commit that adds this section. No new migrations.
+
+- **Templates:** all 325 were drawn and looked at. Portfolios and business sites now continue in different ways below the opening (`src/shared/template-finish.ts`). Each studio has its own services and photos. Shops end in full product rows, and food, supplement and print shops sell what their pictures show. Customers' templates in use (b-meridian, b-realwork, p-folio) kept their layouts.
+- **3D:** all 26 scenes reworked (`src/scenes/scenes3d.js`). Shapes bend on the graphics chip, phones get lighter scenes even inside a gallery card, and sharpness drops when frames are late. The four business scenes use real photographs or NASA's night Earth.
+- **Gallery cards** show ready-made pictures (`public/thumbs`, drawn by `scripts/build-thumbs.mjs`), with one live 3D card at a time on phones and three on computers.
+- **Gallery loading:** a stalled or dropped request used to leave the gallery empty with no message. It now retries, keeps the list for the Back button, and offers "Try again".
+- **Awkward content:** single items are shown large, long words over photos keep a dark veil, and very long names wrap on phones. All 325 templates were measured at 390 px with a 39-character name; only two rows that are meant to scroll sideways reach past the edge.
+- **Photos:** 45 more CC0 photos, plus pictures for the 3D scenes, credited in `public/stock/CREDITS.txt` and `public/scenes/CREDITS.txt`.
+- **Checks on this code:** unit 3,500; Python contracts passed; every template drawn at 390 px with nothing wider than the screen.
+- **Live checks:** smoke 40/40 on cd39e87a. The app browser suite passed across 07df09af and 27515519; three tests first failed on `ERR_CONNECTION_CLOSED` and passed when rerun. Test records removed; 0 test accounts left.
+- **Not run:** the integration suite, which needs a local server. No Worker source file changed in this release, but shared rendering code did.

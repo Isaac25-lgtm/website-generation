@@ -59,7 +59,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-b6ipde",
+          "id": "hero-bbkyqq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -84,7 +84,7 @@
           }
         },
         {
-          "id": "about-b7f6ct",
+          "id": "about-bc6bzl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -119,7 +119,13 @@
                   "Kafka",
                   "PostgreSQL"
                 ],
-                "images": []
+                "images": [
+                  {
+                    "stock": "city-night-corner",
+                    "alt": "City traffic at night",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Fraud rules engine",
@@ -130,13 +136,19 @@
                   "Go",
                   "Redis"
                 ],
-                "images": []
+                "images": [
+                  {
+                    "stock": "tech-marble-laptop",
+                    "alt": "A laptop on marble",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-b9fv1m",
+          "id": "cta-be267v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -159,7 +171,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-bazx3",
+          "id": "experience-bfbd1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -185,7 +197,7 @@
           }
         },
         {
-          "id": "education-bbba87",
+          "id": "education-bg710c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +215,7 @@
           }
         },
         {
-          "id": "skills-bc5kwi",
+          "id": "skills-bh5lvs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +245,7 @@
           }
         },
         {
-          "id": "achievements-bdi7z6",
+          "id": "achievements-bi3s2d",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -258,7 +270,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-bedlj0",
+          "id": "contact-bjdl07",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

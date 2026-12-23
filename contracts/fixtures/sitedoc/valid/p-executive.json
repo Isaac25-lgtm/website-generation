@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-bm1oq8",
+          "id": "hero-bta3b4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-bnog6",
+          "id": "about-bul9b1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -107,7 +107,13 @@
                 "role": "COO",
                 "period": "2019 — 2021",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "auto-sockets",
+                    "alt": "Machined metal parts",
+                    "caption": ""
+                  }
+                ]
               },
               {
                 "title": "Customer operations rebuild",
@@ -115,13 +121,19 @@
                 "role": "COO",
                 "period": "2016 — 2018",
                 "tags": [],
-                "images": []
+                "images": [
+                  {
+                    "stock": "city-airport-hall",
+                    "alt": "A large hall",
+                    "caption": ""
+                  }
+                ]
               }
             ]
           }
         },
         {
-          "id": "cta-bp722s",
+          "id": "cta-bwk65",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -144,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-bq5u7q",
+          "id": "experience-bx6406",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -170,7 +182,7 @@
           }
         },
         {
-          "id": "achievements-br3stl",
+          "id": "achievements-byieuw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +217,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-bsgxf6",
+          "id": "contact-bzcu0e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

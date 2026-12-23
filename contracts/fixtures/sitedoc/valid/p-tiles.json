@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ehafbg",
+          "id": "hero-eo6l4n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-ei2s1o",
+          "id": "about-ep9iz7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "biz-boardroom",
-                    "alt": "Planning session",
+                    "stock": "health-stethoscope",
+                    "alt": "A doctor with a tablet",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "biz-glass",
-                    "alt": "Office building",
+                    "stock": "city-airport-hall",
+                    "alt": "A large hall",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-ekblk5",
+          "id": "cta-er8063",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-elcv9o",
+          "id": "experience-esieqd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -175,7 +175,7 @@
           }
         },
         {
-          "id": "skills-emhun6",
+          "id": "skills-et4ty",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-en2baw",
+          "id": "contact-eu2ui1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

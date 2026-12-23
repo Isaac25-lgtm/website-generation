@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-113fgo6",
+          "id": "hero-11eet2g",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "obj-book-pages",
+              "stock": "food-pasta-jar",
               "alt": "Shelf Life Studio",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-114dp5h",
+          "id": "services-11f2m4t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Food packaging",
+                "description": "Jars, pouches and boxes.",
+                "price": "From $5,000",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Brand identity",
+                  "stock": "food-spread-jar",
+                  "alt": "Food packaging",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Drinks labels",
+                "description": "Wine, beer and soft drinks.",
+                "price": "From $4,000",
                 "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Websites",
+                  "stock": "drink-wine-bottle",
+                  "alt": "Drinks labels",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Gift boxes",
+                "description": "Seasonal sets people keep.",
+                "price": "From $6,500",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Packaging",
+                  "stock": "food-chocolate-berries",
+                  "alt": "Gift boxes",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-1159mzg",
+          "id": "about-11gc3hr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Shelf Life Studio",
             "body": "Shelf Life designs packaging for independent food brands.",
             "image": {
-              "stock": "obj-book-pages",
-              "alt": "Shelf Life Studio work",
+              "stock": "food-pasta-jar",
+              "alt": "Shelf Life Studio at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-116fxvo",
+          "id": "cta-11h34y",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-117dqdt",
+          "id": "about-11i5plq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Shelf Life Studio",
             "body": "Shelf Life designs packaging for independent food brands.",
             "image": {
-              "stock": "home-white-jug",
-              "alt": "Shelf Life Studio work",
+              "stock": "tea-loose-jar",
+              "alt": "Shelf Life Studio at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1181ixv",
+          "id": "faq-11j2aw1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1195ew3",
+          "id": "services-11k5vvv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Food packaging",
+                "description": "Jars, pouches and boxes.",
+                "price": "From $5,000",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Brand identity",
+                  "stock": "food-spread-jar",
+                  "alt": "Food packaging",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Drinks labels",
+                "description": "Wine, beer and soft drinks.",
+                "price": "From $4,000",
                 "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Websites",
+                  "stock": "drink-wine-bottle",
+                  "alt": "Drinks labels",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Gift boxes",
+                "description": "Seasonal sets people keep.",
+                "price": "From $6,500",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Packaging",
+                  "stock": "food-chocolate-berries",
+                  "alt": "Gift boxes",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Food packaging",
+              "Drinks labels",
+              "Gift boxes"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-11bfmqo",
+          "id": "gallery-11ml8hp",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "obj-book-pages",
-                "alt": "Shelf Life Studio work",
+                "stock": "food-pasta-jar",
+                "alt": "Shelf Life Studio at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-jug",
-                "alt": "Shelf Life Studio work",
+                "stock": "tea-loose-jar",
+                "alt": "Shelf Life Studio at work",
                 "caption": ""
               },
               {
-                "stock": "jewel-pendant",
-                "alt": "Shelf Life Studio work",
+                "stock": "make-candle-tin",
+                "alt": "Shelf Life Studio at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-11cdkg5",
+          "id": "contact-11ndm0r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

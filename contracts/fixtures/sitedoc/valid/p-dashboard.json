@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-tj5ht9",
+          "id": "hero-tufz2z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-tk9qwc",
+          "id": "about-tvlc5o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,51 +102,50 @@
             "intro": "",
             "items": [
               {
-                "title": "Payments dashboard",
-                "description": "Orders, refunds and payouts in one place.",
-                "role": "Engineer",
-                "period": "2025",
-                "tags": [
-                  "TypeScript",
-                  "PostgreSQL"
-                ],
-                "images": [
-                  {
-                    "stock": "biz-analytics",
-                    "alt": "Charts on a laptop",
-                    "caption": ""
-                  }
-                ]
-              },
-              {
-                "title": "Delivery tracking",
-                "description": "Live tracking for 3,000 daily deliveries.",
+                "title": "Bike courier routing",
+                "description": "Shorter rides and fewer missed drops.",
                 "role": "Tech lead",
-                "period": "2024",
+                "period": "2025",
                 "tags": [
                   "Go",
                   "Maps"
                 ],
                 "images": [
                   {
-                    "stock": "biz-glass",
-                    "alt": "An office building",
+                    "stock": "sport-bike-wall",
+                    "alt": "A bicycle against a wall",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Open-source form library",
-                "description": "Accessible forms for React apps.",
-                "role": "Maintainer",
-                "period": "2023",
+                "title": "Team planner",
+                "description": "A weekly plan that fits on one screen.",
+                "role": "Engineer",
+                "period": "2024",
                 "tags": [
-                  "Open source"
+                  "React"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Form sketches",
+                    "stock": "paper-planner",
+                    "alt": "A paper planner",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Review desk",
+                "description": "Comments, versions and sign-off for contracts.",
+                "role": "Engineer",
+                "period": "2023",
+                "tags": [
+                  "TypeScript"
+                ],
+                "images": [
+                  {
+                    "stock": "biz-review",
+                    "alt": "People reviewing papers",
                     "caption": ""
                   }
                 ]
@@ -155,7 +154,7 @@
           }
         },
         {
-          "id": "cta-tml8yi",
+          "id": "cta-tx9tpz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -178,7 +177,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-tn9r3e",
+          "id": "experience-tyd5am",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -204,7 +203,7 @@
           }
         },
         {
-          "id": "skills-to4bkb",
+          "id": "skills-tzg4kj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -234,7 +233,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-tpbhva",
+          "id": "contact-u0b14e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

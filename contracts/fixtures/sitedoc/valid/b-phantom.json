@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-131gl6s",
+          "id": "hero-13cgt5h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "stay-lobby",
+              "stock": "plant-pink-jar",
               "alt": "Blink & Co.",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-132d9y1",
+          "id": "services-13ddht8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Brand",
+                "description": "Names, colours and characters.",
+                "price": "From €7,000",
                 "image": {
-                  "stock": "home-pink-vase",
-                  "alt": "Brand identity",
+                  "stock": "art-yellow-pencils",
+                  "alt": "Brand",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Digital",
+                "description": "Sites and small apps.",
+                "price": "From €9,000",
                 "image": {
-                  "stock": "home-white-jug",
-                  "alt": "Websites",
+                  "stock": "tech-flatlay-grey",
+                  "alt": "Digital",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Motion",
+                "description": "Titles, loops and ads.",
+                "price": "From €4,000",
                 "image": {
-                  "stock": "biz-glass",
-                  "alt": "Packaging",
+                  "stock": "art-teal-spotlights",
+                  "alt": "Motion",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-1338pac",
+          "id": "about-13ekpcq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Blink & Co.",
             "body": "An agency of twenty designers and animators.",
             "image": {
-              "stock": "stay-lobby",
-              "alt": "Blink & Co. work",
+              "stock": "plant-pink-jar",
+              "alt": "Blink & Co. at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-134lcxv",
+          "id": "cta-13fhnac",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-135ei7x",
+          "id": "about-13gfcq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Blink & Co.",
             "body": "An agency of twenty designers and animators.",
             "image": {
-              "stock": "home-white-room",
-              "alt": "Blink & Co. work",
+              "stock": "city-yellow-facade",
+              "alt": "Blink & Co. at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-136jee8",
+          "id": "faq-13h4sp4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1373g9p",
+          "id": "services-13ibjje",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Brand",
+                "description": "Names, colours and characters.",
+                "price": "From €7,000",
                 "image": {
-                  "stock": "home-pink-vase",
-                  "alt": "Brand identity",
+                  "stock": "art-yellow-pencils",
+                  "alt": "Brand",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Digital",
+                "description": "Sites and small apps.",
+                "price": "From €9,000",
                 "image": {
-                  "stock": "home-white-jug",
-                  "alt": "Websites",
+                  "stock": "tech-flatlay-grey",
+                  "alt": "Digital",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Motion",
+                "description": "Titles, loops and ads.",
+                "price": "From €4,000",
                 "image": {
-                  "stock": "biz-glass",
-                  "alt": "Packaging",
+                  "stock": "art-teal-spotlights",
+                  "alt": "Motion",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Brand",
+              "Digital",
+              "Motion"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-139rlq",
+          "id": "gallery-13k2yqa",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "stay-lobby",
-                "alt": "Blink & Co. work",
+                "stock": "plant-pink-jar",
+                "alt": "Blink & Co. at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-room",
-                "alt": "Blink & Co. work",
+                "stock": "city-yellow-facade",
+                "alt": "Blink & Co. at work",
                 "caption": ""
               },
               {
-                "stock": "flower-tulip",
-                "alt": "Blink & Co. work",
+                "stock": "art-banana",
+                "alt": "Blink & Co. at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-13ajtsf",
+          "id": "contact-13l38b8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

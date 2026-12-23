@@ -259,7 +259,7 @@ button { font: inherit; }
 .thumb .lock { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(250,250,250,.86); backdrop-filter: blur(3px); color: var(--ink); text-align: center; padding: 1rem; }
 .tpl-card { overflow: hidden; padding: 0; }
 .tpl-card .meta { padding: .95rem 1.05rem 1.1rem; }
-.thumb .lock-tag { position: absolute; left: .6rem; top: .6rem; z-index: 2; background: rgba(17,17,17,.82); color: #fff; font-size: .72rem; font-weight: 600; padding: .25rem .55rem; border-radius: 999px; }
+.thumb .thumb-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .badge.rank-sig { background: #111; color: #fff; border-color: #111; }
 [data-theme="dark"] .badge.rank-sig { background: #f3efe6; color: #1c1f27; border-color: #f3efe6; }
 .cat-tabs button .muted { font-size: .78em; margin-left: .15rem; }
@@ -623,3 +623,7 @@ button { font: inherit; }
 .site-notes summary { cursor: pointer; }
 .site-notes ul { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .5rem; }
 .site-notes .link { background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Where template cards will appear while the list loads. */
+.tpl-wait{padding:0;overflow:hidden;min-height:21rem}.tpl-wait i,.tpl-wait b{display:block;background:color-mix(in srgb,currentColor 7%,transparent)}.tpl-wait i{aspect-ratio:16/11}.tpl-wait b{height:.9rem;border-radius:6px;margin:1rem 1.2rem 0;width:45%}.tpl-wait b+b{width:75%;margin-top:.7rem}
+@media(prefers-reduced-motion:no-preference){.tpl-wait{animation:tpl-wait 1.4s ease-in-out infinite alternate}@keyframes tpl-wait{to{opacity:.55}}}

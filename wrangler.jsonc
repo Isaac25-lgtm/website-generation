@@ -12,7 +12,7 @@
     "binding": "ASSETS",
     // Every page goes through the Worker first, because a customer's own address must show their site and not
     // the builder. The builder's files are exempt.
-    "run_worker_first": ["/*", "!/assets/*", "!/hero/*", "!/showcase/*", "!/stock/*", "!/scenes/*", "!/vendor/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/hero/*", "!/showcase/*", "!/stock/*", "!/scenes/*", "!/thumbs/*", "!/vendor/*"]
   },
   "d1_databases": [
     {

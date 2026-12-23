@@ -14,12 +14,12 @@
   "theme": {
     "mode": "dark",
     "colors": {
-      "bg": "#0a0c10",
-      "surface": "#141820",
-      "text": "#eef0f4",
-      "muted": "#9aa1ad",
-      "primary": "#eef0f4",
-      "accent": "#e4b56a"
+      "bg": "#04141a",
+      "surface": "#0c222a",
+      "text": "#f1f5f5",
+      "muted": "#a3b6ba",
+      "primary": "#f1f5f5",
+      "accent": "#e9b872"
     },
     "fontHeading": "cormorant",
     "fontBody": "jost",
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-20qj90o",
+          "id": "hero-211jhb3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-20rcyzw",
+          "id": "services-212ivlx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-20s256u",
+          "id": "about-213csgz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-20t4xkz",
+          "id": "cta-214i5c3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-20u757n",
+          "id": "about-2152w5p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -179,7 +179,7 @@
           }
         },
         {
-          "id": "faq-20v8ebz",
+          "id": "faq-216k0bl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-20w6j9f",
+          "id": "services-21782tb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-20yl5w9",
+          "id": "gallery-219gmab",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-20z70u6",
+          "id": "contact-21a7vx4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

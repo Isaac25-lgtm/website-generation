@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-z52l8w",
+          "id": "hero-zght62",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "work-pattern",
+              "stock": "tech-studio-desk",
               "alt": "Two Rivers Studio",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-z66b8b",
+          "id": "services-zhh2ba",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
-                "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Brand identity",
-                  "caption": ""
-                }
-              },
-              {
                 "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "description": "Clear pages your team can edit.",
+                "price": "From €8,000",
                 "image": {
-                  "stock": "work-sketches",
+                  "stock": "tech-marble-laptop",
                   "alt": "Websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Apps",
+                "description": "Booking, ordering and loyalty.",
+                "price": "From €18,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Packaging",
+                  "stock": "tech-flatlay-grey",
+                  "alt": "Apps",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Internal tools",
+                "description": "One screen in place of six spreadsheets.",
+                "price": "From €10,000",
+                "image": {
+                  "stock": "tech-desk-tray",
+                  "alt": "Internal tools",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-z7hlxg",
+          "id": "about-zi1m72",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Two Rivers Studio",
             "body": "A studio of nine designers and developers.",
             "image": {
-              "stock": "work-pattern",
-              "alt": "Two Rivers Studio work",
+              "stock": "tech-studio-desk",
+              "alt": "Two Rivers Studio at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-z8dl5u",
+          "id": "cta-zjeyiu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-z9fiil",
+          "id": "about-zkiyno",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Two Rivers Studio",
             "body": "A studio of nine designers and developers.",
             "image": {
-              "stock": "obj-journal",
-              "alt": "Two Rivers Studio work",
+              "stock": "room-coworking",
+              "alt": "Two Rivers Studio at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-za8z5i",
+          "id": "faq-zlkzj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-zbcspb",
+          "id": "services-zmb87c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
-                "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Brand identity",
-                  "caption": ""
-                }
-              },
-              {
                 "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "description": "Clear pages your team can edit.",
+                "price": "From €8,000",
                 "image": {
-                  "stock": "work-sketches",
+                  "stock": "tech-marble-laptop",
                   "alt": "Websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Apps",
+                "description": "Booking, ordering and loyalty.",
+                "price": "From €18,000",
                 "image": {
-                  "stock": "work-drawing",
-                  "alt": "Packaging",
+                  "stock": "tech-flatlay-grey",
+                  "alt": "Apps",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Internal tools",
+                "description": "One screen in place of six spreadsheets.",
+                "price": "From €10,000",
+                "image": {
+                  "stock": "tech-desk-tray",
+                  "alt": "Internal tools",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
               "Websites",
-              "Packaging"
+              "Apps",
+              "Internal tools"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-zdkqz6",
+          "id": "gallery-zospr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-pattern",
-                "alt": "Two Rivers Studio work",
+                "stock": "tech-studio-desk",
+                "alt": "Two Rivers Studio at work",
                 "caption": ""
               },
               {
-                "stock": "obj-journal",
-                "alt": "Two Rivers Studio work",
+                "stock": "room-coworking",
+                "alt": "Two Rivers Studio at work",
                 "caption": ""
               },
               {
-                "stock": "home-bud-vases",
-                "alt": "Two Rivers Studio work",
+                "stock": "city-teal-bridge",
+                "alt": "Two Rivers Studio at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ze5w08",
+          "id": "contact-zp8rii",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

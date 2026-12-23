@@ -13,7 +13,7 @@ const VARIANTS: Record<StoreLayout, TemplateDef["variants"]> = {
   interiors: { hero: "room", products: "room", collections: "tiles", about: "split", footer: "big" },
   object: { hero: "objecthero", products: "object", collections: "chips", about: "split", footer: "columns" },
   lifestyle: { hero: "sunlit", products: "life", collections: "tiles", about: "split", footer: "big" },
-  wordmark: { hero: "wordgrid", products: "hair", collections: "chips", about: "columns", footer: "simple" },
+  wordmark: { hero: "wordgrid", products: "hair", collections: "chips", about: "split", footer: "simple" },
   pop: { hero: "popstack", products: "pop", collections: "chips", about: "split", footer: "big" },
   sport: { hero: "action", products: "tech", collections: "tiles", about: "split", footer: "columns" },
   tabletop: { hero: "tablescape", products: "bottle", collections: "chips", about: "split", footer: "columns" },

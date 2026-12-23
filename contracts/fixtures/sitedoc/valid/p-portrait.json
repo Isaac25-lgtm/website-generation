@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-m4aa61",
+          "id": "hero-mf7tkq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-m541jw",
+          "id": "about-mggx6o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,50 +102,49 @@
             "intro": "",
             "items": [
               {
-                "title": "Booking app redesign",
-                "description": "Cut the booking flow from nine steps to four.",
-                "role": "Lead designer",
+                "title": "Autumn collection",
+                "description": "Twelve looks, from first fitting to final show.",
+                "role": "Designer",
                 "period": "2025",
                 "tags": [
-                  "Product",
-                  "Mobile"
+                  "Collection"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes on paper",
+                    "stock": "fashion-atelier",
+                    "alt": "A fashion atelier",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Identity for a coffee roaster",
-                "description": "Name, logo and packaging for a new roastery.",
-                "role": "Designer",
+                "title": "Boutique interior",
+                "description": "Rails, lighting and window displays.",
+                "role": "Art director",
                 "period": "2024",
                 "tags": [
-                  "Brand"
+                  "Retail"
                 ],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Logo sketches",
+                    "stock": "fashion-boutique-rails",
+                    "alt": "Clothes on rails",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Design system",
-                "description": "Components shared by eight product teams.",
-                "role": "Design lead",
+                "title": "Cloth archive",
+                "description": "Two hundred tweeds, catalogued by hand.",
+                "role": "Designer",
                 "period": "2023",
                 "tags": [
-                  "Systems"
+                  "Textiles"
                 ],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "A geometric pattern",
+                    "stock": "men-tweed-cloth",
+                    "alt": "Tweed cloth",
                     "caption": ""
                   }
                 ]
@@ -154,7 +153,7 @@
           }
         },
         {
-          "id": "cta-m7g59i",
+          "id": "cta-mif0hh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -177,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-m8ijvm",
+          "id": "experience-mj4ao4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -203,7 +202,7 @@
           }
         },
         {
-          "id": "skills-m958ba",
+          "id": "skills-mkrrt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -233,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-maho1",
+          "id": "contact-mlj7ln",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

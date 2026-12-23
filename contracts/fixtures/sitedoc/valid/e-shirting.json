@@ -4,11 +4,11 @@
   "templateId": "e-shirting",
   "brand": {
     "name": "Plain Weave",
-    "tagline": "One button-down, made properly, in five fabrics."
+    "tagline": "Simple clothes, made properly, in five fabrics."
   },
   "seo": {
-    "title": "Plain Weave — One button-down, made properly, in five fabrics.",
-    "description": "Plain Weave makes one button-down pattern and refines it every season.",
+    "title": "Plain Weave — Simple clothes, made properly, in five fabrics.",
+    "description": "Plain Weave makes a few good shapes and refines them every season.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1ejemzc",
+          "id": "hero-1eu8mm2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Shirts",
-            "heading": "One button-down, made properly, in five fabrics.",
-            "subheading": "Plain Weave makes one button-down pattern and refines it every season.",
+            "eyebrow": "Clothing",
+            "heading": "Simple clothes, made properly, in five fabrics.",
+            "subheading": "Plain Weave makes a few good shapes and refines them every season.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ekb40z",
+          "id": "collections-1evbmen",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1elegpk",
+          "id": "products-1ewkv88",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1em4nhi",
+          "id": "about-1exiebk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Plain Weave",
-            "body": "Plain Weave makes one button-down pattern and refines it every season. Each piece is cut and sewn in a family workshop in northern Portugal.",
+            "body": "Plain Weave makes a few good shapes and refines them every season. Each piece is cut and sewn in a family workshop in northern Portugal.",
             "image": {
               "stock": "fashion-slip-dress",
               "alt": "Bias-cut slip dress",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1en6xug",
+          "id": "products-1eyd3pw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1eodkrh",
+          "id": "about-1ez29hs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Plain Weave",
-            "body": "Plain Weave makes one button-down pattern and refines it every season. Each piece is cut and sewn in a family workshop in northern Portugal.",
+            "body": "Plain Weave makes a few good shapes and refines them every season. Each piece is cut and sewn in a family workshop in northern Portugal.",
             "image": {
               "stock": "fashion-olive-jacket",
               "alt": "Olive utility jacket",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1ep9bt7",
+          "id": "faq-1f0ao6i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,7 +196,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1eq8pfr",
+          "id": "contact-1f14mdl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -209,7 +209,7 @@
           }
         },
         {
-          "id": "hours-1erl09l",
+          "id": "hours-1f288hx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

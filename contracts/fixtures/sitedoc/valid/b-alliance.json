@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-yvdd7e",
+          "id": "hero-z694bt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "biz-team",
+              "stock": "biz-window-table",
               "alt": "Harbourline Health",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-yw2mlz",
+          "id": "services-z7l2d9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -89,8 +89,8 @@
                 "description": "Family doctors and nurses in twelve neighbourhood clinics.",
                 "price": "",
                 "image": {
-                  "stock": "pro-desk-woman",
-                  "alt": "A clinician at a desk",
+                  "stock": "health-stethoscope",
+                  "alt": "A doctor with a stethoscope and a tablet",
                   "caption": ""
                 }
               },
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-yxix9i",
+          "id": "about-z85lpw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Harbourline Health",
             "body": "Harbourline is a not-for-profit network of community clinics.",
             "image": {
-              "stock": "biz-team",
-              "alt": "Our team",
+              "stock": "health-notes",
+              "alt": "Harbourline Health at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-yy6wqv",
+          "id": "cta-z94ifj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-yzfz5z",
+          "id": "about-zaayf6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Harbourline Health",
             "body": "Harbourline is a not-for-profit network of community clinics.",
             "image": {
-              "stock": "home-white-room",
-              "alt": "A clinic room",
+              "stock": "health-stethoscope",
+              "alt": "Harbourline Health at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-z0i1h6",
+          "id": "faq-zbefox",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-z1fe9m",
+          "id": "services-zc5w3l",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -221,8 +221,8 @@
                 "description": "Family doctors and nurses in twelve neighbourhood clinics.",
                 "price": "",
                 "image": {
-                  "stock": "pro-desk-woman",
-                  "alt": "A clinician at a desk",
+                  "stock": "health-stethoscope",
+                  "alt": "A doctor with a stethoscope and a tablet",
                   "caption": ""
                 }
               },
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-z368l8",
+          "id": "gallery-zedkje",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-team",
-                "alt": "Our team",
+                "stock": "health-notes",
+                "alt": "Harbourline Health at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-room",
-                "alt": "A clinic room",
+                "stock": "health-stethoscope",
+                "alt": "Harbourline Health at work",
                 "caption": ""
               },
               {
                 "stock": "biz-window-table",
-                "alt": "A consultation",
+                "alt": "Harbourline Health at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-z46mzg",
+          "id": "contact-zf70e6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

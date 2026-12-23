@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-11dirio",
+          "id": "hero-11ohlry",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-brass-pendants",
+              "stock": "men-brogues",
               "alt": "Obsidian & Oak",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-11ek4n",
+          "id": "services-11pb5bc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in London",
+            "heading": "Services in London",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
-                "image": {
-                  "stock": "men-brogues",
-                  "alt": "Brand identity",
-                  "caption": ""
-                }
-              },
-              {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Bags and leather",
+                "description": "Cut, stitched and finished by hand.",
+                "price": "",
                 "image": {
                   "stock": "fashion-weekender",
-                  "alt": "Websites",
+                  "alt": "Bags and leather",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Lighting",
+                "description": "Brass and glass, made in small runs.",
+                "price": "",
                 "image": {
-                  "stock": "jewel-halo-ring",
-                  "alt": "Packaging",
+                  "stock": "home-brass-pendants",
+                  "alt": "Lighting",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Accessories",
+                "description": "Ties, pocket squares and small gifts.",
+                "price": "",
+                "image": {
+                  "stock": "men-pocket-square",
+                  "alt": "Accessories",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-11f3c57",
+          "id": "about-11qc5pm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Obsidian & Oak",
             "body": "A product studio designing homeware and accessories.",
             "image": {
-              "stock": "home-brass-pendants",
-              "alt": "Obsidian & Oak work",
+              "stock": "men-brogues",
+              "alt": "Obsidian & Oak at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-11gib4s",
+          "id": "cta-11rff4h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-11hdnhz",
+          "id": "about-11sa2mz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Obsidian & Oak",
             "body": "A product studio designing homeware and accessories.",
             "image": {
-              "stock": "men-pocket-square",
-              "alt": "Obsidian & Oak work",
+              "stock": "jewel-halo-ring",
+              "alt": "Obsidian & Oak at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-11iierk",
+          "id": "faq-11t5hf0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-11j1krr",
+          "id": "services-11u1q44",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in London",
+            "heading": "Services in London",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
-                "image": {
-                  "stock": "men-brogues",
-                  "alt": "Brand identity",
-                  "caption": ""
-                }
-              },
-              {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Bags and leather",
+                "description": "Cut, stitched and finished by hand.",
+                "price": "",
                 "image": {
                   "stock": "fashion-weekender",
-                  "alt": "Websites",
+                  "alt": "Bags and leather",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Lighting",
+                "description": "Brass and glass, made in small runs.",
+                "price": "",
                 "image": {
-                  "stock": "jewel-halo-ring",
-                  "alt": "Packaging",
+                  "stock": "home-brass-pendants",
+                  "alt": "Lighting",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Accessories",
+                "description": "Ties, pocket squares and small gifts.",
+                "price": "",
+                "image": {
+                  "stock": "men-pocket-square",
+                  "alt": "Accessories",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Bags and leather",
+              "Lighting",
+              "Accessories"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-11lc6vw",
+          "id": "gallery-11wa5yu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-brass-pendants",
-                "alt": "Obsidian & Oak work",
+                "stock": "men-brogues",
+                "alt": "Obsidian & Oak at work",
                 "caption": ""
               },
               {
-                "stock": "men-pocket-square",
-                "alt": "Obsidian & Oak work",
+                "stock": "jewel-halo-ring",
+                "alt": "Obsidian & Oak at work",
                 "caption": ""
               },
               {
                 "stock": "home-desk-lamp",
-                "alt": "Obsidian & Oak work",
+                "alt": "Obsidian & Oak at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-11mdasl",
+          "id": "contact-11x904a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

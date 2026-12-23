@@ -4,11 +4,11 @@
   "templateId": "e-chutney",
   "brand": {
     "name": "Spice Route Pantry",
-    "tagline": "Chutneys and pickles for every table."
+    "tagline": "Good things for every table."
   },
   "seo": {
-    "title": "Spice Route Pantry — Chutneys and pickles for every table.",
-    "description": "Spice Route makes chutneys, pickles and chilli crisp from family recipes.",
+    "title": "Spice Route Pantry — Good things for every table.",
+    "description": "Spice Route packs pasta, vegetables and bread from growers and bakers we know by name.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1msk0fw",
+          "id": "hero-1n388aq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Condiments",
-            "heading": "Chutneys and pickles for every table.",
-            "subheading": "Spice Route makes chutneys, pickles and chilli crisp from family recipes.",
+            "eyebrow": "Pantry",
+            "heading": "Good things for every table.",
+            "subheading": "Spice Route packs pasta, vegetables and bread from growers and bakers we know by name.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -68,14 +68,14 @@
               "href": "/about"
             },
             "image": {
-              "stock": "food-spread-jar",
+              "stock": "food-veg-board",
               "alt": "Spice Route Pantry",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1mtjiv4",
+          "id": "collections-1n4f8ee",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1mu9ij9",
+          "id": "products-1n51h1r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,17 +100,17 @@
           }
         },
         {
-          "id": "about-1mv3cke",
+          "id": "about-1n66xxf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Spice Route Pantry",
-            "body": "Spice Route makes chutneys, pickles and chilli crisp from family recipes.",
+            "body": "Spice Route packs pasta, vegetables and bread from growers and bakers we know by name.",
             "image": {
-              "stock": "food-spread-jar",
-              "alt": "Hazelnut spread",
+              "stock": "food-veg-board",
+              "alt": "Vegetable box",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1mw3eug",
+          "id": "products-1n71qi6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,24 +147,24 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1mx403m",
+          "id": "about-1n82fml",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Spice Route Pantry",
-            "body": "Spice Route makes chutneys, pickles and chilli crisp from family recipes.",
+            "body": "Spice Route packs pasta, vegetables and bread from growers and bakers we know by name.",
             "image": {
-              "stock": "food-pasta-jar",
-              "alt": "Bronze-cut pasta, 500 g",
+              "stock": "food-fresh-pasta",
+              "alt": "Fresh pasta kit",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1myk3yz",
+          "id": "faq-1n9i14v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -173,8 +173,8 @@
             "heading": "Frequently asked questions",
             "items": [
               {
-                "q": "How fresh are the baked goods?",
-                "a": "We bake on the morning of dispatch, and send them by next-day delivery."
+                "q": "How is fresh food sent?",
+                "a": "In an insulated box, by next-day delivery."
               },
               {
                 "q": "Do you list allergens?",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1mzk80h",
+          "id": "contact-1nak7x9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1n0hxp7",
+          "id": "hours-1nb7u8n",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

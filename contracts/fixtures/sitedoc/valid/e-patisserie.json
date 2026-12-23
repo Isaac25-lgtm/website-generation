@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1oahfn8",
+          "id": "hero-1ol89jr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1ob6sqv",
+          "id": "collections-1omx07",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1oc3xnl",
+          "id": "products-1onaob1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1odkmxr",
+          "id": "about-1oo1y4b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
             "heading": "About Pâtisserie Brume",
             "body": "Brume bakes French pastries and seasonal cakes, delivered across Manhattan every morning.",
             "image": {
-              "stock": "food-spread-jar",
-              "alt": "Hazelnut spread",
+              "stock": "food-chocolate-cake",
+              "alt": "Chocolate layer cake",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1oe13lo",
+          "id": "products-1opl6jc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,7 +147,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1of1yz4",
+          "id": "about-1oqd3ir",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,15 +156,15 @@
             "heading": "About Pâtisserie Brume",
             "body": "Brume bakes French pastries and seasonal cakes, delivered across Manhattan every morning.",
             "image": {
-              "stock": "food-pasta-jar",
-              "alt": "Bronze-cut pasta, 500 g",
+              "stock": "food-berry-pies",
+              "alt": "Berry pie for two",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1ogdk2h",
+          "id": "faq-1or4uyx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1oh5l6v",
+          "id": "contact-1os9jc8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1oi62e",
+          "id": "hours-1ot9cq8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

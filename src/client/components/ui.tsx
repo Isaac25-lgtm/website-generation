@@ -123,7 +123,8 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
 
 /** Scaled live iframe thumbnail of a rendered site. */
 /** Live 3D gallery cards currently running, and cards waiting for a free slot. */
-const LIVE_CAP = 4;
+const touch = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+const LIVE_CAP = touch ? 1 : 3;
 const liveCards = new Set<Element>();
 const liveWaiters = new Set<() => void>();
 
@@ -132,10 +133,12 @@ const liveWaiters = new Set<() => void>();
  * while it is on screen: a second frame that may run only the platform's 3D script, sandboxed without access
  * to this page. It is removed again when the card scrolls away, so only a few scenes ever run at once.
  */
-export function SiteThumb({ src, title, locked, eager, live }: { src: string; title: string; locked?: ReactNode; eager?: boolean; live?: boolean }) {
+export function SiteThumb({ src, title, eager, live, picture }: { src: string; title: string; eager?: boolean; live?: boolean; picture?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.25);
   const [playing, setPlaying] = useState(false);
+  // Templates have a ready-made picture (scripts/build-thumbs.mjs), far lighter than a whole page in a frame.
+  const [noPicture, setNoPicture] = useState(!picture);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -147,8 +150,15 @@ export function SiteThumb({ src, title, locked, eager, live }: { src: string; ti
     const el = box.current;
     if (!live || !el) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
+    let inView = false, timer = 0;
     const update = () => {
+      const want = inView && !motion.matches;
+      window.clearTimeout(timer);
+      // Start only once scrolling has settled on the card, so nothing heavy ever loads mid-scroll.
+      if (want && !liveCards.has(el)) { timer = window.setTimeout(apply, touch ? 450 : 200); return; }
+      apply();
+    };
+    const apply = () => {
       const want = inView && !motion.matches;
       // At most LIVE_CAP scenes run at once; others keep their still picture until a slot frees up.
       if (want && (liveCards.has(el) || liveCards.size < LIVE_CAP)) liveCards.add(el); else liveCards.delete(el);
@@ -158,14 +168,14 @@ export function SiteThumb({ src, title, locked, eager, live }: { src: string; ti
     io.observe(el);
     liveWaiters.add(update);
     motion.addEventListener?.("change", update);
-    return () => { io.disconnect(); motion.removeEventListener?.("change", update); liveWaiters.delete(update); liveCards.delete(el); liveWaiters.forEach((f) => f()); };
+    return () => { io.disconnect(); window.clearTimeout(timer); motion.removeEventListener?.("change", update); liveWaiters.delete(update); liveCards.delete(el); liveWaiters.forEach((f) => f()); };
   }, [live]);
   const q = src.includes("?") ? "&" : "?";
   return (
     <div className="thumb" ref={box}>
-      <iframe src={`${src}${q}static=1`} title={title} loading={eager ? "eager" : "lazy"} tabIndex={-1} aria-hidden="true" scrolling="no" style={{ transform: `scale(${scale})` }} sandbox="allow-same-origin" />
+      {!noPicture ? <img className="thumb-pic" src={picture} alt="" width={960} height={660} loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setNoPicture(true)} />
+        : <iframe src={`${src}${q}static=1`} title={title} loading={eager ? "eager" : "lazy"} tabIndex={-1} aria-hidden="true" scrolling="no" style={{ transform: `scale(${scale})` }} sandbox="allow-same-origin" />}
       {playing && <iframe className="thumb-live" src={`${src}${q}static=1&live=1`} title={`${title} (live 3D)`} tabIndex={-1} aria-hidden="true" scrolling="no" style={{ transform: `scale(${scale})` }} sandbox="allow-scripts" />}
-      {locked && <div className="lock-tag">{locked}</div>}
     </div>
   );
 }

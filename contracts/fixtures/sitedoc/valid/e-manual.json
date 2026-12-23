@@ -4,11 +4,11 @@
   "templateId": "e-manual",
   "brand": {
     "name": "Index Editions",
-    "tagline": "Design books and reissued manuals."
+    "tagline": "Notebooks and planners, plainly designed."
   },
   "seo": {
-    "title": "Index Editions — Design books and reissued manuals.",
-    "description": "Index Editions publishes design books and reissues of classic graphic standards.",
+    "title": "Index Editions — Notebooks and planners, plainly designed.",
+    "description": "Index Editions designs notebooks and planners that borrow from classic graphic standards.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1d15aqb",
+          "id": "hero-1dcjb6z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Design publishing",
-            "heading": "Design books and reissued manuals.",
-            "subheading": "Index Editions publishes design books and reissues of classic graphic standards.",
+            "eyebrow": "Stationery",
+            "heading": "Notebooks and planners, plainly designed.",
+            "subheading": "Index Editions designs notebooks and planners that borrow from classic graphic standards.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1d269uf",
+          "id": "collections-1ddef14",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1d3k9k0",
+          "id": "products-1de25gx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1d4gscq",
+          "id": "about-1dfl7ix",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Index Editions",
-            "body": "Index Editions publishes design books and reissues of classic graphic standards.",
+            "body": "Index Editions designs notebooks and planners that borrow from classic graphic standards.",
             "image": {
               "stock": "paper-grid-notebook",
               "alt": "Grid notebook",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1d5d205",
+          "id": "products-1dg6rqk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1d65bs3",
+          "id": "about-1dhjt6e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Index Editions",
-            "body": "Index Editions publishes design books and reissues of classic graphic standards.",
+            "body": "Index Editions designs notebooks and planners that borrow from classic graphic standards.",
             "image": {
               "stock": "paper-travel-journal",
               "alt": "Travel journal",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1d7ei7y",
+          "id": "faq-1di7wf3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1d8gnmn",
+          "id": "contact-1djg65",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1d93fd2",
+          "id": "hours-1dk8vau",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

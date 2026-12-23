@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-wxe2d1",
+          "id": "hero-x8jw9h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "biz-boardroom",
+              "stock": "stay-lobby",
               "alt": "Ashgrove Holdings",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-wyi8e4",
+          "id": "services-x9h7ul",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Long-term investment",
-                "description": "Patient capital for profitable private companies.",
+                "title": "Private companies",
+                "description": "Family firms with a good product.",
                 "price": "",
                 "image": {
-                  "stock": "biz-dark-boardroom",
-                  "alt": "A boardroom",
+                  "stock": "make-workshop-lamps",
+                  "alt": "Private companies",
                   "caption": ""
                 }
               },
               {
                 "title": "Property",
-                "description": "Residential and commercial buildings held for decades.",
+                "description": "Buildings we intend to keep.",
                 "price": "",
                 "image": {
-                  "stock": "biz-towers",
-                  "alt": "Office towers",
+                  "stock": "city-golden-skyline",
+                  "alt": "Property",
                   "caption": ""
                 }
               },
               {
-                "title": "Family governance",
-                "description": "Structures that help families decide together.",
+                "title": "Farmland",
+                "description": "Vineyards and fields, farmed well.",
                 "price": "",
                 "image": {
-                  "stock": "biz-window-table",
-                  "alt": "A meeting by a window",
+                  "stock": "farm-red-soil",
+                  "alt": "Farmland",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-wzla21",
+          "id": "about-xaizrs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Ashgrove Holdings",
             "body": "Ashgrove has invested one family's capital since 1987.",
             "image": {
-              "stock": "biz-boardroom",
-              "alt": "Boardroom",
+              "stock": "stay-lobby",
+              "alt": "Ashgrove Holdings at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-x0f8rd",
+          "id": "cta-xbgy5k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-x139l8",
+          "id": "about-xcejvc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Ashgrove Holdings",
             "body": "Ashgrove has invested one family's capital since 1987.",
             "image": {
-              "stock": "biz-review",
-              "alt": "Reviewing figures",
+              "stock": "biz-dark-boardroom",
+              "alt": "Ashgrove Holdings at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-x2f9wr",
+          "id": "faq-xdfdla",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-x3i4v4",
+          "id": "services-xefwbi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Long-term investment",
-                "description": "Patient capital for profitable private companies.",
+                "title": "Private companies",
+                "description": "Family firms with a good product.",
                 "price": "",
                 "image": {
-                  "stock": "biz-dark-boardroom",
-                  "alt": "A boardroom",
+                  "stock": "make-workshop-lamps",
+                  "alt": "Private companies",
                   "caption": ""
                 }
               },
               {
                 "title": "Property",
-                "description": "Residential and commercial buildings held for decades.",
+                "description": "Buildings we intend to keep.",
                 "price": "",
                 "image": {
-                  "stock": "biz-towers",
-                  "alt": "Office towers",
+                  "stock": "city-golden-skyline",
+                  "alt": "Property",
                   "caption": ""
                 }
               },
               {
-                "title": "Family governance",
-                "description": "Structures that help families decide together.",
+                "title": "Farmland",
+                "description": "Vineyards and fields, farmed well.",
                 "price": "",
                 "image": {
-                  "stock": "biz-window-table",
-                  "alt": "A meeting by a window",
+                  "stock": "farm-red-soil",
+                  "alt": "Farmland",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Long-term investment",
+              "Private companies",
               "Property",
-              "Family governance"
+              "Farmland"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-x5c579",
+          "id": "gallery-xgj7x",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-boardroom",
-                "alt": "Boardroom",
+                "stock": "stay-lobby",
+                "alt": "Ashgrove Holdings at work",
                 "caption": ""
               },
               {
-                "stock": "biz-review",
-                "alt": "Reviewing figures",
+                "stock": "biz-dark-boardroom",
+                "alt": "Ashgrove Holdings at work",
                 "caption": ""
               },
               {
-                "stock": "biz-office",
-                "alt": "Office",
+                "stock": "city-museum-stair",
+                "alt": "Ashgrove Holdings at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-x6fwmg",
+          "id": "contact-xhddn0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

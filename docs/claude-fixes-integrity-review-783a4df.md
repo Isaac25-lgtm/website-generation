@@ -62,6 +62,14 @@ The owner approved ten improvements and a set of quality rules. Migration `0014_
 12. **Described wording.** `statedFacts` in `src/shared/facts.ts`, `polishCopy` in `routes/projects.ts`. What follows "say", "mention", "add" or "include" in the customer's request counts as a fact they stated; everything else is style. Look for a style request that lets a claim through, and for negatives ("don't mention") read as facts.
 13. **Outside design rules.** Impeccable, Anthropic frontend-design, Taste Skill and Vercel's interface guidelines were read, not installed. Three small gaps were closed in the renderer. Small labels above headings and monospace accents remain in some templates on purpose: the owner asked for good templates to stay as they are.
 
+### Added last: templates, 3D and the gallery
+
+14. **Template layouts.** `src/shared/template-finish.ts` sets how each template continues below its opening; `showcase` and `withStrip` in `render/sections.ts` draw it. These also change existing customer sites on those templates. One, three, four and nine items, no pictures, and very long titles were drawn and checked. Look for combinations I missed, such as mixed pictured and unpictured services.
+15. **Full product rows.** `fullRows` in `render/store.ts` and its CSS. 1, 2, 7 and 8 products were drawn in four shop layouts. Look at 11 products, and at a sidebar header.
+16. **3D scenes.** `src/scenes/scenes3d.js`, `render/hero-3d.ts`. Look for leaks when a card leaves the screen, context loss, and customer photos that load slowly or fail. Frame rates were measured on this computer, not on a real phone.
+17. **Ready-made gallery pictures.** `public/thumbs`. They go stale when a template changes, until `node scripts/build-thumbs.mjs` is run again. A unit test checks that each exists, not that it is current. Some show the owner's photos, so they are served without the cross-origin header.
+18. **Gallery loading.** `loadTemplates` in `src/client/lib.tsx`. The list is kept in memory; look for a wrong `locked` or `signedIn` state after signing in or out.
+
 ## Running the checks
 
 ```bash

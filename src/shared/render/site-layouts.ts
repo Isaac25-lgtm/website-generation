@@ -31,7 +31,7 @@ export const SITE_HERO_CSS = `
 .hero.cvhead .btn{background:none!important;border:0;color:var(--text)!important;padding:0;min-height:auto;text-decoration:underline;text-underline-offset:5px;font-weight:500}
 .hero.panelcard{padding-block:clamp(2rem,5vw,4rem)}
 .hero.panelcard .frame{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);border:1px solid var(--border);background:var(--surface)}
-.hero.panelcard .pc-copy{padding:clamp(1.75rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.hero.panelcard .pc-copy{min-width:0;padding:clamp(1.75rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
 .hero.panelcard h1{font-size:clamp(2.6rem,6vw,5.2rem);margin:.5rem 0 0}
 .hero.panelcard .pc-line{font-size:clamp(1.15rem,2vw,1.5rem);max-width:34ch;margin:0;color:var(--muted)}
 .hero.panelcard .pc-photo{position:relative;min-height:420px;border-left:1px solid var(--border)}

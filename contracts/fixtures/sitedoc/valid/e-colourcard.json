@@ -4,11 +4,11 @@
   "templateId": "e-colourcard",
   "brand": {
     "name": "Colour Card",
-    "tagline": "Forty colours, chosen for real rooms."
+    "tagline": "Homeware in colours chosen for real rooms."
   },
   "seo": {
-    "title": "Colour Card — Forty colours, chosen for real rooms.",
-    "description": "Colour Card sells forty paint colours in low-odour, washable finishes, with samples posted free.",
+    "title": "Colour Card — Homeware in colours chosen for real rooms.",
+    "description": "Colour Card sells vases, cushions and lights in forty matching colours, with samples posted free.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1kaifb8",
+          "id": "hero-1klgqno",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Paint",
-            "heading": "Forty colours, chosen for real rooms.",
-            "subheading": "Colour Card sells forty paint colours in low-odour, washable finishes, with samples posted free.",
+            "eyebrow": "Homeware",
+            "heading": "Homeware in colours chosen for real rooms.",
+            "subheading": "Colour Card sells vases, cushions and lights in forty matching colours, with samples posted free.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1kb50r8",
+          "id": "collections-1kmjtdv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1kc5ryy",
+          "id": "products-1knhcki",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1kdfoud",
+          "id": "about-1kojf70",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Colour Card",
-            "body": "Colour Card sells forty paint colours in low-odour, washable finishes, with samples posted free.",
+            "body": "Colour Card sells vases, cushions and lights in forty matching colours, with samples posted free.",
             "image": {
               "stock": "home-pink-vase",
               "alt": "Blush ceramic vase",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1kehu5a",
+          "id": "products-1kp5oil",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1kfj9k",
+          "id": "about-1kqf7zm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Colour Card",
-            "body": "Colour Card sells forty paint colours in low-odour, washable finishes, with samples posted free.",
+            "body": "Colour Card sells vases, cushions and lights in forty matching colours, with samples posted free.",
             "image": {
               "stock": "home-white-jug",
               "alt": "White pitcher",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1kgk3fc",
+          "id": "faq-1kra2qc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,7 +196,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1khdsqn",
+          "id": "contact-1ks63pd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -209,7 +209,7 @@
           }
         },
         {
-          "id": "hours-1kih3p9",
+          "id": "hours-1kta88q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

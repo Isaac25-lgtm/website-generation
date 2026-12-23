@@ -3,8 +3,8 @@ const SM = "@media(max-width:860px)";
 
 export const BUSINESS_HERO_CSS: Record<string, string> = {
   skyline: `.hero.skyline{min-height:min(96vh,940px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;padding-bottom:2rem}
-.hero.skyline .bgimg{position:absolute;inset:0}.hero.skyline .bgimg img{width:100%;height:100%;object-fit:cover}
-.hero.skyline::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,30,.84),rgba(8,14,30,.5) 60%,rgba(8,14,30,.35))}
+.hero.skyline .bgimg{position:absolute;inset:0;z-index:0}.hero.skyline .bgimg img{width:100%;height:100%;object-fit:cover}
+.hero.skyline::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,14,30,.84),rgba(8,14,30,.5) 60%,rgba(8,14,30,.35))}
 .hero.skyline>*{position:relative;z-index:2}
 .hero.skyline .eyebrow{color:#fff;letter-spacing:.3em;font-size:.68rem;font-weight:500}
 .hero.skyline h1{color:#fff;font-weight:400;font-size:clamp(3rem,7.5vw,6.4rem);max-width:12ch;line-height:1}
@@ -102,9 +102,11 @@ ${SM}{.hero.realwork .wrap{grid-template-columns:1fr}}`,
 .hero.blueprint .bp-art{width:100%;color:#8fb2e8}
 .hero.blueprint .btn{color:#e6eefb;border-color:rgba(230,238,251,.5)}.hero.blueprint .btn-primary{background:#e6eefb;color:#0d2b52}
 ${SM}{.hero.blueprint .wrap{grid-template-columns:1fr}}`,
-  typeintro: `.hero.typeintro{min-height:min(86vh,800px);display:flex;align-items:center;text-align:center}
+  typeintro: `.hero.typeintro{min-height:min(86vh,800px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero.typeintro>.strip{width:100%}
 .hero.typeintro h1{font-weight:400;font-size:clamp(2.4rem,6vw,5rem);max-width:18ch;margin-inline:auto;line-height:1.08}
-.hero.typeintro h1 span{display:inline-block;opacity:0;transform:translateY(.3em);animation:ti-in .7s ease forwards}
+.hero.typeintro h1 span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.hero.typeintro h1 span{opacity:0;transform:translateY(.3em);animation:ti-in .7s ease forwards}}
 @keyframes ti-in{to{opacity:1;transform:none}}
 .hero.typeintro .ti-by{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2rem}
 .hero.typeintro .actions{justify-content:center}`,

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
-import { api, fmtDate, hostingPrice, useApp, useAsync, usd } from "../lib";
+import { api, fmtDate, hostingPrice, useApp, useAsync, usd, loadTemplates } from "../lib";
 import { Icon, LoadingPage, Logo, Modal, SiteThumb, Spinner, ThemeToggle } from "../components/ui";
 import { PLANS } from "../../shared/pricing";
 import { OrdersManager, ProductsManager } from "./Store";
@@ -126,7 +126,7 @@ export function NewProject() {
   useEffect(() => { if (params.get("start") === "inspiration") loveRef.current?.focus(); }, [params]);
   useEffect(() => {
     if (!templateId) { setTemplateName(""); return; }
-    api("/api/templates").then((r) => {
+    loadTemplates().then((r) => {
       const t = (r.templates as { id: string; name: string; type: string }[]).find((x) => x.id === templateId);
       if (t && t.type === type) setTemplateName(t.name); else { setTemplateId(""); setTemplateName(""); } // a template only fits its own site type
     }).catch(() => undefined);

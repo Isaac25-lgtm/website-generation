@@ -4,6 +4,7 @@ import type { ImageRef, Section, SiteDoc } from "../schema";
 import type { SCtx } from "./sections";
 import { img, pageUrl, sectionHref, workHref } from "./sections";
 import { esc } from "../util";
+import { isStarter, photosForDoc } from "../starter-photos";
 
 type Hero = Extract<Section, { kind: "hero" }>;
 function secOf<K extends Section["kind"]>(doc: SiteDoc, k: K): Extract<Section, { kind: K }> | undefined {
@@ -123,8 +124,11 @@ export function premiumHero(s: SCtx, sec: Hero, variant: string, actions: string
     case "centername":
       return H("centername", `<div class="wrap"><h1>${esc(name)}</h1><p class="sub">${esc(d.heading)}</p>${actions}</div>`);
     case "photogrid": {
-      const grid = pics.slice(0, 9).map((im) => `<figure>${img(s, im, { w: 600, h: 750 })}</figure>`).join("");
-      return H("photogrid", `<div class="wrap"><div class="pgr-head"><div><h1>${esc(name)}</h1><p>${esc(d.heading)}</p></div>${actions}</div><div class="pgr-grid">${grid}</div></div>`);
+      // A business with no gallery yet fills the grid with photos of its trade. A person's portfolio only ever shows their own work.
+      const trade = !pics.length && s.doc.type !== "personal" && isStarter(d.image) ? [d.image!, ...photosForDoc(s.doc).filter((x) => x.stock !== d.image!.stock)] : [];
+      const shots = trade.length ? trade.slice(0, trade.length < 6 ? 3 : 6) : pics.slice(0, 9);
+      const grid = shots.map((im) => `<figure>${img(s, im, { w: 600, h: 750 })}</figure>`).join("");
+      return H("photogrid", `<div class="wrap"><div class="pgr-head"><div><h1>${esc(name)}</h1><p>${esc(d.heading)}</p></div>${actions}</div><div class="pgr-grid${trade.length && shots.length === 3 ? " three" : ""}">${grid}</div></div>`);
     }
     case "gridpaper":
       return H("gridpaper", `<div class="wrap"><h1>${esc(name)}</h1><p class="gp-bio">${esc(bio || d.heading)}</p>${actions}</div>`);

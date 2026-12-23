@@ -1,3 +1,4 @@
+import { finishTemplate } from "./template-finish";
 import type { SiteType } from "./pricing";
 import type { SectionKind, Theme } from "./schema";
 import type { StoreLayout } from "./render/layouts";
@@ -37,7 +38,7 @@ export interface TemplateDef {
   industries: string[];
   description: string;
   theme: Theme;
-  variants: Partial<Record<SectionKind | "footer", string>>;
+  variants: Partial<Record<SectionKind | "footer" | "strip", string>>;
   art: ArtStyle;
   /** Template-specific CSS layered over the shared base stylesheet. */
   css: string;
@@ -365,6 +366,7 @@ h1{font-style:italic;font-weight:500}
     art: "stripes",
     css: `
 h1,h2{text-transform:uppercase;font-weight:800;letter-spacing:-.03em}
+.hero.poster h1{font-size:clamp(2rem,5vw,4.6rem)}
 .card,.product-card,.btn,input,select,textarea{border:2px solid var(--text)!important}
 .btn-primary{background:var(--accent);color:#0a0a0a}
 .banner{background:var(--text);color:var(--accent)}
@@ -381,7 +383,7 @@ h1,h2{text-transform:uppercase;font-weight:800;letter-spacing:-.03em}
   ...SCENE_PERSONAL_TEMPLATES,
   ...SCENE_BUSINESS_TEMPLATES,
   ...SCENE_STORE_TEMPLATES,
-];
+].map(finishTemplate);
 
 export const TEMPLATE_MAP: Record<string, TemplateDef> = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]));
 

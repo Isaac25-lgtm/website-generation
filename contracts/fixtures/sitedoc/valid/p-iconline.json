@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-ful8pl",
+          "id": "hero-g14o7i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-fvdxkt",
+          "id": "about-g2gygk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes",
+                    "stock": "photo-lake-louise",
+                    "alt": "A boat on a mountain lake",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "Pattern",
+                    "stock": "room-white-desk",
+                    "alt": "A white desk and a print",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-fxc8z9",
+          "id": "cta-g48cla",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-fy4p22",
+          "id": "experience-g513wb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-fz2dbu",
+          "id": "contact-g6knoy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

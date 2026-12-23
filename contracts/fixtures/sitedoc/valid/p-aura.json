@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-10fen0",
+          "id": "hero-127bu4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-116m23",
+          "id": "about-132wzw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -99,8 +99,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "art": "aura-a",
-                    "alt": "1:1 career coaching",
+                    "stock": "room-tall-windows",
+                    "alt": "A bright room with tall windows",
                     "caption": ""
                   }
                 ]
@@ -113,8 +113,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "art": "aura-b",
-                    "alt": "Team workshops",
+                    "stock": "room-coworking",
+                    "alt": "A comfortable meeting space",
                     "caption": ""
                   }
                 ]
@@ -123,7 +123,7 @@
           }
         },
         {
-          "id": "cta-135sa7",
+          "id": "cta-155tzd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1473ch",
+          "id": "contact-164pqb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

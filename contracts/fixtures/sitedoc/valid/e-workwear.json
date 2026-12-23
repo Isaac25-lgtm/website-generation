@@ -4,11 +4,11 @@
   "templateId": "e-workwear",
   "brand": {
     "name": "Dock Street",
-    "tagline": "Workwear for people who don't work in an office."
+    "tagline": "Suits for people who would rather not wear one."
   },
   "seo": {
-    "title": "Dock Street — Workwear for people who don't work in an office.",
-    "description": "Dock Street makes chore jackets, overshirts and trousers in heavy cotton, built to be repaired.",
+    "title": "Dock Street — Suits for people who would rather not wear one.",
+    "description": "Dock Street makes soft suits, tweed and plain shirts in heavy cloth, built to be repaired.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1haacw3",
+          "id": "hero-1hl6fwj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Workwear",
-            "heading": "Workwear for people who don't work in an office.",
-            "subheading": "Dock Street makes chore jackets, overshirts and trousers in heavy cotton, built to be repaired.",
+            "eyebrow": "Tailoring",
+            "heading": "Suits for people who would rather not wear one.",
+            "subheading": "Dock Street makes soft suits, tweed and plain shirts in heavy cloth, built to be repaired.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "collections-1hbb4nw",
+          "id": "collections-1hm1u20",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1hccs8n",
+          "id": "products-1hnl5zv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1hdevl9",
+          "id": "about-1hogued",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Dock Street",
-            "body": "Dock Street makes chore jackets, overshirts and trousers in heavy cotton, built to be repaired.",
+            "body": "Dock Street makes soft suits, tweed and plain shirts in heavy cloth, built to be repaired.",
             "image": {
               "stock": "men-dark-tailoring",
               "alt": "Charcoal wool blazer",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1hehv8u",
+          "id": "products-1hpjwal",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1hf95i",
+          "id": "about-1hq7i92",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
             "heading": "About Dock Street",
-            "body": "Dock Street makes chore jackets, overshirts and trousers in heavy cotton, built to be repaired.",
+            "body": "Dock Street makes soft suits, tweed and plain shirts in heavy cloth, built to be repaired.",
             "image": {
               "stock": "men-tweed-buttons",
               "alt": "Tweed sport coat",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1hg21p6",
+          "id": "faq-1hra6qx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,7 +196,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1hhilrr",
+          "id": "contact-1hses6i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -209,7 +209,7 @@
           }
         },
         {
-          "id": "hours-1hich44",
+          "id": "hours-1ht3ull",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

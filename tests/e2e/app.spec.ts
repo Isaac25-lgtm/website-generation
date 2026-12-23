@@ -535,6 +535,23 @@ test.describe("3D hero", () => {
     await ctx.close();
   });
 
+  test("a dropped connection never leaves the gallery empty", async ({ page }) => {
+    let calls = 0, block = false;
+    await page.route("**/api/templates", (r) => (block || ++calls === 1 ? r.abort() : r.continue()));
+    await page.goto("/templates");
+    await expect(page.locator(".tpl-card").first()).toBeVisible({ timeout: 15_000 }); // the first try failed, the second worked
+    block = true;
+    await page.getByRole("link", { name: "Pricing" }).first().click();
+    await expect(page).toHaveURL(/pricing/);
+    await page.goBack();
+    await expect(page.locator(".tpl-card").first()).toBeVisible({ timeout: 2000 }); // kept from before, with no connection at all
+    await page.reload();
+    await expect(page.getByRole("alert")).toContainText("didn't load", { timeout: 20_000 });
+    block = false;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.locator(".tpl-card").first()).toBeVisible({ timeout: 15_000 });
+  });
+
   test("shop owners can filter to 3D stores, alone or with a category", async ({ page }) => {
     await page.goto("/templates");
     await page.getByRole("group", { name: "Filter by site type" }).getByRole("button", { name: "Online store" }).click();

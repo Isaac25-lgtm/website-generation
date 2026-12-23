@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-14p4uqe",
+          "id": "hero-1505gls",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-14qb5xh",
+          "id": "services-151atc2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -89,8 +89,8 @@
                 "description": "Two days of talks from builders and artists.",
                 "price": "From $480",
                 "image": {
-                  "stock": "pro-speaker-man",
-                  "alt": "A speaker on stage",
+                  "stock": "photo-neon-silhouette",
+                  "alt": "A guest in front of bright screens",
                   "caption": ""
                 }
               },
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-14r5s2a",
+          "id": "about-152dxwq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-14smck",
+          "id": "cta-153hnsj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-14tc3om",
+          "id": "about-154ehnf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -179,7 +179,7 @@
           }
         },
         {
-          "id": "faq-14ul13e",
+          "id": "faq-1553gt0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-14vgt15",
+          "id": "services-156hzg8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -221,8 +221,8 @@
                 "description": "Two days of talks from builders and artists.",
                 "price": "From $480",
                 "image": {
-                  "stock": "pro-speaker-man",
-                  "alt": "A speaker on stage",
+                  "stock": "photo-neon-silhouette",
+                  "alt": "A guest in front of bright screens",
                   "caption": ""
                 }
               },
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-14xd0co",
+          "id": "gallery-15846mq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-14y452x",
+          "id": "contact-159klfb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

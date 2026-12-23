@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-eubly",
+          "id": "hero-f14lne",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-ev8sgx",
+          "id": "about-f2eyv3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Email wireframes",
+                    "stock": "tech-desk-tray",
+                    "alt": "A tidy desk",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-exbk4c",
+          "id": "cta-f45lg1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ey1bao",
+          "id": "experience-f58kob",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -183,7 +183,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-ezv13",
+          "id": "contact-f6h8i0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

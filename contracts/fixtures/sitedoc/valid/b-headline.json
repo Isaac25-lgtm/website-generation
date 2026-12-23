@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-w31fx",
+          "id": "hero-we3x75",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-desk-lamp",
+              "stock": "paper-notebook-coffee",
               "alt": "Fieldwork Co.",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-w44441",
+          "id": "services-wfdur",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Hospitality",
+                "description": "Names, menus and rooms for cafes and hotels.",
+                "price": "From A$12,000",
                 "image": {
-                  "stock": "stay-lobby",
-                  "alt": "Brand identity",
+                  "stock": "food-blue-cafe",
+                  "alt": "Hospitality",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Retail",
+                "description": "Shops people walk into on purpose.",
+                "price": "From A$15,000",
                 "image": {
-                  "stock": "home-white-room",
-                  "alt": "Websites",
+                  "stock": "fashion-linen-robes",
+                  "alt": "Retail",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Culture",
+                "description": "Exhibitions, festivals and museums.",
+                "price": "From A$10,000",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Packaging",
+                  "stock": "city-museum-stair",
+                  "alt": "Culture",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-w5ilic",
+          "id": "about-wg2um4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Fieldwork Co.",
             "body": "Fieldwork is a studio of twelve, working with independent businesses.",
             "image": {
-              "stock": "home-desk-lamp",
-              "alt": "Fieldwork Co. work",
+              "stock": "paper-notebook-coffee",
+              "alt": "Fieldwork Co. at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-w63j1c",
+          "id": "cta-whairm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-w7d7mv",
+          "id": "about-wi8khv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Fieldwork Co.",
             "body": "Fieldwork is a studio of twelve, working with independent businesses.",
             "image": {
-              "stock": "home-butterfly-chair",
-              "alt": "Fieldwork Co. work",
+              "stock": "food-plate-wall",
+              "alt": "Fieldwork Co. at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-w8h37d",
+          "id": "faq-wj557r",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-w9e66q",
+          "id": "services-wkk6lm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Hospitality",
+                "description": "Names, menus and rooms for cafes and hotels.",
+                "price": "From A$12,000",
                 "image": {
-                  "stock": "stay-lobby",
-                  "alt": "Brand identity",
+                  "stock": "food-blue-cafe",
+                  "alt": "Hospitality",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Retail",
+                "description": "Shops people walk into on purpose.",
+                "price": "From A$15,000",
                 "image": {
-                  "stock": "home-white-room",
-                  "alt": "Websites",
+                  "stock": "fashion-linen-robes",
+                  "alt": "Retail",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Culture",
+                "description": "Exhibitions, festivals and museums.",
+                "price": "From A$10,000",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Packaging",
+                  "stock": "city-museum-stair",
+                  "alt": "Culture",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Hospitality",
+              "Retail",
+              "Culture"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-wbjzgh",
+          "id": "gallery-wmjhh0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-desk-lamp",
-                "alt": "Fieldwork Co. work",
+                "stock": "paper-notebook-coffee",
+                "alt": "Fieldwork Co. at work",
                 "caption": ""
               },
               {
-                "stock": "home-butterfly-chair",
-                "alt": "Fieldwork Co. work",
+                "stock": "food-plate-wall",
+                "alt": "Fieldwork Co. at work",
                 "caption": ""
               },
               {
-                "stock": "obj-book-pages",
-                "alt": "Fieldwork Co. work",
+                "stock": "food-street-cafe",
+                "alt": "Fieldwork Co. at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-wc380f",
+          "id": "contact-wnaktx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

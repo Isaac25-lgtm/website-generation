@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-bfjls3",
+          "id": "hero-bkif72",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -63,6 +63,10 @@
               "label": "Get in touch",
               "href": "/contact"
             },
+            "secondaryCta": {
+              "label": "See my work",
+              "href": "/#work"
+            },
             "image": {
               "stock": "pro-glasses-woman",
               "alt": "Portrait of Dr. Ingrid Solberg",
@@ -71,7 +75,7 @@
           }
         },
         {
-          "id": "about-bgyw",
+          "id": "about-bl51h2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,6 +90,76 @@
             },
             "highlights": []
           }
+        },
+        {
+          "id": "work",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "projects",
+          "data": {
+            "heading": "Selected work",
+            "intro": "",
+            "items": [
+              {
+                "title": "Heart failure at home",
+                "description": "A trial of simpler treatment plans with 420 patients over seventy-five.",
+                "role": "Lead investigator",
+                "period": "2024 — now",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "health-stethoscope",
+                    "alt": "A doctor with a tablet",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "Fewer tablets, same care",
+                "description": "Which medicines older patients can safely stop taking.",
+                "role": "Lead investigator",
+                "period": "2021 — 2023",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "health-tablets",
+                    "alt": "Tablets",
+                    "caption": ""
+                  }
+                ]
+              },
+              {
+                "title": "A guide for families",
+                "description": "A short printed guide to living with heart failure.",
+                "role": "Author",
+                "period": "2022",
+                "tags": [],
+                "images": [
+                  {
+                    "stock": "health-notes",
+                    "alt": "Notes at a desk",
+                    "caption": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-bn5zwi",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "cta",
+          "data": {
+            "heading": "Contact Dr. Ingrid Solberg",
+            "body": "",
+            "cta": {
+              "label": "Get in touch",
+              "href": "/contact"
+            }
+          }
         }
       ]
     },
@@ -96,7 +170,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-bhhyh6",
+          "id": "experience-bo4xh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -122,7 +196,7 @@
           }
         },
         {
-          "id": "education-bihikf",
+          "id": "education-bpcswl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -146,7 +220,7 @@
           }
         },
         {
-          "id": "skills-bjckt8",
+          "id": "skills-bqa8kc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -167,7 +241,7 @@
           }
         },
         {
-          "id": "achievements-bkij7e",
+          "id": "achievements-br7ish",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +276,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-bl1v4m",
+          "id": "contact-bs78em",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -116,13 +116,14 @@ export function renderSection(s: SCtx, sec: Section, index: number): string {
   if (sec.hidden) return "";
   const alt = index % 2 === 1 && !["hero", "banner", "cta"].includes(sec.kind);
   switch (sec.kind) {
-    case "hero": return hero(s, sec);
+    case "hero": { const opening = withStrip(s, hero(s, sec)); return opening + pictureBelow(s, sec, opening); }
     case "about": {
       const d = sec.data, variant = v(s, sec) || "split";
       const media = img(s, d.image, { w: 900, h: 1100 });
       const hl = d.highlights.filter(Boolean).length ? `<ul class="highlights">${d.highlights.filter(Boolean).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
       if (variant === "card") return wrapSec(sec, `<div class="inner">${head(d.heading)}${paragraphs(d.body)}${hl}</div>`, "card", alt);
-      if (variant === "columns" || !media) return wrapSec(sec, `${head(d.heading)}<div class="body">${paragraphs(d.body)}</div>${hl}`, "columns", alt);
+      if (variant === "statement" && d.body && d.body.length <= 420) return wrapSec(sec, `${head(d.heading)}<div class="body">${paragraphs(d.body)}</div>${hl}`, "statement", alt);
+      if (variant === "columns" || variant === "statement" || !media) return wrapSec(sec, `${head(d.heading)}<div class="body">${paragraphs(d.body)}</div>${hl}`, d.body.length <= 420 && !s.tpl.layout ? "columns brief" : "columns", alt);
       return `<section id="${esc(sec.id)}" class="sec about split${alt ? " alt" : ""}"><div class="wrap rv"><div class="media">${media}</div><div>${head(d.heading)}${paragraphs(d.body)}${hl}</div></div></section>`;
     }
     case "text": return wrapSec(sec, `${head(sec.data.heading)}<div style="max-width:760px">${paragraphs(sec.data.body)}</div>`, "", alt);
@@ -188,6 +189,8 @@ export function renderSection(s: SCtx, sec: Section, index: number): string {
     case "quote": return quote(s, sec, alt);
     case "cta": {
       const d = sec.data;
+      const close = v(s, sec);
+      if (close === "line" || close === "full") return `<section id="${esc(sec.id)}" class="sec cta cta-${close}"><div class="wrap rv"><h2>${esc(d.heading)}</h2><div class="cta-side">${d.body ? `<p>${esc(d.body)}</p>` : ""}${d.cta ? `<div class="actions">${btn(s, d.cta, "")}</div>` : ""}</div></div></section>`;
       return `<section id="${esc(sec.id)}" class="sec cta"><div class="wrap rv"><div class="cta-band"><h2>${esc(d.heading)}</h2>${d.body ? `<p>${esc(d.body)}</p>` : ""}${d.cta ? `<div class="actions" style="justify-content:center">${btn(s, d.cta, "")}</div>` : ""}</div></div></section>`;
     }
     case "resume": {
@@ -210,6 +213,15 @@ export function renderSection(s: SCtx, sec: Section, index: number): string {
     }
   }
   return "";
+}
+
+/** Openings made of moving words or 3D have no place for a photo. The business's picture then follows as a wide one, instead of being dropped. */
+function pictureBelow(s: SCtx, sec: Extract<Section, { kind: "hero" }>, opening: string): string {
+  const ref = sec.data.image;
+  if (!opening || s.doc.type === "personal" || s.ctx.mode === "template" || s.ctx.isDemo || !(ref?.assetId || ref?.stock)) return "";
+  const pic = img(s, ref, { w: 1600, h: 760 });
+  const src = pic.match(/src="([^"]+)"/)?.[1];
+  return src && !opening.includes(src) ? `<div class="hero-below" data-for="${esc(sec.id)}"><div class="wrap rv">${pic}</div></div>` : "";
 }
 
 function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
@@ -267,11 +279,13 @@ function hero(s: SCtx, sec: Extract<Section, { kind: "hero" }>): string {
     case "sunlit":
       return `<section id="${id}" class="hero sunlit"><div class="sl-img">${img(s, d.image, { w: 1920, h: 1100, eager: true, fallbackSeed: seed })}</div><div class="sl-card">${text}</div></section>`;
     case "wordgrid": {
-      const items = (s.ctx.store?.products ?? []).slice(0, 4).map((p) => `<a href="${esc(productUrl(s, p))}">${img(s, p.images[0], { w: 500, h: 500, fallbackSeed: p.title, alt: p.title })}<span>${esc(p.title)}</span></a>`).join("");
+      // The opening photo leads, beside products that aren't in the featured row just below it.
+      const stock = s.ctx.store?.products ?? [], rest = stock.filter((p) => !p.featured), cells = d.image ? (rest.length > 1 ? rest : stock.slice(-2)).slice(0, 2) : stock.slice(0, 4);
+      const items = cells.map((p) => `<a href="${esc(productUrl(s, p))}">${img(s, p.images[0], { w: 500, h: 500, fallbackSeed: p.title, alt: p.title })}<span>${esc(p.title)}</span></a>`).join("");
       const word = s.doc.brand.name || d.heading;
       // Size the wordmark so its longest word always fits the screen width.
       const longest = Math.max(...word.split(/\s+/).map((w) => w.length), 1);
-      return `<section id="${id}" class="hero wordgrid"><div class="wrap"><p class="wg-word" aria-hidden="true" style="font-size:min(14.5vw,${(128 / longest).toFixed(2)}vw,14rem)">${esc(word)}</p><div class="wg-row">${h1}${actions}</div>${items ? `<div class="wg-items">${items}</div>` : ""}</div></section>`;
+      return `<section id="${id}" class="hero wordgrid"><div class="wrap"><p class="wg-word" aria-hidden="true" style="font-size:min(14.5vw,${(128 / longest).toFixed(2)}vw,14rem)">${esc(word)}</p><div class="wg-row">${h1}${actions}</div>${items || d.image ? `<div class="wg-items${d.image ? " wg-lead" : ""}">${d.image ? `<div class="wg-photo">${img(s, d.image, { w: 1200, h: 800, eager: true })}</div>` : ""}${items}</div>` : ""}</div></section>`;
     }
     case "popstack": {
       const tags = (s.ctx.store?.collections ?? []).slice(0, 4).map((c) => `<span>${esc(c.name)}</span>`).join("");
@@ -320,12 +334,14 @@ function services(s: SCtx, sec: Extract<Section, { kind: "services" }>, alt: boo
   let body = "";
   if (variant === "list") {
     body = `<div class="services-list">${d.items.map((x) => `<article class="item">${x.image ? img(s, x.image, { w: 144, h: 144, alt: x.title }) : ""}<div><h3 style="margin-bottom:.3rem">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.description)}</p></div>${x.price ? `<div class="price">${esc(x.price)}</div>` : "<div></div>"}</article>`).join("")}</div>`;
+  } else if (SHOWCASE.includes(variant) && d.items.every((x) => x.image)) {
+    body = showcase(s, variant, d.items.map((x) => ({ title: x.title, image: x.image!, meta: esc(x.price), more: paragraphs(x.description) })), "Services");
   } else if (variant === "numbered") {
     body = `<div class="numbered">${d.items.map((x) => `<article class="row"><h3>${esc(x.title)}</h3><div><p class="muted" style="margin:0">${esc(x.description)}</p>${x.price ? `<p class="price" style="margin-top:.6rem">${esc(x.price)}</p>` : ""}</div></article>`).join("")}</div>`;
   } else if (variant === "menu") {
     body = `<div class="menu">${d.items.map((x) => `<article class="row"><div class="line"><span class="title">${esc(x.title)}</span><span class="dots" aria-hidden="true"></span>${x.price ? `<span class="price">${esc(x.price)}</span>` : ""}</div>${x.description ? `<p class="muted" style="margin:.3rem 0 0">${esc(x.description)}</p>` : ""}</article>`).join("")}</div>`;
   } else {
-    body = `<div class="grid">${d.items.map((x) => `<article class="card">${x.image ? `<div class="card-media">${img(s, x.image, { w: 800, h: 500, alt: x.title })}</div>` : ""}<h3>${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.description)}</p>${x.price ? `<p class="price" style="margin:.9rem 0 0">${esc(x.price)}</p>` : ""}</article>`).join("")}</div>`;
+    body = `<div class="grid${d.items.length === 2 ? " two" : ""}">${d.items.map((x) => `<article class="card">${x.image ? `<div class="card-media">${img(s, x.image, { w: 800, h: 500, alt: x.title })}</div>` : ""}<h3>${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.description)}</p>${x.price ? `<p class="price" style="margin:.9rem 0 0">${esc(x.price)}</p>` : ""}</article>`).join("")}</div>`;
   }
   return wrapSec(sec, head(d.heading, d.intro, { center: variant === "menu" }) + body, "", alt);
 }
@@ -339,12 +355,46 @@ function projects(s: SCtx, sec: Extract<Section, { kind: "projects" }>, alt: boo
   let body = "";
   if (variant === "alternating") {
     body = `<div class="proj-alt">${d.items.map((x) => `<article><div class="media">${img(s, x.images[0], { w: 1200, h: 900, fallbackSeed: x.title, alt: x.title })}</div><div><div class="meta">${esc([x.role, x.period].filter(Boolean).join(" · "))}</div><h3 style="font-size:1.6rem">${esc(x.title)}</h3>${paragraphs(x.description)}${tags(x.tags)}${thumbs(x.images)}${linkOf(x)}</div></article>`).join("")}</div>`;
+  } else if (SHOWCASE.includes(variant)) {
+    body = showcase(s, variant, d.items.map((x) => ({ title: x.title, image: x.images[0], meta: esc([x.role, x.period].filter(Boolean).join(" · ")), more: `${paragraphs(x.description)}${tags(x.tags)}${thumbs(x.images)}${linkOf(x)}` })), "Work");
   } else if (variant === "index") {
     body = `<div class="proj-index">${d.items.map((x) => `<article><div><h3 style="margin:0">${esc(x.title)}</h3><div class="meta">${esc([x.role, x.period].filter(Boolean).join(" · "))}</div></div><div>${paragraphs(x.description)}${tags(x.tags)}${x.images.length ? `<div class="thumbs">${x.images.slice(0, 5).map((im) => img(s, im, { w: 168, h: 128 })).join("")}</div>` : ""}</div><div>${linkOf(x)}</div></article>`).join("")}</div>`;
   } else {
-    body = `<div class="grid" style="--min:300px">${d.items.map((x) => `<article class="card"><div class="card-media">${img(s, x.images[0], { w: 900, h: 560, fallbackSeed: x.title, alt: x.title })}</div><div class="meta">${esc([x.role, x.period].filter(Boolean).join(" · "))}</div><h3>${esc(x.title)}</h3>${paragraphs(x.description)}${tags(x.tags)}${thumbs(x.images)}${linkOf(x)}</article>`).join("")}</div>`;
+    body = `<div class="grid${d.items.length === 2 ? " two" : ""}" style="--min:300px">${d.items.map((x) => `<article class="card"><div class="card-media">${img(s, x.images[0], { w: 900, h: 560, fallbackSeed: x.title, alt: x.title })}</div><div class="meta">${esc([x.role, x.period].filter(Boolean).join(" · "))}</div><h3>${esc(x.title)}</h3>${paragraphs(x.description)}${tags(x.tags)}${thumbs(x.images)}${linkOf(x)}</article>`).join("")}</div>`;
   }
   return wrapSec(sec, head(d.heading, d.intro) + body, "", alt);
+}
+
+/** The larger work layouts. Each shows the same facts as the plain cards; only size, order and rhythm differ. */
+const SHOWCASE = ["feature", "staggered", "overlay", "rail", "rows"];
+type Shown = { title: string; image: ImageRef | undefined; meta: string; more: string };
+function showcase(s: SCtx, variant: string, items: Shown[], label: string): string {
+  const pic = (x: Shown, w: number, h: number) => `<div class="media">${img(s, x.image, { w, h, fallbackSeed: x.title, alt: x.title })}</div>`;
+  const words = (it: Shown) => `<div class="pj-words">${it.meta ? `<div class="meta">${it.meta}</div>` : ""}<h3>${esc(it.title)}</h3></div><div class="pj-more">${it.more}</div>`;
+  // One item on its own is shown large, whatever the layout.
+  if (variant === "feature" || (items.length === 1 && variant !== "overlay")) {
+    const [lead, ...rest] = items;
+    return `<div class="pj-feature"><article class="pj-lead">${pic(lead, 1600, 800)}${words(lead)}</article>${rest.length ? `<div class="pj-rest ${rest.length === 1 ? "n1" : rest.length % 2 ? "odd" : "even"}">${rest.map((it) => `<article>${pic(it, 1000, 700)}${words(it)}</article>`).join("")}</div>` : ""}</div>`;
+  }
+  if (variant === "staggered") return `<div class="pj-stagger${items.length === 3 ? " pj-three" : ""}">${items.map((it, i) => `<article style="--i:${i}">${pic(it, 1000, i % 3 === 1 ? 1000 : 1240)}${words(it)}</article>`).join("")}</div>`;
+  if (variant === "overlay") return `<div class="pj-tiles n${items.length % 2 ? "odd" : "even"}">${items.map((it) => `<article>${pic(it, 1300, 900)}<div class="pj-cap">${words(it)}</div></article>`).join("")}</div>`;
+  if (variant === "rail") return `<div class="pj-rail" tabindex="0" role="region" aria-label="${label}, scrolls sideways">${items.map((it) => `<article>${pic(it, 1100, 820)}${words(it)}</article>`).join("")}</div>`;
+  return `<div class="pj-rows">${items.map((it) => `<article>${pic(it, 760, 520)}${words(it)}</article>`).join("")}</div>`;
+}
+
+/** Text-only openings get a row of the site's own pictures; with no pictures yet, nothing is added. */
+function withStrip(s: SCtx, opening: string): string {
+  const style = s.tpl.variants.strip, end = opening.lastIndexOf("</section>");
+  if (!style || end < 0) return opening;
+  const seen = new Set<string>(), all = s.doc.pages.flatMap((p) => p.sections).filter((x) => !x.hidden);
+  // The picture already standing beside the About text comes last, so it isn't shown twice on one page.
+  const beside = new Set(all.flatMap((x) => (x.kind === "about" && x.data.image ? [x.data.image.stock || x.data.image.assetId] : [])));
+  const pics = all.flatMap((x) => (x.kind === "gallery" ? x.data.images : [])).concat(all.flatMap((x) => (x.kind === "projects" ? x.data.items.flatMap((i) => i.images.slice(0, 1)) : x.kind === "services" ? x.data.items.flatMap((i) => (i.image ? [i.image] : [])) : [])))
+    .filter((r) => { const k = r.stock || r.assetId || ""; if (!k || seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => Number(beside.has(a.stock || a.assetId)) - Number(beside.has(b.stock || b.assetId))).slice(0, style === "pano" ? 1 : style === "trio" ? 3 : 5);
+  if (!pics.length) return opening;
+  const size = style === "pano" ? { w: 1800, h: 800 } : { w: 800, h: 1000 };
+  return `${opening.slice(0, end)}<div class="strip strip-${style} n${pics.length}" aria-hidden="true">${pics.map((r) => `<figure>${img(s, r, { ...size, eager: true, alt: "" })}</figure>`).join("")}</div>${opening.slice(end)}`;
 }
 
 export function mapEmbed(query: string): string {

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-2d4d6k",
+          "id": "hero-2h5hp5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "art": "harvest-hero",
-              "alt": "Mama Rosa's Kitchen",
+              "stock": "food-pasta-bowl",
+              "alt": "A bowl of fresh pasta",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-2eedzo",
+          "id": "services-2i2clg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -108,7 +108,7 @@
           }
         },
         {
-          "id": "about-2fclch",
+          "id": "about-2jje0t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -116,11 +116,16 @@
           "data": {
             "heading": "About Mama Rosa's Kitchen",
             "body": "A family kitchen serving the dishes we grew up with.",
+            "image": {
+              "stock": "food-restaurant-table",
+              "alt": "A table at lunch",
+              "caption": ""
+            },
             "highlights": []
           }
         },
         {
-          "id": "cta-2gcjqi",
+          "id": "cta-2k1oit",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -143,7 +148,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-2h3h0r",
+          "id": "services-2laqox",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -195,13 +200,49 @@
       ]
     },
     {
+      "id": "gallery",
+      "slug": "gallery",
+      "title": "Gallery",
+      "inNav": true,
+      "sections": [
+        {
+          "id": "gallery-2nhgg9",
+          "hidden": false,
+          "aiSuggested": false,
+          "variant": "",
+          "kind": "gallery",
+          "data": {
+            "heading": "Gallery",
+            "intro": "",
+            "images": [
+              {
+                "stock": "food-restaurant-table",
+                "alt": "A table at lunch",
+                "caption": ""
+              },
+              {
+                "stock": "food-pasta-jar",
+                "alt": "Dried pasta",
+                "caption": ""
+              },
+              {
+                "stock": "food-fresh-pasta",
+                "alt": "Fresh pasta",
+                "caption": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "contact",
       "slug": "contact",
       "title": "Contact",
       "inNav": true,
       "sections": [
         {
-          "id": "contact-2j8y7k",
+          "id": "contact-2o4mys",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -214,7 +255,7 @@
           }
         },
         {
-          "id": "hours-2k1r8l",
+          "id": "hours-2pj950",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

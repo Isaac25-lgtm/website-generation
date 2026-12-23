@@ -35,7 +35,7 @@ ${SM}{.hero.essay .essay-grid{grid-template-columns:1fr}.hero.essay .snaps{grid-
 .hero.chapters .toc .sub a{padding-left:3.5rem;font-size:.98rem;font-style:italic}
 .hero.chapters .actions{justify-content:center}
 .hero.chapters .btn{border-radius:0;font-family:var(--font-h);font-style:italic;border:0;border-bottom:1px solid currentColor;background:none!important;color:var(--text)!important;padding:.2rem 0;min-height:auto}
-${SM}{.hero.chapters{padding-top:2rem}.hero.chapters .wrap{display:flex;flex-direction:column}.hero.chapters .plate{width:190px;margin-bottom:1rem}.hero.chapters .actions{margin:0 0 1.5rem}.hero.chapters .toc{order:2;width:100%}}`,
+${SM}{.hero.chapters .toc .t{white-space:normal;overflow-wrap:anywhere}.hero.chapters{padding-top:2rem}.hero.chapters .wrap{display:flex;flex-direction:column}.hero.chapters .plate{width:190px;margin-bottom:1rem}.hero.chapters .actions{margin:0 0 1.5rem}.hero.chapters .toc{order:2;width:100%}}`,
 
   tiles: `.hero.tilehub{padding-block:clamp(1.5rem,3vw,2.5rem)}
 .hero.tilehub .tgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:12px}
@@ -199,7 +199,7 @@ ${SM}{.hero.poem .wrap{grid-template-columns:1fr}}`,
 .hero.gazette figcaption{font-size:.75rem;color:var(--muted);margin-top:.4rem}
 .hero.gazette aside h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid var(--text);padding-bottom:.4rem}
 .hero.gazette aside ol{padding-left:1.1rem;font-family:var(--font-h);font-size:1.05rem;line-height:1.5}
-${SM}{.hero.gazette .cols{grid-template-columns:1fr}.hero.gazette .cols>*{border-left:0;padding:0;margin-bottom:1.5rem}.hero.gazette .body{column-count:1}}`,
+${SM}{.hero.gazette .mast{grid-template-columns:1fr 1fr;gap:.6rem}.hero.gazette .mast h1{grid-column:1/-1;grid-row:1}.hero.gazette .cols{grid-template-columns:1fr}.hero.gazette .cols>*{border-left:0;padding:0;margin-bottom:1.5rem}.hero.gazette .body{column-count:1}}`,
 
   boarding: `.hero.boarding .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .hero.boarding h1{font-size:clamp(3rem,8vw,6.4rem);line-height:.9;letter-spacing:-.04em}
@@ -289,6 +289,7 @@ ${SM}{.hero.hotspots .copy{flex-direction:column;align-items:flex-start;gap:1.25
 .hero.bento .b{border-radius:18px;padding:1.1rem;background:var(--surface);overflow:hidden;position:relative;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between}
 .hero.bento .intro{grid-row:span 2}.hero.bento .intro h1{font-size:1.5rem;margin:0}.hero.bento .intro p{font-size:1.02rem}.hero.bento .intro .actions{margin-top:.75rem}
 .hero.bento .where{background:#111;color:#fff}
+@media(min-width:901px){.hero.bento .talk{grid-column:span var(--span,1)}}
 .hero.bento .hello{grid-column:span 2;grid-row:span 2;padding:0;color:#fff}.hero.bento .hello img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero.bento .hello span{position:relative;margin:auto;font-family:var(--font-h);font-style:italic;font-size:clamp(4rem,9vw,7.5rem);text-shadow:0 2px 20px rgba(0,0,0,.3)}
 .hero.bento .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;opacity:.7}

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-hac20k",
+          "id": "hero-hjfbwj",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-hb67j1",
+          "id": "about-hk9f2v",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "Planner",
+                    "stock": "learn-ruler",
+                    "alt": "A notebook and ruler",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "Pattern",
+                    "stock": "art-yellow-pencils",
+                    "alt": "Two pencils on yellow",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-hdk74w",
+          "id": "cta-hmdatk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-he8dnl",
+          "id": "experience-hnfyab",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -183,7 +183,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-hfbqr9",
+          "id": "contact-ho3xe5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

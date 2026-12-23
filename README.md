@@ -262,7 +262,7 @@ More detail: [docs/architecture.md](docs/architecture.md).
 │   ├── unit/                # Renderer (all templates), security, pricing, webhooks
 │   ├── integration/         # API tests against a running Worker
 │   └── e2e/                 # Playwright browser flows + accessibility
-├── scripts/                 # Production smoke test (exact-id cleanup records), admin bootstrap, showcase capture
+├── scripts/                 # Production smoke test (exact-id cleanup records), admin bootstrap, gallery pictures, showcase capture
 └── docs/                    # Architecture, setup, costs, Dodo, domains, QA, screenshots
 ```
 
@@ -325,7 +325,7 @@ Step-by-step owner setup: [docs/cloudflare-setup.md](docs/cloudflare-setup.md).
 
 | Suite | Command | What it covers |
 |---|---|---|
-| **Unit** (3,233) | `npm run test:unit` | All 325 templates render every page, with one h1, working links and their declared hero; HTML escaping and link sanitising; no invented content; locked pricing; SSRF URL checks; webhook signatures; password hashing; upload type sniffing; CSV parsing; WCAG contrast of every template in light and dark mode; strict price parsing; Google account-linking rules; contracts |
+| **Unit** (3,500) | `npm run test:unit` | All 325 templates render every page, with one h1, working links and their declared hero; HTML escaping and link sanitising; no invented content; locked pricing; SSRF URL checks; webhook signatures; password hashing; upload type sniffing; CSV parsing; WCAG contrast of every template in light and dark mode; strict price parsing; Google account-linking rules; contracts |
 | **Integration** (68, +3 parity) | `npm run test:integration` | Against a running Worker: auth and CSRF, private previews, payment-gated publishing, versions and rollback, leads, tenant isolation, upload security, SSRF, checkout, concurrent orders that can't oversell, exactly-once restocking, web-address picker, webhook verification |
 | **End-to-end** (34) | `npx playwright test` | Real browser flows with axe-core accessibility checks and console-error checks: marketing pages, demo sites on desktop and mobile, full store purchase, sign-up → wizard → editor → publish gate, following an example website's layout, a new shop with starter photos, comparing a suggested design, subscriptions and own addresses with pretend payments, the administrator's second step, every template on a desktop and a phone; saves screenshots |
 | **Merchant regressions** (18, part of integration) | `npx vitest run -c vitest.integration.config.ts tests/integration/merchant-regressions.test.ts` | Audit findings: one store currency everywhere; CSV re-import keeps variants and stock; editing or replaying a save after a sale never reverses it; strict decimal-comma prices; variant-SKU rows price only that variant; duplicate SKUs refused |

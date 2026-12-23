@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-uzka7g",
+          "id": "hero-va39n7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-v0d56k",
+          "id": "services-vbdt20",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,30 +86,30 @@
             "items": [
               {
                 "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "description": "Names, marks and signs that age well.",
+                "price": "From £9,000",
                 "image": {
-                  "stock": "home-bud-vases",
+                  "stock": "men-heritage-shop",
                   "alt": "Brand identity",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Brand films",
+                "description": "Shot on location, whatever the weather.",
+                "price": "From £14,000",
                 "image": {
-                  "stock": "home-pink-vase",
-                  "alt": "Websites",
+                  "stock": "safari-drive",
+                  "alt": "Brand films",
                   "caption": ""
                 }
               },
               {
                 "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "description": "Labels, tins and sacks for things people make.",
+                "price": "From £6,000",
                 "image": {
-                  "stock": "home-white-jug",
+                  "stock": "coffee-beans",
                   "alt": "Packaging",
                   "caption": ""
                 }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-v11r9x",
+          "id": "about-vckvai",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Flint Harbour",
             "body": "We are a branding and film studio working with companies that make real things.",
             "image": {
-              "stock": "biz-glass",
-              "alt": "Flint Harbour work",
+              "stock": "make-workshop-lamps",
+              "alt": "Flint Harbour at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-v2eyev",
+          "id": "cta-vd7jp7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-v346bl",
+          "id": "about-ve2svy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Flint Harbour",
             "body": "We are a branding and film studio working with companies that make real things.",
             "image": {
-              "stock": "stay-lobby",
-              "alt": "Flint Harbour work",
+              "stock": "auto-motorcycle",
+              "alt": "Flint Harbour at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-v4gyi4",
+          "id": "faq-vfbjn0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-v51iqn",
+          "id": "services-vgf3h1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -218,30 +218,30 @@
             "items": [
               {
                 "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "description": "Names, marks and signs that age well.",
+                "price": "From £9,000",
                 "image": {
-                  "stock": "home-bud-vases",
+                  "stock": "men-heritage-shop",
                   "alt": "Brand identity",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Brand films",
+                "description": "Shot on location, whatever the weather.",
+                "price": "From £14,000",
                 "image": {
-                  "stock": "home-pink-vase",
-                  "alt": "Websites",
+                  "stock": "safari-drive",
+                  "alt": "Brand films",
                   "caption": ""
                 }
               },
               {
                 "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "description": "Labels, tins and sacks for things people make.",
+                "price": "From £6,000",
                 "image": {
-                  "stock": "home-white-jug",
+                  "stock": "coffee-beans",
                   "alt": "Packaging",
                   "caption": ""
                 }
@@ -256,11 +256,11 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your shoot",
+            "intro": "Include the date, the place and what you'd like captured.",
             "services": [
               "Brand identity",
-              "Websites",
+              "Brand films",
               "Packaging"
             ]
           }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-v7dabx",
+          "id": "gallery-vihuoe",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-glass",
-                "alt": "Flint Harbour work",
+                "stock": "make-workshop-lamps",
+                "alt": "Flint Harbour at work",
                 "caption": ""
               },
               {
-                "stock": "stay-lobby",
-                "alt": "Flint Harbour work",
+                "stock": "auto-motorcycle",
+                "alt": "Flint Harbour at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-room",
-                "alt": "Flint Harbour work",
+                "stock": "bag-pack-lantern",
+                "alt": "Flint Harbour at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-v8c7hw",
+          "id": "contact-vjb8vf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-11n4rgn",
+          "id": "hero-11yuiv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-11oeqwd",
+          "id": "services-11zexjs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Interviews",
+                "description": "An hour each with the people who buy from you.",
+                "price": "From €4,500",
                 "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Brand identity",
+                  "stock": "biz-window-table",
+                  "alt": "Interviews",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Surveys",
+                "description": "Short questions, honest numbers.",
+                "price": "From €3,000",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "Websites",
+                  "stock": "biz-analytics",
+                  "alt": "Surveys",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Workshops",
+                "description": "Turn the findings into decisions.",
+                "price": "From €2,500",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Packaging",
+                  "stock": "biz-team",
+                  "alt": "Workshops",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-11phn22",
+          "id": "about-120jdby",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Clearview Research",
             "body": "Clearview is a team of researchers and analysts.",
             "image": {
-              "stock": "work-wireframes",
-              "alt": "Clearview Research work",
+              "stock": "biz-office",
+              "alt": "Clearview Research at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-11qez4w",
+          "id": "cta-1212ujz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-11r3fj9",
+          "id": "about-122jiye",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Clearview Research",
             "body": "Clearview is a team of researchers and analysts.",
             "image": {
-              "stock": "work-sketches",
-              "alt": "Clearview Research work",
+              "stock": "obj-pencil-coffee",
+              "alt": "Clearview Research at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-11segde",
+          "id": "faq-123hnou",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-11t6a5i",
+          "id": "services-124jisg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Interviews",
+                "description": "An hour each with the people who buy from you.",
+                "price": "From €4,500",
                 "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Brand identity",
+                  "stock": "biz-window-table",
+                  "alt": "Interviews",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Surveys",
+                "description": "Short questions, honest numbers.",
+                "price": "From €3,000",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "Websites",
+                  "stock": "biz-analytics",
+                  "alt": "Surveys",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Workshops",
+                "description": "Turn the findings into decisions.",
+                "price": "From €2,500",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Packaging",
+                  "stock": "biz-team",
+                  "alt": "Workshops",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us what you need",
+            "intro": "Include what you need, where, and by when.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Interviews",
+              "Surveys",
+              "Workshops"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-11vbowj",
+          "id": "gallery-1265ag4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-wireframes",
-                "alt": "Clearview Research work",
+                "stock": "biz-office",
+                "alt": "Clearview Research at work",
                 "caption": ""
               },
               {
-                "stock": "work-sketches",
-                "alt": "Clearview Research work",
+                "stock": "obj-pencil-coffee",
+                "alt": "Clearview Research at work",
                 "caption": ""
               },
               {
-                "stock": "work-drawing",
-                "alt": "Clearview Research work",
+                "stock": "biz-review",
+                "alt": "Clearview Research at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-11w4oei",
+          "id": "contact-12744eh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-sk6n5n",
+          "id": "hero-svj2dr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-sld27w",
+          "id": "about-swegfs",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,8 +102,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes on paper",
+                    "stock": "tech-marble-laptop",
+                    "alt": "A laptop on marble",
                     "caption": ""
                   }
                 ]
@@ -118,24 +118,24 @@
                 ],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Logo sketches",
+                    "stock": "coffee-pourover",
+                    "alt": "Coffee being poured",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Design system",
-                "description": "Components shared by eight product teams.",
+                "title": "Museum guide",
+                "description": "A pocket guide that works without a signal.",
                 "role": "Design lead",
                 "period": "2023",
                 "tags": [
-                  "Systems"
+                  "Culture"
                 ],
                 "images": [
                   {
-                    "stock": "work-pattern",
-                    "alt": "A geometric pattern",
+                    "stock": "city-museum-stair",
+                    "alt": "A museum staircase",
                     "caption": ""
                   }
                 ]
@@ -144,7 +144,7 @@
           }
         },
         {
-          "id": "cta-snc2m",
+          "id": "cta-sy1sp3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -167,7 +167,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-sob0vv",
+          "id": "experience-szgoq0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -193,7 +193,7 @@
           }
         },
         {
-          "id": "skills-sp1r4n",
+          "id": "skills-t0i2gf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -223,7 +223,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-sq66ba",
+          "id": "contact-t1cikv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

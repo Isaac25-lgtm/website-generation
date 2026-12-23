@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-pf1wkp",
+          "id": "hero-pqcrhn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-pg83dw",
+          "id": "about-prin7q",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -92,51 +92,51 @@
             "intro": "",
             "items": [
               {
-                "title": "Payments dashboard",
-                "description": "Orders, refunds and payouts in one place.",
+                "title": "Studio session tool",
+                "description": "Recordings, takes and notes in one timeline.",
                 "role": "Engineer",
                 "period": "2025",
                 "tags": [
                   "TypeScript",
-                  "PostgreSQL"
+                  "Audio"
                 ],
                 "images": [
                   {
-                    "stock": "biz-analytics",
-                    "alt": "Charts on a laptop",
+                    "stock": "tech-studio-desk",
+                    "alt": "A studio desk",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Delivery tracking",
-                "description": "Live tracking for 3,000 daily deliveries.",
-                "role": "Tech lead",
+                "title": "Lens control app",
+                "description": "Focus and exposure from a phone.",
+                "role": "Engineer",
                 "period": "2024",
                 "tags": [
-                  "Go",
-                  "Maps"
+                  "Bluetooth"
                 ],
                 "images": [
                   {
-                    "stock": "biz-glass",
-                    "alt": "An office building",
+                    "stock": "tech-lens-dial",
+                    "alt": "A lens dial",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Open-source form library",
-                "description": "Accessible forms for React apps.",
+                "title": "Speaker firmware",
+                "description": "Room correction for small speakers.",
                 "role": "Maintainer",
                 "period": "2023",
                 "tags": [
-                  "Open source"
+                  "C",
+                  "DSP"
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Form sketches",
+                    "stock": "tech-speaker-ceramic",
+                    "alt": "A ceramic speaker",
                     "caption": ""
                   }
                 ]
@@ -145,7 +145,7 @@
           }
         },
         {
-          "id": "cta-pikowp",
+          "id": "cta-pt8w4e",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -168,7 +168,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-pjeupw",
+          "id": "experience-pui1re",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -194,7 +194,7 @@
           }
         },
         {
-          "id": "skills-pk24od",
+          "id": "skills-pv849k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -224,7 +224,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-pl540h",
+          "id": "contact-pw2up7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

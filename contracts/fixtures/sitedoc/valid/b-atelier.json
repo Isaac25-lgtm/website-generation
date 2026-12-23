@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1yd9tq",
+          "id": "hero-213khy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -66,11 +66,16 @@
             "secondaryCta": {
               "label": "Our services",
               "href": "/services"
+            },
+            "image": {
+              "stock": "city-yellow-facade",
+              "alt": "A yellow and white facade against a blue sky",
+              "caption": ""
             }
           }
         },
         {
-          "id": "services-1z6pka",
+          "id": "services-22c9ek",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -82,23 +87,38 @@
               {
                 "title": "Residential architecture",
                 "description": "New homes and renovations from concept to completion.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "city-yellow-facade",
+                  "alt": "Residential architecture",
+                  "caption": ""
+                }
               },
               {
                 "title": "Interior design",
                 "description": "Material palettes, joinery and furniture.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "home-tulip-table",
+                  "alt": "Interior design",
+                  "caption": ""
+                }
               },
               {
                 "title": "Feasibility studies",
                 "description": "Site analysis, massing and budget guidance.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "build-plans",
+                  "alt": "Feasibility studies",
+                  "caption": ""
+                }
               }
             ]
           }
         },
         {
-          "id": "about-202b8",
+          "id": "about-2383l0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -107,15 +127,15 @@
             "heading": "About Form Studio",
             "body": "Form Studio is a small practice working on homes, studios and workplaces.",
             "image": {
-              "art": "atl-g-0",
-              "alt": "",
+              "stock": "home-minimal-living",
+              "alt": "A living room",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "cta-21l4o6",
+          "id": "cta-245et1",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -138,7 +158,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-228ucc",
+          "id": "services-255tt6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -150,17 +170,32 @@
               {
                 "title": "Residential architecture",
                 "description": "New homes and renovations from concept to completion.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "city-yellow-facade",
+                  "alt": "Residential architecture",
+                  "caption": ""
+                }
               },
               {
                 "title": "Interior design",
                 "description": "Material palettes, joinery and furniture.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "home-tulip-table",
+                  "alt": "Interior design",
+                  "caption": ""
+                }
               },
               {
                 "title": "Feasibility studies",
                 "description": "Site analysis, massing and budget guidance.",
-                "price": ""
+                "price": "",
+                "image": {
+                  "stock": "build-plans",
+                  "alt": "Feasibility studies",
+                  "caption": ""
+                }
               }
             ]
           }
@@ -190,7 +225,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-244dug",
+          "id": "gallery-276wkq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -200,33 +235,33 @@
             "intro": "",
             "images": [
               {
-                "art": "atl-g-0",
-                "alt": "",
+                "stock": "home-minimal-living",
+                "alt": "A living room",
                 "caption": ""
               },
               {
-                "art": "atl-g-1",
-                "alt": "",
+                "stock": "room-minimal-studio",
+                "alt": "A studio interior",
                 "caption": ""
               },
               {
-                "art": "atl-g-2",
-                "alt": "",
+                "stock": "city-glass-dome",
+                "alt": "A glass dome",
                 "caption": ""
               },
               {
-                "art": "atl-g-3",
-                "alt": "",
+                "stock": "room-tall-windows",
+                "alt": "Tall windows",
                 "caption": ""
               },
               {
-                "art": "atl-g-4",
-                "alt": "",
+                "stock": "home-kitchen",
+                "alt": "A kitchen",
                 "caption": ""
               },
               {
-                "art": "atl-g-5",
-                "alt": "",
+                "stock": "biz-facade-bw",
+                "alt": "A facade",
                 "caption": ""
               }
             ]
@@ -241,7 +276,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-25k7o6",
+          "id": "contact-28jmcq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

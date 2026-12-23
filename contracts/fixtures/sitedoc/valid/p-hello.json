@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-f0kdk1",
+          "id": "hero-f7gzyr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-f1jmv5",
+          "id": "about-f8duh6",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes",
+                    "stock": "paper-planner",
+                    "alt": "A planner",
                     "caption": ""
                   }
                 ]
@@ -123,8 +123,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-sketches",
-                    "alt": "Sketches",
+                    "stock": "tech-flatlay-grey",
+                    "alt": "A phone and a watch",
                     "caption": ""
                   }
                 ]
@@ -133,7 +133,7 @@
           }
         },
         {
-          "id": "cta-f395ne",
+          "id": "cta-fadj9a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,7 +156,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-f4jtrm",
+          "id": "experience-fbjen8",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -190,7 +190,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-f5a0cg",
+          "id": "contact-fclcsh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

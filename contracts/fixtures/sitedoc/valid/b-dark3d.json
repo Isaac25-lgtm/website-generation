@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-wd2v34",
+          "id": "hero-wo97tl",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "work-pattern",
+              "stock": "flower-amber-dahlia",
               "alt": "Volume",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-wefa9d",
+          "id": "services-wp1rs5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Product renders",
+                "description": "Pictures of products that don't exist yet.",
+                "price": "From €2,000",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "Brand identity",
+                  "stock": "auto-silhouette",
+                  "alt": "Product renders",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Material studies",
+                "description": "Metal, glass and light, tested on screen.",
+                "price": "From €1,200",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Websites",
+                  "stock": "home-brass-pendants",
+                  "alt": "Material studies",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Launch films",
+                "description": "Thirty seconds that show the detail.",
+                "price": "From €6,000",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Packaging",
+                  "stock": "tech-woofer",
+                  "alt": "Launch films",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-wfh1ib",
+          "id": "about-wqb138",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Volume",
             "body": "Volume makes product renders and identities for consumer brands.",
             "image": {
-              "stock": "work-sketches",
-              "alt": "Volume work",
+              "stock": "tech-lens-dial",
+              "alt": "Volume at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-wg84jq",
+          "id": "cta-wrclzv",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-wh8n8t",
+          "id": "about-ws699a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Volume",
             "body": "Volume makes product renders and identities for consumer brands.",
             "image": {
-              "stock": "work-drawing",
-              "alt": "Volume work",
+              "stock": "tech-headphones-copper",
+              "alt": "Volume at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-wi7v6q",
+          "id": "faq-wt8qxf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-wja34y",
+          "id": "services-wu5ti",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Product renders",
+                "description": "Pictures of products that don't exist yet.",
+                "price": "From €2,000",
                 "image": {
-                  "stock": "obj-book-pages",
-                  "alt": "Brand identity",
+                  "stock": "auto-silhouette",
+                  "alt": "Product renders",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Material studies",
+                "description": "Metal, glass and light, tested on screen.",
+                "price": "From €1,200",
                 "image": {
-                  "stock": "home-glass-jar",
-                  "alt": "Websites",
+                  "stock": "home-brass-pendants",
+                  "alt": "Material studies",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Launch films",
+                "description": "Thirty seconds that show the detail.",
+                "price": "From €6,000",
                 "image": {
-                  "stock": "work-wireframes",
-                  "alt": "Packaging",
+                  "stock": "tech-woofer",
+                  "alt": "Launch films",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your shoot",
+            "intro": "Include the date, the place and what you'd like captured.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Product renders",
+              "Material studies",
+              "Launch films"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-wli0f7",
+          "id": "gallery-wwit5h",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "work-sketches",
-                "alt": "Volume work",
+                "stock": "tech-lens-dial",
+                "alt": "Volume at work",
                 "caption": ""
               },
               {
-                "stock": "work-drawing",
-                "alt": "Volume work",
+                "stock": "tech-headphones-copper",
+                "alt": "Volume at work",
                 "caption": ""
               },
               {
-                "stock": "work-pattern",
-                "alt": "Volume work",
+                "stock": "frag-violet-bottle",
+                "alt": "Volume at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-wm8c89",
+          "id": "contact-wx5q7o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

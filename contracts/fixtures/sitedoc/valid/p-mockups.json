@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-r66ywj",
+          "id": "hero-rh3npd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-r7g3ox",
+          "id": "about-rihmil",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -119,8 +119,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "biz-glass",
-                    "alt": "An office building",
+                    "stock": "city-night-corner",
+                    "alt": "City traffic at night",
                     "caption": ""
                   }
                 ]
@@ -135,8 +135,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Form sketches",
+                    "stock": "tech-gear-flatlay",
+                    "alt": "Camera gear laid out",
                     "caption": ""
                   }
                 ]
@@ -145,7 +145,7 @@
           }
         },
         {
-          "id": "cta-r9fchq",
+          "id": "cta-rk8az4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -168,7 +168,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-ral0q4",
+          "id": "experience-rlc6ii",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -194,7 +194,7 @@
           }
         },
         {
-          "id": "skills-rbagzp",
+          "id": "skills-rm9y87",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -224,7 +224,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-rce9yg",
+          "id": "contact-rnf279",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

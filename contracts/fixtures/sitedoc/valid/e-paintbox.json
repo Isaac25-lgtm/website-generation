@@ -3,12 +3,12 @@
   "type": "ecommerce",
   "templateId": "e-paintbox",
   "brand": {
-    "name": "Paint Pot",
-    "tagline": "Paint colours that are easy to choose."
+    "name": "Coral House",
+    "tagline": "Colour for every corner of the home."
   },
   "seo": {
-    "title": "Paint Pot — Paint colours that are easy to choose.",
-    "description": "Paint Pot makes a short list of carefully mixed colours and sends peel-and-stick swatches first.",
+    "title": "Coral House — Colour for every corner of the home.",
+    "description": "Coral House makes vases, lights and cushions in a short list of carefully mixed colours.",
     "lang": "en"
   },
   "theme": {
@@ -50,15 +50,15 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1k1frvu",
+          "id": "hero-1kcgfvf",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "hero",
           "data": {
-            "eyebrow": "Paint",
-            "heading": "Paint colours that are easy to choose.",
-            "subheading": "Paint Pot makes a short list of carefully mixed colours and sends peel-and-stick swatches first.",
+            "eyebrow": "Homeware",
+            "heading": "Colour for every corner of the home.",
+            "subheading": "Coral House makes vases, lights and cushions in a short list of carefully mixed colours.",
             "primaryCta": {
               "label": "Shop now",
               "href": "/shop"
@@ -69,13 +69,13 @@
             },
             "image": {
               "stock": "home-red-chair",
-              "alt": "Paint Pot",
+              "alt": "Coral House",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1k2i3ax",
+          "id": "collections-1kdgh9m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1k3b25z",
+          "id": "products-1kel4lx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,14 +100,14 @@
           }
         },
         {
-          "id": "about-1k46zjr",
+          "id": "about-1kfkrgt",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Paint Pot",
-            "body": "Paint Pot makes a short list of carefully mixed colours and sends peel-and-stick swatches first.",
+            "heading": "About Coral House",
+            "body": "Coral House makes vases, lights and cushions in a short list of carefully mixed colours.",
             "image": {
               "stock": "home-pink-vase",
               "alt": "Blush ceramic vase",
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1k5dp48",
+          "id": "products-1kggm2p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,14 +147,14 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1k6eiay",
+          "id": "about-1khhrcx",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "about",
           "data": {
-            "heading": "About Paint Pot",
-            "body": "Paint Pot makes a short list of carefully mixed colours and sends peel-and-stick swatches first.",
+            "heading": "About Coral House",
+            "body": "Coral House makes vases, lights and cushions in a short list of carefully mixed colours.",
             "image": {
               "stock": "home-white-jug",
               "alt": "White pitcher",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "faq-1k7dg3v",
+          "id": "faq-1kie8sk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -196,20 +196,20 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1k8k3m4",
+          "id": "contact-1kjj6x0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "contact",
           "data": {
-            "heading": "Contact Paint Pot",
+            "heading": "Contact Coral House",
             "intro": "Ask about an order or a product.",
             "showForm": true,
             "showMap": false
           }
         },
         {
-          "id": "hours-1k92rml",
+          "id": "hours-1kkayvi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

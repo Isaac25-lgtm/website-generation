@@ -12,14 +12,14 @@
     "lang": "en"
   },
   "theme": {
-    "mode": "light",
+    "mode": "dark",
     "colors": {
-      "bg": "#f7f6f2",
-      "surface": "#ecebe5",
-      "text": "#121a24",
-      "muted": "#586270",
-      "primary": "#121a24",
-      "accent": "#d9572b"
+      "bg": "#04070f",
+      "surface": "#0d1526",
+      "text": "#f3f6fb",
+      "muted": "#a2b0c6",
+      "primary": "#f3f6fb",
+      "accent": "#ff9d52"
     },
     "fontHeading": "inter-tight",
     "fontBody": "inter",
@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-21a8rz8",
+          "id": "hero-21l1jeb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "services-21bfvh8",
+          "id": "services-21m9b5f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-21c4n3f",
+          "id": "about-21njtdq",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-21d3ffj",
+          "id": "cta-21oiiiz",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-21eakrg",
+          "id": "about-21p7tpu",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -179,7 +179,7 @@
           }
         },
         {
-          "id": "faq-21f7obm",
+          "id": "faq-21qev5b",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-21g9fsh",
+          "id": "services-21r3hxy",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-21ikixg",
+          "id": "gallery-21tdpvc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-21jf2cv",
+          "id": "contact-21ul3yd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

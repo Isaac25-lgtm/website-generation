@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-hsjrop",
+          "id": "hero-i1yra",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "id": "about-htf9wi",
+          "id": "about-i2b49u",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -99,8 +99,8 @@
                 "tags": [],
                 "images": [
                   {
-                    "stock": "work-wireframes",
-                    "alt": "Wireframes",
+                    "stock": "room-minimal-studio",
+                    "alt": "A bright studio",
                     "caption": ""
                   }
                 ]
@@ -123,7 +123,7 @@
           }
         },
         {
-          "id": "cta-hv5nj5",
+          "id": "cta-i4fbf2",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -146,7 +146,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "skills-hwkyfy",
+          "id": "skills-i5sgm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -179,7 +179,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-hx10gd",
+          "id": "contact-i661kn",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

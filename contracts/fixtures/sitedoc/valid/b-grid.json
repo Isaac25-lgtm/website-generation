@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-10j5dhu",
+          "id": "hero-10ueque",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "biz-facade-bw",
+              "stock": "auto-engine",
               "alt": "Cycle Industrial",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-10kapzx",
+          "id": "services-10va66i",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Site collection",
+                "description": "Scheduled pick-up from factories and building sites.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "build-site-above",
+                  "alt": "A construction site from above",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Sorting and testing",
+                "description": "Every batch measured before it moves on.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "make-caliper",
+                  "alt": "A caliper measuring a part",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Metal recovery",
+                "description": "Steel, copper and aluminium, returned to makers.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "auto-sockets",
+                  "alt": "Polished metal parts",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-10l9cz3",
+          "id": "about-10wvr5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Cycle Industrial",
             "body": "Cycle Industrial runs three recovery plants serving 400 factories.",
             "image": {
-              "stock": "biz-facade-bw",
-              "alt": "Our building",
+              "stock": "auto-engine",
+              "alt": "Cycle Industrial at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-10mdzz8",
+          "id": "cta-10x5vd0",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-10n46zk",
+          "id": "about-10y462k",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Cycle Industrial",
             "body": "Cycle Industrial runs three recovery plants serving 400 factories.",
             "image": {
-              "stock": "make-apron",
-              "alt": "An engineer at work",
+              "stock": "build-digger",
+              "alt": "Cycle Industrial at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-10ofubc",
+          "id": "faq-10zfyll",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-10phajx",
+          "id": "services-1101ozg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Engineering",
-                "description": "Design and testing of equipment and plant.",
+                "title": "Site collection",
+                "description": "Scheduled pick-up from factories and building sites.",
                 "price": "",
                 "image": {
-                  "stock": "make-tools",
-                  "alt": "Workshop tools",
+                  "stock": "build-site-above",
+                  "alt": "A construction site from above",
                   "caption": ""
                 }
               },
               {
-                "title": "Manufacturing",
-                "description": "Small-batch production in our own facility.",
+                "title": "Sorting and testing",
+                "description": "Every batch measured before it moves on.",
                 "price": "",
                 "image": {
-                  "stock": "make-bench",
-                  "alt": "A workbench",
+                  "stock": "make-caliper",
+                  "alt": "A caliper measuring a part",
                   "caption": ""
                 }
               },
               {
-                "title": "Field service",
-                "description": "Installation, maintenance and support on site.",
+                "title": "Metal recovery",
+                "description": "Steel, copper and aluminium, returned to makers.",
                 "price": "",
                 "image": {
-                  "stock": "safari-drive",
-                  "alt": "A vehicle on a field site",
+                  "stock": "auto-sockets",
+                  "alt": "Polished metal parts",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us what you need",
             "intro": "Include what you need, where, and by when.",
             "services": [
-              "Engineering",
-              "Manufacturing",
-              "Field service"
+              "Site collection",
+              "Sorting and testing",
+              "Metal recovery"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-10r9n16",
+          "id": "gallery-112i6xr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,23 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-facade-bw",
-                "alt": "Our building",
+                "stock": "auto-engine",
+                "alt": "Cycle Industrial at work",
                 "caption": ""
               },
               {
-                "stock": "make-apron",
-                "alt": "An engineer at work",
+                "stock": "build-digger",
+                "alt": "Cycle Industrial at work",
                 "caption": ""
               },
               {
-                "stock": "photo-misty-mountains",
-                "alt": "A field site",
-                "caption": ""
-              },
-              {
-                "stock": "biz-team",
-                "alt": "The team",
+                "stock": "trade-pipes",
+                "alt": "Cycle Industrial at work",
                 "caption": ""
               }
             ]
@@ -315,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-10s1spn",
+          "id": "contact-1138844",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

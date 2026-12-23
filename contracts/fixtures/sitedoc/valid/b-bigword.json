@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-vtbmrg",
+          "id": "hero-w4hwmd",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-white-jug",
+              "stock": "home-veranda",
               "alt": "Kvadrat Nine",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-vu8uzb",
+          "id": "services-w53a9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Bergen",
+            "heading": "Services in Bergen",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Houses",
+                "description": "New homes shaped by light and weather.",
+                "price": "",
                 "image": {
-                  "stock": "obj-journal",
-                  "alt": "Brand identity",
+                  "stock": "city-yellow-facade",
+                  "alt": "Houses",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Interiors",
+                "description": "Rooms with fewer, better things.",
+                "price": "",
                 "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Websites",
+                  "stock": "room-tall-windows",
+                  "alt": "Interiors",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Furniture",
+                "description": "Tables and chairs in short runs.",
+                "price": "",
                 "image": {
-                  "stock": "home-pink-vase",
-                  "alt": "Packaging",
+                  "stock": "home-tulip-table",
+                  "alt": "Furniture",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-vv9re2",
+          "id": "about-w67m5p",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Kvadrat Nine",
             "body": "A studio of six architects and designers.",
             "image": {
-              "stock": "home-white-jug",
-              "alt": "Kvadrat Nine work",
+              "stock": "home-veranda",
+              "alt": "Kvadrat Nine at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-vwizwu",
+          "id": "cta-w7220z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-vxdcip",
+          "id": "about-w8hqvh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Kvadrat Nine",
             "body": "A studio of six architects and designers.",
             "image": {
-              "stock": "biz-glass",
-              "alt": "Kvadrat Nine work",
+              "stock": "biz-facade-bw",
+              "alt": "Kvadrat Nine at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-vy50o1",
+          "id": "faq-w97ted",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-vz2zyv",
+          "id": "services-wa7vn5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Bergen",
+            "heading": "Services in Bergen",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Houses",
+                "description": "New homes shaped by light and weather.",
+                "price": "",
                 "image": {
-                  "stock": "obj-journal",
-                  "alt": "Brand identity",
+                  "stock": "city-yellow-facade",
+                  "alt": "Houses",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Interiors",
+                "description": "Rooms with fewer, better things.",
+                "price": "",
                 "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Websites",
+                  "stock": "room-tall-windows",
+                  "alt": "Interiors",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Furniture",
+                "description": "Tables and chairs in short runs.",
+                "price": "",
                 "image": {
-                  "stock": "home-pink-vase",
-                  "alt": "Packaging",
+                  "stock": "home-tulip-table",
+                  "alt": "Furniture",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your piece",
+            "intro": "Include what you'd like made, the size and the finish.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Houses",
+              "Interiors",
+              "Furniture"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-w15nip",
+          "id": "gallery-wc3qut",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-white-jug",
-                "alt": "Kvadrat Nine work",
+                "stock": "home-veranda",
+                "alt": "Kvadrat Nine at work",
                 "caption": ""
               },
               {
-                "stock": "biz-glass",
-                "alt": "Kvadrat Nine work",
+                "stock": "biz-facade-bw",
+                "alt": "Kvadrat Nine at work",
                 "caption": ""
               },
               {
-                "stock": "stay-lobby",
-                "alt": "Kvadrat Nine work",
+                "stock": "city-glass-dome",
+                "alt": "Kvadrat Nine at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-w2durh",
+          "id": "contact-wd5n0t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

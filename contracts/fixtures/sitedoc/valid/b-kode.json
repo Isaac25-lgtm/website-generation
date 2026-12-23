@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-13vb3jq",
+          "id": "hero-146d8o5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "biz-glass",
+              "stock": "city-teal-bridge",
               "alt": "Copperline",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-13we1t1",
+          "id": "services-147fqa5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
-                "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Brand identity",
-                  "caption": ""
-                }
-              },
-              {
                 "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "description": "Designed and built in the same room.",
+                "price": "From €7,000",
                 "image": {
-                  "stock": "home-pink-vase",
+                  "stock": "city-glass-dome",
                   "alt": "Websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Apps",
+                "description": "Tested on real phones, not only on screens.",
+                "price": "From €15,000",
                 "image": {
-                  "stock": "home-white-jug",
-                  "alt": "Packaging",
+                  "stock": "tech-marble-laptop",
+                  "alt": "Apps",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Support",
+                "description": "Updates, backups and a person who answers.",
+                "price": "From €400 a month",
+                "image": {
+                  "stock": "tech-gear-flatlay",
+                  "alt": "Support",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-13x2nkc",
+          "id": "about-1489cn5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Copperline",
             "body": "A studio of fifteen developers and designers.",
             "image": {
-              "stock": "biz-glass",
-              "alt": "Copperline work",
+              "stock": "city-teal-bridge",
+              "alt": "Copperline at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-13y10ka",
+          "id": "cta-149ep6t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-13z1jhh",
+          "id": "about-14a5m8f",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Copperline",
             "body": "A studio of fifteen developers and designers.",
             "image": {
-              "stock": "stay-lobby",
-              "alt": "Copperline work",
+              "stock": "room-coworking",
+              "alt": "Copperline at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-140i02j",
+          "id": "faq-14b7v3s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-1411ref",
+          "id": "services-14c5ti9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
-                "image": {
-                  "stock": "home-bud-vases",
-                  "alt": "Brand identity",
-                  "caption": ""
-                }
-              },
-              {
                 "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "description": "Designed and built in the same room.",
+                "price": "From €7,000",
                 "image": {
-                  "stock": "home-pink-vase",
+                  "stock": "city-glass-dome",
                   "alt": "Websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Apps",
+                "description": "Tested on real phones, not only on screens.",
+                "price": "From €15,000",
                 "image": {
-                  "stock": "home-white-jug",
-                  "alt": "Packaging",
+                  "stock": "tech-marble-laptop",
+                  "alt": "Apps",
+                  "caption": ""
+                }
+              },
+              {
+                "title": "Support",
+                "description": "Updates, backups and a person who answers.",
+                "price": "From €400 a month",
+                "image": {
+                  "stock": "tech-gear-flatlay",
+                  "alt": "Support",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
               "Websites",
-              "Packaging"
+              "Apps",
+              "Support"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-143fc25",
+          "id": "gallery-14ef4ez",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "biz-glass",
-                "alt": "Copperline work",
+                "stock": "city-teal-bridge",
+                "alt": "Copperline at work",
                 "caption": ""
               },
               {
-                "stock": "stay-lobby",
-                "alt": "Copperline work",
+                "stock": "room-coworking",
+                "alt": "Copperline at work",
                 "caption": ""
               },
               {
-                "stock": "home-white-room",
-                "alt": "Copperline work",
+                "stock": "tech-studio-desk",
+                "alt": "Copperline at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1449yu3",
+          "id": "contact-14fkada",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

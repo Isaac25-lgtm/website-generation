@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-zp3vzf",
+          "id": "hero-1002dh5",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-butterfly-chair",
+              "stock": "room-coworking",
               "alt": "Brightwater Digital",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-zqawj5",
+          "id": "services-1014f3s",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -85,32 +85,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Shop websites",
+                "description": "Sell online and in store from one list.",
+                "price": "From NZ$6,000",
                 "image": {
-                  "stock": "home-white-room",
-                  "alt": "Brand identity",
+                  "stock": "fashion-boutique-rails",
+                  "alt": "Shop websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Restaurant websites",
+                "description": "Menus, bookings and gift cards.",
+                "price": "From NZ$4,500",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Websites",
+                  "stock": "food-restaurant-table",
+                  "alt": "Restaurant websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Booking apps",
+                "description": "Rooms, tables and classes on a phone.",
+                "price": "From NZ$14,000",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Packaging",
+                  "stock": "stay-pool",
+                  "alt": "Booking apps",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-zrpff",
+          "id": "about-102lckb",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Brightwater Digital",
             "body": "A team of eleven designers and developers.",
             "image": {
-              "stock": "home-butterfly-chair",
-              "alt": "Brightwater Digital work",
+              "stock": "room-coworking",
+              "alt": "Brightwater Digital at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-zs4di6",
+          "id": "cta-103h11",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-ztb0hq",
+          "id": "about-1043cc3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Brightwater Digital",
             "body": "A team of eleven designers and developers.",
             "image": {
-              "stock": "obj-book-pages",
-              "alt": "Brightwater Digital work",
+              "stock": "food-street-cafe",
+              "alt": "Brightwater Digital at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-zua973",
+          "id": "faq-1055fn7",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,7 +207,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-zvc4qg",
+          "id": "services-1066w6j",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -217,32 +217,32 @@
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Shop websites",
+                "description": "Sell online and in store from one list.",
+                "price": "From NZ$6,000",
                 "image": {
-                  "stock": "home-white-room",
-                  "alt": "Brand identity",
+                  "stock": "fashion-boutique-rails",
+                  "alt": "Shop websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Restaurant websites",
+                "description": "Menus, bookings and gift cards.",
+                "price": "From NZ$4,500",
                 "image": {
-                  "stock": "flower-tulip",
-                  "alt": "Websites",
+                  "stock": "food-restaurant-table",
+                  "alt": "Restaurant websites",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Booking apps",
+                "description": "Rooms, tables and classes on a phone.",
+                "price": "From NZ$14,000",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Packaging",
+                  "stock": "stay-pool",
+                  "alt": "Booking apps",
                   "caption": ""
                 }
               }
@@ -259,9 +259,9 @@
             "heading": "Tell us about your project",
             "intro": "Include what you need, your deadline and any examples you like.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Shop websites",
+              "Restaurant websites",
+              "Booking apps"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-zxkhlk",
+          "id": "gallery-1084j7w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-butterfly-chair",
-                "alt": "Brightwater Digital work",
+                "stock": "room-coworking",
+                "alt": "Brightwater Digital at work",
                 "caption": ""
               },
               {
-                "stock": "obj-book-pages",
-                "alt": "Brightwater Digital work",
+                "stock": "food-street-cafe",
+                "alt": "Brightwater Digital at work",
                 "caption": ""
               },
               {
-                "stock": "home-glass-jar",
-                "alt": "Brightwater Digital work",
+                "stock": "tech-studio-desk",
+                "alt": "Brightwater Digital at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-zyayzk",
+          "id": "contact-1098e8t",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

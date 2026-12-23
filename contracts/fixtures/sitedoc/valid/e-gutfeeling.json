@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-1u1frwp",
+          "id": "hero-1uc1omr",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,14 +68,14 @@
               "href": "/about"
             },
             "image": {
-              "stock": "home-glass-jar",
+              "stock": "health-leaf",
               "alt": "Sunny Side Health",
               "caption": ""
             }
           }
         },
         {
-          "id": "collections-1u24ls2",
+          "id": "collections-1ud3w6z",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "products-1u3idbj",
+          "id": "products-1uedzls",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -100,7 +100,7 @@
           }
         },
         {
-          "id": "about-1u493r5",
+          "id": "about-1ufivtm",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -109,8 +109,8 @@
             "heading": "About Sunny Side Health",
             "body": "Sunny Side makes a short range of daily supplements and publishes the research behind each one.",
             "image": {
-              "stock": "home-white-jug",
-              "alt": "Tea bowl",
+              "stock": "health-tablets",
+              "alt": "Multivitamin, 90 tablets",
               "caption": ""
             },
             "highlights": []
@@ -125,7 +125,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "products-1u58h8k",
+          "id": "products-1ugkmny",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -147,7 +147,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-1u6c9sk",
+          "id": "about-1uhcf6m",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -156,15 +156,15 @@
             "heading": "About Sunny Side Health",
             "body": "Sunny Side makes a short range of daily supplements and publishes the research behind each one.",
             "image": {
-              "stock": "beauty-dropper-tan",
-              "alt": "Calming body oil",
+              "stock": "tea-loose-jar",
+              "alt": "Herbal tea, 100 g",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-1u79089",
+          "id": "faq-1uii610",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -173,12 +173,12 @@
             "heading": "Frequently asked questions",
             "items": [
               {
-                "q": "Where does your tea come from?",
-                "a": "From two family farms that grow and grind it by hand."
+                "q": "When should I take them?",
+                "a": "With food, at the time of day you'll remember."
               },
               {
-                "q": "Do you ship internationally?",
-                "a": "Yes, to most countries in Europe and North America."
+                "q": "Can I take these with my medicine?",
+                "a": "Please ask your doctor or pharmacist first."
               }
             ]
           }
@@ -192,7 +192,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-1u8dqme",
+          "id": "contact-1ujjyyi",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "id": "hours-1u9jlxs",
+          "id": "hours-1uk4y6a",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

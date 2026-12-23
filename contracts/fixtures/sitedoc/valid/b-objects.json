@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-zfdpex",
+          "id": "hero-zqyv3",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -68,49 +68,49 @@
               "href": "/services"
             },
             "image": {
-              "stock": "home-floor-lamp",
+              "stock": "home-tulip-table",
               "alt": "Form & Matter",
               "caption": ""
             }
           }
         },
         {
-          "id": "services-zgkqn1",
+          "id": "services-zr3v47",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Milan",
+            "heading": "Services in Milan",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Furniture",
+                "description": "Chairs and tables made to be repaired.",
+                "price": "",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Brand identity",
+                  "stock": "home-orange-armchair",
+                  "alt": "Furniture",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Lighting",
+                "description": "Fittings and lamps, from sketch to safety test.",
+                "price": "",
                 "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Websites",
+                  "stock": "art-teal-spotlights",
+                  "alt": "Lighting",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Kitchenware",
+                "description": "Jugs, bowls and boards for daily use.",
+                "price": "",
                 "image": {
                   "stock": "home-white-jug",
-                  "alt": "Packaging",
+                  "alt": "Kitchenware",
                   "caption": ""
                 }
               }
@@ -118,7 +118,7 @@
           }
         },
         {
-          "id": "about-zhg7mh",
+          "id": "about-zs1e2w",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -127,8 +127,8 @@
             "heading": "About Form & Matter",
             "body": "Form & Matter designs furniture, lighting and kitchenware.",
             "image": {
-              "stock": "home-floor-lamp",
-              "alt": "Form & Matter work",
+              "stock": "home-tulip-table",
+              "alt": "Form & Matter at work",
               "caption": ""
             },
             "highlights": [
@@ -139,7 +139,7 @@
           }
         },
         {
-          "id": "cta-ziety9",
+          "id": "cta-ztd2nh",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -162,7 +162,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "about-zj6vwx",
+          "id": "about-zu5s9c",
           "hidden": false,
           "aiSuggested": false,
           "variant": "split",
@@ -171,15 +171,15 @@
             "heading": "About Form & Matter",
             "body": "Form & Matter designs furniture, lighting and kitchenware.",
             "image": {
-              "stock": "home-orange-armchair",
-              "alt": "Form & Matter work",
+              "stock": "home-brass-pendants",
+              "alt": "Form & Matter at work",
               "caption": ""
             },
             "highlights": []
           }
         },
         {
-          "id": "faq-zkl15v",
+          "id": "faq-zvkjo4",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -207,42 +207,42 @@
       "inNav": true,
       "sections": [
         {
-          "id": "services-zlihd7",
+          "id": "services-zwigmg",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
           "kind": "services",
           "data": {
-            "heading": "Services and prices in Milan",
+            "heading": "Services in Milan",
             "intro": "",
             "items": [
               {
-                "title": "Brand identity",
-                "description": "Strategy, naming and visual identity.",
-                "price": "From $9,000",
+                "title": "Furniture",
+                "description": "Chairs and tables made to be repaired.",
+                "price": "",
                 "image": {
-                  "stock": "home-desk-lamp",
-                  "alt": "Brand identity",
+                  "stock": "home-orange-armchair",
+                  "alt": "Furniture",
                   "caption": ""
                 }
               },
               {
-                "title": "Websites",
-                "description": "Design and build of fast, accessible sites.",
-                "price": "From $12,000",
+                "title": "Lighting",
+                "description": "Fittings and lamps, from sketch to safety test.",
+                "price": "",
                 "image": {
-                  "stock": "home-butterfly-chair",
-                  "alt": "Websites",
+                  "stock": "art-teal-spotlights",
+                  "alt": "Lighting",
                   "caption": ""
                 }
               },
               {
-                "title": "Packaging",
-                "description": "Labels, boxes and retail displays.",
-                "price": "From $6,000",
+                "title": "Kitchenware",
+                "description": "Jugs, bowls and boards for daily use.",
+                "price": "",
                 "image": {
                   "stock": "home-white-jug",
-                  "alt": "Packaging",
+                  "alt": "Kitchenware",
                   "caption": ""
                 }
               }
@@ -256,12 +256,12 @@
           "variant": "",
           "kind": "quote",
           "data": {
-            "heading": "Tell us about your project",
-            "intro": "Include what you need, your deadline and any examples you like.",
+            "heading": "Tell us about your piece",
+            "intro": "Include what you'd like made, the size and the finish.",
             "services": [
-              "Brand identity",
-              "Websites",
-              "Packaging"
+              "Furniture",
+              "Lighting",
+              "Kitchenware"
             ]
           }
         }
@@ -274,7 +274,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "gallery-znf1uf",
+          "id": "gallery-zy1zng",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -284,18 +284,18 @@
             "intro": "",
             "images": [
               {
-                "stock": "home-floor-lamp",
-                "alt": "Form & Matter work",
+                "stock": "home-tulip-table",
+                "alt": "Form & Matter at work",
                 "caption": ""
               },
               {
-                "stock": "home-orange-armchair",
-                "alt": "Form & Matter work",
+                "stock": "home-brass-pendants",
+                "alt": "Form & Matter at work",
                 "caption": ""
               },
               {
-                "stock": "home-pink-vase",
-                "alt": "Form & Matter work",
+                "stock": "home-wood-chair",
+                "alt": "Form & Matter at work",
                 "caption": ""
               }
             ]
@@ -310,7 +310,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-zo285",
+          "id": "contact-zzci2o",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

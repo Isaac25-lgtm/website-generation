@@ -50,7 +50,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "hero-o29yrb",
+          "id": "hero-od3ybk",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -75,7 +75,7 @@
           }
         },
         {
-          "id": "about-o3271w",
+          "id": "about-oed8c9",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -102,8 +102,8 @@
             "intro": "",
             "items": [
               {
-                "title": "A book about small habits",
-                "description": "Twelve essays on doing a little every day.",
+                "title": "The baker's year",
+                "description": "Twelve months in one small bakery.",
                 "role": "Author",
                 "period": "2025",
                 "tags": [
@@ -111,15 +111,15 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-open-book",
-                    "alt": "An open book",
+                    "stock": "food-braided-loaf",
+                    "alt": "A braided loaf",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Weekly letter",
-                "description": "One practical idea every Sunday.",
+                "title": "Coffee, slowly",
+                "description": "Short letters about good cups.",
                 "role": "Writer",
                 "period": "Weekly",
                 "tags": [
@@ -127,15 +127,15 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-journal",
-                    "alt": "A notebook",
+                    "stock": "coffee-pourover",
+                    "alt": "Pour-over coffee",
                     "caption": ""
                   }
                 ]
               },
               {
-                "title": "Magazine features",
-                "description": "Long reads on food and work.",
+                "title": "Market mornings",
+                "description": "Long reads from five city markets.",
                 "role": "Writer",
                 "period": "2024",
                 "tags": [
@@ -143,8 +143,8 @@
                 ],
                 "images": [
                   {
-                    "stock": "obj-old-books",
-                    "alt": "Old books",
+                    "stock": "food-market-crates",
+                    "alt": "Crates at a market",
                     "caption": ""
                   }
                 ]
@@ -153,7 +153,7 @@
           }
         },
         {
-          "id": "cta-o54bjn",
+          "id": "cta-og94ss",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -176,7 +176,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "experience-o68wvg",
+          "id": "experience-ohacyw",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -202,7 +202,7 @@
           }
         },
         {
-          "id": "skills-o7il9m",
+          "id": "skills-oi8g13",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",
@@ -232,7 +232,7 @@
       "inNav": true,
       "sections": [
         {
-          "id": "contact-o8g3iv",
+          "id": "contact-oj9uqc",
           "hidden": false,
           "aiSuggested": false,
           "variant": "",

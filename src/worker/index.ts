@@ -8,6 +8,7 @@ import { dodoConfigured, paymentsMode } from "./lib/dodo";
 import { emailConfigured } from "./lib/email";
 import { storageBackend } from "./lib/storage";
 import { publicConfig } from "./lib/config";
+import { reconcileOpenCheckouts } from "./lib/payments";
 import { auth, account } from "./routes/auth";
 import { projects } from "./routes/projects";
 import { assets } from "./routes/assets";
@@ -80,10 +81,15 @@ app.onError(async (err, c) => {
   return c.json({ error: `Something went wrong on our side. Reference: ${id.slice(-8).toUpperCase()}`, code: "server_error" }, 500);
 });
 
+/** Must match the nightly entry in wrangler.jsonc. */
+const NIGHTLY = "17 3 * * *";
+
 export default {
   fetch: app.fetch,
-  async scheduled(_evt: ScheduledController, env: AppEnv) {
+  async scheduled(evt: ScheduledController, env: AppEnv) {
     const t = Date.now();
+    // Every 15 minutes: finish checkouts whose confirmation never arrived. Nightly: housekeeping.
+    if (evt.cron !== NIGHTLY) { await reconcileOpenCheckouts(env); return; }
     await env.DB.batch([
       env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(t),
       // An interrupted request keeps its full allowance. Finalize abandoned days after all calls have expired.
@@ -92,6 +98,8 @@ export default {
       env.DB.prepare("DELETE FROM rate_limits WHERE window_start < ?").bind(Math.floor(t / 1000) - 2 * 86400),
       env.DB.prepare("DELETE FROM password_resets WHERE expires_at < ?").bind(t - 7 * 86400_000),
       env.DB.prepare("DELETE FROM error_events WHERE created_at < ?").bind(t - 30 * 86400_000),
+      // An AI call that never reported back is a failure; it already stopped holding a suggestion.
+      env.DB.prepare("UPDATE generation_jobs SET status = 'failed', error = 'interrupted', finished_at = ? WHERE status = 'running' AND created_at < ?").bind(t, t - 3600_000),
     ]);
   },
 } satisfies ExportedHandler<AppEnv>;

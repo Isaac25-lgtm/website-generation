@@ -152,7 +152,7 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
   const analyze = async () => {
     setBusy(true); setErr("");
     try {
-      const r = await api(`/api/projects/${projectId}/inspiration`, { body: { url } });
+      const r = await api(`/api/projects/${projectId}/inspiration`, { body: { url, notes: answers.inspiration?.notes || "" } });
       setBrief(r.brief); setShot(r.screenshotUrl);
       // Keep the result with the project so revisiting this step doesn't analyse the same site again.
       onChange({ ...answers, inspiration: { ...(answers.inspiration || {}), url, brief: r.brief } });
@@ -171,10 +171,12 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
     } catch (e) { setErr((e as Error).message); }
     setBusy(false);
   };
+  const pick = (tid: string) => { setTemplateId(tid); onChange({ ...answers, templateChosen: true }); };
   const apply = () => {
     onChange({ ...answers, inspiration: { sourceHost: brief.sourceHost, notes: answers.inspiration?.notes || "", url, brief, tokens: brief.suggested } });
-    if (brief.recommendedTemplates?.[0]) setTemplateId(brief.recommendedTemplates[0]);
-    toast("Inspiration applied. Your design will use this style.");
+    // A template the customer chose stays chosen: only its colours, fonts and shapes follow the website.
+    if (!answers.templateChosen && brief.recommendedTemplates?.[0]) setTemplateId(brief.recommendedTemplates[0]);
+    toast(answers.templateChosen ? "Style applied to the template you chose." : "Inspiration applied. Your design will use this style.");
   };
   return (
     <div className="stack" style={{ gap: "2rem" }}>
@@ -192,13 +194,13 @@ function StyleStep({ projectId, type, answers, onChange, templateId, setTemplate
             <div className="row">{brief.palette.slice(0, 8).map((p: any) => <span key={p.hex} title={p.hex} style={{ width: 32, height: 32, borderRadius: 8, background: p.hex, border: "1px solid var(--line)" }} />)}</div>
             <span className="small">Feel: <b>{brief.mood.join(", ")}</b> · <b>{brief.mode === "dark" ? "Dark" : "Light"}</b> background · Fonts: <b>{brief.typography.feel}</b></span>
             <div className="stack-sm"><span className="small"><b>Templates that match this style</b> (tap one to use it)</span>
-              <div className="row">{brief.recommendedTemplates.map((tid: string, i: number) => TEMPLATE_MAP[tid] && <button key={tid} type="button" className={`btn btn-sm ${templateId === tid ? "btn-primary" : ""}`} onClick={() => setTemplateId(tid)}>{TEMPLATE_MAP[tid].name}{i === 0 ? " · best match" : ""}{templateId === tid ? " ✓" : ""}</button>)}</div>
+              <div className="row">{brief.recommendedTemplates.map((tid: string, i: number) => TEMPLATE_MAP[tid] && <button key={tid} type="button" className={`btn btn-sm ${templateId === tid ? "btn-primary" : ""}`} onClick={() => pick(tid)}>{TEMPLATE_MAP[tid].name}{i === 0 ? " · best match" : ""}{templateId === tid ? " ✓" : ""}</button>)}</div>
             </div>
             {brief.uncertainties.length > 0 && <ul className="tiny muted" style={{ margin: 0 }}>{brief.uncertainties.map((u: string) => <li key={u}>{u}</li>)}</ul>}
             {applied
               ? <span className="badge green" style={{ justifySelf: "start" }}>✓ Your site will use this style</span>
               : <button className="btn btn-primary" style={{ justifySelf: "start" }} onClick={apply}>Use this style for my site</button>}
-            <span className="tiny muted">This applies its colours, fonts and shapes and picks the best-matching template. You can change anything later in the editor.</span>
+            <span className="tiny muted">{answers.templateChosen ? "This applies its colours, fonts and shapes to the template you chose." : "This applies its colours, fonts and shapes and picks the best-matching template."} You can change anything later in the editor.</span>
           </div>
         )}
         {answers.inspiration?.sourceHost && !brief && <span className="badge green">Using style from {answers.inspiration.sourceHost}</span>}

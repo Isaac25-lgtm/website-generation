@@ -6,7 +6,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
   "observability": { "enabled": true },
-  "triggers": { "crons": ["17 3 * * *"] },
+  "triggers": { "crons": ["17 3 * * *", "*/15 * * * *"] },
   "assets": {
     "not_found_handling": "single-page-application",
     "binding": "ASSETS",

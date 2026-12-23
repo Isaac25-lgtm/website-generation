@@ -143,12 +143,12 @@ assets.post("/projects/:id/assets/import", async (c) => {
 assets.post("/projects/:id/inspiration", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
-  const body = z.object({ url: z.string().trim().min(4).max(2000) }).safeParse(await c.req.json().catch(() => ({})));
+  const body = z.object({ url: z.string().trim().min(4).max(2000), notes: z.string().max(600).default("") }).safeParse(await c.req.json().catch(() => ({})));
   if (!body.success) throw new HttpError(400, "Paste a website address.");
   await enforceRate(c.env, `insp:${u.id}`, 15, 3600, "You've analysed many websites this hour. Please wait a little.");
   const id = newId("ins");
   try {
-    const { brief, screenshot } = await analyzeUrl(c.env, body.data.url, p.site_type);
+    const { brief, screenshot } = await analyzeUrl(c.env, body.data.url, p.site_type, p.id, body.data.notes);
     let shotId: string | null = null;
     if (screenshot) {
       const row = await storeAsset(c, p.id, u.id, screenshot, `inspiration-${brief.sourceHost}.jpg`, { kind: "screenshot", source: "browser_capture", alt: `Screenshot of ${brief.sourceHost} (private reference)`, visibility: "private", sourceUrl: body.data.url });
@@ -170,7 +170,7 @@ assets.post("/projects/:id/inspiration/screenshot", async (c) => {
   const p = await ownedProject(c, u, c.req.param("id"));
   const body = z.object({ colors: z.array(z.string().max(30)).min(1).max(16), notes: z.string().max(600).default(""), assetId: z.string().max(40).optional() }).safeParse(await c.req.json().catch(() => ({})));
   if (!body.success) throw new HttpError(400, "Upload a screenshot first.");
-  const brief = briefFromSampledColors(body.data.colors, p.site_type, body.data.notes);
+  const brief = briefFromSampledColors(body.data.colors, p.site_type, body.data.notes, p.id);
   const id = newId("ins");
   await c.env.DB.prepare("INSERT INTO inspiration_references (id, project_id, user_id, method, status, brief_json, screenshot_asset_id, created_at) VALUES (?, ?, ?, 'screenshot', 'ok', ?, ?, ?)").bind(id, p.id, u.id, JSON.stringify(brief), body.data.assetId ?? null, now()).run();
   return c.json({ id, brief });

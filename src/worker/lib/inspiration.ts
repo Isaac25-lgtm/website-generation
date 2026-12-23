@@ -1,7 +1,7 @@
 import type { AppEnv } from "../env";
+import { featuresFromNotes, recommendTemplates, SERIF_FONTS } from "../../shared/match";
 import { HttpError } from "../env";
 import { FONT_KEYS, type FontKey } from "../../shared/schema";
-import { TEMPLATES } from "../../shared/templates";
 import type { SiteType } from "../../shared/pricing";
 import type { StyleAnswers } from "../../shared/generate";
 import { contrastRatio, hexToRgb, luminance, rgbToHex } from "../../shared/util";
@@ -126,7 +126,7 @@ async function scanHtml(html: string, sig: RawSignals, baseUrl: URL): Promise<st
   return stylesheets;
 }
 
-function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSignals, type: SiteType, computed?: { bg?: string; text?: string; buttons?: string[]; h1Font?: string; bodyFont?: string }): InspirationBrief {
+function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSignals, type: SiteType, seed: string, notes: string, computed?: { bg?: string; text?: string; buttons?: string[]; h1Font?: string; bodyFont?: string }): InspirationBrief {
   const uncertainties: string[] = [];
   const all = [...sig.colors.entries()].sort((a, b) => b[1] - a[1]);
   const bgCandidates = [...sig.bgColors.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
@@ -148,7 +148,7 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
   const fontHeading = mapFont(headingFams, mode === "dark" ? "space-grotesk" : "inter");
   let fontBody = mapFont(bodyFams, "inter");
   if (["syne", "archivo-black", "cormorant", "instrument-serif", "dm-serif", "bodoni-moda", "unbounded"].includes(fontBody)) fontBody = "inter";
-  const serif = ["fraunces", "playfair", "cormorant", "lora", "libre-baskerville", "dm-serif", "instrument-serif", "bodoni-moda", "newsreader", "libre-caslon"].includes(fontHeading);
+  const serif = SERIF_FONTS.has(fontHeading);
   const mono = fontHeading === "jetbrains-mono";
 
   const medRadius = sig.radii.length ? sig.radii.sort((a, b) => a - b)[Math.floor(sig.radii.length / 2)] : 8;
@@ -167,19 +167,9 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
   if (radius === "xl" || radius === "lg") mood.push("soft");
   if (!mood.length) mood.push("clean");
 
-  const scored = TEMPLATES.filter((t) => t.type === type).map((t) => {
-    let score = 0;
-    if (t.theme.mode === mode) score += 3;
-    const tSerif = ["fraunces", "playfair", "cormorant", "lora", "libre-baskerville", "dm-serif"].includes(t.theme.fontHeading);
-    if (tSerif === serif) score += 2;
-    if (t.theme.radius === radius) score += 1;
-    if (sig.glass && t.theme.cardStyle === "glass") score += 2;
-    if (imageHeavy && ["fullbleed", "editorial", "mosaic"].includes(t.variants.hero ?? "")) score += 2;
-    if (mono && t.theme.fontHeading === "jetbrains-mono") score += 3;
-    if (mood.includes("bold") && ["archivo-black", "syne"].includes(t.theme.fontHeading)) score += 2;
-    if (mood.includes("minimal") && t.theme.ornament === "none") score += 1;
-    return { id: t.id, score };
-  }).sort((a, b) => b.score - a.score);
+  // The customer's own words about the style they want are read before templates are ranked.
+  const features = featuresFromNotes({ mode, serif, mono, radius: String(radius), glass: sig.glass, imageHeavy, bold: mood.includes("bold"), minimal: mood.includes("minimal") }, notes);
+  const recommendedTemplates = recommendTemplates(type, features, seed);
 
   const palette = all.slice(0, 8).map(([hex, n]) => ({ hex, weight: n }));
   if (method === "html") uncertainties.push("Analysed from the page's HTML and CSS without rendering; colours from scripts or images may be missed.");
@@ -193,11 +183,11 @@ function buildBrief(host: string, method: InspirationBrief["method"], sig: RawSi
     typography: { headingFamilies: [...new Set(headingFams)].slice(0, 3), bodyFamilies: [...new Set(bodyFams)].slice(0, 3), feel: serif ? "serif / editorial" : mono ? "monospace / technical" : "sans-serif / modern" },
     shape: { radius, glass: sig.glass, shadows: sig.shadows > 4 },
     layout: { navLinks: sig.navLinks, sections: sig.sections, images: sig.images, imageHeavy, hasVideo: sig.hasVideo, uppercaseHeadings: sig.uppercase > 6 },
-    mood, recommendedTemplates: scored.slice(0, 3).map((s) => s.id), uncertainties,
+    mood, recommendedTemplates, uncertainties,
   };
 }
 
-export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType): Promise<{ brief: InspirationBrief; screenshot?: Uint8Array }> {
+export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType, seed: string, notes = ""): Promise<{ brief: InspirationBrief; screenshot?: Uint8Array }> {
   const url = await validatePublicUrl(rawUrl);
   if (!(await robotsAllowed(url))) throw new HttpError(422, "This website asks automated tools not to visit this page (robots.txt). Upload a screenshot instead, or describe the style you like.", "robots_disallowed");
 
@@ -230,7 +220,7 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType): P
       const shot = (await page.screenshot({ type: "jpeg", quality: 60 })) as Uint8Array;
       const sig = emptySignals();
       await scanHtml(computed.html, sig, finalUrl);
-      const brief = buildBrief(finalUrl.hostname, "browser", sig, type, {
+      const brief = buildBrief(finalUrl.hostname, "browser", sig, type, seed, notes, {
         bg: normColor(computed.bg) ?? undefined, text: normColor(computed.text) ?? undefined,
         buttons: computed.buttons, h1Font: computed.h1Font, bodyFont: computed.bodyFont,
       });
@@ -255,20 +245,20 @@ export async function analyzeUrl(env: AppEnv, rawUrl: string, type: SiteType): P
       if (css.status < 400) scanCss(new TextDecoder().decode(css.bytes), sig);
     } catch { /* stylesheet unavailable */ }
   }
-  const brief = buildBrief(page.url.hostname, "html", sig, type);
+  const brief = buildBrief(page.url.hostname, "html", sig, type, seed, notes);
   if (sig.colors.size === 0 && sig.fontFamilies.length === 0) brief.uncertainties.push("This site builds its design with JavaScript, so little could be read. A screenshot will give better results.");
   return { brief };
 }
 
 /** Brief from colours sampled client-side from an uploaded screenshot (canvas pixel analysis). */
-export function briefFromSampledColors(colors: string[], type: SiteType, notes: string): InspirationBrief {
+export function briefFromSampledColors(colors: string[], type: SiteType, notes: string, seed: string): InspirationBrief {
   const sig = emptySignals();
   colors.slice(0, 16).forEach((c, i) => {
     const n = normColor(c); if (!n) return;
     sig.colors.set(n, 16 - i);
     if (i < 2) sig.bgColors.set(n, 16 - i);
   });
-  const brief = buildBrief("uploaded screenshot", "screenshot", sig, type);
+  const brief = buildBrief("uploaded screenshot", "screenshot", sig, type, seed, notes);
   brief.uncertainties.push("Typography and layout can't be read from a screenshot; choose fonts in the next step.");
   if (notes) brief.mood.push(...notes.toLowerCase().match(/\b(minimal|bold|elegant|dark|playful|modern|warm|luxury|clean)\b/g) ?? []);
   return brief;

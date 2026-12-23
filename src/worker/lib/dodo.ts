@@ -30,6 +30,8 @@ export async function createCheckout(env: AppEnv, input: { productId: string; em
       product_cart: [{ product_id: input.productId, quantity: 1 }],
       customer: { email: input.email, name: input.name || input.email },
       return_url: input.returnUrl,
+      // Prices are quoted in US dollars, so charge in US dollars even if local-currency pricing is switched on.
+      billing_currency: "USD",
       metadata: input.metadata,
     }),
     signal: AbortSignal.timeout(15000),
@@ -46,12 +48,21 @@ export interface DodoPayment {
   tax?: number | null;
   product_cart?: { product_id: string; quantity: number }[] | null;
   metadata?: Record<string, unknown>; checkout_session_id?: string | null;
-  refunds?: unknown[];
+  refund_status?: "partial" | "full" | null;
+  refunds?: { status?: string; amount?: number | null; is_partial?: boolean }[] | null;
+}
+
+export async function getCheckout(env: AppEnv, sessionId: string): Promise<{ payment_id?: string | null; payment_status?: string | null }> {
+  const r = await fetch(`${dodoBase(env)}/checkouts/${encodeURIComponent(sessionId)}`, {
+    headers: { authorization: `Bearer ${env.DODO_API_KEY}` }, signal: AbortSignal.timeout(15000),
+  });
+  if (!r.ok) throw new Error(`Dodo get checkout failed with HTTP ${r.status}`);
+  return (await r.json()) as { payment_id?: string | null; payment_status?: string | null };
 }
 
 export interface DodoProduct {
   product_id: string;
-  price?: { type?: string; price?: number; currency?: string; tax_inclusive?: boolean | null } | null;
+  price?: { type?: string; price?: number; currency?: string; tax_inclusive?: boolean | null; pay_what_you_want?: boolean; discount_bps?: number | null; purchasing_power_parity?: boolean } | null;
 }
 
 export async function getProduct(env: AppEnv, productId: string): Promise<DodoProduct> {
@@ -65,7 +76,9 @@ export async function getProduct(env: AppEnv, productId: string): Promise<DodoPr
 /** The provider's product must be a one-time USD price of exactly our locked amount before checkout may open. */
 export function productPriceMatches(product: DodoProduct, expectedCents: number): boolean {
   const p = product.price;
-  return !!p && String(p.currency).toUpperCase() === "USD" && Number(p.price) === expectedCents && (p.type === undefined || p.type === "one_time_price");
+  // Anything that could change what the customer pays (discounts, regional or pay-what-you-want pricing) must be off.
+  return !!p && String(p.currency).toUpperCase() === "USD" && Number(p.price) === expectedCents && (p.type === undefined || p.type === "one_time_price")
+    && !p.pay_what_you_want && !p.discount_bps && !p.purchasing_power_parity;
 }
 
 /**

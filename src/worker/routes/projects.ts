@@ -7,6 +7,7 @@ import { audit, enforceRate, requireUser } from "../lib/auth";
 import { newId } from "../lib/crypto";
 import { activeEntitlement, draftDoc, loadAssetMeta, loadStore, ownedProject, previewToken, RESERVED_SLUGS, saveDraft, uniqueSlug, type ProjectRow } from "../lib/site";
 import { aiAvailable, aiJson, CopySuggestion, COPY_JSON_SCHEMA, COPY_SYSTEM, REFINE_JSON_SCHEMA, refineSystem } from "../lib/ai";
+import { reserveSuggestion, settleSuggestion, SLOT_MESSAGE } from "../lib/ai-quota";
 import { dodoConfigured, paymentsMode } from "../lib/dodo";
 import { generateSiteDoc, switchTemplate, type AnyAnswers } from "../../shared/generate";
 import { FONT_KEYS, parseSiteDoc, type SiteDoc } from "../../shared/schema";
@@ -109,7 +110,7 @@ projects.get("/:id", async (c) => {
     c.env.DB.prepare("SELECT ps.status, ps.first_published_at, ps.last_published_at, sv.version, sv.id AS version_id FROM published_sites ps LEFT JOIN site_versions sv ON sv.id = ps.current_version_id WHERE ps.project_id = ?").bind(p.id),
     c.env.DB.prepare("SELECT id, source, created_at FROM entitlements WHERE project_id = ? AND status = 'active' ORDER BY created_at DESC LIMIT 1").bind(p.id),
     c.env.DB.prepare("SELECT COUNT(*) AS n FROM site_versions WHERE project_id = ?").bind(p.id),
-    c.env.DB.prepare("SELECT COUNT(*) AS n FROM generation_jobs WHERE project_id = ? AND kind IN ('ai_copy','ai_refine') AND status = 'succeeded'").bind(p.id),
+    c.env.DB.prepare("SELECT COUNT(*) AS n FROM generation_jobs WHERE project_id = ? AND kind IN ('ai_copy','ai_refine') AND counted = 1 AND status = 'succeeded'").bind(p.id),
   ]);
   const ir = intake.results[0] as any;
   const pr = pub.results[0] as any;
@@ -190,20 +191,16 @@ projects.put("/:id/intake", async (c) => {
 });
 
 // ───── Generation ─────
-async function logJob(c: Ctx, projectId: string, userId: string, kind: string, status: string, extra: { provider?: string; model?: string; inputTokens?: number; outputTokens?: number; error?: string } = {}) {
-  await c.env.DB.prepare("INSERT INTO generation_jobs (id, project_id, user_id, kind, status, provider, model, input_tokens, output_tokens, error, created_at, finished_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(newId("gen"), projectId, userId, kind, status, extra.provider ?? null, extra.model ?? null, extra.inputTokens ?? null, extra.outputTokens ?? null, extra.error?.slice(0, 500) ?? null, now(), now()).run();
+async function logJob(c: Ctx, projectId: string, userId: string, kind: "deterministic" | "rule_refine", status: string, extra: { provider?: string; error?: string } = {}) {
+  await c.env.DB.prepare("INSERT INTO generation_jobs (id, project_id, user_id, kind, status, provider, error, created_at, finished_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(newId("gen"), projectId, userId, kind, status, extra.provider ?? null, extra.error?.slice(0, 500) ?? null, now(), now()).run();
 }
 
-async function aiQuotaOk(c: Ctx, projectId: string): Promise<boolean> {
-  const limit = Number(await setting(c, "ai_generations_per_project", "20"));
-  const used = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM generation_jobs WHERE project_id = ? AND kind IN ('ai_copy','ai_refine')").bind(projectId).first<{ n: number }>();
-  return (used?.n ?? 0) < limit;
-}
+/** An AI result that has not been delivered yet. Call `settle` once the draft is saved (or could not be). */
+interface PendingAi { settle: (delivered: boolean) => Promise<void> }
 
-async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc): Promise<{ doc: SiteDoc; ai: { used: boolean; error?: string } }> {
+async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc, firstBuild = false): Promise<{ doc: SiteDoc; ai: { used: boolean; error?: string }; pending?: PendingAi }> {
   if (!aiAvailable(c.env)) return { doc, ai: { used: false, error: "AI is not enabled on this platform yet." } };
-  if (!(await aiQuotaOk(c, p.id))) return { doc, ai: { used: false, error: "AI suggestion limit reached for this project. You can still edit everything manually." } };
   const home = doc.pages.find((pg) => pg.slug === "")!;
   const hero = home.sections.find((s) => s.kind === "hero");
   const about = doc.pages.flatMap((pg) => pg.sections).find((s) => s.kind === "about");
@@ -215,12 +212,14 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc): 
     about: about?.kind === "about" ? about.data.body : "",
     services: items.map((i) => ({ title: i.title, description: i.description })),
   };
+  const slot = await reserveSuggestion(c.env, { projectId: p.id, userId, kind: "ai_copy", firstBuild });
+  if (!slot.ok) return { doc, ai: { used: false, error: SLOT_MESSAGE[slot.reason] } };
   const r = await aiJson(c.env, { system: COPY_SYSTEM, user: JSON.stringify(input), jsonSchema: COPY_JSON_SCHEMA, schema: CopySuggestion, maxTokens: 1400 });
   if (!r.ok) {
-    await logJob(c, p.id, userId, "ai_copy", "failed", { provider: "workers-ai", model: r.model, error: r.error });
+    await settleSuggestion(c.env, slot.id, "failed", { model: r.model, error: r.error });
     return { doc, ai: { used: false, error: "The AI service didn't return a valid result, so your original text was kept." } };
   }
-  await logJob(c, p.id, userId, "ai_copy", "succeeded", { provider: "workers-ai", model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens });
+  const usage = { model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens };
   // No-AI-slop rule: any suggested field with cliché phrasing or emoji is dropped, keeping the customer's own words.
   const clean = (x: string) => (copySlop(x) ? "" : x);
   const d = { ...r.data, heroHeading: clean(r.data.heroHeading), heroSubheading: clean(r.data.heroSubheading), about: clean(r.data.about), seoDescription: clean(r.data.seoDescription), serviceDescriptions: r.data.serviceDescriptions.map(clean) };
@@ -236,7 +235,24 @@ async function polishCopy(c: Ctx, p: ProjectRow, userId: string, doc: SiteDoc): 
   }));
   const next = { ...doc, pages, seo: { ...doc.seo, description: d.seoDescription || doc.seo.description } };
   const parsed = parseSiteDoc(next);
-  return parsed.ok ? { doc: parsed.doc, ai: { used: true } } : { doc, ai: { used: false, error: "AI output was rejected by validation; original text kept." } };
+  if (!parsed.ok) {
+    await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: "rejected by validation" });
+    return { doc, ai: { used: false, error: "The AI text didn't pass our checks, so your original text was kept. This didn't use a suggestion." } };
+  }
+  if (textOf(parsed.doc) === textOf(doc)) {
+    await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: "no change" });
+    return { doc, ai: { used: false, error: "The AI had no improvements to suggest, so nothing changed. This didn't use a suggestion." } };
+  }
+  return { doc: parsed.doc, ai: { used: true }, pending: { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) } };
+}
+
+/** The document's wording and design, without the "AI suggested" flags, to tell a real change from none. */
+const textOf = (doc: SiteDoc) => JSON.stringify(doc, (k, v) => (k === "aiSuggested" ? undefined : v));
+
+/** Save, then count the suggestion. If the save fails (someone else edited first), it isn't counted. */
+async function deliver(pending: PendingAi | undefined, save: () => Promise<unknown>): Promise<void> {
+  try { await save(); } catch (e) { await pending?.settle(false); throw e; }
+  await pending?.settle(true);
 }
 
 projects.post("/:id/generate", async (c) => {
@@ -254,9 +270,10 @@ projects.post("/:id/generate", async (c) => {
   }
   await logJob(c, p.id, u.id, "deterministic", "succeeded", { provider: "builtin" });
   let ai: { used: boolean; error?: string } = { used: false };
-  if (body.useAi) ({ doc, ai } = await polishCopy(c, p, u.id, doc));
+  let pending: PendingAi | undefined;
+  if (body.useAi) ({ doc, ai, pending } = await polishCopy(c, p, u.id, doc, true));
   const rev = p.draft_revision + 1;
-  await saveDraft(c.env, p.id, doc, rev, u.id, ai.used ? "Generated with AI copy suggestions" : "Generated from your answers", true);
+  await deliver(pending, () => saveDraft(c.env, p.id, doc, rev, u.id, ai.used ? "Generated with AI copy suggestions" : "Generated from your answers", true));
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE project_intake SET completed_at = ? WHERE project_id = ?").bind(now(), p.id),
     c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ?").bind(p.id),
@@ -273,7 +290,7 @@ projects.post("/:id/ai/copy", async (c) => {
   const r = await polishCopy(c, p, u.id, doc);
   if (!r.ai.used) throw new HttpError(503, r.ai.error || "AI unavailable", "ai_unavailable");
   const rev = p.draft_revision + 1;
-  await saveDraft(c.env, p.id, r.doc, rev, u.id, "AI copy suggestions", true);
+  await deliver(r.pending, () => saveDraft(c.env, p.id, r.doc, rev, u.id, "AI copy suggestions", true));
   await c.env.DB.prepare("UPDATE projects SET ai_review_ack_at = NULL WHERE id = ?").bind(p.id).run();
   return c.json({ doc: r.doc, revision: rev });
 });
@@ -289,18 +306,28 @@ projects.post("/:id/refine", async (c) => {
   let patch: RefinePatch | null = null;
   let engine: "ai" | "rules" = "rules";
   let note = "";
-  if (body.data.preferAi && aiAvailable(c.env) && (await aiQuotaOk(c, p.id))) {
+  let pending: PendingAi | undefined;
+  const slot = body.data.preferAi && aiAvailable(c.env) ? await reserveSuggestion(c.env, { projectId: p.id, userId: u.id, kind: "ai_refine" }) : null;
+  if (slot && !slot.ok) note = `${SLOT_MESSAGE[slot.reason]} The built-in designer handled this request instead.`;
+  if (slot?.ok) {
     const state = { mode: doc.theme.mode, colors: doc.theme.colors, fontHeading: doc.theme.fontHeading, fontBody: doc.theme.fontBody, radius: doc.theme.radius, density: doc.theme.density, headingScale: doc.theme.headingScale, animation: doc.theme.animation, headerStyle: doc.theme.headerStyle, cardStyle: doc.theme.cardStyle, ornament: doc.theme.ornament, inspiration: doc.inspiration ?? null };
     const r = await aiJson(c.env, { system: refineSystem(FONT_KEYS), user: `Current design: ${JSON.stringify(state)}\nRequest: ${body.data.request}`, jsonSchema: REFINE_JSON_SCHEMA, schema: RefinePatch, maxTokens: 500 });
-    if (r.ok) { patch = r.data; engine = "ai"; await logJob(c, p.id, u.id, "ai_refine", "succeeded", { provider: "workers-ai", model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens }); }
-    else { await logJob(c, p.id, u.id, "ai_refine", "failed", { provider: "workers-ai", model: r.model, error: r.error }); note = "AI was unavailable, so the rule-based designer handled this request."; }
+    const usage = { model: r.model, inputTokens: r.ok ? r.inputTokens : undefined, outputTokens: r.ok ? r.outputTokens : undefined };
+    const tried = r.ok ? parseSiteDoc(applyPatch(doc, r.data)) : null;
+    if (r.ok && tried?.ok && textOf(tried.doc) !== textOf(doc)) {
+      patch = r.data; engine = "ai";
+      pending = { settle: (ok) => settleSuggestion(c.env, slot.id, ok ? "succeeded" : "failed", { ...usage, error: ok ? undefined : "draft changed before it could be saved" }) };
+    } else {
+      await settleSuggestion(c.env, slot.id, "failed", { ...usage, error: !r.ok ? r.error : tried?.ok ? "no change" : "rejected by validation" });
+      note = "AI couldn't make this change, so the built-in designer handled it. This didn't use a suggestion.";
+    }
   }
   if (!patch) { patch = ruleRefine(doc, body.data.request); await logJob(c, p.id, u.id, "rule_refine", "succeeded", { provider: "builtin" }); }
   const next = applyPatch(doc, patch);
   const parsed = parseSiteDoc(next);
   if (!parsed.ok) throw new HttpError(422, "That change couldn't be applied safely.");
   const rev = p.draft_revision + 1;
-  await saveDraft(c.env, p.id, parsed.doc, rev, u.id, `Refine: ${body.data.request.slice(0, 120)}`, true);
+  await deliver(pending, () => saveDraft(c.env, p.id, parsed.doc, rev, u.id, `Refine: ${body.data.request.slice(0, 120)}`, true));
   return c.json({ doc: parsed.doc, revision: rev, engine, explanation: patch.explanation, note });
 });
 
@@ -404,16 +431,15 @@ projects.post("/:id/publish", async (c) => {
     for (const row of other.results) problems.push(`${row.n} product${row.n === 1 ? " is" : "s are"} priced in ${row.currency}, but your store currency is ${doc.store.currency}. Prices aren't converted automatically: update ${row.n === 1 ? "it" : "them"} (or regenerate your site after changing the store currency) before publishing.`);
   }
   if (problems.length) throw new HttpError(422, "A few things are needed before publishing.", "not_ready", { problems });
-  const last = await c.env.DB.prepare("SELECT COALESCE(MAX(version), 0) AS v FROM site_versions WHERE project_id = ?").bind(p.id).first<{ v: number }>();
-  const version = (last?.v ?? 0) + 1;
   const vid = newId("ver");
   const t = now();
   const stmts = [
-    c.env.DB.prepare("INSERT INTO site_versions (id, project_id, version, doc_json, created_by, created_at, note) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(vid, p.id, version, JSON.stringify(doc), u.id, t, `Published revision ${p.draft_revision}`),
+    // The number is taken inside the write, so two publishes at the same moment can't collide on one version.
+    c.env.DB.prepare("INSERT INTO site_versions (id, project_id, version, doc_json, created_by, created_at, note) SELECT ?, ?, COALESCE(MAX(version), 0) + 1, ?, ?, ?, ? FROM site_versions WHERE project_id = ?").bind(vid, p.id, JSON.stringify(doc), u.id, t, `Published revision ${p.draft_revision}`, p.id),
     c.env.DB.prepare(`INSERT INTO published_sites (project_id, slug, current_version_id, status, first_published_at, last_published_at) VALUES (?, ?, ?, 'live', ?, ?)
       ON CONFLICT(project_id) DO UPDATE SET current_version_id = excluded.current_version_id, slug = excluded.slug, status = 'live', last_published_at = excluded.last_published_at`).bind(p.id, p.slug, vid, t, t),
     c.env.DB.prepare("UPDATE projects SET status = 'published', updated_at = ? WHERE id = ?").bind(t, p.id),
-    c.env.DB.prepare("INSERT INTO publication_jobs (id, project_id, user_id, action, version, status, created_at) VALUES (?, ?, ?, 'publish', ?, 'succeeded', ?)").bind(newId("pub"), p.id, u.id, version, t),
+    c.env.DB.prepare("INSERT INTO publication_jobs (id, project_id, user_id, action, version, status, created_at) SELECT ?, ?, ?, 'publish', version, 'succeeded', ? FROM site_versions WHERE id = ?").bind(newId("pub"), p.id, u.id, t, vid),
   ];
   if (body.contentRightsAck && !p.content_rights_ack_at) {
     stmts.push(c.env.DB.prepare("UPDATE projects SET content_rights_ack_at = ? WHERE id = ?").bind(t, p.id));
@@ -424,6 +450,7 @@ projects.post("/:id/publish", async (c) => {
     stmts.push(c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at) VALUES (?, ?, ?, 'ai_review', '2026-11-20', ?)").bind(newId("cns"), u.id, p.id, t));
   }
   await c.env.DB.batch(stmts);
+  const version = (await c.env.DB.prepare("SELECT version FROM site_versions WHERE id = ?").bind(vid).first<{ version: number }>())!.version;
   await audit(c.env, u.id, "site.published", "project", p.id, { version, entitlement: ent.source });
   return c.json({ ok: true, version, url: `${baseUrl(c)}/s/${p.slug}/` });
 });
@@ -513,9 +540,12 @@ projects.get("/:id/export", async (c) => {
   if (!doc) throw new HttpError(400, "Nothing to export yet.");
   await enforceRate(c.env, `export:${u.id}`, 10, 3600);
   const tpl = getTemplate(doc.templateId, doc.type);
-  const assets = await c.env.DB.prepare("SELECT id, mime, storage, storage_key FROM site_assets WHERE project_id = ? AND deleted_at IS NULL LIMIT 300").bind(p.id).all<{ id: string; mime: string; storage: string; storage_key: string }>();
-  const extMap = Object.fromEntries(assets.results.map((a) => [a.id, extFor(a.mime)]));
+  const all = await c.env.DB.prepare("SELECT id, mime, storage, storage_key FROM site_assets WHERE project_id = ? AND deleted_at IS NULL").bind(p.id).all<{ id: string; mime: string; storage: string; storage_key: string }>();
   const store = doc.type === "ecommerce" ? await loadStore(c.env, p.id) : undefined;
+  // Only files the site itself uses. Inspiration screenshots and unused uploads stay private to the account.
+  const usedIn = JSON.stringify(doc) + JSON.stringify(store ?? {});
+  const assets = { results: all.results.filter((a) => usedIn.includes(a.id)) };
+  const extMap = Object.fromEntries(assets.results.map((a) => [a.id, extFor(a.mime)]));
   const ctx = { mode: "export" as const, basePath: "", projectId: p.id, apiBase: baseUrl(c), assetUrl: (id: string) => `/assets/${id}.${extMap[id] ?? "bin"}`, assets: await loadAssetMeta(c.env, p.id), store, platformName: c.env.APP_NAME, platformUrl: baseUrl(c), renderedAt: now() };
   const files: { name: string; data: Uint8Array }[] = [];
   const enc = new TextEncoder();

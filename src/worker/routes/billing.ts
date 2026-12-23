@@ -1,10 +1,11 @@
 import { Hono } from "hono";
 import type { HonoEnv } from "../env";
 import { HttpError, baseUrl, now } from "../env";
-import { audit, enforceRate, requireUser } from "../lib/auth";
+import { audit, enforceRate, rateLimit, requireUser } from "../lib/auth";
 import { newId, sha256Hex } from "../lib/crypto";
-import { activeEntitlement, ownedProject, withdrawIfUnentitled } from "../lib/site";
-import { createCheckout, dodoConfigured, getPayment, getProduct, paymentMatchesQuote, paymentsMode, productIdFor, productPriceMatches, verifyWebhook } from "../lib/dodo";
+import { activeEntitlement, ownedProject } from "../lib/site";
+import { createCheckout, dodoConfigured, getProduct, paymentsMode, productIdFor, productPriceMatches, verifyWebhook } from "../lib/dodo";
+import { claimEvent, finishEvent, reconcileCheckout, syncDodoPayment } from "../lib/payments";
 import { PLANS, priceFor, type SiteType } from "../../shared/pricing";
 
 export const billing = new Hono<HonoEnv>();
@@ -56,8 +57,13 @@ billing.post("/projects/:id/checkout", async (c) => {
 billing.get("/projects/:id/payments", async (c) => {
   const u = requireUser(c);
   const p = await ownedProject(c, u, c.req.param("id"));
+  // Back from checkout and still waiting: ask the provider directly instead of waiting for its webhook.
+  const open = await c.env.DB.prepare("SELECT id, provider_session_id, created_at FROM builder_checkout_sessions WHERE project_id = ? AND provider = 'dodo' AND status = 'redirected' ORDER BY created_at DESC LIMIT 1").bind(p.id).first<{ id: string; provider_session_id: string | null; created_at: number }>();
+  if (open && dodoConfigured(c.env) && (await rateLimit(c.env, `reconcile:${open.id}`, 1, 10))) {
+    try { await reconcileCheckout(c.env, open); } catch (e) { console.log("reconcile error", open.id, (e as Error).message); }
+  }
   const [pay, ents, sessions] = await c.env.DB.batch([
-    c.env.DB.prepare("SELECT provider, mode, amount_cents, currency, status, created_at FROM payments WHERE project_id = ? ORDER BY created_at DESC").bind(p.id),
+    c.env.DB.prepare("SELECT provider, mode, amount_cents, currency, status, review_reason IS NOT NULL AS in_review, created_at FROM payments WHERE project_id = ? ORDER BY created_at DESC").bind(p.id),
     c.env.DB.prepare("SELECT source, status, reason, created_at, revoked_at FROM entitlements WHERE project_id = ? ORDER BY created_at DESC").bind(p.id),
     c.env.DB.prepare("SELECT id, status, mode, created_at FROM builder_checkout_sessions WHERE project_id = ? ORDER BY created_at DESC LIMIT 10").bind(p.id),
   ]);
@@ -80,18 +86,16 @@ webhooks.post("/dodo", async (c) => {
   let evt: { type?: string; data?: Record<string, any> };
   try { evt = JSON.parse(raw); } catch { return c.json({ error: "bad json" }, 400); }
   const type = String(evt.type || "");
-  const ins = await c.env.DB.prepare("INSERT INTO webhook_events (id, provider, event_type, received_at, status, payload_digest) VALUES (?, 'dodo', ?, ?, 'received', ?) ON CONFLICT(id) DO NOTHING")
-    .bind(eventId, type.slice(0, 60), now(), await sha256Hex(raw)).run();
-  if (!ins.meta.changes) {
-    const prev = await c.env.DB.prepare("SELECT status FROM webhook_events WHERE id = ?").bind(eventId).first<{ status: string }>();
-    if (prev?.status !== "failed") return c.json({ ok: true, duplicate: true });
-  }
+  const claim = await claimEvent(c.env, "dodo", eventId, type, await sha256Hex(raw));
+  if (claim === "done") return c.json({ ok: true, duplicate: true });
+  // Another delivery is being handled right now. Ask for a retry instead of saying "done", in case it crashes.
+  if (claim === "busy") return c.json({ error: "in progress" }, 409);
   try {
     const result = await processEvent(c.env, type, evt.data ?? {});
-    await c.env.DB.prepare("UPDATE webhook_events SET status = ?, processed_at = ?, error = NULL WHERE id = ?").bind(result, now(), eventId).run();
+    await finishEvent(c.env, eventId, result);
     return c.json({ ok: true, result });
   } catch (e) {
-    await c.env.DB.prepare("UPDATE webhook_events SET status = 'failed', error = ? WHERE id = ?").bind(String((e as Error).message).slice(0, 300), eventId).run();
+    await finishEvent(c.env, eventId, "failed", String((e as Error).message));
     return c.json({ error: "processing failed" }, 500); // provider retries
   }
 });
@@ -99,53 +103,11 @@ webhooks.post("/dodo", async (c) => {
 async function processEvent(env: HonoEnv["Bindings"], type: string, data: Record<string, any>): Promise<"processed" | "ignored"> {
   const paymentId = String(data.payment_id || "");
   if (!paymentId) return "ignored";
-  const mode = paymentsMode(env);
-  if (type === "payment.succeeded" || type === "payment.failed" || type === "payment.cancelled" || type === "payment.processing") {
-    // Never trust the webhook body for money: re-fetch the payment from the provider API.
-    const pay = await getPayment(env, paymentId);
-    const meta = (pay.metadata ?? {}) as Record<string, string>;
-    const sess = await env.DB.prepare("SELECT * FROM builder_checkout_sessions WHERE id = ?").bind(String(meta.checkout_id || "")).first<any>();
-    if (!sess || sess.project_id !== meta.project_id || sess.mode !== mode) return "ignored";
-    const status = pay.status === "succeeded" ? "succeeded" : pay.status === "failed" ? "failed" : pay.status === "cancelled" ? "cancelled" : "processing";
-    const t = now();
-    const payRowId = newId("pay");
-    await env.DB.prepare(`INSERT INTO payments (id, provider, provider_payment_id, mode, checkout_session_id, project_id, user_id, amount_cents, currency, status, raw_status, created_at, updated_at)
-      VALUES (?, 'dodo', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(provider, provider_payment_id) DO UPDATE SET status = excluded.status, raw_status = excluded.raw_status, updated_at = excluded.updated_at`)
-      .bind(payRowId, paymentId, mode, sess.id, sess.project_id, sess.user_id, pay.total_amount, pay.currency, status, pay.status, t, t).run();
-    if (status !== "succeeded") {
-      await env.DB.prepare("UPDATE builder_checkout_sessions SET status = 'failed', updated_at = ? WHERE id = ? AND status != 'completed'").bind(t, sess.id).run();
-      return "processed";
-    }
-    // The amount must equal the quote recorded when checkout opened (before tax, or in total for tax-inclusive
-    // prices), for the configured product, in USD. Anything else is recorded for manual review, never granted.
-    const expected = Number(sess.amount_cents);
-    if (!paymentMatchesQuote(pay, expected, productIdFor(env, sess.site_type))) {
-      await audit(env, null, "billing.amount_mismatch", "payment", paymentId, { expected, got: pay.total_amount, tax: pay.tax ?? null, currency: pay.currency, cart: pay.product_cart ?? null });
-      return "ignored";
-    }
-    const payRow = await env.DB.prepare("SELECT id FROM payments WHERE provider = 'dodo' AND provider_payment_id = ?").bind(paymentId).first<{ id: string }>();
-    const existing = await env.DB.prepare("SELECT 1 FROM entitlements WHERE payment_id = ?").bind(payRow!.id).first();
-    if (!existing) {
-      await env.DB.batch([
-        env.DB.prepare("INSERT INTO entitlements (id, project_id, user_id, site_type, source, payment_id, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'active', ?)")
-          .bind(newId("ent"), sess.project_id, sess.user_id, sess.site_type, mode === "live" ? "payment_live" : "payment_test", payRow!.id, t),
-        env.DB.prepare("UPDATE builder_checkout_sessions SET status = 'completed', updated_at = ? WHERE id = ?").bind(t, sess.id),
-      ]);
-      await audit(env, sess.user_id, "billing.entitlement_granted", "project", sess.project_id, { paymentId, mode });
-    }
-    return "processed";
-  }
-  if (type === "refund.succeeded") {
-    const payRow = await env.DB.prepare("SELECT id, project_id FROM payments WHERE provider = 'dodo' AND provider_payment_id = ?").bind(paymentId).first<{ id: string; project_id: string }>();
-    if (!payRow) return "ignored";
-    const t = now();
-    await env.DB.batch([
-      env.DB.prepare("UPDATE payments SET status = 'refunded', updated_at = ? WHERE id = ?").bind(t, payRow.id),
-      env.DB.prepare("UPDATE entitlements SET status = 'revoked', revoked_at = ? WHERE payment_id = ? AND status = 'active'").bind(t, payRow.id),
-    ]);
-    await audit(env, null, "billing.refunded", "project", payRow.project_id, { paymentId });
-    // Same rule as an admin revoke: offline only if nothing valid for the current payments mode remains.
-    await withdrawIfUnentitled(env, payRow.project_id, null, "payment refunded");
+  // The event body is never trusted for money, and events can arrive late or out of order: payment and refund
+  // events both read the payment back from the provider and apply its current state.
+  if (type.startsWith("payment.") || type.startsWith("refund.")) return syncDodoPayment(env, paymentId);
+  if (type.startsWith("dispute.")) {
+    await audit(env, null, "billing.dispute", "payment", paymentId, { type, amount: data.amount ?? null });
     return "processed";
   }
   return "ignored";

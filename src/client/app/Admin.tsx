@@ -110,7 +110,7 @@ function Payments() {
   if (!data) return <Spinner />;
   return (
     <div className="stack">
-      <h3>Payments</h3>{data.payments.length ? <div className="table-wrap"><table className="table"><thead><tr><th>When</th><th>User</th><th>Mode</th><th>Amount</th><th>Status</th></tr></thead><tbody>{data.payments.map((p: any) => <tr key={p.id}><td className="small">{fmtDate(p.created_at)}</td><td className="small">{p.email}</td><td>{p.mode}</td><td>{money(p.amount_cents, p.currency)}</td><td>{p.status}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
+      <h3>Payments</h3>{data.payments.length ? <div className="table-wrap"><table className="table"><thead><tr><th>When</th><th>User</th><th>Mode</th><th>Amount</th><th>Status</th></tr></thead><tbody>{data.payments.map((p: any) => <tr key={p.id}><td className="small">{fmtDate(p.created_at)}</td><td className="small">{p.email}</td><td>{p.mode}</td><td>{money(p.amount_cents, p.currency)}</td><td>{p.status}{p.review_reason && <div className="small" style={{ color: "var(--err)" }}>Needs review: {p.review_reason}</div>}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
       <h3>Checkout sessions</h3>{data.checkouts.length ? <div className="table-wrap"><table className="table"><tbody>{data.checkouts.map((c: any) => <tr key={c.id}><td className="small">{fmtDate(c.created_at)}</td><td>{c.site_type}</td><td>{usd(c.amount_cents)}</td><td>{c.mode}</td><td>{c.status}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
       <h3>Webhook events</h3>{data.webhooks.length ? <div className="table-wrap"><table className="table"><tbody>{data.webhooks.map((w: any) => <tr key={w.id}><td className="small">{fmtDate(w.received_at)}</td><td>{w.event_type}</td><td>{w.status}</td><td className="small">{w.error}</td></tr>)}</tbody></table></div> : <p className="muted">None received.</p>}
     </div>
@@ -132,6 +132,7 @@ function Settings() {
   const LABELS: Record<string, string> = {
     hosting_fee_status: "Hosting fee status (not_set / announced / active)", hosting_fee_amount: "Hosting fee amount (approved figure only)", hosting_fee_amount_personal: "Hosting fee: personal sites (approved figure only)", hosting_fee_amount_business: "Hosting fee: business sites (approved figure only)", hosting_fee_amount_ecommerce: "Hosting fee: online stores (approved figure only)", hosting_fee_currency: "Hosting fee currency", hosting_fee_interval: "Hosting fee interval (e.g. month)",
     assistant_daily_token_budget: "Daily help assistant token budget (0 pauses the assistant)",
+    ai_daily_call_budget: "AI suggestions allowed per day across all customers (0 pauses AI)",
     ai_generations_per_project: "AI suggestions allowed per site", free_previews_per_day: "Free previews per day", operator_display_name: "Operator name (internal, not shown publicly)", operator_status_note: "Operator status note (internal, not shown publicly)", support_email: "Public support email (leave empty if none)",
   };
   return (

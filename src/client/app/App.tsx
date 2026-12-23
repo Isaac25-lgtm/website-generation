@@ -153,6 +153,7 @@ export function NewProject() {
     if (!slugState.available) { setErr("Choose an available web address first."); setBusy(false); return; }
     try {
       // Send exactly the address shown; the server refuses it (rather than inventing another) if it was just taken.
+      if (templateId) answers.templateChosen = true;
       const r = await api("/api/projects", { body: { type, name, slug, templateId: templateId || undefined, answers } });
       sessionStorage.removeItem("is_intent");
       nav(`/projects/${r.id}/setup`);
@@ -230,7 +231,7 @@ export function Publish() {
   const [busy, setBusy] = useState("");
   const [problems, setProblems] = useState<string[]>([]);
   const [share, setShare] = useState<string | null>(null);
-  useEffect(() => { if (params.get("checkout")) { toast("Returned from checkout. Publishing unlocks as soon as the payment is confirmed (usually a few seconds)."); const t = setInterval(() => reload(), 4000); setTimeout(() => clearInterval(t), 40000); return () => clearInterval(t); } }, []);
+  useEffect(() => { if (params.get("checkout")) { toast("Returned from checkout. Publishing unlocks as soon as the payment is confirmed (usually a few seconds)."); const t = setInterval(() => { api(`/api/billing/projects/${id}/payments`).catch(() => {}).finally(() => reload()); }, 4000); setTimeout(() => clearInterval(t), 40000); return () => clearInterval(t); } }, []);
   if (!data) return <LoadingPage />;
   const p = data.project;
   const plan = PLANS[p.type as keyof typeof PLANS];

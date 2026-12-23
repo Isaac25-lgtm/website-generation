@@ -45,7 +45,7 @@ describe("finding 1: signed-out gallery thumbnails are deliberately limited", ()
       if (label && !/class="btn btn-primary"/.test(section)) missing.push(`${id}: no main button in the opening section`);
     }
     expect(missing).toEqual([]);
-  });
+  }, 60_000); // draws every template twice
 });
 
 describe("finding 2: owner-only photos never render outside template previews", () => {

@@ -55,7 +55,7 @@ describe("contracts shared with the Python backend", () => {
       "bad-language-code": (d) => { d.seo.lang = "english"; },
     };
     for (const [name, mutate] of Object.entries(cases)) { const d = base(); mutate(d); writeFixture("invalid", name, d); }
-  });
+  }, 60_000); // every template
 
   it("every valid fixture parses and is already in stored (normalized) form", () => {
     const files = readdirSync(`${root}fixtures/sitedoc/valid`).filter((f) => f.endsWith(".json"));

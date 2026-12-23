@@ -5,6 +5,8 @@ import { randomToken } from "../lib/crypto";
 import { draftDoc, loadAssetMeta, loadStore, renderCtxBase, verifyPreviewToken, type ProjectRow } from "../lib/site";
 import { getBlob } from "../lib/storage";
 import { ensureDemos } from "../seed";
+import { primaryDomain } from "../lib/domains";
+import { PAUSED } from "../lib/orders";
 import { routeOrderView } from "./public";
 import { parseSiteDoc, type SiteDoc } from "../../shared/schema";
 import { getTemplate, STORE_CATEGORIES, TEMPLATE_MAP, TEMPLATES } from "../../shared/templates";
@@ -39,18 +41,48 @@ async function servePublished(c: Ctx) {
   const rest = url.pathname.slice(`/s/${slug}`.length);
   if (rest === "") return c.redirect(`/s/${slug}/${url.search}`, 301);
   const row = await c.env.DB.prepare(
-    `SELECT p.id, p.is_demo, ps.status, sv.doc_json FROM published_sites ps JOIN projects p ON p.id = ps.project_id
-       LEFT JOIN site_versions sv ON sv.id = ps.current_version_id WHERE ps.slug = ? AND p.deleted_at IS NULL`,
-  ).bind(slug).first<{ id: string; is_demo: number; status: string; doc_json: string | null }>();
+    `${LIVE_SITE} WHERE ps.slug = ? AND p.deleted_at IS NULL`,
+  ).bind(slug).first<LiveRow>();
+  const own = row?.status === "live" && !row.paused && !url.searchParams.has("static") ? await primaryDomain(c.env, row.id) : null;
+  // The site's own address is the real one, so search engines and visitors end up in one place.
+  if (own && !rest.startsWith("/order")) return c.redirect(`https://${own}${rest}${url.search}`, 302);
+  return renderPublished(c, row, `/s/${slug}`, rest, baseUrl(c));
+}
+
+const LIVE_SITE = `SELECT p.id, p.is_demo, ps.status, sv.doc_json, (${PAUSED}) AS paused FROM published_sites ps JOIN projects p ON p.id = ps.project_id
+       LEFT JOIN site_versions sv ON sv.id = ps.current_version_id`;
+interface LiveRow { id: string; is_demo: number; status: string; doc_json: string | null; paused: number }
+
+/** Requests that arrive at a customer's own address. */
+export async function serveCustomHost(c: Ctx, projectId: string | null, next: () => Promise<void>): Promise<Response | void> {
+  const url = new URL(c.req.url), path = url.pathname;
+  const text = (body: string, status = 200, type = "text/plain") => new Response(body, { status, headers: { "content-type": `${type}; charset=utf-8`, "x-robots-tag": status === 200 ? "all" : "noindex" } });
+  if (!projectId) return text("This address isn't connected to a website.", 404);
+  // Forms, orders and public images work here; nothing else from the builder does.
+  if (path.startsWith("/api/public/") || path.startsWith("/media/")) return next();
+  if (c.req.method !== "GET" && c.req.method !== "HEAD") return text("Not found", 404);
+  if (/^\/(?:stock|vendor|scenes)\//.test(path)) return c.env.ASSETS.fetch(c.req.raw);
+  const row = await c.env.DB.prepare(`${LIVE_SITE} WHERE ps.project_id = ? AND p.deleted_at IS NULL`).bind(projectId).first<LiveRow>();
+  if (path === "/robots.txt") return text(`User-agent: *\nAllow: /\nSitemap: ${url.origin}/sitemap.xml\n`);
+  if (path === "/sitemap.xml") {
+    const doc = row?.status === "live" && !row.paused && row.doc_json ? parseSiteDoc(JSON.parse(row.doc_json)) : null;
+    const pages = doc?.ok ? doc.doc.pages.map((p) => `<url><loc>${url.origin}/${p.slug}</loc></url>`).join("") : "";
+    return text(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages}</urlset>`, 200, "application/xml");
+  }
+  return renderPublished(c, row, "", path === "/" ? "" : path, url.origin);
+}
+
+async function renderPublished(c: Ctx, row: LiveRow | null, basePath: string, rest: string, platformUrl: string): Promise<Response> {
+  const url = new URL(c.req.url);
   const nonce = randomToken(16);
-  if (!row || row.status !== "live" || !row.doc_json) {
-    const msg = row?.status === "suspended" ? "This website is unavailable." : "This website isn't published.";
-    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${msg}</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:90vh;color:#222"><main style="text-align:center"><h1>${msg}</h1><p><a href="/">${c.env.APP_NAME}</a></p></main></body></html>`, { status: 404, headers: siteHeaders(nonce) });
+  if (!row || row.status !== "live" || row.paused || !row.doc_json) {
+    const msg = row?.paused ? "This website is paused." : row?.status === "suspended" ? "This website is unavailable." : "This website isn't published.";
+    return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${msg}</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:90vh;color:#222"><main style="text-align:center"><h1>${msg}</h1><p>${basePath ? `<a href="/">${c.env.APP_NAME}</a>` : ""}</p></main></body></html>`, { status: 404, headers: siteHeaders(nonce) });
   }
   const parsed = parseSiteDoc(JSON.parse(row.doc_json));
   if (!parsed.ok) throw new HttpError(500, "Site data error");
   const doc = parsed.doc;
-  const ctx = { ...renderCtxBase(c, row.id, `/s/${slug}`, "published" as const), nonce, isDemo: !!row.is_demo, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1", assets: await loadAssetMeta(c.env, row.id) };
+  const ctx = { ...renderCtxBase(c, row.id, basePath, "published" as const), platformUrl, nonce, isDemo: !!row.is_demo, query: url.searchParams, staticMode: url.searchParams.get("static") === "1", sceneLive: url.searchParams.get("static") === "1" && url.searchParams.get("live") === "1", assets: await loadAssetMeta(c.env, row.id) };
   if (doc.type === "ecommerce") {
     const store = await loadStore(c.env, row.id);
     // Only list products priced in the live store's currency; checkout refuses the rest.

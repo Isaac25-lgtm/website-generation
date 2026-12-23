@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { hostingPrice, useApp, usd } from "../lib";
+import { hostingLine, hostingPrice, useApp, usd } from "../lib";
 import { Icon } from "../components/ui";
 import { TemplateGallery } from "./Marketing";
-import { PLANS } from "../../shared/pricing";
+import { ownAddressNote, PLANS } from "../../shared/pricing";
 
 // Prices come from the single locked price table, never a copy.
 const PLAN_INFO = [
@@ -158,7 +158,7 @@ export default function Home() {
               ["Tell us about it", "Answer a few guided questions and add your photos. Everything saves as you go."],
               ["Choose a look", "Pick a template, or paste a site you admire and we'll take its style, never its content."],
               ["Preview and adjust", "See the real site on phone, tablet and desktop. Change anything, or just ask for it."],
-              ["Pick your web address", "Choose a name like /s/your-business. We set it up automatically with secure https. Your own domain: coming soon."],
+              ["Pick your web address", "Choose a name like /s/your-business. We set it up automatically with secure https."],
               ["Publish", `Pay the one-time build fee and you're live. Hosting and maintenance are then ${hosting} per site per ${hp.interval}, depending on the site type.`],
             ].map(([h, d], k) => (
               <li key={h} className="step"><span className="num">{String(k + 1).padStart(2, "0")}</span><h3>{h}</h3><p className="muted">{d}</p></li>
@@ -203,7 +203,7 @@ export default function Home() {
                 <h3>{p.type === "ecommerce" ? "Online store" : p.type === "personal" ? "Personal & portfolio" : "Business"}</h3>
                 <p className="muted small" style={{ minHeight: "2.6em" }}>{p.summary}</p>
                 <div className="price-big">{usd(p.priceCents)}<small>one-time build</small></div>
-                <div className="price-monthly">+ {hostingPrice(config, p.type).label} / {hp.interval} hosting &amp; maintenance</div>
+                <div className="price-monthly">{hostingLine(config, p.type)}</div>
                 <ul>{p.includes.map((x) => <li key={x}>{x}</li>)}<li>Web address set up for you, with https</li></ul>
                 <button className={`btn btn-lg btn-block ${p.type === "business" ? "btn-primary" : "btn-outline"}`} onClick={() => startPlan(p.type)}>Start free preview</button>
               </article>
@@ -221,7 +221,7 @@ export default function Home() {
             <details><summary>Can I try it before paying?</summary><p>Yes. Create an account, fill in your details, generate the site and look at it on every screen size for free. You only pay when you decide to publish.</p></details>
             <details><summary>Can I change my site after it's live?</summary><p>Any time. Edit, preview privately, then publish the update. Earlier versions are kept if you want to go back.</p></details>
             <details><summary>How do my customers pay in the shop?</summary><p>Right now: pay on delivery, pay on pickup, bank transfer, or arranging it on WhatsApp. Orders and stock are tracked properly. Card payments need your own payment account and will come as an option; the money always goes to you, not through us.</p></details>
-            <details><summary>How does my web address work?</summary><p>You pick a name when you create your site, and we check it's free. When you publish, it's set up automatically with a secure https connection, so there's nothing to configure. Connecting a domain you already own (like yourbusiness.com) is coming soon; domains themselves are bought from a registrar.</p></details>
+            <details><summary>How does my web address work?</summary><p>You pick a name when you create your site, and we check it's free. When you publish, it's set up automatically with a secure https connection, so there's nothing to configure. {ownAddressNote(config?.domains)}</p></details>
             <details><summary>Does AI write my site?</summary><p>Your site is built from what you tell us. You can ask AI to tidy up the wording, but it doesn't add facts, and you check every suggestion before it goes live.</p></details>
           </div>
         </div>

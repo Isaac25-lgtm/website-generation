@@ -5,6 +5,7 @@ DELETE FROM entitlements WHERE user_id IN (SELECT id FROM users WHERE email LIKE
 DELETE FROM builder_checkout_sessions WHERE user_id IN (SELECT id FROM users WHERE email LIKE '%@test.example' OR email LIKE '%@smoke.invalid');
 DELETE FROM inventory_movements WHERE project_id IN (SELECT id FROM projects WHERE owner_id IN (SELECT id FROM users WHERE email LIKE '%@test.example' OR email LIKE '%@smoke.invalid'));
 DELETE FROM consents WHERE user_id IN (SELECT id FROM users WHERE email LIKE '%@test.example' OR email LIKE '%@smoke.invalid');
+DELETE FROM service_orders WHERE user_id IN (SELECT id FROM users WHERE email LIKE '%@test.example' OR email LIKE '%@smoke.invalid');
 DELETE FROM projects WHERE owner_id IN (SELECT id FROM users WHERE email LIKE '%@test.example' OR email LIKE '%@smoke.invalid');
 DELETE FROM users WHERE email LIKE '%@test.example' OR email LIKE '%@smoke.invalid';
 DELETE FROM support_tickets WHERE email = 'e2e@example.com';

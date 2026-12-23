@@ -1,6 +1,6 @@
 # Build status
 
-Updated 2026-11-21. Legend: ✅ built and tested · ⚠️ works with a limitation · ❌ blocked on an external dependency.
+Updated 2026-12-23. Legend: ✅ built and tested · ⚠️ works with a limitation · ❌ blocked on an external dependency.
 
 ## Checklist
 
@@ -27,7 +27,11 @@ Updated 2026-11-21. Legend: ✅ built and tested · ⚠️ works with a limitati
 | Admin: overview, users, projects (demo grants, suspend), tickets, payments, orders, settings (hosting fee), audit log | ✅ | integration (RBAC) |
 | Customer account: export data, deletion request, password | ✅ | |
 | Site export (static HTML + assets + site.json ZIP) | ✅ | integration |
-| Custom domains / subdomains (Stage 2) | ❌ | Truthful "not available" status plus interest capture |
+| Subscription: 3 months included, renewals, reminders, grace, pause, opt-in card renewal | ⚠️ | Built; unit + e2e with pretend payments. Off until Flutterwave and email are set up |
+| Customers' own domains: buy or connect | ⚠️ | Built; unit + e2e with stand-ins. Off until ImprintSites has its own domain and Cloudflare is set up |
+| AI suggestion limit: failures and no-change results aren't counted, daily service cap | ✅ | unit |
+| Missed-payment recovery every 15 minutes | ✅ | unit |
+| Database backup with restore check | ✅ | `npm run backup` |
 | Email notifications | ❌ | Resend adapter ready; no key |
 
 ## Pricing

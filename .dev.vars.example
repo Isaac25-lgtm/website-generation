@@ -14,3 +14,20 @@ PUBLIC_BASE_URL=http://localhost:8788
 # EMAIL_FROM="ImprintSites AI <noreply@yourdomain>"
 # DEEPSEEK_API_KEY=   (help assistant; set in production with: npx wrangler secret put DEEPSEEK_API_KEY)
 # DEEPSEEK_MODEL=deepseek-chat
+
+# Subscription and domain payments. Leave unset to keep them off.
+# SERVICE_PROVIDER=flutterwave
+# FLUTTERWAVE_SECRET_KEY=                      # FLWSECK_TEST-...
+# FLUTTERWAVE_WEBHOOK_HASH=                    # the "secret hash" you choose in Flutterwave's webhook settings
+# Customers' own domains (docs/domain-publishing.md)
+# CF_API_TOKEN=
+# CF_ACCOUNT_ID=
+# CF_ZONE_ID=
+# DOMAIN_TARGET=sites.yourdomain.com
+# DOMAIN_REGISTRAR=cloudflare
+# PLATFORM_HOSTS=
+# Local testing without any provider (never in production):
+# SERVICE_SANDBOX=1
+# SERVICE_PROVIDER=sandbox
+# DOMAIN_REGISTRAR=sandbox
+# DOMAIN_TARGET=sites.test

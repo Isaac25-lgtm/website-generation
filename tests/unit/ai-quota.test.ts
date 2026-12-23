@@ -5,7 +5,7 @@ import { freshEnv, seedProject } from "../helpers/d1";
 const setup = (limit = 20) => {
   const x = freshEnv(); seedProject(x.db);
   x.db.prepare("INSERT INTO system_settings (key, value, updated_at) VALUES ('ai_generations_per_project', ?, 1) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(String(limit));
-  const take = (firstBuild = false) => reserveSuggestion(x.env, { projectId: "prj_1", userId: "usr_1", kind: firstBuild ? "ai_copy" : "ai_refine", firstBuild });
+  const take = (firstBuild = false) => reserveSuggestion(x.env, { projectId: "prj_test000001", userId: "usr_1", kind: firstBuild ? "ai_copy" : "ai_refine", firstBuild });
   const done = async (ok = true) => { const s = await take(); if (s.ok) await settleSuggestion(x.env, s.id, ok ? "succeeded" : "failed"); return s; };
   return { ...x, take, done };
 };
@@ -20,7 +20,7 @@ describe("the 20 AI suggestions", () => {
   it("a failed attempt hands its suggestion back, but endless failures are stopped", async () => {
     const x = setup(2);
     for (let i = 0; i < 4; i++) expect((await x.done(false)).ok).toBe(true);
-    expect(await suggestionUsage(x.env, "prj_1")).toEqual({ used: 0, limit: 2 });
+    expect(await suggestionUsage(x.env, "prj_test000001")).toEqual({ used: 0, limit: 2 });
     await x.done(); await x.done(false);
     expect(await x.take()).toEqual({ ok: false, reason: "attempts" });
   });
@@ -28,9 +28,9 @@ describe("the 20 AI suggestions", () => {
     const x = setup(1);
     const a = await x.take(true); expect(a.ok).toBe(true);
     if (a.ok) await settleSuggestion(x.env, a.id, "succeeded");
-    expect((await suggestionUsage(x.env, "prj_1")).used).toBe(0);
+    expect((await suggestionUsage(x.env, "prj_test000001")).used).toBe(0);
     const b = await x.take(true); if (b.ok) await settleSuggestion(x.env, b.id, "succeeded");
-    expect((await suggestionUsage(x.env, "prj_1")).used).toBe(1);
+    expect((await suggestionUsage(x.env, "prj_test000001")).used).toBe(1);
     expect(await x.take(true)).toEqual({ ok: false, reason: "limit" });
   });
   it("a call that died stops holding its suggestion", async () => {

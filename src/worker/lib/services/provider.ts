@@ -1,0 +1,40 @@
+import type { AppEnv } from "../../env";
+import { paymentsMode } from "../dodo";
+
+// Payments for the subscription and for domain names. The build fee stays with Dodo; these go through a second
+// provider (Flutterwave, owner 23 Dec 2026), chosen with SERVICE_PROVIDER, so it can be replaced without
+// touching the rest.
+
+export interface OrderRequest {
+  reference: string; description: string; currency: string; amountMinor: number;
+  email: string; name: string; returnUrl: string; siteUrl: string;
+}
+export type PaymentState = "paid" | "failed" | "pending" | "refunded";
+export interface PaymentCheck {
+  state: PaymentState; reference: string; currency: string; amountMinor: number; paymentId: string | null;
+  card?: { token: string; last4?: string; expiry?: string; email: string };
+}
+export interface ServiceProvider {
+  id: "flutterwave" | "sandbox";
+  label: string;
+  currencies: readonly string[];
+  /** Can we charge a saved card on the renewal date, and stop doing so, ourselves? */
+  savedCards: boolean;
+  create(env: AppEnv, o: OrderRequest): Promise<{ redirectUrl: string; providerRef: string | null }>;
+  /** Read the payment back from the provider. Its answer, never a webhook body, decides what happens. */
+  check(env: AppEnv, reference: string, providerRef: string | null): Promise<PaymentCheck>;
+  chargeCard?(env: AppEnv, o: OrderRequest & { token: string }): Promise<void>;
+}
+
+const DECIMALS: Record<string, number> = { UGX: 0, RWF: 0, TZS: 0 };
+export const toMajor = (minor: number, currency: string) => minor / 10 ** (DECIMALS[currency] ?? 2);
+export const toMinor = (major: number, currency: string) => Math.round(major * 10 ** (DECIMALS[currency] ?? 2));
+
+export async function call(url: string, init: RequestInit, what: string): Promise<any> {
+  const r = await fetch(url, { ...init, signal: AbortSignal.timeout(15000), headers: { accept: "application/json", "content-type": "application/json", ...(init.headers as Record<string, string>) } });
+  const j = (await r.json().catch(() => null)) as any;
+  if (!r.ok || !j) throw new Error(`${what} failed with HTTP ${r.status}`);
+  return j;
+}
+
+export const sandboxOn = (env: AppEnv) => env.SERVICE_SANDBOX === "1" && paymentsMode(env) === "test";

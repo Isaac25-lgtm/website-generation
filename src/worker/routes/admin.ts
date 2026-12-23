@@ -1,4 +1,8 @@
 import { Hono } from "hono";
+import { addMonths, nextPeriod, type HostingRow } from "../../shared/hosting";
+import { emailConfigured } from "../lib/email";
+import { hostingActiveFrom } from "../lib/orders";
+import { serviceProvider } from "../lib/services";
 import { z } from "zod";
 import type { HonoEnv } from "../env";
 import { HttpError, baseUrl, now } from "../env";
@@ -141,7 +145,40 @@ admin.get("/orders", async (c) => {
   return c.json({ orders: r.results });
 });
 
-const SETTING_KEYS = ["hosting_fee_status", "hosting_fee_amount", "hosting_fee_amount_personal", "hosting_fee_amount_business", "hosting_fee_amount_ecommerce", "hosting_fee_currency", "hosting_fee_interval", "ai_generations_per_project", "free_previews_per_day", "operator_display_name", "operator_status_note", "support_email", "assistant_daily_token_budget", "ai_daily_call_budget"] as const;
+const SETTING_KEYS = ["hosting_fee_status", "hosting_fee_amount", "hosting_fee_amount_personal", "hosting_fee_amount_business", "hosting_fee_amount_ecommerce", "hosting_fee_currency", "hosting_fee_interval", "ai_generations_per_project", "free_previews_per_day", "operator_display_name", "operator_status_note", "support_email", "assistant_daily_token_budget", "ai_daily_call_budget", "domain_margin_cents", "ugx_per_usd"] as const;
+
+// ───── Subscriptions and domains: only what needs a person ─────
+admin.get("/services", async (c) => {
+  const [orders, domains, sites] = await c.env.DB.batch([
+    c.env.DB.prepare("SELECT o.id, o.kind, o.status, o.review_reason, o.amount_cents, o.charge_currency, o.charge_minor, o.created_at, u.email, p.name FROM service_orders o JOIN users u ON u.id = o.user_id JOIN projects p ON p.id = o.project_id ORDER BY o.status = 'review' DESC, o.created_at DESC LIMIT 100"),
+    c.env.DB.prepare("SELECT d.id, d.hostname, d.source, d.status, d.stage, d.last_error, d.expires_at, d.price_cents, u.email, p.name FROM domains d JOIN projects p ON p.id = d.project_id JOIN users u ON u.id = p.owner_id WHERE d.status != 'not_available' ORDER BY (d.stage IN ('failed','renew') OR d.last_error = 'Needs a person') DESC, d.updated_at DESC LIMIT 100"),
+    c.env.DB.prepare("SELECT h.state, COUNT(*) AS n FROM site_hosting h JOIN projects p ON p.id = h.project_id WHERE p.deleted_at IS NULL GROUP BY h.state"),
+  ]);
+  return c.json({ orders: orders.results, domains: domains.results, sites: sites.results });
+});
+
+admin.post("/projects/:pid/hosting/extend", async (c) => {
+  const me = requireAdmin(c);
+  const b = z.object({ months: z.number().int().min(1).max(24), reason: z.string().trim().min(5, "Give a reason (kept in the audit log).").max(300) }).safeParse(await c.req.json().catch(() => ({})));
+  if (!b.success) throw new HttpError(400, b.error.issues[0]?.message || "Check the months and reason.");
+  const h = await c.env.DB.prepare("SELECT started_at, included_until, paid_through FROM site_hosting WHERE project_id = ?").bind(c.req.param("pid")).first<HostingRow>();
+  if (!h) throw new HttpError(404, "This site hasn't been published yet.");
+  const n = nextPeriod(h, b.data.months, now(), await hostingActiveFrom(c.env));
+  await c.env.DB.prepare("UPDATE site_hosting SET included_until = ?, state = 'included', updated_at = ? WHERE project_id = ?").bind(n.end, now(), c.req.param("pid")).run();
+  await audit(c.env, me.id, "admin.hosting_extended", "project", c.req.param("pid"), { months: b.data.months, reason: b.data.reason, until: n.end });
+  return c.json({ ok: true, until: n.end });
+});
+
+/** After a person has renewed a name with the registrar, or checked that a stuck registration was never made. */
+admin.post("/domains/:did/:action{renewed|retry}", async (c) => {
+  const me = requireAdmin(c), action = c.req.param("action"), did = c.req.param("did");
+  const d = await c.env.DB.prepare("SELECT stage, expires_at FROM domains WHERE id = ? AND source = 'purchased'").bind(did).first<{ stage: string; expires_at: number | null }>();
+  if (!d || (action === "renewed" ? d.stage !== "renew" || !d.expires_at : d.stage !== "registering")) throw new HttpError(409, "This name isn't waiting for that.");
+  if (action === "renewed") await c.env.DB.prepare("UPDATE domains SET stage = 'done', expires_at = ?, updated_at = ? WHERE id = ? AND stage = 'renew'").bind(addMonths(d.expires_at!, 12), now(), did).run();
+  else await c.env.DB.prepare("UPDATE domains SET stage = 'register', last_error = NULL, updated_at = ? WHERE id = ? AND stage = 'registering'").bind(now(), did).run();
+  await audit(c.env, me.id, `admin.domain_${action}`, "domain", did);
+  return c.json({ ok: true });
+});
 
 admin.get("/settings", async (c) => {
   const r = await c.env.DB.prepare("SELECT key, value, updated_at FROM system_settings").all();
@@ -157,6 +194,19 @@ admin.put("/settings", async (c) => {
     if (k === "hosting_fee_status" && !["not_set", "announced", "active"].includes(v)) throw new HttpError(400, "hosting_fee_status must be not_set, announced or active");
     if (k.startsWith("hosting_fee_amount") && !/^\d{1,4}(\.\d{1,2})?$/.test(v.trim())) throw new HttpError(400, "Hosting amounts must be a number such as 4 or 4.50");
     if (k === "ai_daily_call_budget" && !/^\d{1,6}$/.test(v.trim())) throw new HttpError(400, "The daily AI limit must be a whole number (0 pauses AI)");
+    if (k === "hosting_fee_status" && v === "active") {
+      // Never start a clock customers can't pay or hear about.
+      if (!serviceProvider(c.env)) throw new HttpError(400, "Connect the subscription payment provider before switching charging on.");
+      if (!emailConfigured(c.env)) throw new HttpError(400, "Set up email before switching charging on: customers must get reminders before anything is due.");
+      const t = String(now());
+      // Sites already online get at least 30 days from this moment. Switching off and on again starts it afresh.
+      stmts.push(c.env.DB.prepare("INSERT INTO system_settings (key, value, updated_by, updated_at) SELECT 'hosting_active_from', ?1, ?2, ?3 WHERE NOT EXISTS (SELECT 1 FROM system_settings WHERE key = 'hosting_fee_status' AND value = 'active') ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(t, me.id, now()));
+      // The new notice period applies to everyone, including sites paused before charging was last switched off.
+      stmts.push(c.env.DB.prepare("UPDATE site_hosting SET state = 'included', updated_at = ? WHERE state = 'paused' AND NOT EXISTS (SELECT 1 FROM system_settings WHERE key = 'hosting_fee_status' AND value = 'active')").bind(now()));
+      stmts.push(c.env.DB.prepare("INSERT INTO system_settings (key, value, updated_by, updated_at) VALUES ('public_base_url', ?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(baseUrl(c), me.id, now()));
+    }
+    if (k === "domain_margin_cents" && !/^\d{1,5}$/.test(v.trim())) throw new HttpError(400, "The domain margin must be a whole number of US cents, such as 150");
+    if (k === "ugx_per_usd" && v.trim() !== "" && !(Number(v) >= 1000 && Number(v) <= 20000)) throw new HttpError(400, "Enter how many shillings make one dollar, such as 3900, or leave it empty to charge in dollars only");
     if (k === "ai_generations_per_project" && !/^\d{1,3}$/.test(v)) throw new HttpError(400, "AI limit must be a number");
     if (k === "assistant_daily_token_budget" && !/^\d{1,9}$/.test(v.trim())) throw new HttpError(400, "Assistant budget must be a whole number of tokens (0 switches the assistant off)");
     stmts.push(c.env.DB.prepare("INSERT INTO system_settings (key, value, updated_by, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at").bind(k, v.trim(), me.id, now()));

@@ -9,7 +9,7 @@ const run = Date.now().toString(36);
 
 class Client {
   cookie = "";
-  async req(path: string, opts: { method?: string; body?: unknown; form?: FormData; headers?: Record<string, string>; raw?: boolean } = {}) {
+  async req(path: string, opts: { method?: string; body?: unknown; form?: FormData; headers?: Record<string, string>; raw?: boolean; bytes?: boolean } = {}) {
     const headers: Record<string, string> = { "x-requested-with": "test", ...(opts.headers ?? {}) };
     if (this.cookie) headers.cookie = this.cookie;
     let body: any;
@@ -21,6 +21,7 @@ class Client {
     catch { await new Promise((r) => setTimeout(r, 800)); res = await fetch(BASE + path, init); } // one retry on transient socket reset
     const sc = res.headers.get("set-cookie");
     if (sc) { const m = sc.match(/is_session=([^;]*)/); if (m) this.cookie = m[1] ? `is_session=${m[1]}` : ""; }
+    if (opts.bytes) return { status: res.status, bytes: Buffer.from(await res.arrayBuffer()) } as any;
     if (opts.raw) return { status: res.status, res, text: await res.text() } as any;
     const json = await res.json().catch(() => ({}));
     return { status: res.status, json, res };
@@ -533,5 +534,39 @@ describe("draft concurrency and access revocation", () => {
     expect(mine.published).toBe(false);
     // and it can't simply be republished without a valid purchase or grant
     expect((await A.req(`/api/projects/${pid}/publish`, { body: { contentRightsAck: true } })).status).toBe(402);
+  });
+});
+
+describe("exported copies are complete", () => {
+  // Every page, photo and script a page asks for is in the ZIP (its files are stored uncompressed).
+  const linksWithoutFile = async (id: string) => {
+    const r = await A.req(`/api/projects/${id}/export`, { bytes: true });
+    expect(r.status).toBe(200);
+    const zip = r.bytes as Buffer, files = new Set<string>();
+    for (let at = 0; zip.readUInt32LE(at) === 0x04034b50;) {
+      const name = zip.readUInt16LE(at + 26);
+      files.add(`/${zip.toString("utf8", at + 30, at + 30 + name)}`);
+      at += 30 + name + zip.readUInt16LE(at + 28) + zip.readUInt32LE(at + 18);
+    }
+    const refs = new Set([...zip.toString("latin1").matchAll(/(?:src|href)="(\/[^"#?]*)"/g)].map((m) => m[1]));
+    return { files, missing: [...refs].filter((x) => !files.has(x) && !files.has(`${x.replace(/\/$/, "")}/index.html`)) };
+  };
+  it("a 3D site carries its scene and built-in photos", async () => {
+    const id = (await A.req("/api/projects", { body: { type: "personal", name: "Copy" } })).json.id;
+    await A.req(`/api/projects/${id}/intake`, { method: "PUT", body: { step: 1, answers: { fullName: "Copy Person", headline: "Maker", bio: "I make things." } } });
+    expect((await A.req(`/api/projects/${id}/generate`, { body: { useAi: false } })).status).toBe(200);
+    const p = (await A.req(`/api/projects/${id}`)).json;
+    p.doc.templateId = "p3d-orbit";
+    const about = p.doc.pages[0].sections.find((s: any) => s.kind === "about");
+    p.doc.pages[0].sections.push({ ...about, id: "sec_gallery1", kind: "gallery", data: { heading: "Work", intro: "", images: [{ stock: "home-white-jug", alt: "A white jug" }] } });
+    expect((await A.req(`/api/projects/${id}/draft`, { method: "PUT", body: { doc: p.doc, baseRevision: p.project.revision } })).status).toBe(200);
+    const { files, missing } = await linksWithoutFile(id);
+    expect([...files]).toEqual(expect.arrayContaining(["/stock/home-white-jug.webp", "/vendor/scenes3d.js"]));
+    expect(missing).toEqual([]);
+  });
+  it("a shop carries its policy pages", async () => {
+    const { files, missing } = await linksWithoutFile(ids.shop);
+    for (const k of ["returns", "shipping", "privacy"]) expect([...files]).toContain(`/policies/${k}/index.html`);
+    expect(missing).toEqual([]);
   });
 });

@@ -17,7 +17,7 @@ function setup() {
   const x = freshEnv({ PAYMENTS_MODE: "test", DODO_API_KEY: "k", DODO_WEBHOOK_SECRET: SECRET, DODO_PRODUCT_PERSONAL: "prod_p", DODO_PRODUCT_BUSINESS: "prod_b", DODO_PRODUCT_ECOMMERCE: "prod_e" });
   seedProject(x.db);
   const t = Date.now() - 10 * 60_000;
-  x.db.prepare("INSERT INTO builder_checkout_sessions (id, project_id, user_id, site_type, amount_cents, currency, provider, mode, provider_session_id, status, created_at, updated_at) VALUES ('chk_1','prj_1','usr_1','business',2500,'USD','dodo','test','cks_1','redirected',?,?)").run(t, t);
+  x.db.prepare("INSERT INTO builder_checkout_sessions (id, project_id, user_id, site_type, amount_cents, currency, provider, mode, provider_session_id, status, created_at, updated_at) VALUES ('chk_1','prj_test000001','usr_1','business',2500,'USD','dodo','test','cks_1','redirected',?,?)").run(t, t);
   const app = new Hono().route("/w", webhooks as never);
   const send = (id: string, type: string, data: Record<string, unknown> = { payment_id: "pay_1" }) => {
     const body = JSON.stringify({ type, data }), ts = String(Math.floor(Date.now() / 1000));
@@ -31,7 +31,7 @@ function setup() {
 
 beforeEach(() => {
   failNext = 0;
-  pay = { payment_id: "pay_1", status: "succeeded", total_amount: 2950, tax: 450, currency: "USD", product_cart: [{ product_id: "prod_b", quantity: 1 }], metadata: { checkout_id: "chk_1", project_id: "prj_1" }, refunds: [], refund_status: null };
+  pay = { payment_id: "pay_1", status: "succeeded", total_amount: 2950, tax: 450, currency: "USD", product_cart: [{ product_id: "prod_b", quantity: 1 }], metadata: { checkout_id: "chk_1", project_id: "prj_test000001" }, refunds: [], refund_status: null };
   checkout = { payment_id: null, payment_status: null };
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     if (failNext > 0) { failNext--; return new Response("{}", { status: 503 }); }
@@ -120,7 +120,7 @@ describe("refunds", () => {
   it("a refund after publishing takes the site offline and a stale confirmation can't bring it back", async () => {
     const x = setup();
     await x.send("e1", "payment.succeeded");
-    x.db.exec("INSERT INTO published_sites (project_id, slug, status, first_published_at, last_published_at) VALUES ('prj_1','prj-1','live',1,1); UPDATE projects SET status='published'");
+    x.db.exec("INSERT INTO published_sites (project_id, slug, status, first_published_at, last_published_at) VALUES ('prj_test000001','prj-1','live',1,1); UPDATE projects SET status='published'");
     full();
     await x.send("r1", "refund.succeeded");
     expect(x.grants()[0].status).toBe("revoked");

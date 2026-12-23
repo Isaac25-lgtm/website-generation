@@ -16,8 +16,12 @@ import { commerce } from "./routes/commerce";
 import { publicApi, support } from "./routes/public";
 import { billing, webhooks } from "./routes/billing";
 import { admin } from "./routes/admin";
-import { sites } from "./routes/sites";
+import { serveCustomHost, sites } from "./routes/sites";
 import { assistant } from "./routes/assistant";
+import { services, serviceHooks } from "./routes/services";
+import { domainTick, isPlatformHost, renewalNotices, siteForHost } from "./lib/domains";
+import { hostingTick } from "./lib/hosting";
+import { reconcileOrders, settings } from "./lib/orders";
 import { PLANS } from "../shared/pricing";
 import { PUBLIC_DEMOS } from "../shared/demo";
 
@@ -31,6 +35,13 @@ app.use("*", async (c, next) => {
     c.res.headers.set("referrer-policy", "strict-origin-when-cross-origin");
     if (!c.res.headers.has("cache-control")) c.res.headers.set("cache-control", "no-store");
   }
+});
+// A customer's own address shows only that customer's site: never the builder, its sign-in or its private APIs.
+app.use("*", async (c, next) => {
+  const host = new URL(c.req.url).hostname.toLowerCase();
+  if (isPlatformHost(c.env, host)) return next();
+  const site = await siteForHost(c.env, host);
+  return serveCustomHost(c, site?.project_id ?? null, next);
 });
 app.use("*", sessionMiddleware);
 app.use("/api/*", csrfMiddleware);
@@ -51,6 +62,8 @@ app.route("/api/public", publicApi);
 app.route("/api/support", support);
 app.route("/api/billing", billing);
 app.route("/api/webhooks", webhooks);
+app.route("/api/webhooks", serviceHooks);
+app.route("/api/services", services);
 app.route("/api/admin", admin);
 app.route("/api/assistant", assistant);
 app.route("/", sites);
@@ -65,6 +78,8 @@ app.get("/sitemap.xml", async (c) => {
 });
 
 app.all("/api/*", (c) => c.json({ error: "Not found" }, 404));
+// The builder's own pages and files.
+app.notFound((c) => (/^\/(s|preview|media)\//.test(new URL(c.req.url).pathname) ? c.text("Not found", 404) : c.env.ASSETS.fetch(c.req.raw)));
 
 app.onError(async (err, c) => {
   if (err instanceof HttpError) {
@@ -89,7 +104,14 @@ export default {
   async scheduled(evt: ScheduledController, env: AppEnv) {
     const t = Date.now();
     // Every 15 minutes: finish checkouts whose confirmation never arrived. Nightly: housekeeping.
-    if (evt.cron !== NIGHTLY) { await reconcileOpenCheckouts(env); return; }
+    if (evt.cron !== NIGHTLY) {
+      const siteUrl = env.PUBLIC_BASE_URL?.replace(/\/$/, "") || (await settings(env, ["public_base_url"])).public_base_url || "";
+      // Each job stands alone: one failing must not stop the others.
+      for (const [name, job] of [["checkouts", () => reconcileOpenCheckouts(env)], ["orders", () => reconcileOrders(env)], ["domains", () => domainTick(env)], ["hosting", () => hostingTick(env, siteUrl)], ["renewals", () => renewalNotices(env, siteUrl)]] as const) {
+        try { await job(); } catch (e) { console.error("scheduled job failed", name, (e as Error).message); }
+      }
+      return;
+    }
     await env.DB.batch([
       env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?").bind(t),
       // An interrupted request keeps its full allowance. Finalize abandoned days after all calls have expired.

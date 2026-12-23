@@ -26,16 +26,23 @@ Publishing for that website at `/s/<slug>/` on the platform, unlimited manual ed
 History: USD 5 flat, reduced to USD 4 flat on 2026-11-20, then set per site type as above on 2026-11-21.
 
 - Stored in `system_settings` as `hosting_fee_amount_personal`, `hosting_fee_amount_business` and `hosting_fee_amount_ecommerce` (migration `0006`). `hosting_fee_amount` remains the business figure for older clients. The UI reads them through `hostingPrice(config, type)` in `src/client/lib.tsx`; the Python config endpoint returns the same `hosting.amounts`.
-- This covers hosting at the site's web address over https, backups, security and platform updates, and support. Always state the numbers ($3 / $4 / $5); the owner rejected vague wording such as "flat fee". Monthly billing is not built yet (status `announced`): customers agree to the monthly plan before any monthly charge.
+- This covers hosting at the site's web address over https, backups, security and platform updates, and support. Always state the numbers ($3 / $4 / $5); the owner rejected vague wording such as "flat fee". It is sold as **the ImprintSites subscription, hosting included**.
 - It's stored in `system_settings`: `hosting_fee_amount=4`, `hosting_fee_currency=USD`, `hosting_fee_interval=month`, `hosting_fee_status=announced` (migrations `0002`, `0003`). Admins can change these under Admin → Settings, and every page reads them.
-- **Billing status:** `announced`. Monthly collection is **not built yet**; it needs a Dodo subscription product plus an opt-in flow. Until then, the site tells customers they'll agree to the monthly plan before any monthly charge. Switch the status to `active` only once that flow is live and tested.
-- Customers can cancel any time. The site goes offline at the end of the paid month, and export is always available.
+- **Terms (owner, 23 Dec 2026):** three calendar months are included from first publication. Then customers renew for 1, 3 or 12 months. After the end there are 14 days' grace, then the site shows a "paused" page; content is kept at least 90 days, and renewing brings it straight back. Constants are in `src/shared/hosting.ts`.
+- **Status:** built, switched **off** in production (`hosting_fee_status=announced`). While off, nothing is charged, reminded or paused, and public pages don't mention the three months. Admin refuses `active` until a subscription payment provider and email are configured. Sites already online then get at least 30 days.
+- **Automatic renewal** is opt-in, by saved card only, one month at a time, and never before the paid period is over. Attempts are on days 0, 3, 6, 9 and 12, and none is made while an earlier one is unanswered.
 
 ## Domains
 
-Each site gets a web address it chooses (`/s/<name>`), checked for availability and set up automatically with https at publish. Custom domains are not included and not yet supported. Registration and renewal are paid by the customer to their registrar. See `docs/domain-publishing.md`.
+Each site gets a web address it chooses (`/s/<name>`), checked for availability and set up automatically with https at publish. A customer's own domain is optional and separate. We can register and connect a new name for them (they pay us its cost plus `domain_margin_cents` and the payment fee, rounded up to a dollar), or they connect one they own. Both are built and stay "coming soon" until set up. See `docs/domain-publishing.md`.
 
-## Payment provider (builder's own service only)
+## Two payment providers
+
+- **Dodo Payments:** the one-time build fee. Its published policy excludes hosting plans, so it isn't used for the subscription.
+- **Flutterwave:** the subscription and domain names, once approved (`src/worker/lib/services/`). Another provider means one new file implementing `ServiceProvider` and one line in `services/index.ts`.
+- Orders live in `service_orders`. A notification only triggers a lookup: the payment is read back from the provider, and its currency and amount must match the order exactly. The benefit is given once, in the transaction that marks the order applied. Anything that doesn't fit becomes `review` and shows under Admin → Services.
+
+## Dodo (build fee)
 
 - **Provider:** Dodo Payments, through a provider abstraction in `src/worker/lib/dodo.ts`.
 - **Mode:** `PAYMENTS_MODE=test` (`test.dodopayments.com`). Test entitlements (`payment_test`) unlock publishing only while in test mode. In `live` mode only `payment_live` and `admin_demo` count.

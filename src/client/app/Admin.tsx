@@ -3,7 +3,7 @@ import { Navigate } from "react-router";
 import { api, fmtDate, money, useApp, useAsync, usd } from "../lib";
 import { LoadingPage, Spinner } from "../components/ui";
 
-const TABS = ["overview", "projects", "users", "tickets", "payments", "orders", "settings", "audit"] as const;
+const TABS = ["overview", "projects", "users", "tickets", "payments", "services", "orders", "settings", "audit"] as const;
 
 export default function Admin() {
   const { me } = useApp();
@@ -18,6 +18,7 @@ export default function Admin() {
       {tab === "users" && <Users />}
       {tab === "tickets" && <Tickets />}
       {tab === "payments" && <Payments />}
+      {tab === "services" && <Services />}
       {tab === "orders" && <Orders />}
       {tab === "settings" && <Settings />}
       {tab === "audit" && <Audit />}
@@ -117,6 +118,20 @@ function Payments() {
   );
 }
 
+function Services() {
+  const { toast } = useApp();
+  const { data, reload } = useAsync(() => api("/api/admin/services"), []);
+  if (!data) return <Spinner />;
+  const act = async (path: string, ok: string) => { try { await api(path, { body: {} }); toast(ok); reload(); } catch (e) { toast((e as Error).message, "err"); } };
+  return (
+    <div className="stack">
+      <div className="row">{data.sites.map((s: any) => <span key={s.state} className="badge">{s.state}: {s.n}</span>)}</div>
+      <h3>Domain names</h3>{data.domains.length ? <div className="table-wrap"><table className="table"><thead><tr><th>Name</th><th>Customer</th><th>State</th><th>Until</th><th /></tr></thead><tbody>{data.domains.map((d: any) => <tr key={d.id}><td>{d.hostname}<div className="tiny muted">{d.source}</div></td><td className="small">{d.email}</td><td>{d.stage || d.status}{d.last_error && <div className="small" style={{ color: "var(--err)" }}>{d.last_error}</div>}</td><td className="small">{d.expires_at ? fmtDate(d.expires_at) : ""}</td><td>{d.stage === "renew" && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/renewed`, "Marked as renewed")}>I've renewed it</button>}{d.stage === "registering" && d.last_error && <button className="btn btn-sm" onClick={() => act(`/api/admin/domains/${d.id}/retry`, "It will be tried again")}>Not registered: try again</button>}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
+      <h3>Subscription and domain payments</h3>{data.orders.length ? <div className="table-wrap"><table className="table"><thead><tr><th>When</th><th>Customer</th><th>For</th><th>Amount</th><th>Status</th></tr></thead><tbody>{data.orders.map((o: any) => <tr key={o.id}><td className="small">{fmtDate(o.created_at)}</td><td className="small">{o.email}</td><td>{o.kind}</td><td>{money(o.charge_minor, o.charge_currency)}</td><td>{o.status}{o.review_reason && <div className="small" style={{ color: "var(--err)" }}>{o.review_reason}</div>}</td></tr>)}</tbody></table></div> : <p className="muted">None yet.</p>}
+    </div>
+  );
+}
+
 function Orders() {
   const { data } = useAsync(() => api("/api/admin/orders"), []);
   if (!data) return <Spinner />;
@@ -132,12 +147,13 @@ function Settings() {
   const LABELS: Record<string, string> = {
     hosting_fee_status: "Hosting fee status (not_set / announced / active)", hosting_fee_amount: "Hosting fee amount (approved figure only)", hosting_fee_amount_personal: "Hosting fee: personal sites (approved figure only)", hosting_fee_amount_business: "Hosting fee: business sites (approved figure only)", hosting_fee_amount_ecommerce: "Hosting fee: online stores (approved figure only)", hosting_fee_currency: "Hosting fee currency", hosting_fee_interval: "Hosting fee interval (e.g. month)",
     assistant_daily_token_budget: "Daily help assistant token budget (0 pauses the assistant)",
+    domain_margin_cents: "Your margin on each domain name, in US cents (150 = $1.50)", ugx_per_usd: "Shillings per dollar for Mobile Money (empty = dollars only)",
     ai_daily_call_budget: "AI suggestions allowed per day across all customers (0 pauses AI)",
     ai_generations_per_project: "AI suggestions allowed per site", free_previews_per_day: "Free previews per day", operator_display_name: "Operator name (internal, not shown publicly)", operator_status_note: "Operator status note (internal, not shown publicly)", support_email: "Public support email (leave empty if none)",
   };
   return (
     <form className="card stack" style={{ maxWidth: 720 }} onSubmit={async (e) => { e.preventDefault(); try { await api("/api/admin/settings", { method: "PUT", body: vals ?? {} }); toast("Settings saved"); setVals(null); reload(); } catch (er) { toast((er as Error).message, "err"); } }}>
-      <div className="alert warn small">Hosting fees are displayed to customers but never charged automatically. Only set “active” once a recurring hosting price and billing flow have been approved.</div>
+      <div className="alert warn small">Setting the hosting status to “active” starts real subscriptions: 3 months included, then renewals. It needs the payment provider and email to be set up. Sites already online get at least 30 days' notice.</div>
       {Object.keys(LABELS).map((k) => <label key={k} className="field"><span>{LABELS[k]}</span><input value={vals?.[k] ?? saved[k] ?? ""} onChange={(e) => setVals({ ...vals, [k]: e.target.value })} /></label>)}
       <button className="btn btn-primary" style={{ justifySelf: "start" }}>Save settings</button>
     </form>

@@ -5,6 +5,8 @@ import { Icon, LoadingPage, Logo, Modal, SiteThumb, Spinner, ThemeToggle } from 
 import { PLANS } from "../../shared/pricing";
 import { OrdersManager, ProductsManager } from "./Store";
 import { TemplateGallery } from "../pages/Marketing";
+import { ownAddressNote } from "../../shared/pricing";
+import { AddressCard, ServiceHistory, SubscriptionCard, useServices } from "./Services";
 
 export function RequireAuth() {
   const { me, loading } = useApp();
@@ -210,9 +212,9 @@ export function NewProject() {
             {slug.length < 3 ? "At least 3 letters or numbers." : slugState.checking ? "Checking…" : slugState.available ? `Available. We'll set it up for you automatically, with https, when you publish.` : slugState.reason || ""}
             {slugState.available === false && slugState.suggestion && <> <button type="button" className="btn btn-sm btn-outline" style={{ marginLeft: ".4rem" }} onClick={() => setSlug(slugState.suggestion!)}>Use {slugState.suggestion}</button></>}
           </span>
-          <span className="help">Connecting a domain you own (like yourbusiness.com) is coming soon.</span>
+          <span className="help">{ownAddressNote(config?.domains)}</span>
         </div>
-        <p className="muted small" style={{ margin: 0 }}>Free to build and preview. When you publish: a one-time {usd(PLANS[type as keyof typeof PLANS].priceCents)} build fee, then {hp.label} per {hp.interval} for hosting &amp; maintenance.</p>
+        <p className="muted small" style={{ margin: 0 }}>Free to build and preview. When you publish: a one-time {usd(PLANS[type as keyof typeof PLANS].priceCents)} build fee{config?.hosting.status === "active" ? `, with your first 3 months of hosting included. After that, ${hp.label} a ${hp.interval}.` : `, then ${hp.label} per ${hp.interval} for hosting & maintenance.`}</p>
         {err && <div className="alert err">{err}</div>}
         <button className="btn btn-primary btn-lg" disabled={busy || !name.trim() || !slugState.available || slugState.checking}>{busy && <Spinner />} Continue</button>
       </form>
@@ -226,6 +228,7 @@ export function Publish() {
   const { toast, config, ask } = useApp();
   const { data, reload } = useAsync(() => api(`/api/projects/${id}`), [id]);
   const vers = useAsync(() => api(`/api/projects/${id}/versions`), [id]);
+  const svc = useServices(id!);
   const [rights, setRights] = useState(false);
   const [aiAck, setAiAck] = useState(false);
   const [busy, setBusy] = useState("");
@@ -269,7 +272,7 @@ export function Publish() {
             {hasAi && <label className="check"><input type="checkbox" checked={aiAck} onChange={(e) => setAiAck(e.target.checked)} /> I've reviewed the AI-suggested text and confirm it's accurate.</label>}
             {problems.length > 0 && <div className="alert warn"><b>Before publishing:</b><ul style={{ margin: ".4rem 0 0" }}>{problems.map((x) => <li key={x}>{x}</li>)}</ul></div>}
             <div className="row">
-              <button className="btn btn-primary btn-lg" disabled={!paid || !!busy || (!p.contentRightsAck && !rights) || (hasAi && !aiAck)} onClick={() => run("pub", async () => { setProblems([]); const r = await api(`/api/projects/${id}/publish`, { body: { contentRightsAck: rights || p.contentRightsAck, aiReviewAck: aiAck } }); toast(`Published version ${r.version}!`); reload(); vers.reload(); })}>{busy === "pub" && <Spinner />} {data.publish?.status === "live" ? "Publish latest changes" : "Publish site"}</button>
+              <button className="btn btn-primary btn-lg" disabled={!paid || !!busy || (!p.contentRightsAck && !rights) || (hasAi && !aiAck)} onClick={() => run("pub", async () => { setProblems([]); const r = await api(`/api/projects/${id}/publish`, { body: { contentRightsAck: rights || p.contentRightsAck, aiReviewAck: aiAck } }); toast(`Published version ${r.version}!`); reload(); vers.reload(); svc.reload(); })}>{busy === "pub" && <Spinner />} {data.publish?.status === "live" ? "Publish latest changes" : "Publish site"}</button>
               {data.publish?.status === "live" && <button className="btn btn-danger" disabled={!!busy || p.isDemo} onClick={async () => (await ask({ title: "Take this site offline?", message: "Visitors will see a \"not published\" page until you publish again. Your content is kept.", confirmLabel: "Unpublish", danger: true })) !== null && run("unpub", async () => { await api(`/api/projects/${id}/unpublish`, { body: {} }); toast("Site unpublished"); reload(); })}>Unpublish</button>}
             </div>
             {data.publish?.status === "live" && <div className="alert ok">Live at <a href={data.publish.url} target="_blank" rel="noreferrer"><b>{data.publish.url}</b></a></div>}
@@ -287,9 +290,10 @@ export function Publish() {
             <p className="tiny muted" style={{ margin: 0 }}>Your free address: {location.origin}/s/{p.slug}/</p>
           </div>
           <div className="card stack-sm">
-            <h2 style={{ fontSize: "1.1rem", margin: 0 }}>Custom domain</h2>
-            <DomainBox id={id!} />
+            <h2 style={{ fontSize: "1.1rem", margin: 0 }}>Your own address</h2>
+            <AddressCard id={id!} data={svc.data} reload={svc.reload} />
           </div>
+          <SubscriptionCard id={id!} data={svc.data} reload={svc.reload} />
           <div className="card stack-sm">
             <h2 style={{ fontSize: "1.1rem", margin: 0 }}>Published versions</h2>
             {!vers.data ? <Spinner /> : vers.data.versions.length === 0 ? <p className="muted small" style={{ margin: 0 }}>Nothing published yet.</p> : (
@@ -305,7 +309,9 @@ export function Publish() {
             <a className="btn btn-sm" style={{ justifySelf: "start" }} href={`/api/projects/${id}/export`}>Download a copy (ZIP)</a>
           </div>
           <PaymentsHistory id={id!} />
-          {config && <p className="tiny muted">Hosting &amp; maintenance: {hostingPrice(config, p.type).label} per site per {hostingPrice(config, p.type).interval}. {hostingPrice(config, p.type).notice}</p>}
+          {svc.data && <ServiceHistory orders={svc.data.orders} />}
+          {svc.waiting && <div className="alert info small" role="status"><Spinner /> Checking your payment…</div>}
+          {config && config.hosting.status !== "active" && <p className="tiny muted">Hosting &amp; maintenance: {hostingPrice(config, p.type).label} per site per {hostingPrice(config, p.type).interval}. {hostingPrice(config, p.type).notice}</p>}
         </div>
       </div>
     </div>
@@ -322,22 +328,6 @@ function SlugEditor({ id, slug, onSaved }: { id: string; slug: string; onSaved: 
   const [v, setV] = useState(slug);
   const { toast } = useApp();
   return <form className="row" onSubmit={async (e) => { e.preventDefault(); try { await api(`/api/projects/${id}`, { method: "PATCH", body: { slug: v } }); toast("Address updated"); onSaved(); } catch (er) { toast((er as Error).message, "err"); } }}><span className="small muted">/s/</span><input className="input" style={{ flex: 1 }} value={v} onChange={(e) => setV(e.target.value.toLowerCase())} aria-label="Site address" /><button className="btn btn-sm" disabled={v === slug}>Save</button></form>;
-}
-
-function DomainBox({ id }: { id: string }) {
-  const { data, reload } = useAsync(() => api(`/api/projects/${id}/domains`), [id]);
-  const [host, setHost] = useState("");
-  const { toast } = useApp();
-  if (!data) return <Spinner />;
-  return (
-    <div className="stack-sm">
-      <div className="alert info small">{data.note}</div>
-      {data.domains.map((d: any) => <div key={d.id} className="small row between"><span>{d.hostname}</span><span className="badge">Not available yet</span></div>)}
-      <form className="row" onSubmit={async (e) => { e.preventDefault(); try { await api(`/api/projects/${id}/domains`, { body: { hostname: host } }); setHost(""); toast("Saved. We'll notify you when custom domains launch."); reload(); } catch (er) { toast((er as Error).message, "err"); } }}>
-        <input className="input" style={{ flex: 1 }} placeholder="www.yourdomain.com" value={host} onChange={(e) => setHost(e.target.value)} aria-label="Domain you own" /><button className="btn btn-sm">Register interest</button>
-      </form>
-    </div>
-  );
 }
 
 export function Leads() {

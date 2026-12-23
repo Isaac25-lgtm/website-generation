@@ -35,6 +35,7 @@ export interface Config {
   email: { configured: boolean };
   storage: string;
   hosting: { status: string; amount: string; amounts?: Partial<Record<"personal" | "business" | "ecommerce", string>>; currency: string; interval: string };
+  domains?: { connect: boolean; buy: boolean };
   operator: { name: string; note: string; supportEmail: string };
   demos: { slug: string; type: string; url: string }[];
 }
@@ -129,6 +130,12 @@ export function hostingPrice(config: Config | null, type?: string): { label: str
   const range = lo === hi ? fmt(lo) : cur === "USD" ? `$${lo}–$${hi}` : `${cur} ${lo}–${hi}`;
   const byType = { personal: fmt(amounts.personal), business: fmt(amounts.business), ecommerce: fmt(amounts.ecommerce) };
   return { label: fmt(amounts[kind]), range, byType, amount: amounts[kind], interval, notice: hostingNotice(h?.status) };
+}
+
+/** One place for the price line, so every page says the same thing. */
+export function hostingLine(config: Config | null, type: string): string {
+  const h = hostingPrice(config, type);
+  return config?.hosting.status === "active" ? `First 3 months included, then ${h.label} / ${h.interval}, hosting included` : `+ ${h.label} / ${h.interval} hosting & maintenance`;
 }
 
 export function money(minor: number, currency: string) {

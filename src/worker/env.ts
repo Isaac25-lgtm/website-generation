@@ -3,7 +3,9 @@ import type { Context } from "hono";
 // Secrets are optional at runtime. `wrangler types` marks any secret found in a local .dev.vars as required,
 // so they are omitted from the generated Env and redeclared here; the type is the same with or without .dev.vars.
 type SecretKeys = "SESSION_SECRET" | "PUBLIC_BASE_URL" | "ADMIN_EMAILS" | "GOOGLE_CLIENT_ID" | "GOOGLE_CLIENT_SECRET" | "DODO_API_KEY" | "DODO_WEBHOOK_SECRET"
-  | "DODO_PRODUCT_PERSONAL" | "DODO_PRODUCT_BUSINESS" | "DODO_PRODUCT_ECOMMERCE" | "RESEND_API_KEY" | "EMAIL_FROM" | "TURNSTILE_SECRET" | "DEEPSEEK_API_KEY" | "DEEPSEEK_MODEL";
+  | "DODO_PRODUCT_PERSONAL" | "DODO_PRODUCT_BUSINESS" | "DODO_PRODUCT_ECOMMERCE" | "RESEND_API_KEY" | "EMAIL_FROM" | "TURNSTILE_SECRET" | "DEEPSEEK_API_KEY" | "DEEPSEEK_MODEL"
+  | "SERVICE_PROVIDER" | "SERVICE_SANDBOX" | "FLUTTERWAVE_SECRET_KEY" | "FLUTTERWAVE_WEBHOOK_HASH"
+  | "CF_API_TOKEN" | "CF_ACCOUNT_ID" | "CF_ZONE_ID" | "DOMAIN_TARGET" | "DOMAIN_REGISTRAR" | "PLATFORM_HOSTS";
 
 export interface AppEnv extends Omit<Env, SecretKeys> {
   MEDIA?: R2Bucket;
@@ -22,6 +24,18 @@ export interface AppEnv extends Omit<Env, SecretKeys> {
   TURNSTILE_SECRET?: string;
   DEEPSEEK_API_KEY?: string; // "Ask ImprintSites AI" help assistant; unset = assistant says it is not switched on
   DEEPSEEK_MODEL?: string;
+  // Subscription and domain payments (lib/services). Unset = those payments are not offered.
+  SERVICE_PROVIDER?: string; // flutterwave | sandbox
+  SERVICE_SANDBOX?: string; // "1" in .dev.vars only: a pretend provider and registrar for local testing
+  FLUTTERWAVE_SECRET_KEY?: string;
+  FLUTTERWAVE_WEBHOOK_HASH?: string;
+  // Customers' own domains (lib/domains). Unset = shown as coming soon.
+  CF_API_TOKEN?: string;
+  CF_ACCOUNT_ID?: string;
+  CF_ZONE_ID?: string; // the zone of ImprintSites' own domain
+  DOMAIN_TARGET?: string; // e.g. sites.imprintsites.example, with a wildcard DNS record
+  DOMAIN_REGISTRAR?: string; // cloudflare | sandbox
+  PLATFORM_HOSTS?: string; // extra hostnames that serve the builder itself, comma separated
 }
 
 export interface SessionUser {

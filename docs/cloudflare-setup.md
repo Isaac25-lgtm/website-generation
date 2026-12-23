@@ -29,7 +29,7 @@ The "Continue with Google" buttons activate automatically.
 ## 5. Dodo Payments
 See `docs/dodo-integration.md`.
 
-## 6. Email notifications (optional)
+## 6. Email (required before charging the subscription)
 Verify a sending domain with Resend, then set the secrets `RESEND_API_KEY` and `EMAIL_FROM` (for example `ImprintSites AI <noreply@motionimprints.tech>`). This enables password-reset emails and lead and order alerts.
 
 ## 7. Operator details for legal pages
@@ -37,3 +37,17 @@ Admin → Settings: set the operator display name, the status note (for example 
 
 ## 8. Nicer URL (optional)
 The workers.dev address uses the account's subdomain (`omodingisaac123`). You can rename it under Workers → Subdomain, which affects every Worker on the account, or attach a custom domain such as `sites.motionimprints.tech` as a Worker route. If you do, set `PUBLIC_BASE_URL` and update the Google and Dodo URLs.
+
+## 9. Subscription payments (Flutterwave)
+1. Get the account approved, in writing, for a website-builder subscription with hosting included and for domain registration fees.
+2. In **test mode** first: `npx wrangler secret put SERVICE_PROVIDER` (value `flutterwave`), then `FLUTTERWAVE_SECRET_KEY` and `FLUTTERWAVE_WEBHOOK_HASH`.
+3. In Flutterwave, set the webhook URL to `https://imprintsites.omodingisaac123.workers.dev/api/webhooks/flutterwave` with the same secret hash.
+4. Pay, fail, refund and auto-renew one test order each, and check Admin → Services.
+5. Optional: set `ugx_per_usd` in Admin → Settings to offer shillings, which mobile money needs.
+6. Set up email (section 6), then set `hosting_fee_status` to `active` in Admin → Settings.
+
+## 10. Customers' own domains
+See `docs/domain-publishing.md`.
+
+## 11. Backups
+`npm run backup` downloads the production database into `backups/` (never committed; it holds personal data), restores it into memory and compares every table. Run it before each migration.

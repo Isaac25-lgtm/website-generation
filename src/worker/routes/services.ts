@@ -1,0 +1,229 @@
+import { Hono } from "hono";
+import { z } from "zod";
+import type { Ctx, HonoEnv } from "../env";
+import { HttpError, baseUrl, now } from "../env";
+import { coverage, domainPriceCents, TERMS, type HostingRow } from "../../shared/hosting";
+import { audit, enforceRate, requireUser } from "../lib/auth";
+import { newId, timingSafeEqual } from "../lib/crypto";
+import { paymentsMode } from "../lib/dodo";
+import { advanceOwned, connectAvailable, connectDomain, domainTick, getDomain, HOSTNAME, isBareName, removeDomain, startPurchase, type DomainRow } from "../lib/domains";
+import { monthlyPrice } from "../lib/hosting";
+import { applyOrder, cardToken, createOrder, hostingActiveFrom, settings } from "../lib/orders";
+import { registrar } from "../lib/registrar";
+import { sandboxOn, serviceProvider, setSandbox } from "../lib/services";
+import { ownedProject } from "../lib/site";
+
+// The ImprintSites subscription and customers' own addresses.
+export const services = new Hono<HonoEnv>();
+
+const Currency = z.enum(["USD", "UGX"]).default("USD");
+
+async function hostingView(c: Ctx, projectId: string, type: "personal" | "business" | "ecommerce", userId: string) {
+  const [h, activeFrom, price, s] = await Promise.all([
+    c.env.DB.prepare("SELECT started_at, included_until, paid_through, auto_renew FROM site_hosting WHERE project_id = ?").bind(projectId).first<HostingRow & { auto_renew: number }>(),
+    hostingActiveFrom(c.env), monthlyPrice(c.env, type), settings(c.env, ["ugx_per_usd"]),
+  ]);
+  const provider = serviceProvider(c.env);
+  const card = provider ? await c.env.DB.prepare("SELECT last4, expiry FROM saved_cards WHERE user_id = ? AND provider = ?").bind(userId, provider.id).first<{ last4: string | null; expiry: string | null }>() : null;
+  return {
+    active: !!activeFrom, monthlyCents: price, terms: TERMS, canPay: !!activeFrom && !!provider && !!h,
+    currencies: provider ? ["USD", ...(Number(s.ugx_per_usd) > 0 ? ["UGX"] : [])] : [], savedCards: !!provider?.savedCards, card,
+    ...(h ? { startedAt: h.started_at, autoRenew: !!h.auto_renew, ...coverage(h, now(), activeFrom) } : {}),
+  };
+}
+
+const domainView = (d: DomainRow) => ({
+  id: d.id, hostname: d.hostname, source: d.source, status: d.status, stage: d.stage, target: d.target, problem: d.source === "purchased" ? (d.stage === "failed" ? d.last_error : null) : d.last_error,
+  expiresAt: d.expires_at, renewalCents: d.renewal_cents, createdAt: d.created_at,
+});
+
+services.get("/projects/:id", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const [domains, orders] = await Promise.all([
+    c.env.DB.prepare("SELECT * FROM domains WHERE project_id = ? ORDER BY created_at DESC").bind(p.id).all<DomainRow>(),
+    c.env.DB.prepare("SELECT id, kind, months, amount_cents, charge_currency, charge_minor, status, period_end, created_at FROM service_orders WHERE project_id = ? ORDER BY created_at DESC LIMIT 20").bind(p.id).all(),
+  ]);
+  return c.json({ hosting: await hostingView(c, p.id, p.site_type, u.id), domains: { connect: connectAvailable(c.env), buy: !!registrar(c.env) && !!serviceProvider(c.env), list: domains.results.map(domainView) }, orders: orders.results, mode: paymentsMode(c.env) });
+});
+
+// ───── Subscription ─────
+services.post("/projects/:id/hosting/pay", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const b = z.object({ months: z.union([z.literal(1), z.literal(3), z.literal(12)]), currency: Currency, autoRenew: z.boolean().default(false) }).parse(await c.req.json());
+  if (!(await hostingActiveFrom(c.env))) throw new HttpError(400, "There's nothing to pay yet. Hosting isn't being charged.", "not_active");
+  if (!(await c.env.DB.prepare("SELECT 1 FROM site_hosting WHERE project_id = ?").bind(p.id).first())) throw new HttpError(400, "Publish your site first. Your included months start then.");
+  await enforceRate(c.env, `svcpay:${u.id}`, 15, 3600);
+  const auto = b.autoRenew && b.months === 1 && b.currency === "USD" && !!serviceProvider(c.env)?.savedCards;
+  // Consent to automatic charges is recorded separately from the payment itself.
+  await c.env.DB.batch([
+    c.env.DB.prepare("UPDATE site_hosting SET auto_renew = ?, updated_at = ? WHERE project_id = ?").bind(auto ? 1 : 0, now(), p.id),
+    ...(auto ? [c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at) VALUES (?, ?, ?, 'auto_renew', '2026-12-23', ?)").bind(newId("cns"), u.id, p.id, now())] : []),
+  ]);
+  const r = await createOrder(c.env, {
+    kind: "hosting", projectId: p.id, userId: u.id, email: u.email, name: u.name || p.name, months: b.months, cents: (await monthlyPrice(c.env, p.site_type)) * b.months, currency: b.currency,
+    description: `ImprintSites subscription, ${b.months} month${b.months === 1 ? "" : "s"}`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c),
+  });
+  return c.json({ checkoutUrl: r!.redirectUrl, order: r!.id });
+});
+
+services.post("/projects/:id/hosting/auto-renew", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const { on } = z.object({ on: z.boolean() }).parse(await c.req.json());
+  const provider = serviceProvider(c.env);
+  if (on && !(provider && (await cardToken(c.env, u.id, provider.id)))) throw new HttpError(400, "Pay for one month with a card first, and tick automatic renewal.");
+  await c.env.DB.prepare("UPDATE site_hosting SET auto_renew = ?, updated_at = ? WHERE project_id = ?").bind(on ? 1 : 0, now(), p.id).run();
+  if (on) await c.env.DB.prepare("INSERT INTO consents (id, user_id, project_id, kind, version, created_at) VALUES (?, ?, ?, 'auto_renew', '2026-12-23', ?)").bind(newId("cns"), u.id, p.id, now()).run();
+  // The card is forgotten as soon as no site needs it.
+  else await c.env.DB.prepare("DELETE FROM saved_cards WHERE user_id = ?1 AND NOT EXISTS (SELECT 1 FROM site_hosting h JOIN projects p ON p.id = h.project_id WHERE p.owner_id = ?1 AND h.auto_renew = 1)").bind(u.id).run();
+  await audit(c.env, u.id, on ? "services.auto_renew_on" : "services.auto_renew_off", "project", p.id);
+  return c.json({ ok: true });
+});
+
+/** Back from the payment page: look the order up now instead of waiting for a notification. */
+services.post("/orders/:oid/check", async (c) => {
+  const u = requireUser(c);
+  const o = await c.env.DB.prepare("SELECT id, status, applied_at FROM service_orders WHERE id = ? AND user_id = ?").bind(c.req.param("oid"), u.id).first<{ id: string; status: string; applied_at: number | null }>();
+  if (!o) throw new HttpError(404, "Payment not found.");
+  if (o.applied_at) return c.json({ status: o.status });
+  await enforceRate(c.env, `svccheck:${o.id}`, 30, 300);
+  const status = await applyOrder(c.env, o.id).catch(() => "pending" as const);
+  if (status === "paid") setUpDomains(c);
+  return c.json({ status });
+});
+
+/** Start on a bought name straight after payment; the scheduled job finishes anything that takes longer. */
+const setUpDomains = (c: Ctx) => c.executionCtx.waitUntil(domainTick(c.env, 5).then(() => domainTick(c.env, 5)).catch((e) => console.log("domain setup error", (e as Error).message)));
+
+// ───── Own address ─────
+const cleanHost = (v: string) => v.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/[/?#].*$/, "").replace(/\.$/, "");
+
+services.post("/projects/:id/domains/connect", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const host = cleanHost(z.object({ hostname: z.string().max(300) }).parse(await c.req.json()).hostname);
+  if (!HOSTNAME.test(host)) throw new HttpError(400, "Enter an address like www.yourbusiness.com.");
+  await enforceRate(c.env, `domain:${u.id}`, 20, 3600);
+  // A bare name can't carry the record we need, so connect its www form and explain the rest.
+  const d = await connectDomain(c.env, p.id, isBareName(host) ? `www.${host}` : host);
+  await audit(c.env, u.id, "domain.connect_started", "domain", d.id, { hostname: d.hostname });
+  return c.json({ domain: domainView(d) });
+});
+
+services.post("/projects/:id/domains/:did/check", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const d = await getDomain(c.env, p.id, c.req.param("did"));
+  if (!d) throw new HttpError(404, "Address not found.");
+  await enforceRate(c.env, `domaincheck:${p.id}`, 30, 600);
+  if (d.source === "owned" && d.status !== "active") return c.json({ domain: domainView(await advanceOwned(c.env, d)) });
+  return c.json({ domain: domainView(d) });
+});
+
+services.post("/projects/:id/domains/:did/help", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const d = await getDomain(c.env, p.id, c.req.param("did"));
+  if (!d) throw new HttpError(404, "Address not found.");
+  const b = z.object({ registrar: z.string().trim().max(80).default(""), contact: z.string().trim().max(120).default("") }).parse(await c.req.json().catch(() => ({})));
+  await enforceRate(c.env, `domainhelp:${u.id}`, 5, 86400, "We already have your request and will be in touch.");
+  const t = now();
+  await c.env.DB.prepare("INSERT INTO support_tickets (id, user_id, category, name, email, subject, message, status, created_at, updated_at) VALUES (?, ?, 'technical', ?, ?, ?, ?, 'open', ?, ?)")
+    .bind(newId("tkt"), u.id, u.name || u.email, u.email, `Connect ${d.hostname} for me`, `Site: ${p.name} (${p.id})\nAddress: ${d.hostname}\nBought from: ${b.registrar || "not sure"}\nContact: ${b.contact || u.email}\n\nRecord needed: CNAME ${d.hostname} -> ${d.target}\n\nNever ask for the customer's password. Use the company's own shared or delegated access, or guide them on a call.`, t, t).run();
+  return c.json({ ok: true });
+});
+
+services.delete("/projects/:id/domains/:did", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const d = await getDomain(c.env, p.id, c.req.param("did"));
+  if (!d) throw new HttpError(404, "Address not found.");
+  await removeDomain(c.env, d);
+  await audit(c.env, u.id, "domain.removed", "domain", d.id, { hostname: d.hostname });
+  return c.json({ ok: true });
+});
+
+function shop(c: Ctx) {
+  const reg = registrar(c.env);
+  if (!reg || !serviceProvider(c.env)) throw new HttpError(503, "Buying an address here isn't available yet.", "not_available");
+  return reg;
+}
+async function priced(c: Ctx, offers: Awaited<ReturnType<ReturnType<typeof shop>["check"]>>) {
+  const margin = Number((await settings(c.env, ["domain_margin_cents"])).domain_margin_cents) || 0;
+  // Premium names and names without a clear dollar price are left out rather than sold at a loss.
+  return offers.filter((o) => !o.available || (!o.premium && o.costCents && o.renewalCents)).map((o) => ({
+    name: o.name, available: o.available, ...(o.available ? { costCents: o.costCents!, priceCents: domainPriceCents(o.costCents!, margin), renewalCents: domainPriceCents(o.renewalCents!, margin) } : {}),
+  }));
+}
+
+services.get("/domains/search", async (c) => {
+  const u = requireUser(c), reg = shop(c);
+  const q = z.string().trim().min(2).max(63).parse(c.req.query("q"));
+  await enforceRate(c.env, `domsearch:${u.id}`, 40, 3600);
+  const host = cleanHost(q).replace(/^www\./, "");
+  const found = HOSTNAME.test(host) && isBareName(host) ? [...(await reg.check(c.env, [host])), ...(await reg.suggest(c.env, host.split(".")[0]))] : await reg.suggest(c.env, q);
+  const seen = new Set<string>();
+  const list = (await priced(c, found)).filter((o) => !seen.has(o.name) && seen.add(o.name)).map(({ costCents: _c, ...o }) => o);
+  return c.json({ results: list.slice(0, 12) });
+});
+
+const ContactBody = z.object({
+  name: z.string().trim().min(2).max(100), organization: z.string().trim().max(100).default(""), email: z.string().trim().email().max(200),
+  phone: z.string().trim().regex(/^\+[0-9][0-9 .-]{6,18}$/, "Enter your phone number with its country code, like +256 700 000000."),
+  address: z.string().trim().min(3).max(150), city: z.string().trim().min(2).max(80), region: z.string().trim().min(2).max(80), postcode: z.string().trim().min(2).max(16), country: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/),
+});
+
+services.post("/projects/:id/domains/buy", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id")), reg = shop(c);
+  const parsed = z.object({ name: z.string().max(100), expectedCents: z.number().int().positive(), currency: Currency, contact: ContactBody, agree: z.literal(true, "Please confirm the name is spelled correctly.") }).safeParse(await c.req.json().catch(() => ({})));
+  if (!parsed.success) throw new HttpError(400, parsed.error.issues[0]?.message || "Please check your details.");
+  const b = parsed.data, name = cleanHost(b.name);
+  if (!HOSTNAME.test(name) || !isBareName(name)) throw new HttpError(400, "Choose a name from the list.");
+  await enforceRate(c.env, `domainbuy:${u.id}`, 10, 3600);
+  const [o] = await priced(c, await reg.check(c.env, [name]));
+  if (!o?.available) throw new HttpError(409, "That name has just been taken. Please choose another.", "taken");
+  if (o.priceCents !== b.expectedCents) throw new HttpError(409, `The price of ${name} is now $${o.priceCents! / 100}. Please check and try again.`, "price_changed", { priceCents: o.priceCents });
+  const phone = `+${b.contact.phone.replace(/\D/g, "")}`;
+  const domainId = await startPurchase(c.env, { projectId: p.id, name, contact: { ...b.contact, phone }, costCents: o.costCents!, priceCents: o.priceCents!, renewalCents: o.renewalCents! });
+  const r = await createOrder(c.env, {
+    kind: "domain_registration", projectId: p.id, userId: u.id, email: u.email, name: b.contact.name, domainId, months: 12, cents: o.priceCents!, currency: b.currency,
+    description: `${name}, first year`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c),
+  });
+  await audit(c.env, u.id, "domain.purchase_started", "domain", domainId, { hostname: name, cents: o.priceCents });
+  return c.json({ checkoutUrl: r!.redirectUrl, order: r!.id });
+});
+
+services.post("/projects/:id/domains/:did/renew", async (c) => {
+  const u = requireUser(c), p = await ownedProject(c, u, c.req.param("id"));
+  const d = await getDomain(c.env, p.id, c.req.param("did"));
+  if (!d || d.source !== "purchased" || !d.expires_at || !d.renewal_cents) throw new HttpError(404, "Address not found.");
+  if (d.stage === "renew") throw new HttpError(409, "This renewal is already paid and being processed.");
+  const { currency } = z.object({ currency: Currency }).parse(await c.req.json().catch(() => ({})));
+  await enforceRate(c.env, `svcpay:${u.id}`, 15, 3600);
+  const r = await createOrder(c.env, { kind: "domain_renewal", projectId: p.id, userId: u.id, email: u.email, name: u.name || p.name, domainId: d.id, months: 12, cents: d.renewal_cents, currency, description: `${d.hostname}, one more year`, returnUrl: `${baseUrl(c)}/projects/${p.id}/publish`, siteUrl: baseUrl(c) });
+  return c.json({ checkoutUrl: r!.redirectUrl, order: r!.id });
+});
+
+// ───── Pretend payment page: local testing only ─────
+services.get("/sandbox/pay/:oid", async (c) => {
+  if (!sandboxOn(c.env)) return c.json({ error: "Not found" }, 404);
+  const o = await c.env.DB.prepare("SELECT project_id FROM service_orders WHERE id = ?").bind(c.req.param("oid")).first<{ project_id: string }>();
+  if (!o) return c.json({ error: "Not found" }, 404);
+  await setSandbox(c.env, c.req.param("oid"), c.req.query("result") === "failed" ? "failed" : "paid");
+  return c.redirect(`/projects/${o.project_id}/publish?order=${c.req.param("oid")}`);
+});
+
+// ───── Flutterwave notifications ─────
+export const serviceHooks = new Hono<HonoEnv>();
+serviceHooks.post("/flutterwave", async (c) => {
+  const secret = c.env.FLUTTERWAVE_WEBHOOK_HASH;
+  if (!secret) return c.json({ error: "not configured" }, 503);
+  // The header only keeps strangers from triggering lookups; what is paid is always read back from Flutterwave.
+  if (!timingSafeEqual(c.req.header("verif-hash") ?? "", secret)) return c.json({ error: "invalid signature" }, 401);
+  const raw = await c.req.text();
+  if (raw.length > 256_000) return c.json({ error: "too large" }, 413);
+  let ref = "";
+  try { const j = JSON.parse(raw) as any; ref = String(j?.data?.tx_ref ?? j?.txRef ?? ""); } catch { return c.json({ error: "bad json" }, 400); }
+  if (!/^svc_[a-z0-9]+$/.test(ref)) return c.json({ ok: true, result: "ignored" });
+  try {
+    const result = await applyOrder(c.env, ref);
+    if (result === "paid") setUpDomains(c);
+    return c.json({ ok: true, result });
+  }
+  catch (e) { console.log("flutterwave hook error", ref, (e as Error).message); return c.json({ error: "processing failed" }, 500); }
+});

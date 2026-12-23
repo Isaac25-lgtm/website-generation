@@ -172,7 +172,7 @@ describe("assistant facts come from the same source as /api/config", () => {
     appName: "ImprintSites AI", prices: [], payments: { provider: "dodo", configured: false, mode: "test" }, ai: { available: false, perProjectLimit: 20 },
     google: { enabled: false }, browserRun: { bound: false }, email: { configured: false }, storage: "d1",
     hosting: { status: "announced", amount: "", amounts: { personal: "3", business: "4", ecommerce: "5" }, currency: "USD", interval: "month" },
-    operator: { name: "ImprintSites AI", note: "", supportEmail: "" }, demos: [], ...o,
+    operator: { name: "ImprintSites AI", note: "", supportEmail: "" }, demos: [], domains: { connect: false, buy: false }, ...o,
   }) as any;
 
   it("never names another company as the operator (owner: ImprintSites AI is independent)", () => {
@@ -183,7 +183,7 @@ describe("assistant facts come from the same source as /api/config", () => {
 
   it("states the locked build prices, hosting amounts, currency and interval exactly", () => {
     const p = systemPrompt(cfg({ hosting: { status: "active", amount: "", amounts: { personal: "3", business: "4.50", ecommerce: "5" }, currency: "EUR", interval: "year" }, operator: { name: "Motion Analytics", note: "", supportEmail: "help@example.com" } }), "pricing");
-    for (const s of ["USD 20", "USD 25", "USD 100", "EUR 4.50", "per year", "help@example.com", "Automatic recurring collection is unavailable."]) expect(p).toContain(s);
+    for (const s of ["USD 20", "USD 25", "USD 100", "EUR 4.50", "per year", "help@example.com", "never charge a card you haven't agreed to"]) expect(p).toContain(s);
     expect(p).not.toMatch(/undefined|NaN|\$/);
   });
 
@@ -194,6 +194,13 @@ describe("assistant facts come from the same source as /api/config", () => {
     expect(systemPrompt(cfg(), "home")).toContain("announced but is not being charged automatically");
   });
 
+  it("only talks about own addresses the way they work right now", () => {
+    expect(systemPrompt(cfg({}), "publish")).toContain("coming soon");
+    const on = systemPrompt(cfg({ domains: { connect: true, buy: true }, hosting: { status: "active", amount: "", amounts: { personal: "3", business: "4", ecommerce: "5" }, currency: "USD", interval: "month" } }), "publish");
+    expect(on).toContain("we register it to you and connect it automatically");
+    expect(on).toContain("first 3 months are included");
+    expect(on).not.toContain("Never claim we sell");
+  });
   it("keeps unset hosting distinct from announced fees and uses the public price defaults", () => {
     const prompt = systemPrompt(cfg({ hosting: { status: "not_set", amounts: {}, currency: "USD", interval: "month" } }), "pricing");
     expect(prompt).toContain("has not been announced");
@@ -228,7 +235,7 @@ describe("page-aware starter questions and guides", () => {
 
   it("sends only the current page's guide, and asks for detailed step-by-step answers", async () => {
     const { PAGE_GUIDES } = await import("../../src/shared/assistant-guides");
-    const cfg = { payments: { configured: false, mode: "test" }, google: { enabled: false }, email: { configured: false }, hosting: { status: "announced", amount: "", amounts: { personal: "3", business: "4", ecommerce: "5" }, currency: "USD", interval: "month" }, operator: { name: "ImprintSites AI", note: "", supportEmail: "" } } as any;
+    const cfg = { payments: { configured: false, mode: "test" }, domains: { connect: false, buy: false }, google: { enabled: false }, email: { configured: false }, hosting: { status: "announced", amount: "", amounts: { personal: "3", business: "4", ecommerce: "5" }, currency: "USD", interval: "month" }, operator: { name: "ImprintSites AI", note: "", supportEmail: "" } } as any;
     const editor = systemPrompt(cfg, "editor");
     expect(editor).toContain(PAGE_GUIDES.editor.guide);
     expect(editor).not.toContain(PAGE_GUIDES.store.guide);

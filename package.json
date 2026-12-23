@@ -9,6 +9,7 @@
     "build:scenes": "node scripts/build-scenes.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && node scripts/release-check.mjs && wrangler deploy",
+    "backup": "node scripts/backup.mjs",
     "release:check": "node scripts/release-check.mjs",
     "typecheck": "wrangler types && tsc -b",
     "test": "vitest run",

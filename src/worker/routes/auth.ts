@@ -191,14 +191,16 @@ account.post("/password", async (c) => {
 
 account.get("/export", async (c) => {
   const u = requireUser(c);
-  const [user, projects, payments, tickets] = await c.env.DB.batch([
+  const [user, projects, payments, tickets, orders, domains] = await c.env.DB.batch([
     c.env.DB.prepare("SELECT id, email, name, email_verified, created_at FROM users WHERE id = ?").bind(u.id),
     c.env.DB.prepare("SELECT id, name, site_type, slug, status, template_id, draft_json, created_at, updated_at FROM projects WHERE owner_id = ? AND deleted_at IS NULL").bind(u.id),
     c.env.DB.prepare("SELECT provider, mode, amount_cents, currency, status, created_at FROM payments WHERE user_id = ?").bind(u.id),
     c.env.DB.prepare("SELECT category, subject, status, created_at FROM support_tickets WHERE user_id = ?").bind(u.id),
+    c.env.DB.prepare("SELECT kind, months, amount_cents, charge_currency, charge_minor, status, created_at FROM service_orders WHERE user_id = ?").bind(u.id),
+    c.env.DB.prepare("SELECT d.hostname, d.source, d.status, d.contact_json, d.expires_at, d.created_at FROM domains d JOIN projects p ON p.id = d.project_id WHERE p.owner_id = ?").bind(u.id),
   ]);
   c.header("content-disposition", `attachment; filename="my-data-${new Date().toISOString().slice(0, 10)}.json"`);
-  return c.json({ exportedAt: new Date().toISOString(), user: user.results[0], projects: projects.results, payments: payments.results, supportTickets: tickets.results });
+  return c.json({ exportedAt: new Date().toISOString(), user: user.results[0], projects: projects.results, payments: payments.results, supportTickets: tickets.results, subscriptionAndDomainPayments: orders.results, domains: domains.results });
 });
 
 account.post("/delete-request", async (c) => {

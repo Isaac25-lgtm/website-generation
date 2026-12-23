@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { api, hostingPrice, useApp, usd } from "../lib";
+import { api, hostingLine, hostingPrice, useApp, usd } from "../lib";
 import { Field, Icon, Modal, SiteThumb, Spinner } from "../components/ui";
-import { PLANS } from "../../shared/pricing";
+import { ownAddressNote, PLANS, TEMPLATE_COUNT } from "../../shared/pricing";
 import { startIntent } from "./Home";
 
 export function Pricing() {
@@ -16,10 +16,9 @@ export function Pricing() {
         <div className="grid-3" style={{ alignItems: "stretch" }}>
           {Object.values(PLANS).map((p) => (
             <article key={p.type} className={`card plan ${p.type === "business" ? "featured" : ""}`}>
-              {p.type === "business" && <span className="tag">Most chosen</span>}
               <h2 style={{ fontSize: "1.35rem", margin: 0 }}>{p.name}</h2>
               <div className="price">{usd(p.priceCents)} <small>USD, one-time build fee</small></div>
-              <p className="small" style={{ margin: "0 0 .6rem" }}>+ {hostingPrice(config, p.type).label}/{hp.interval} hosting &amp; maintenance</p>
+              <p className="small" style={{ margin: "0 0 .6rem" }}>{hostingLine(config, p.type)}</p>
               <p className="muted" style={{ margin: 0 }}>{p.summary}</p>
               <ul>{p.includes.map((x) => <li key={x}>{x}</li>)}</ul>
               <button className={`btn ${p.type === "business" ? "btn-primary" : ""} btn-lg`} onClick={() => { startIntent(p.type, "", ""); nav(me ? `/dashboard/new?type=${p.type}` : `/signup?next=${encodeURIComponent(`/dashboard/new?type=${p.type}`)}`); }}>Start free preview</button>
@@ -36,7 +35,7 @@ export function Pricing() {
             <p className="small" style={{ margin: "0 0 .5rem" }}><strong>{hp.byType.personal}</strong> personal · <strong>{hp.byType.business}</strong> business · <strong>{hp.byType.ecommerce}</strong> online store, per site per {hp.interval}.</p>
             <p className="muted small">
               Keeps your site online at its web address over secure https, with backups, security and platform updates, and support. {hp.notice}
-              {" "}Your web address is set up automatically. Connecting a domain you own is coming soon; domains are bought from a registrar at their price and aren't included.
+              {" "}Your web address is set up automatically. {ownAddressNote(config?.domains)}
             </p>
           </div>
         </div>
@@ -167,11 +166,11 @@ export function HowItWorks() {
           {[
             ["1. Choose your website type", "Personal ($20), Business ($25) or E-commerce ($100). Each has its own guided questions. The store setup is the most detailed because it covers products, stock, delivery, payments and policies."],
             ["2. Answer guided questions", "Add your bio, services or products, photos, contact details and preferences. Upload your own images, or choose openly licensed photos with attribution handled for you. Answers save automatically, so you can come back later."],
-            ["3. Pick a template or paste an inspiration link", "Choose from nearly 300 complete templates for businesses, people and online stores (browse them all; a free account opens them in full). Or paste a website you admire: we read its high-level style (colours, fonts, spacing, shapes) using an automated browser where available, and apply it to an original design. We never copy text, images, logos or code."],
+            ["3. Pick a template or paste an inspiration link", `Choose from ${TEMPLATE_COUNT} complete templates for businesses, people and online stores (browse them all; a free account opens them in full). Or paste a website you admire: we read its high-level style (colours, fonts, spacing, shapes) using an automated browser where available, and apply it to an original design. We never copy text, images, logos or code.`],
             ["4. Generate & preview", "Your site is built from your answers using our template engine. Optional AI can polish your wording, but it never adds facts. You review everything. Preview it privately on desktop, tablet and mobile."],
             ["5. Edit and refine", "Change text, images, colours, fonts and layout, reorder sections, add pages, or type requests like “use more space” or “make it more elegant”. Every change can be undone, and checkpoints are kept."],
-            ["6. Pick your web address", "Choose the name for your site's address, for example /s/your-business. We check that it's free and set it up automatically with a secure https connection when you publish, so there's nothing to configure. Connecting a domain you already own is coming soon."],
-            ["7. Publish", `Pay the one-time build fee and your site goes live instantly. Hosting and maintenance are then ${hostingPrice(config).range} per site per month depending on the site type, billed monthly once you agree to the plan, and you can cancel any time. Publishing is unlocked only by a confirmed payment.`],
+            ["6. Pick your web address", "Choose the name for your site's address, for example /s/your-business. We check that it's free and set it up automatically with a secure https connection when you publish, so there's nothing to configure. " + ownAddressNote(config?.domains)],
+            ["7. Publish", `Pay the one-time build fee and your site goes live instantly. ${config?.hosting.status === "active" ? `Your first 3 months of hosting are included. After that the subscription is ${hostingPrice(config).range} a month depending on the site type, and you can stop any time.` : `Hosting and maintenance are then ${hostingPrice(config).range} per site per month depending on the site type, billed monthly once you agree to the plan, and you can cancel any time.`} Publishing is unlocked only by a confirmed payment.`],
             ["8. Manage", "Leads, quote requests and store orders arrive in your dashboard. Update your site at any time; earlier versions can be restored. Export your site whenever you like."],
           ].map(([h, d]) => <article className="card" key={h}><h2 style={{ fontSize: "1.25rem" }}>{h}</h2><p className="muted" style={{ margin: 0 }}>{d}</p></article>)}
         </div>

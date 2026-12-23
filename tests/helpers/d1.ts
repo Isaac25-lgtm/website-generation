@@ -35,7 +35,7 @@ export function freshEnv(extra: Record<string, unknown> = {}) {
   return { db, env: { DB: d1(db), APP_NAME: "ImprintSites AI", SESSION_SECRET: "test", ...extra } as never as import("../../src/worker/env").AppEnv };
 }
 
-export function seedProject(db: DatabaseSync, id = "prj_1", type = "business", user = "usr_1") {
+export function seedProject(db: DatabaseSync, id = "prj_test000001", type = "business", user = "usr_1") {
   db.prepare("INSERT OR IGNORE INTO users (id, email, name, role, created_at, updated_at) VALUES (?, ?, 'Test', 'customer', 1, 1)").run(user, `${user}@example.test`);
   db.prepare("INSERT INTO projects (id, owner_id, site_type, name, slug, template_id, status, created_at, updated_at) VALUES (?, ?, ?, 'Site', ?, 'b-meridian', 'preview_ready', 1, 1)").run(id, user, type, id.replace("_", "-"));
 }

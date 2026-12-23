@@ -5,6 +5,7 @@ import type { Ctx, HonoEnv } from "../env";
 import { HttpError, baseUrl, now } from "../env";
 import { audit, enforceRate, requireUser } from "../lib/auth";
 import { newId } from "../lib/crypto";
+import { startHosting } from "../lib/hosting";
 import { activeEntitlement, draftDoc, loadAssetMeta, loadStore, ownedProject, previewToken, RESERVED_SLUGS, saveDraft, uniqueSlug, type ProjectRow } from "../lib/site";
 import { aiAvailable, aiJson, CopySuggestion, COPY_JSON_SCHEMA, COPY_SYSTEM, REFINE_JSON_SCHEMA, refineSystem } from "../lib/ai";
 import { reserveSuggestion, settleSuggestion, SLOT_MESSAGE } from "../lib/ai-quota";
@@ -439,6 +440,7 @@ projects.post("/:id/publish", async (c) => {
     c.env.DB.prepare(`INSERT INTO published_sites (project_id, slug, current_version_id, status, first_published_at, last_published_at) VALUES (?, ?, ?, 'live', ?, ?)
       ON CONFLICT(project_id) DO UPDATE SET current_version_id = excluded.current_version_id, slug = excluded.slug, status = 'live', last_published_at = excluded.last_published_at`).bind(p.id, p.slug, vid, t, t),
     c.env.DB.prepare("UPDATE projects SET status = 'published', updated_at = ? WHERE id = ?").bind(t, p.id),
+    startHosting(c.env, p.id, t),
     c.env.DB.prepare("INSERT INTO publication_jobs (id, project_id, user_id, action, version, status, created_at) SELECT ?, ?, ?, 'publish', version, 'succeeded', ? FROM site_versions WHERE id = ?").bind(newId("pub"), p.id, u.id, t, vid),
   ];
   if (body.contentRightsAck && !p.content_rights_ack_at) {
@@ -514,24 +516,6 @@ projects.patch("/:id/leads/:lid", async (c) => {
   return c.json({ ok: true });
 });
 
-// ───── Domains (Stage 2 — truthful status only) ─────
-projects.get("/:id/domains", async (c) => {
-  const u = requireUser(c);
-  const p = await ownedProject(c, u, c.req.param("id"));
-  const r = await c.env.DB.prepare("SELECT id, hostname, kind, status, created_at FROM domains WHERE project_id = ?").bind(p.id).all();
-  return c.json({ domains: r.results, customDomainsAvailable: false, note: "Custom domains are not yet available. Your site is live at its ImprintSites address. You can register interest in connecting your own domain, and we'll show the exact DNS steps when the feature launches." });
-});
-
-projects.post("/:id/domains", async (c) => {
-  const u = requireUser(c);
-  const p = await ownedProject(c, u, c.req.param("id"));
-  const body = z.object({ hostname: z.string().trim().toLowerCase().regex(/^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/, "Enter a domain like www.example.com") }).safeParse(await c.req.json().catch(() => ({})));
-  if (!body.success) throw new HttpError(400, body.error.issues[0]?.message || "Invalid domain");
-  const t = now();
-  await c.env.DB.prepare("INSERT INTO domains (id, project_id, hostname, kind, status, created_at, updated_at) VALUES (?, ?, ?, 'custom', 'not_available', ?, ?) ON CONFLICT(hostname) DO NOTHING").bind(newId("dom"), p.id, body.data.hostname, t, t).run();
-  return c.json({ ok: true, status: "not_available" });
-});
-
 // ───── Export (static HTML + JSON + assets as a ZIP) ─────
 projects.get("/:id/export", async (c) => {
   const u = requireUser(c);
@@ -552,7 +536,18 @@ projects.get("/:id/export", async (c) => {
   for (const page of doc.pages) files.push({ name: page.slug ? `${page.slug}/index.html` : "index.html", data: enc.encode(renderSite(doc, tpl, ctx, page.slug).html) });
   if (store) {
     for (const prod of store.products) files.push({ name: `product/${prod.handle}/index.html`, data: enc.encode(renderSite(doc, tpl, ctx, `product/${prod.handle}`).html) });
-    for (const k of ["cart", "checkout"]) files.push({ name: `${k}/index.html`, data: enc.encode(renderSite(doc, tpl, ctx, k).html) });
+    for (const k of ["cart", "checkout", "policies/returns", "policies/shipping", "policies/privacy"]) files.push({ name: `${k}/index.html`, data: enc.encode(renderSite(doc, tpl, ctx, k).html) });
+  }
+  // Make the copy complete: the built-in photos and the 3D scene travel with it instead of being loaded from us.
+  const origin = baseUrl(c), needed = new Set<string>();
+  const dec = new TextDecoder();
+  for (const f of files) {
+    const html = dec.decode(f.data).replace(new RegExp(`${origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(/(?:stock/[a-z0-9-]+\\.webp|vendor/scenes3d\\.js))`, "g"), (_m, path: string) => { needed.add(path); return path; });
+    f.data = enc.encode(html);
+  }
+  for (const path of needed) {
+    const r = await c.env.ASSETS.fetch(new Request(new URL(path, c.req.url)));
+    if (r.ok) files.push({ name: path.slice(1), data: new Uint8Array(await r.arrayBuffer()) });
   }
   files.push({ name: "site.json", data: enc.encode(JSON.stringify(stripOwnerPhotos(doc), null, 2)) });
   files.push({ name: "README.txt", data: enc.encode(`Static export of "${p.name}" from ${c.env.APP_NAME}.\nUpload these files to the root of any static host. Forms and store checkout keep sending to ${baseUrl(c)} while your project exists there.\nsite.json contains your full site content in structured form.\n`) });

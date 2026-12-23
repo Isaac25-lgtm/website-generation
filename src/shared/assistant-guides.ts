@@ -110,7 +110,7 @@ export const PAGE_GUIDES: Record<PageCategory, PageGuide> = {
   publish: {
     starters: [
       "How do I choose my web address, and what happens if the name I want is already taken?",
-      "How do I get a domain name of my own, and what can I do with it today while connecting domains is coming soon?",
+      "How do I get a web address of my own, like mybusiness.com, and what can I do with it today?",
       "Walk me through paying and publishing for the first time, and then publishing changes later.",
       "How do I go back to an earlier published version, or take my site offline for a while?",
       "How do I share a private preview link with someone before my site is public?",

@@ -1,4 +1,7 @@
 import type { AppEnv } from "../env";
+import { connectAvailable } from "./domains";
+import { registrar } from "./registrar";
+import { serviceProvider } from "./services";
 import { aiAvailable } from "./ai";
 import { dodoConfigured, paymentsMode } from "./dodo";
 import { emailConfigured } from "./email";
@@ -28,6 +31,7 @@ export async function publicConfig(env: AppEnv) {
     email: { configured: emailConfigured(env) },
     storage: storageBackend(env),
     hosting: { status: s.hosting_fee_status || "not_set", amount: s.hosting_fee_amount || "", amounts: { personal: s.hosting_fee_amount_personal || "", business: s.hosting_fee_amount_business || "", ecommerce: s.hosting_fee_amount_ecommerce || "" }, currency: s.hosting_fee_currency || "", interval: s.hosting_fee_interval || "" },
+    domains: { connect: connectAvailable(env), buy: !!registrar(env) && !!serviceProvider(env) },
     // ImprintSites AI is independent, not part of any other company (owner, 25 Nov 2026).
     // The stored operator name and status note are internal admin settings and are never published.
     operator: { name: "ImprintSites AI", note: "", supportEmail: s.support_email || "" },
